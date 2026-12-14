@@ -1,42 +1,53 @@
 # Numina
 
-Storage layer per array e matrici dense/sparse in C++23, progettato per essere
-usato a costo zero da BLIS, LAPACK, SuiteSparse e Ginkgo.
+Livello di storage per vettori e matrici dense e sparse in C++23, progettato per
+essere usato senza copie da BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK) e Ginkgo.
 
-## Stato
+Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 
-- **Storage denso** (`DenseMatrix<T>`): allineato a 64 byte, `lda` padded,
-  viste `std::mdspan`, validazione verso BLAS. Test: 70/70.
-- **Storage sparso** (`CompressedMatrix<T,I,Major>`, alias `SparseMatrixCSR` e
-  `SparseMatrixCSC`): assemblaggio da triplette (duplicati sommati),
-  conversione CSR↔CSC in tempo lineare, `validate()`, `update_values()` senza
-  riallocazione. Test: 30/30.
-- **Binding Ginkgo** (`numina/backend/ginkgo.hpp`): wrapping zero-copy di CSR e
-  vettori, con controllo runtime dei puntatori che restituisce `copy_detected`
-  se la libreria copia. Verificato in integrazione.
-- **Binding CHOLMOD** (`numina/backend/suitesparse.hpp`): Cholesky LLᵀ su
-  matrice simmetrica definita positiva (triangolo superiore). Rifiuta entry
-  sotto la diagonale e matrici non definite positive.
-- **Binding UMFPACK** (`numina/backend/umfpack.hpp`): LU per matrici non
-  simmetriche, con `refactor()` che riusa l'analisi simbolica quando cambiano
-  solo i valori. Rifiuta pattern diversi e matrici non quadrate o singolari.
-  Mantiene una copia dei valori per il raffinamento iterativo di UMFPACK.
-- **Test di integrazione backend**: Ginkgo calcola `b = A·x`, CHOLMOD e UMFPACK
-  risolvono `A·x = b` e recuperano `x`. Errori: CHOLMOD ~9e-14, UMFPACK ~4e-16
-  su 200 incognite. Test: 29/29.
-- **Sanitizer**: tutti i test (denso, sparso, backend) passano con ASan + UBSan,
-  inclusa la rilevazione di perdite.
-- **Toolchain**: BLIS, LAPACK (LAPACKE, solo API LP64) e SuiteSparse (CHOLMOD,
-  UMFPACK) compilati in `3rdParty/install/`.
-- **Benchmark** `bench_gemm`: su questa VM il rumore (±5%) supera l'overhead
-  atteso; non conclusivo.
-- **Non ancora:** arena; solutore iterativo Ginkgo; benchmark affidabile dello
-  storage; prestazioni del sparso non misurate.
+## Cosa contiene il repository
 
-## Toolchain
+| Percorso | Contenuto |
+|---|---|
+| `include/numina/aligned_allocator.hpp` | Allocatore allineato a 64 byte, costante `kAlignment` |
+| `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, `lda` padded, viste `std::mdspan`, `to_blas()` |
+| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, alias `SparseMatrixCSR` e `SparseMatrixCSC`, `Triplet<T>` |
+| `include/numina/error.hpp` | Enum `Error`, usato con `std::expected` |
+| `include/numina/backend/ginkgo.hpp` | Binding zero-copy di CSR e vettori verso Ginkgo |
+| `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: Cholesky LLᵀ con CHOLMOD |
+| `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU con UMFPACK e `refactor()` |
+| `tests/` | Test di storage denso, sparso e integrazione dei backend |
+| `benchmarks/bench_gemm.cpp` | `gemm` su `DenseMatrix` contro BLIS diretto |
+| `prototypes/ginkgo_zero_copy.cpp` | Prototipo originale della verifica zero-copy con Ginkgo |
+| `scripts/fetch-3rdparty.sh` | Scarica le dipendenze alle versioni fissate |
+| `3rdParty/versions.txt` | URL e commit delle dipendenze esterne |
+| `cmake/` | Toolchain Clang 20 + libc++, file di package `NuminaConfig.cmake` |
+
+## Stato verificato
+
+- **Storage denso**: 70/70 check.
+- **Storage sparso**: 30/30 check. Include assemblaggio da triplette, conversione
+  CSR↔CSC, `validate()`, `update_values()` senza riallocazione.
+- **Backend** (test di integrazione, 29/29). Ginkgo calcola `b = A·x` su una
+  matrice 200×200; CHOLMOD e UMFPACK recuperano `x`:
+  - CHOLMOD (SPD): errore massimo ~9·10⁻¹⁴
+  - UMFPACK (non simmetrica): errore massimo ~4·10⁻¹⁶
+  - `refactor()` con stesso pattern: errore ~2·10⁻¹⁶
+- **Sanitizer**: tutti i test passano con ASan e UBSan, inclusa la rilevazione
+  di perdite.
+
+Non ancora misurato: le prestazioni. Vedi [TODO.md](TODO.md).
+
+## Build
+
+### Toolchain
 
 `std::mdspan` non è disponibile in libstdc++ 13 né 14 (Ubuntu 24.04), ma lo è
-in libc++ 20. Per questo il progetto usa Clang 20 + libc++:
+in libc++ 20. Il progetto usa quindi Clang 20 + libc++, con il file
+`cmake/toolchains/clang20-libcxx.cmake`. Il check `NUMINA_HAS_MDSPAN` in CMake
+verifica la disponibilità al configure.
+
+### Storage e test (nessuna dipendenza esterna)
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug \
@@ -45,35 +56,82 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
 
-Opzioni:
-
-- `NUMINA_BUILD_TESTS` (default `ON`)
-- `NUMINA_BLAS_ILP64` (default `OFF`): usa `int64_t` come `blas_int`. Deve
-  corrispondere alla build di BLIS e LAPACK.
-
-## Test
-
-I test del livello di storage non dipendono da librerie esterne, così un errore
-qui non si confonde con un errore di solver o di linking.
+Con sanitizer:
 
 ```bash
 cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug \
       -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang20-libcxx.cmake \
       -DCMAKE_CXX_FLAGS="-stdlib=libc++ -fsanitize=address,undefined -g" \
       -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++ -lc++abi -fsanitize=address,undefined"
-cmake --build build-asan && ./build-asan/numina_tests
+cmake --build build-asan && ctest --test-dir build-asan --output-on-failure
 ```
 
-## Prototipi e benchmark
+### Dipendenze esterne
+
+Le dipendenze si scaricano con lo script, alle versioni in `3rdParty/versions.txt`:
 
 ```bash
-cmake -S . -B build-proto -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang20-libcxx.cmake \
-      -DNUMINA_BUILD_PROTOTYPES=ON -DCMAKE_PREFIX_PATH=$PWD/3rdParty/install
-cmake --build build-proto --target ginkgo_zero_copy
+scripts/fetch-3rdparty.sh
 ```
 
-Test di integrazione dei backend (richiede Ginkgo e SuiteSparse installati):
+Poi si compilano in `3rdParty/install/`. Le ricette seguenti sono quelle che
+hanno funzionato su Ubuntu 24.04 con 2 core: ogni deviazione dalla ricetta ha
+prodotto errori reali, documentati qui sotto.
+
+**BLIS** (BLAS e CBLAS, LP64):
+
+```bash
+cd 3rdParty/blis
+./configure --prefix=$PWD/../install --enable-blas --enable-cblas -t none auto
+make -j2 && make install
+```
+
+**LAPACK con LAPACKE, collegato a BLIS**. Va disattivata l'API estesa `_64`:
+con BLIS in LP64 le varianti `_64` lasciano 136 simboli indefiniti, e il link
+di qualunque eseguibile fallisce.
+
+```bash
+cmake -S 3rdParty/lapack -B 3rdParty/lapack/build \
+      -DCMAKE_INSTALL_PREFIX=$PWD/3rdParty/install \
+      -DBUILD_SHARED_LIBS=ON -DLAPACKE=ON -DCBLAS=OFF -DBUILD_TESTING=OFF \
+      -DBUILD_INDEX64_EXT_API=OFF -DBLA_VENDOR=Generic \
+      -DBLAS_LIBRARIES=$PWD/3rdParty/install/lib/libblis.so \
+      -DCMAKE_BUILD_TYPE=Release
+cmake --build 3rdParty/lapack/build -j2 && cmake --install 3rdParty/lapack/build
+```
+
+Richiede `gfortran`.
+
+**SuiteSparse** (CHOLMOD e UMFPACK). Senza `BLA_VENDOR` la configurazione
+fallisce; i demo vengono compilati ma non sono necessari:
+
+```bash
+cmake -S 3rdParty/SuiteSparse -B 3rdParty/ss-build \
+      -DBLA_VENDOR=Generic \
+      -DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/toolchains/clang20-libcxx.cmake \
+      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PWD/3rdParty/install \
+      -DSUITESPARSE_ENABLE_PROJECTS="cholmod;umfpack" \
+      -DSUITESPARSE_USE_CUDA=OFF -DSUITESPARSE_USE_OPENMP=OFF \
+      -DSUITESPARSE_USE_FORTRAN=OFF -DSUITESPARSE_DEMOS=OFF \
+      -DBLAS_LIBRARIES=$PWD/3rdParty/install/lib/libblis.so \
+      -DLAPACK_LIBRARIES=$PWD/3rdParty/install/lib/liblapack.so
+cmake --build 3rdParty/ss-build -j2 && cmake --install 3rdParty/ss-build
+```
+
+**Ginkgo** (solo executor reference, per ora):
+
+```bash
+cmake -S 3rdParty/ginkgo -B 3rdParty/ginkgo-build \
+      -DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/toolchains/clang20-libcxx.cmake \
+      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PWD/3rdParty/install \
+      -DGINKGO_BUILD_TESTS=OFF -DGINKGO_BUILD_EXAMPLES=OFF \
+      -DGINKGO_BUILD_BENCHMARKS=OFF -DGINKGO_BUILD_OMP=OFF \
+      -DGINKGO_BUILD_CUDA=OFF -DGINKGO_BUILD_HIP=OFF -DGINKGO_BUILD_SYCL=OFF \
+      -DGINKGO_BUILD_REFERENCE=ON -DGINKGO_BUILD_DOC=OFF
+cmake --build 3rdParty/ginkgo-build -j2 && cmake --install 3rdParty/ginkgo-build
+```
+
+### Test di integrazione dei backend
 
 ```bash
 cmake -S . -B build-be -DCMAKE_BUILD_TYPE=Release \
@@ -85,16 +143,57 @@ cmake --build build-be --target numina_backend_tests
 LD_LIBRARY_PATH=$PWD/3rdParty/install/lib ./build-be/numina_backend_tests
 ```
 
-Il benchmark `bench_gemm` richiede `-DNUMINA_BUILD_BENCHMARKS=ON -DNUMINA_BLIS_DIR=...`.
+### Benchmark e prototipi
 
-## Layout
+```bash
+# gemm: storage Numina contro BLIS diretto
+cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang20-libcxx.cmake \
+      -DNUMINA_BUILD_BENCHMARKS=ON -DNUMINA_BLIS_DIR=$PWD/3rdParty/install
+cmake --build build-bench --target bench_gemm
+LD_LIBRARY_PATH=$PWD/3rdParty/install/lib ./build-bench/bench_gemm
+```
 
+Il prototipo `ginkgo_zero_copy` è coperto dai test di integrazione; resta come
+verifica minimale e si compila con `-DNUMINA_BUILD_PROTOTYPES=ON`.
+
+### Opzioni CMake
+
+| Opzione | Default | Significato |
+|---|---|---|
+| `NUMINA_BUILD_TESTS` | `ON` | Test di storage denso e sparso |
+| `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` a 64 bit. Va allineato alla build di BLIS e LAPACK. Non supportato dai binding CHOLMOD e UMFPACK, che usano `int32` |
+| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Test di integrazione (richiede `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (richiede `NUMINA_BLIS_DIR`) |
+| `NUMINA_BUILD_PROTOTYPES` | `OFF` | Prototipo Ginkgo (richiede Ginkgo via `CMAKE_PREFIX_PATH`) |
+
+## Uso come libreria
+
+Il target è header-only. L'uso previsto è via `find_package`:
+
+```cmake
+find_package(Numina REQUIRED)
+target_link_libraries(my_app PRIVATE Numina::numina)
 ```
-include/numina/   header del livello storage
-tests/            test unitari (denso, sparso, integrazione backend)
-include/numina/backend/   binding verso Ginkgo e CHOLMOD
-benchmarks/       benchmark gemm storage vs BLIS
-prototypes/       prototipi di integrazione (Ginkgo zero-copy)
-cmake/            config package e toolchain
-3rdParty/         BLIS, LAPACK, SuiteSparse, Ginkgo (shallow clone)
-```
+
+> **Non verificato:** il file `NuminaConfig.cmake` è generato, ma non ho ancora
+> eseguito `cmake --install` né un progetto esterno che lo consuma. Vedi TODO.
+
+## Limiti noti
+
+- **Sparso e backend solo con indici `int32`.** I binding CHOLMOD e UMFPACK
+  accettano solo `int32`, anche se `CompressedMatrix` è parametrico in `I`.
+- **UMFPACK conserva una copia dei valori**, necessaria per il raffinamento
+  iterativo in `solve()`: costa `nnz` doubles in più. Non è uno zero-copy
+  completo.
+- **CHOLMOD stampa un warning su stderr** quando la matrice non è definita
+  positiva. Il comportamento è della libreria, e non è ancora silenziato.
+- **Benchmark non conclusivo** su VM con 2 vCPU: il rumore (±5%) è maggiore
+  dell'overhead che si vuole misurare.
+- **Ginkgo solo con executor reference**: CUDA, HIP, OpenMP e SYCL non sono
+  compilati.
+- **Nessun solutore iterativo** ancora collegato.
+
+## Licenza
+
+MIT, vedi [LICENSE](LICENSE).
