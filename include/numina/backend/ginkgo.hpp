@@ -67,6 +67,42 @@ bind_vector(std::shared_ptr<const gko::Executor> exec, std::span<T> x) {
     return mat;
 }
 
+/**
+ * @brief Binds a read-only vector span to a Ginkgo dense column without copying.
+ * @param exec Executor on which the data resides.
+ * @param x    Vector data; must outlive the returned object.
+ * @return A read-only Ginkgo dense matrix (n x 1) wrapping x, or copy_detected.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::unique_ptr<const gko::matrix::Dense<T>>, Error>
+bind_const_vector(std::shared_ptr<const gko::Executor> exec, std::span<const T> x) {
+    auto mat = gko::matrix::Dense<T>::create_const(
+        exec, gko::dim<2>{x.size(), 1},
+        gko::detail::const_array_view<T>{exec, x.size(), x.data()}, 1);
+    if (mat->get_const_values() != x.data()) {
+        return std::unexpected(Error::copy_detected);
+    }
+    return mat;
+}
+
+/**
+ * @brief Applies a Ginkgo operator to bound vectors: out = op(in).
+ *
+ * Ginkgo deprecated apply() on Dense pointers, and the replacement takes
+ * multivector views. The views are non-owning, so the data stay in place.
+ *
+ * @param op  Operator to apply; must outlive the call.
+ * @param in  Input vector bound with bind_vector or bind_const_vector.
+ * @param out Output vector bound with bind_vector.
+ */
+template <typename T>
+void apply_vector(const gko::LinOp* op, const gko::matrix::Dense<T>* in,
+                  gko::matrix::Dense<T>* out) {
+    auto in_view = in->as_const_multivector_view();
+    auto out_view = out->as_multivector_view();
+    op->apply(in_view.get(), out_view.get());
+}
+
 } // namespace numina::backend
 
 #endif // NUMINA_BACKEND_GINKGO_BINDING_HPP

@@ -39,6 +39,11 @@ enum class Error : std::uint8_t {
     copy_detected,
     /// The backend rejected the matrix (for example, not positive definite).
     backend_failure,
+    /// A vector or matrix dimension does not match the operation (for example a
+    /// non-square matrix for a solver, or a right-hand side of the wrong length).
+    dimension_mismatch,
+    /// A solver option is out of its valid range (for example zero iterations).
+    invalid_option,
 };
 
 /**
@@ -57,6 +62,8 @@ enum class Error : std::uint8_t {
         case Error::invalid_structure:        return "inconsistent sparse structure";
         case Error::copy_detected:            return "backend copied data instead of wrapping it";
         case Error::backend_failure:          return "backend rejected the matrix";
+        case Error::dimension_mismatch:       return "dimension mismatch";
+        case Error::invalid_option:           return "solver option out of range";
     }
     return "unknown error";
 }

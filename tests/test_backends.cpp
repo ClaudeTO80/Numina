@@ -15,6 +15,7 @@
 #include <ginkgo/ginkgo.hpp>
 
 #include "numina/backend/ginkgo.hpp"
+#include "numina/backend/ginkgo_solvers.hpp"
 #include "numina/backend/suitesparse.hpp"
 #include "numina/backend/umfpack.hpp"
 #include "numina/sparse_matrix.hpp"
@@ -80,7 +81,7 @@ void test_cross_backend_solve() {
     auto b_gko = numina::backend::bind_vector(exec, std::span<double>(b));
     CHECK(x_gko.has_value() && b_gko.has_value());
     if (!x_gko || !b_gko) return;
-    (*A_gko)->apply((*x_gko).get(), (*b_gko).get());
+    numina::backend::apply_vector((*A_gko).get(), (*x_gko).get(), (*b_gko).get());
 
     // 3. Upper triangle in CSC, for CHOLMOD.
     auto up = SparseMatrixCSC<double>::from_triplets(kN, kN, upper_part(full)).value();
@@ -153,7 +154,7 @@ void test_umfpack_nonsymmetric_matches_ginkgo() {
     auto b_gko = numina::backend::bind_vector(exec, std::span<double>(b));
     CHECK(A_gko.has_value() && x_gko.has_value() && b_gko.has_value());
     if (!A_gko || !x_gko || !b_gko) return;
-    (*A_gko)->apply((*x_gko).get(), (*b_gko).get());
+    numina::backend::apply_vector((*A_gko).get(), (*x_gko).get(), (*b_gko).get());
 
     auto A_csc = SparseMatrixCSC<double>::from_triplets(kN, kN, full).value();
     auto lu = numina::backend::UmfpackLU::factorize(A_csc);
@@ -185,7 +186,7 @@ void test_umfpack_refactor_reuses_pattern() {
     auto x_gko = numina::backend::bind_vector(exec, std::span<double>(x_true));
     auto b_gko = numina::backend::bind_vector(exec, std::span<double>(b2));
     if (!x_gko || !b_gko) return;
-    (*A2_gko)->apply((*x_gko).get(), (*b_gko).get());
+    numina::backend::apply_vector((*A2_gko).get(), (*x_gko).get(), (*b_gko).get());
 
     auto A2_csc = SparseMatrixCSC<double>::from_triplets(kN, kN, nonsymmetric_full(2.0)).value();
     CHECK((*lu)->refactor(A2_csc).has_value());
@@ -222,8 +223,112 @@ void test_umfpack_rejects_non_square_and_singular() {
 
 } // namespace
 
+// b = A x_true, computed by Ginkgo's own apply, so that the Krylov tests do not
+// reuse the arithmetic of the solver they check.
+std::vector<double> rhs_for(const SparseMatrixCSR<double>& A, const std::vector<double>& x_true) {
+    auto exec = gko::ReferenceExecutor::create();
+    std::vector<double> b(A.rows(), 0.0);
+    auto A_gko = numina::backend::bind_csr(exec, A);
+    auto x_gko = numina::backend::bind_const_vector(exec, std::span<const double>(x_true));
+    auto b_gko = numina::backend::bind_vector(exec, std::span<double>(b));
+    CHECK(A_gko.has_value() && x_gko.has_value() && b_gko.has_value());
+    if (A_gko && x_gko && b_gko) numina::backend::apply_vector((*A_gko).get(), (*x_gko).get(), (*b_gko).get());
+    return b;
+}
+
+double max_error(const std::vector<double>& x, const std::vector<double>& x_true) {
+    double e = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) e = std::fmax(e, std::fabs(x[i] - x_true[i]));
+    return e;
+}
+
+void test_krylov_nonsymmetric(numina::backend::KrylovMethod method, const char* name) {
+    auto exec = gko::ReferenceExecutor::create();
+    auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
+    std::vector<double> x_true(kN);
+    // Broadband solution: a smooth one lies in a small Krylov subspace and hides the iterations.
+    for (std::size_t i = 0; i < kN; ++i) x_true[i] = std::sin(0.37 * static_cast<double>(i * i) + 0.1 * static_cast<double>(i));
+    const auto b = rhs_for(A, x_true);
+
+    std::vector<double> x(kN, 0.0);
+    const numina::backend::KrylovOptions opts{.max_iters = 500, .reduction = 1e-12,
+                                              .gmres_krylov_dim = 50};
+    auto r = numina::backend::solve_krylov(method, exec, A, std::span<const double>(b),
+                                           std::span<double>(x), opts);
+    CHECK(r.has_value());
+    if (!r) return;
+    CHECK(r->converged);
+    const double err = max_error(x, x_true);
+    std::printf("%s non-symmetric: %zu iterations, max |x - x_true| = %.3e\n",
+                name, r->iterations, err);
+    CHECK(err < 1e-8);
+}
+
+void test_cg_spd() {
+    auto exec = gko::ReferenceExecutor::create();
+    auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, laplacian_full()).value();
+    std::vector<double> x_true(kN);
+    // Broadband solution, as above.
+    for (std::size_t i = 0; i < kN; ++i) x_true[i] = std::sin(0.37 * static_cast<double>(i * i) + 0.1 * static_cast<double>(i));
+    const auto b = rhs_for(A, x_true);
+
+    std::vector<double> x(kN, 0.0);
+    const numina::backend::KrylovOptions opts{.max_iters = 2000, .reduction = 1e-12};
+    auto r = numina::backend::solve_krylov(numina::backend::KrylovMethod::cg, exec, A,
+                                           std::span<const double>(b), std::span<double>(x), opts);
+    CHECK(r.has_value());
+    if (!r) return;
+    CHECK(r->converged);
+    const double err = max_error(x, x_true);
+    std::printf("CG SPD: %zu iterations, max |x - x_true| = %.3e\n", r->iterations, err);
+    CHECK(err < 1e-8);
+}
+
+void test_krylov_reports_non_convergence() {
+    auto exec = gko::ReferenceExecutor::create();
+    auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
+    const std::vector<double> b(kN, 1.0);
+    std::vector<double> x(kN, 0.0);
+    const numina::backend::KrylovOptions opts{.max_iters = 2, .reduction = 1e-12};
+    auto r = numina::backend::solve_krylov(numina::backend::KrylovMethod::bicgstab, exec, A,
+                                           std::span<const double>(b), std::span<double>(x), opts);
+    // Hitting max_iters is a normal return, not an error: the report says so.
+    CHECK(r.has_value());
+    if (!r) return;
+    CHECK(!r->converged);
+    CHECK(r->iterations <= 2);
+}
+
+void test_krylov_rejects_bad_input() {
+    auto exec = gko::ReferenceExecutor::create();
+    auto square = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
+    auto rect = SparseMatrixCSR<double>::from_triplets(kN, kN + 1, nonsymmetric_full()).value();
+    const std::vector<double> b(kN, 1.0), b_short(kN - 1, 1.0);
+    std::vector<double> x(kN, 0.0), x_rect(kN + 1, 0.0);
+    using numina::backend::KrylovMethod;
+    using numina::backend::solve_krylov;
+
+    auto non_square = solve_krylov(KrylovMethod::gmres, exec, rect, std::span<const double>(b),
+                                   std::span<double>(x_rect));
+    CHECK(!non_square.has_value() && non_square.error() == numina::Error::dimension_mismatch);
+
+    auto short_rhs = solve_krylov(KrylovMethod::gmres, exec, square, std::span<const double>(b_short),
+                                  std::span<double>(x));
+    CHECK(!short_rhs.has_value() && short_rhs.error() == numina::Error::dimension_mismatch);
+
+    const numina::backend::KrylovOptions no_iters{.max_iters = 0};
+    auto zero_iters = solve_krylov(KrylovMethod::cg, exec, square, std::span<const double>(b),
+                                   std::span<double>(x), no_iters);
+    CHECK(!zero_iters.has_value() && zero_iters.error() == numina::Error::invalid_option);
+}
+
 int main() {
     test_cross_backend_solve();
+    test_krylov_nonsymmetric(numina::backend::KrylovMethod::gmres, "GMRES(50)");
+    test_krylov_nonsymmetric(numina::backend::KrylovMethod::bicgstab, "BiCGSTAB");
+    test_cg_spd();
+    test_krylov_reports_non_convergence();
+    test_krylov_rejects_bad_input();
     test_cholmod_rejects_lower_entries();
     test_cholmod_rejects_not_positive_definite();
     test_cholmod_rhs_size_checked();

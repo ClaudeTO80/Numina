@@ -43,8 +43,8 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] `bind_csr()` zero-copy, verificato per puntatori; `copy_detected` se la libreria copia
 - [x] `bind_vector()` zero-copy
 - [x] Prototipo di verifica zero-copy (`prototypes/`)
-- [ ] Solutore iterativo: GMRES o BiCGSTAB con precondizionatore Jacobi sulla matrice non simmetrica, come terzo punto di confronto con UMFPACK
-- [ ] Solutore SPD (CG) con lo stesso precondizionatore, confronto con CHOLMOD
+- [x] Solutore iterativo: GMRES(m) e BiCGSTAB con precondizionatore Jacobi (`numina/backend/ginkgo_solvers.hpp`). Verificato sulla matrice non simmetrica: errore ~10⁻¹³, risultati espliciti su non convergenza e input non validi
+- [x] Solutore SPD (CG) con lo stesso precondizionatore: verificato sul Laplaciano, errore ~10⁻¹³. Il confronto di prestazioni con CHOLMOD resta nella sezione benchmark
 - [ ] Build con executor OpenMP (`GINKGO_BUILD_OMP`) e test del binding su di esso
 - [ ] Build CUDA/HIP, da valutare quando c'è un target GPU
 - [ ] Rimuovere il prototipo quando i test di integrazione lo coprono pienamente
@@ -90,7 +90,7 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] Test di storage, sparso e integrazione: 70 + 30 + 29 check
 - [x] Test con ASan e UBSan, inclusa la rilevazione di perdite
 - [x] `-Wall -Wextra -Wpedantic -Werror` sui test di storage e sparso
-- [~] Attivare `-Werror` anche sui test di backend: applicato in `CMakeLists.txt`, non compilato qui perché mancano le dipendenze. Verificare alla prima build dei backend
+- [x] Attivare `-Werror` anche sui test di backend: compilati e passati con clang 18 + libc++ 18, Ginkgo 57101be, SuiteSparse di sistema. Ha fatto emergere la chiamata `apply` deprecata in Ginkgo, corretta con `apply_vector`
 - [ ] Analisi statica (clang-tidy) con configurazione del progetto
 - [ ] Test di robustezza su input malformati (indici negativi, nnz enormi) oltre a quelli già presenti
 
@@ -107,7 +107,7 @@ Elenco ripreso dal README, da risolvere o da documentare:
 
 ## Ordine di lavoro proposto
 
-1. Solutore iterativo Ginkgo (GMRES/BiCGSTAB + Jacobi) come terzo confronto.
+1. ~~Solutore iterativo Ginkgo (GMRES/BiCGSTAB + Jacobi) come terzo confronto.~~ Fatto.
 2. Arena e staging COO (§4.2, §5): elimina le allocazioni nei cicli.
 3. Benchmark affidabili su un host dedicato (§6): senza di essi le prestazioni restano non dimostrate.
 4. Packaging verificato (`cmake --install`, `find_package` da progetto esterno) e CI eseguita su GitHub Actions.

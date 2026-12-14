@@ -29,11 +29,18 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 - **Storage denso**: 70/70 check.
 - **Storage sparso**: 30/30 check. Include assemblaggio da triplette, conversione
   CSR↔CSC, `validate()`, `update_values()` senza riallocazione.
-- **Backend** (test di integrazione, 29/29). Ginkgo calcola `b = A·x` su una
+- **Backend** (test di integrazione, 47/47). Ginkgo calcola `b = A·x` su una
   matrice 200×200; CHOLMOD e UMFPACK recuperano `x`:
   - CHOLMOD (SPD): errore massimo ~9·10⁻¹⁴
   - UMFPACK (non simmetrica): errore massimo ~4·10⁻¹⁶
   - `refactor()` con stesso pattern: errore ~2·10⁻¹⁶
+- **Solutori Krylov** (Ginkgo, precondizionatore Jacobi, tolleranza 10⁻¹²):
+  - GMRES(50) e BiCGSTAB su matrice non simmetrica: errore ~10⁻¹³ o inferiore
+  - CG su Laplaciano SPD: errore ~10⁻¹³
+  - Il numero di iterazioni (2–14) riflette lo spettro di queste matrici, non
+    prestazioni: le misure vere sono nella sezione benchmark del TODO.
+  - Il caso di non convergenza e gli input non validi restituiscono un
+    risultato esplicito, non un'eccezione.
 - **Sanitizer**: tutti i test passano con ASan e UBSan, inclusa la rilevazione
   di perdite.
 
@@ -204,6 +211,25 @@ ancora nel workflow, perché richiedono la build delle dipendenze in `3rdParty/`
 > **Non ancora eseguito:** il workflow è stato validato come YAML, ma non è
 > ancora stato lanciato su GitHub Actions.
 
+## Solutori iterativi
+
+`numina/backend/ginkgo_solvers.hpp` risolve `A x = b` con CG, BiCGSTAB o GMRES(m),
+con precondizionatore Jacobi. La matrice e i vettori sono legati senza copia.
+`x` è il punto di partenza e contiene la soluzione al termine.
+
+```cpp
+#include "numina/backend/ginkgo_solvers.hpp"
+
+auto exec = gko::ReferenceExecutor::create();
+numina::backend::KrylovOptions opts{.max_iters = 500, .reduction = 1e-10};
+auto r = numina::backend::solve_krylov(numina::backend::KrylovMethod::gmres,
+                                       exec, A, b, x, opts);
+if (r && r->converged) { /* x contiene la soluzione */ }
+```
+
+`r->converged` dice se la tolleranza è stata raggiunta: se si arriva a
+`max_iters` la chiamata restituisce comunque un valore, con `converged == false`.
+
 ## Limiti noti
 
 - **Sparso e backend solo con indici `int32`.** I binding CHOLMOD e UMFPACK
@@ -217,7 +243,9 @@ ancora nel workflow, perché richiedono la build delle dipendenze in `3rdParty/`
   dell'overhead che si vuole misurare.
 - **Ginkgo solo con executor reference**: CUDA, HIP, OpenMP e SYCL non sono
   compilati.
-- **Nessun solutore iterativo** ancora collegato.
+- **Solutori Krylov con sola diagonale (Jacobi)** e workspace riallocato a ogni
+  chiamata. Nessun precondizionatore più forte e nessun riuso tra più
+  right-hand side.
 
 ## Licenza
 
