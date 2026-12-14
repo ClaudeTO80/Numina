@@ -1,0 +1,66 @@
+/**
+ * @file error.hpp
+ * @brief Error codes shared by the Numina storage layer.
+ *
+ * Operations that can fail on user-controlled input (sizes, leading
+ * dimensions passed to an external solver) report failures through
+ * std::expected<T, Error> rather than exceptions, so that numerical loops
+ * can branch on errors without unwinding.
+ */
+#ifndef NUMINA_ERROR_HPP
+#define NUMINA_ERROR_HPP
+
+#include <cstdint>
+#include <string_view>
+
+namespace numina {
+
+/**
+ * @brief Enumeration of storage-level error conditions.
+ */
+enum class Error : std::uint8_t {
+    /// rows * cols or the padded allocation size overflows std::size_t.
+    size_overflow,
+    /// A dimension or leading dimension does not fit in the BLAS integer type.
+    blas_int_overflow,
+    /// A view was requested whose stride(0) is not 1 (not column-major contiguous).
+    non_unit_row_stride,
+    /// The requested leading dimension is smaller than the number of rows.
+    invalid_leading_dimension,
+    /// A sparse index does not fit the chosen index type (e.g. nnz > INT32_MAX).
+    index_overflow,
+    /// A sparse index is outside [0, rows) or [0, cols).
+    index_out_of_range,
+    /// Sparse structure is inconsistent (non-monotone pointers, unsorted or
+    /// duplicate minor indices, wrong value count).
+    invalid_structure,
+    /// A backend binding detected that the library copied the data instead of
+    /// wrapping it. The zero-copy guarantee does not hold for that call.
+    copy_detected,
+    /// The backend rejected the matrix (for example, not positive definite).
+    backend_failure,
+};
+
+/**
+ * @brief Returns a short, stable, human-readable description of an error.
+ * @param e Error code to describe.
+ * @return A string view with static storage duration.
+ */
+[[nodiscard]] constexpr std::string_view to_string(Error e) noexcept {
+    switch (e) {
+        case Error::size_overflow:            return "size overflow";
+        case Error::blas_int_overflow:        return "value exceeds BLAS integer range";
+        case Error::non_unit_row_stride:      return "view is not unit-stride along rows";
+        case Error::invalid_leading_dimension:return "leading dimension smaller than rows";
+        case Error::index_overflow:           return "sparse index exceeds index type range";
+        case Error::index_out_of_range:       return "sparse index out of matrix bounds";
+        case Error::invalid_structure:        return "inconsistent sparse structure";
+        case Error::copy_detected:            return "backend copied data instead of wrapping it";
+        case Error::backend_failure:          return "backend rejected the matrix";
+    }
+    return "unknown error";
+}
+
+} // namespace numina
+
+#endif // NUMINA_ERROR_HPP

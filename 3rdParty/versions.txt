@@ -1,0 +1,7 @@
+# Third-party dependencies, pinned to exact commits.
+# Format: <directory> <git url> <commit sha>
+# Fetch them with: scripts/fetch-3rdparty.sh
+blis        https://github.com/flame/blis                      190611518155446aea76e7306c98c999a1a5cfdd
+lapack      https://github.com/Reference-LAPACK/lapack         dd5ca4f203c0f1c479ebf6b7d73f018f75843c7a
+SuiteSparse https://github.com/DrTimothyAldenDavis/SuiteSparse 39d0c10cb5a2664b50ce02bbaf7224a7d96a77c8
+ginkgo      https://github.com/ginkgo-project/ginkgo           57101bed0bcbdd9d161f966091ed5e0785b57d5c

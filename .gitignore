@@ -1,0 +1,12 @@
+# Build trees (out-of-source)
+build/
+build*/
+
+# Third-party sources and artefacts: fetched by scripts/fetch-3rdparty.sh
+# at the commits pinned in 3rdParty/versions.txt. Only that file is tracked.
+3rdParty/*
+!3rdParty/versions.txt
+
+# Editor / OS noise
+*.swp
+.DS_Store
