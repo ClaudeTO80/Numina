@@ -2,3 +2,8 @@
 
 include("${CMAKE_CURRENT_LIST_DIR}/NuminaTargets.cmake")
 check_required_components(Numina)
+
+# Verify the consumer's toolchain before the header is used: a missing
+# std::mdspan otherwise shows up as a confusing error deep in dense_matrix.hpp.
+include("${CMAKE_CURRENT_LIST_DIR}/NuminaRequirements.cmake")
+numina_require_mdspan(NUMINA_CONSUMER_HAS_MDSPAN)

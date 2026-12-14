@@ -30,22 +30,11 @@ if(NUMINA_BLAS_ILP64)
     target_compile_definitions(numina INTERFACE NUMINA_BLAS_ILP64)
 endif()
 
-# std::mdspan is C++23 and requires a library that ships it (libstdc++ >= 13,
-# libc++ >= 17). Check it at configure time rather than failing deep in a header.
-include(CheckCXXSourceCompiles)
-# check_cxx_source_compiles does not inherit CMAKE_CXX_STANDARD, so pass the flag.
-if(MSVC)
-    set(CMAKE_REQUIRED_FLAGS "/std:c++latest")
-else()
-    set(CMAKE_REQUIRED_FLAGS "-std=c++23")
-endif()
-check_cxx_source_compiles("
-    #include <mdspan>
-    int main() { int a[2] = {1,2}; std::mdspan<int, std::dextents<std::size_t,1>> m(a, 2); return m[0] - 1; }
-" NUMINA_HAS_MDSPAN)
-if(NOT NUMINA_HAS_MDSPAN)
-    message(FATAL_ERROR "std::mdspan is not available with this compiler/standard library")
-endif()
+# std::mdspan is C++23 and requires a library that ships it (libc++ 20 in the
+# supported toolchain). Check it at configure time rather than failing deep in a
+# header. The same check runs in NuminaConfig.cmake for downstream consumers.
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/NuminaRequirements.cmake)
+numina_require_mdspan(NUMINA_HAS_MDSPAN)
 
 if(NUMINA_BUILD_TESTS)
     enable_testing()
@@ -100,7 +89,7 @@ if(NUMINA_BUILD_BACKEND_TESTS)
     add_executable(numina_backend_tests tests/test_backends.cpp)
     target_link_libraries(numina_backend_tests PRIVATE numina Ginkgo::ginkgo ${NUMINA_CHOLMOD_LIB} ${NUMINA_UMFPACK_LIB})
     target_include_directories(numina_backend_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
-    target_compile_options(numina_backend_tests PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(numina_backend_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_backends COMMAND numina_backend_tests)
 endif()
 
@@ -124,4 +113,5 @@ write_basic_package_version_file(
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/NuminaConfig.cmake
     ${CMAKE_CURRENT_BINARY_DIR}/NuminaConfigVersion.cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/NuminaRequirements.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Numina)

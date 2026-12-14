@@ -66,13 +66,14 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 ## 5. Build, packaging e distribuzione
 
 - [x] CMake con target `numina` header-only, opzioni per test, backend, benchmark, prototipi
-- [x] Check di `std::mdspan` al configure
-- [x] Toolchain Clang 20 + libc++ (`cmake/toolchains/`)
+- [x] Check di `std::mdspan` al configure, condiviso in `cmake/NuminaRequirements.cmake`
+- [x] Stesso check di `std::mdspan` nel pacchetto installato (`NuminaConfig.cmake`), con messaggio che indica il toolchain (provato con stub di `mdspan`)
+- [x] Toolchain Clang 20 + libc++ (`cmake/toolchains/`), senza compilatori C o Fortran non usati
 - [x] Script `scripts/fetch-3rdparty.sh` con versioni fissate in `3rdParty/versions.txt`
-- [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno
-- [ ] Verificare il supporto GCC 15 (libstdc++ con `std::mdspan`) e rimuovere la dipendenza esclusiva da libc++ se possibile
+- [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno con un toolchain reale
+- [~] Verificare il supporto GCC 15 (libstdc++ con `std::mdspan`): job aggiunto in `.github/workflows/ci.yml`, non ancora eseguito. Rimuovere la dipendenza da libc++ se il job passa
 - [ ] Superbuild CMake che compili le dipendenze in `3rdParty/` (oggi le ricette sono manuali, nel README)
-- [ ] Workflow CI (GitHub Actions) con build, test e ASan/UBSan
+- [~] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: GCC 15, Clang 20 + libc++, ASan/UBSan, MinGW-w64 su MSYS2, con matrice Release/Debug. Validato come YAML, non ancora eseguito. Backend esclusi
 - [ ] Documentazione API con Doxygen (commenti già in stile Doxygen, manca il `Doxyfile`)
 
 ## 6. Benchmark e prestazioni
@@ -89,7 +90,7 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] Test di storage, sparso e integrazione: 70 + 30 + 29 check
 - [x] Test con ASan e UBSan, inclusa la rilevazione di perdite
 - [x] `-Wall -Wextra -Wpedantic -Werror` sui test di storage e sparso
-- [ ] Attivare `-Werror` anche sui test di backend (oggi esclusi)
+- [~] Attivare `-Werror` anche sui test di backend: applicato in `CMakeLists.txt`, non compilato qui perché mancano le dipendenze. Verificare alla prima build dei backend
 - [ ] Analisi statica (clang-tidy) con configurazione del progetto
 - [ ] Test di robustezza su input malformati (indici negativi, nnz enormi) oltre a quelli già presenti
 
@@ -109,6 +110,6 @@ Elenco ripreso dal README, da risolvere o da documentare:
 1. Solutore iterativo Ginkgo (GMRES/BiCGSTAB + Jacobi) come terzo confronto.
 2. Arena e staging COO (§4.2, §5): elimina le allocazioni nei cicli.
 3. Benchmark affidabili su un host dedicato (§6): senza di essi le prestazioni restano non dimostrate.
-4. Packaging verificato (`cmake --install`, `find_package` da progetto esterno) e CI.
+4. Packaging verificato (`cmake --install`, `find_package` da progetto esterno) e CI eseguita su GitHub Actions.
 5. Wrapper LAPACK e BLIS per le operazioni dense, ora che il link è corretto.
 6. Riduzione della copia in UMFPACK e supporto `int64`.

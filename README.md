@@ -21,7 +21,8 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 | `prototypes/ginkgo_zero_copy.cpp` | Prototipo originale della verifica zero-copy con Ginkgo |
 | `scripts/fetch-3rdparty.sh` | Scarica le dipendenze alle versioni fissate |
 | `3rdParty/versions.txt` | URL e commit delle dipendenze esterne |
-| `cmake/` | Toolchain Clang 20 + libc++, file di package `NuminaConfig.cmake` |
+| `cmake/` | Toolchain Clang 20 + libc++, file di package `NuminaConfig.cmake`, modulo dei requisiti condiviso `NuminaRequirements.cmake` |
+| `.github/workflows/ci.yml` | Workflow di build e test: GCC 15, Clang 20 + libc++, ASan/UBSan, MinGW-w64 |
 
 ## Stato verificato
 
@@ -44,8 +45,13 @@ Non ancora misurato: le prestazioni. Vedi [TODO.md](TODO.md).
 
 `std::mdspan` non è disponibile in libstdc++ 13 né 14 (Ubuntu 24.04), ma lo è
 in libc++ 20. Il progetto usa quindi Clang 20 + libc++, con il file
-`cmake/toolchains/clang20-libcxx.cmake`. Il check `NUMINA_HAS_MDSPAN` in CMake
-verifica la disponibilità al configure.
+`cmake/toolchains/clang20-libcxx.cmake`. Il check di `std::mdspan` è in
+`cmake/NuminaRequirements.cmake` e gira al configure sia del progetto sia del
+pacchetto installato: un compilatore senza `mdspan` si ferma subito con un
+messaggio che indica il toolchain da usare.
+
+Sono previste anche build con GCC 15 (libstdc++ con `mdspan`) e con MinGW-w64
+GCC 15 su MSYS2, verificate dal workflow descritto nella sezione seguente.
 
 ### Storage e test (nessuna dipendenza esterna)
 
@@ -176,8 +182,27 @@ find_package(Numina REQUIRED)
 target_link_libraries(my_app PRIVATE Numina::numina)
 ```
 
-> **Non verificato:** il file `NuminaConfig.cmake` è generato, ma non ho ancora
-> eseguito `cmake --install` né un progetto esterno che lo consuma. Vedi TODO.
+> **Non verificato:** `NuminaConfig.cmake` è generato e il suo check di `mdspan`
+> è stato provato, ma non ho ancora eseguito `cmake --install` né un progetto
+> esterno che lo consuma con un toolchain reale. Vedi TODO.
+
+## Integrazione continua
+
+Il workflow `.github/workflows/ci.yml` gira su push verso `main`, sulle pull
+request e a richiesta manuale. Ha quattro gruppi di job:
+
+| Job | Runner | Build type | Compilatore |
+|---|---|---|---|
+| GCC 15 | `ubuntu-24.04` | Release, Debug | `g++-15` |
+| Clang 20 + libc++ | `ubuntu-24.04` | Release, Debug | `clang++-20` con il toolchain del repository |
+| Clang 20 + libc++, sanitizer | `ubuntu-24.04` | Debug + ASan/UBSan | `clang++-20` |
+| MinGW-w64 GCC | `windows-latest`, MSYS2 MINGW64 | Release, Debug | `g++` di MSYS2 |
+
+Ogni job configura, compila ed esegue `ctest`. I test di backend non sono
+ancora nel workflow, perché richiedono la build delle dipendenze in `3rdParty/`.
+
+> **Non ancora eseguito:** il workflow è stato validato come YAML, ma non è
+> ancora stato lanciato su GitHub Actions.
 
 ## Limiti noti
 
