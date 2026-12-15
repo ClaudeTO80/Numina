@@ -22,7 +22,7 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 | `scripts/fetch-3rdparty.sh` | Scarica le dipendenze alle versioni fissate |
 | `3rdParty/versions.txt` | URL e commit delle dipendenze esterne |
 | `cmake/` | Toolchain Clang 20 + libc++, file di package `NuminaConfig.cmake`, modulo dei requisiti condiviso `NuminaRequirements.cmake` |
-| `.github/workflows/ci.yml` | Workflow di build e test: GCC 15, Clang 20 + libc++, ASan/UBSan, MinGW-w64 |
+| `.github/workflows/ci.yml` | Workflow di build e test: Clang 20 + libc++, ASan/UBSan, MinGW-w64 |
 
 ## Stato verificato
 
@@ -60,8 +60,9 @@ in libc++ 20. Il progetto usa quindi Clang 20 + libc++, con il file
 pacchetto installato: un compilatore senza `mdspan` si ferma subito con un
 messaggio che indica il toolchain da usare.
 
-Sono previste anche build con GCC 15 (libstdc++ con `mdspan`) e con MinGW-w64
-GCC 15 su MSYS2, verificate dal workflow descritto nella sezione seguente.
+La build con MinGW-w64 GCC su MSYS2 è verificata dal workflow descritto nella
+sezione seguente. Il GCC 15 del PPA Ubuntu non fornisce `std::mdspan`: il check
+di configurazione lo rifiuta.
 
 ### Storage e test (nessuna dipendenza esterna)
 
@@ -203,7 +204,6 @@ request e a richiesta manuale. Ha quattro gruppi di job:
 
 | Job | Runner | Build type | Compilatore |
 |---|---|---|---|
-| GCC 15 | `ubuntu-24.04` | Release, Debug | `g++-15` |
 | Clang 20 + libc++ | `ubuntu-24.04` | Release, Debug | `clang++-20` con il toolchain del repository |
 | Clang 20 + libc++, sanitizer | `ubuntu-24.04` | Debug + ASan/UBSan | `clang++-20` |
 | MinGW-w64 GCC | `windows-latest`, MSYS2 MINGW64 | Release, Debug | `g++` di MSYS2 |

@@ -72,9 +72,9 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] Toolchain Clang 20 + libc++ (`cmake/toolchains/`), senza compilatori C o Fortran non usati
 - [x] Script `scripts/fetch-3rdparty.sh` con versioni fissate in `3rdParty/versions.txt`
 - [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno con un toolchain reale
-- [~] Verificare il supporto GCC 15 (libstdc++ con `std::mdspan`): job aggiunto in `.github/workflows/ci.yml`, non ancora eseguito. Rimuovere la dipendenza da libc++ se il job passa
+- [ ] Verificare quale versione di GCC fornisce `std::mdspan` in libstdc++: il GCC 15 del PPA Ubuntu non lo fornisce (verificato in CI). Il job è stato rimosso. Rimuovere la dipendenza da libc++ richiede un GCC che lo fornisca
 - [ ] Superbuild CMake che compili le dipendenze in `3rdParty/` (oggi le ricette sono manuali, nel README)
-- [~] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: GCC 15, Clang 20 + libc++, ASan/UBSan, MinGW-w64 su MSYS2, con matrice Release/Debug. Validato come YAML, non ancora eseguito. Backend esclusi
+- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, MinGW-w64 su MSYS2, con matrice Release/Debug. Eseguito: 5 job su 5 verdi, GCC 15 del PPA rimosso. Backend esclusi
 - [ ] Documentazione API con Doxygen (commenti già in stile Doxygen, manca il `Doxyfile`)
 
 ## 6. Benchmark e prestazioni

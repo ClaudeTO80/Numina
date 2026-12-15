@@ -14,44 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # GCC 15 + libstdc++. The first libstdc++ that ships std::mdspan is 15;
-  # GCC 13 and 14 (Ubuntu 24.04 default) fail at configure time.
-  gcc-15:
-    name: GCC 15 (${{ matrix.build_type }})
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        build_type: [Release, Debug]
-    steps:
-      # actions/checkout initialises a SHA-1 repository, but this repository uses
-      # SHA-256 object IDs, so the commit cannot be fetched. Fetch it explicitly.
-      - name: Checkout (SHA-256 repository)
-        shell: bash
-        run: |
-          git init --object-format=sha256 .
-          git remote add origin "https://github.com/${{ github.repository }}"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${{ github.event.pull_request.head.sha || github.sha }}"
-          git checkout --detach FETCH_HEAD
-
-      - name: Install GCC 15
-        run: |
-          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-          sudo apt-get update
-          sudo apt-get install -y g++-15
-
-      - name: Configure
-        run: >
-          cmake -S . -B build
-          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
-          -DCMAKE_CXX_COMPILER=g++-15
-
-      - name: Build
-        run: cmake --build build -j
-
-      - name: Test
-        run: ctest --test-dir build --output-on-failure
-
   # Clang 20 + libc++ 20, the toolchain documented in the README.
   clang-20-libcxx:
     name: Clang 20 + libc++ (${{ matrix.build_type }})
