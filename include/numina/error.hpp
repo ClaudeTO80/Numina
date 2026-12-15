@@ -44,6 +44,8 @@ enum class Error : std::uint8_t {
     dimension_mismatch,
     /// A solver option is out of its valid range (for example zero iterations).
     invalid_option,
+    /// A fixed-capacity arena has no room left for the request.
+    arena_exhausted,
 };
 
 /**
@@ -64,6 +66,7 @@ enum class Error : std::uint8_t {
         case Error::backend_failure:          return "backend rejected the matrix";
         case Error::dimension_mismatch:       return "dimension mismatch";
         case Error::invalid_option:           return "solver option out of range";
+        case Error::arena_exhausted:          return "arena has no room left";
     }
     return "unknown error";
 }

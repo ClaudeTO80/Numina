@@ -27,6 +27,9 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 ## Stato verificato
 
 - **Storage denso**: 70/70 check.
+- **Arena**: 153/153 check. Allineamento a 64 byte, esaurimento senza invalidare
+  le viste precedenti, checkpoint/rollback, spostamento. Lo staging di
+  `from_triplets` usa l'arena e deduplica sul posto.
 - **Storage sparso**: 30/30 check. Include assemblaggio da triplette, conversione
   CSR↔CSC, `validate()`, `update_values()` senza riallocazione.
 - **Backend** (test di integrazione, 47/47). Ginkgo calcola `b = A·x` su una
@@ -41,8 +44,8 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
     prestazioni: le misure vere sono nella sezione benchmark del TODO.
   - Il caso di non convergenza e gli input non validi restituiscono un
     risultato esplicito, non un'eccezione.
-- **Sanitizer**: tutti i test passano con ASan e UBSan, inclusa la rilevazione
-  di perdite.
+- **Sanitizer**: arena e sparso passano con ASan e UBSan (clang 18, libc++ 18).
+  Storage e backend con sanitizer non sono ancora verificati.
 
 Non ancora misurato: le prestazioni. Vedi [TODO.md](TODO.md).
 

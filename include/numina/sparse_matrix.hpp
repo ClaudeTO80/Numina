@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "numina/aligned_allocator.hpp"
+#include "numina/arena.hpp"
 #include "numina/error.hpp"
 
 namespace numina {
@@ -122,7 +123,8 @@ public:
      *         fit the index type.
      */
     [[nodiscard]] static std::expected<CompressedMatrix, Error>
-    from_triplets(std::size_t rows, std::size_t cols, std::span<const Triplet> entries) {
+    from_triplets(std::size_t rows, std::size_t cols, std::span<const Triplet> entries,
+                  Arena& arena) {
         constexpr auto max_i = static_cast<std::size_t>(std::numeric_limits<I>::max());
         if (rows > max_i || cols > max_i) {
             return std::unexpected(Error::index_overflow);
@@ -133,23 +135,29 @@ public:
             }
         }
 
-        std::vector<Triplet> sorted(entries.begin(), entries.end());
+        // Staging copy in the arena: sorted in place, then deduplicated in place.
+        auto staged = arena.allocate<Triplet>(entries.size());
+        if (!staged) {
+            return std::unexpected(staged.error());
+        }
+        std::copy(entries.begin(), entries.end(), staged->begin());
+        const std::span<Triplet> sorted = *staged;
         std::sort(sorted.begin(), sorted.end(), [](const Triplet& a, const Triplet& b) {
             return major_of(a) != major_of(b) ? major_of(a) < major_of(b)
                                               : minor_of(a) < minor_of(b);
         });
 
-        // Merge duplicates in place: same (major, minor) is summed.
-        std::vector<Triplet> uniq;
-        uniq.reserve(sorted.size());
-        for (const Triplet& t : sorted) {
-            if (!uniq.empty() && major_of(uniq.back()) == major_of(t) &&
-                minor_of(uniq.back()) == minor_of(t)) {
-                uniq.back().value += t.value;
+        // Merge duplicates in place: the first w entries are the unique ones.
+        std::size_t w = 0;
+        for (std::size_t r = 0; r < sorted.size(); ++r) {
+            if (w > 0 && major_of(sorted[w - 1]) == major_of(sorted[r]) &&
+                minor_of(sorted[w - 1]) == minor_of(sorted[r])) {
+                sorted[w - 1].value += sorted[r].value;
             } else {
-                uniq.push_back(t);
+                sorted[w++] = sorted[r];
             }
         }
+        const std::span<const Triplet> uniq = sorted.first(w);
         if (uniq.size() > max_i) {
             return std::unexpected(Error::index_overflow);
         }
@@ -172,6 +180,21 @@ public:
             out.val_[k] = uniq[k].value;
         }
         return out;
+    }
+
+    /**
+     * @brief Assembles from triplets, staging in a private arena sized for them.
+     *
+     * Same contract as the overload with an explicit arena. The arena is
+     * released before returning; use the overload to reuse one across calls.
+     */
+    [[nodiscard]] static std::expected<CompressedMatrix, Error>
+    from_triplets(std::size_t rows, std::size_t cols, std::span<const Triplet> entries) {
+        auto arena = Arena::create(entries.size() * sizeof(Triplet) + kArenaAlignment);
+        if (!arena) {
+            return std::unexpected(arena.error());
+        }
+        return from_triplets(rows, cols, entries, *arena);
     }
 
     /**

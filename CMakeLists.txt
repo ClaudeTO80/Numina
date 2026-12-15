@@ -53,6 +53,13 @@ if(NUMINA_BUILD_TESTS)
         target_compile_options(numina_sparse_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
     add_test(NAME numina_sparse COMMAND numina_sparse_tests)
+
+    add_executable(numina_arena_tests tests/test_arena.cpp)
+    target_link_libraries(numina_arena_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_arena_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_arena COMMAND numina_arena_tests)
 endif()
 
 option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)

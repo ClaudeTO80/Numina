@@ -27,15 +27,16 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] `validate()` che controlla puntatori monotoni, range e ordinamento
 - [ ] Separazione esplicita **topologia / valori** (`TopologyHandle`, §4.1): oggi il pattern è copiato dentro ogni matrice
 - [ ] Riuso dei buffer nella conversione CSR↔CSC (§4.5): oggi `convert()` alloca il risultato
-- [ ] Staging COO in buffer pre-riservati o in arena (§4.2): oggi usa `std::vector` temporaneo
+- [x] Staging COO in arena (§4.2): `from_triplets` usa l'arena e deduplica sul posto, senza il secondo buffer. Il wrapper senza arena crea un'arena di servizio. Non misurato: il numero di allocazioni non è ancora contato
 - [ ] Riordino di righe/colonne: RCM per la banda, AMD/COLAMD per il fill-in (§4.3). Nota: UMFPACK e CHOLMOD già riordinano internamente, quindi serve solo per controllo esplicito
 - [ ] Operazioni sparse di base (SpMV, SpMM) su `CompressedMatrix`, oggi solo tramite Ginkgo
 
 ## 3. Arena e temporanei
 
-- [ ] Arena lineare a checkpoint allineata a 64 byte (§5)
-- [ ] Reset a costo zero e vincolo di ciclo di vita delle viste (§5)
-- [ ] Uso dell'arena nella conversione e nello staging
+- [x] Arena lineare a checkpoint allineata a 64 byte (§5): `numina/arena.hpp`, 153/153 check, ASan/UBSan puliti su arena e sparso
+- [x] Reset a costo zero e vincolo di ciclo di vita delle viste (§5): `rollback()` e `reset()` riportano l'offset senza costi. Le viste prese dopo un checkpoint non vanno usate dopo il rollback, ma questo è documentato, non imposto dal tipo
+- [x] Uso dell'arena nello staging
+- [ ] Uso dell'arena nella conversione CSR↔CSC (il risultato resta allocato in `std::vector`)
 
 ## 4. Backend
 
