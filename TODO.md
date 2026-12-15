@@ -13,8 +13,8 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] `trim_to()` per rilasciare la memoria in eccesso (§3.3)
 - [x] Controllo di range BLAS **prima** dell'allocazione (correzione rispetto al documento)
 - [ ] Micro-matrici `2x2`, `3x3`, `4x4` con dispatch inline (§3.4)
-- [ ] Wrapper C++ per le operazioni dense di BLIS (`gemm`, `gemv`, `axpy`) che usino `to_blas()`
-- [ ] Wrapper LAPACK/LAPACKE: fattorizzazione LU, Cholesky, autovalori (LAPACK è già collegato ma **non ancora usato**)
+- [x] Wrapper C++ per le operazioni dense di BLIS (`gemm`, `gemv`, `axpy`) che usino `to_blas()`, per float e double, con controllo di dimensioni e aliasing (`numina/backend/blas.hpp`). Verificato con la build di BLIS da `3rdParty/`, 158/158 check
+- [x] Wrapper LAPACKE: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, triangolo inferiore), `symmetric_eigen` (syevd), che consumano la matrice per move (`numina/backend/lapack.hpp`). Verificato con LAPACK compilato contro BLIS da `3rdParty/`, come nel README
 - [ ] Supporto `ILP64` completo (oggi il flag cambia solo `blas_int`; i binding usano `int32`)
 
 ## 2. Storage sparso
@@ -71,16 +71,17 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] Stesso check di `std::mdspan` nel pacchetto installato (`NuminaConfig.cmake`), con messaggio che indica il toolchain (provato con stub di `mdspan`)
 - [x] Toolchain Clang 20 + libc++ (`cmake/toolchains/`), senza compilatori C o Fortran non usati
 - [x] Script `scripts/fetch-3rdparty.sh` con versioni fissate in `3rdParty/versions.txt`
+- [x] Build delle dipendenze da `3rdParty/` con le ricette del README (BLIS, LAPACKE, SuiteSparse, Ginkgo). Due correzioni alle ricette: SuiteSparse non usa il toolchain di Clang (è C puro, `-stdlib=libc++` nei flag di link fa fallire il compilatore C); LAPACK richiede `gfortran`, non incluso nel sistema di partenza
 - [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno con un toolchain reale
-- [ ] Verificare quale versione di GCC fornisce `std::mdspan` in libstdc++: il GCC 15 del PPA Ubuntu non lo fornisce (verificato in CI). Il job è stato rimosso. Rimuovere la dipendenza da libc++ richiede un GCC che lo fornisca
+- [~] Job GCC 16 su Linux (`gcc-16-linux` in `ci.yml`, PPA `ubuntu-toolchain-r/test`): aggiunto, ma non ancora eseguito su GitHub Actions. `std::mdspan` non è in libstdc++ prima di GCC 16; GCC 15 di Ubuntu e GCC 14 non lo hanno. Rimuovere la dipendenza da libc++ richiede un GCC che lo fornisca, e il job dimostra che GCC 16 lo fornisce
 - [ ] Superbuild CMake che compili le dipendenze in `3rdParty/` (oggi le ricette sono manuali, nel README)
-- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, MinGW-w64 su MSYS2, con matrice Release/Debug. Eseguito: 5 job su 5 verdi, GCC 15 del PPA rimosso. Backend esclusi
+- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 su Linux, MinGW-w64 su MSYS2, con matrice Release/Debug. Eseguiti in locale i comandi di Clang 20 e ASan; il job GCC 16 e il job MinGW non sono stati eseguiti su GitHub Actions dall'ambiente di sviluppo. Backend e operazioni dense esclusi
 - [ ] Documentazione API con Doxygen (commenti già in stile Doxygen, manca il `Doxyfile`)
 
 ## 6. Benchmark e prestazioni
 
 - [x] `bench_gemm`: confronto storage vs BLIS diretto, con alternanza delle misure e mediana del rapporto
-- [ ] **Misura affidabile** su host dedicato: la VM attuale (2 vCPU) ha rumore ±5–20% e non permette di confermare l'obiettivo del 2–3% di overhead (§ design)
+- [~] **Misura affidabile** su host dedicato: la VM attuale (2 vCPU) ha rumore ±5–20% e non permette di confermare l'obiettivo del 2–3% di overhead (§ design). Eseguito `bench_gemm` con la build di `3rdParty/`: overhead da −1% a +2% su 250, 500, 1001 e 1024, non conclusivo per il rumore
 - [ ] Benchmark di SpMV: `CompressedMatrix` (via Ginkgo) contro Ginkgo diretto
 - [ ] Benchmark di fattorizzazione: CHOLMOD e UMFPACK, con e senza `refactor()`
 - [ ] Contare allocazioni nei cicli numerici (obiettivo: zero dopo il warm-up, §2)
@@ -88,7 +89,7 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 
 ## 7. Qualità del codice
 
-- [x] Test di storage, sparso e integrazione: 70 + 30 + 29 check
+- [x] Test di storage, sparso, arena, integrazione dei backend e operazioni dense: 70 + 30 + 153 + 47 + 158 check, con la build di `3rdParty/`
 - [x] Test con ASan e UBSan, inclusa la rilevazione di perdite
 - [x] `-Wall -Wextra -Wpedantic -Werror` sui test di storage e sparso
 - [x] Attivare `-Werror` anche sui test di backend: compilati e passati con clang 18 + libc++ 18, Ginkgo 57101be, SuiteSparse di sistema. Ha fatto emergere la chiamata `apply` deprecata in Ginkgo, corretta con `apply_vector`
@@ -103,7 +104,7 @@ Elenco ripreso dal README, da risolvere o da documentare:
 - [ ] Copia dei valori in UMFPACK per il raffinamento iterativo
 - [ ] Warning di CHOLMOD su stderr
 - [ ] Ginkgo solo con executor reference nella build attuale
-- [ ] Nessun solutore iterativo collegato
+- [ ] Operazioni dense solo `float` e `double`, solo LP64 (`ILP64` è rifiutato a compile-time)
 - [ ] Prestazioni non misurate in modo affidabile
 
 ## Ordine di lavoro proposto
@@ -112,5 +113,5 @@ Elenco ripreso dal README, da risolvere o da documentare:
 2. Arena e staging COO (§4.2, §5): elimina le allocazioni nei cicli.
 3. Benchmark affidabili su un host dedicato (§6): senza di essi le prestazioni restano non dimostrate.
 4. Packaging verificato (`cmake --install`, `find_package` da progetto esterno) e CI eseguita su GitHub Actions.
-5. Wrapper LAPACK e BLIS per le operazioni dense, ora che il link è corretto.
+5. ~~Wrapper LAPACK e BLIS per le operazioni dense, ora che il link è corretto.~~ Fatto (vedi sezione 1), con i limiti di verifica indicati lì.
 6. Riduzione della copia in UMFPACK e supporto `int64`.

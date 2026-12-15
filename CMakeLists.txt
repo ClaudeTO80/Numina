@@ -100,6 +100,29 @@ if(NUMINA_BUILD_BACKEND_TESTS)
     add_test(NAME numina_backends COMMAND numina_backend_tests)
 endif()
 
+# Dense operations: BLIS (CBLAS) level 1-3 wrappers and LAPACKE factorizations.
+# NUMINA_BLIS_DIR is shared with the benchmark above: it must contain include/cblas.h
+# and lib/libblis.so. NUMINA_LAPACK_DIR must contain include/lapacke.h and lib/liblapacke.so.
+option(NUMINA_BUILD_DENSE_OPS_TESTS "Build the BLIS and LAPACKE dense-operation tests" OFF)
+set(NUMINA_LAPACK_DIR "" CACHE PATH "Install prefix of LAPACK with LAPACKE (contains include/lapacke.h and lib/liblapacke.so)")
+
+if(NUMINA_BUILD_DENSE_OPS_TESTS)
+    if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_DENSE_OPS_TESTS needs NUMINA_BLIS_DIR and NUMINA_LAPACK_DIR")
+    endif()
+    find_path(NUMINA_CBLAS_INC cblas.h PATHS ${NUMINA_BLIS_DIR}/include REQUIRED)
+    find_library(NUMINA_DENSE_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
+    find_path(NUMINA_LAPACKE_INC lapacke.h PATHS ${NUMINA_LAPACK_DIR}/include REQUIRED)
+    find_library(NUMINA_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
+
+    add_executable(numina_dense_ops_tests tests/test_dense_ops.cpp)
+    target_link_libraries(numina_dense_ops_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB} ${NUMINA_LAPACKE_LIB})
+    # The BLAS and LAPACK headers are system headers for this target: their warnings are not ours.
+    target_include_directories(numina_dense_ops_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
+    target_compile_options(numina_dense_ops_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_dense_ops COMMAND numina_dense_ops_tests)
+endif()
+
 # Install and export so that downstream projects can use find_package(Numina).
 install(TARGETS numina
     EXPORT NuminaTargets
