@@ -22,7 +22,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization` (draft) and the calls `qr_factorize`, `least_squares`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
@@ -68,13 +68,17 @@ repeated for 0.1.0.
   - The iteration count (2–14) reflects the spectrum of these matrices, not
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
-- **Dense operations** (BLIS and LAPACKE): 158/158 checks. Re-run for 0.1.0 with
-  OpenBLAS and the system LAPACKE standing in for BLIS and LAPACK; the BLIS build
-  from `3rdParty/` gave the same count in an earlier run. `gemm`, `gemv` and
-  `axpy` compared with a hand-written reference, for `float` and `double`. LU,
-  Cholesky and eigendecompositions verified through their residuals, and the
-  expected errors (dimensions, aliasing, singular or non-positive-definite
-  matrix) return an explicit `Error`.
+- **Dense operations** (BLIS and LAPACKE): 248/248 checks in the current draft, which
+  includes the QR draft. Run with OpenBLAS and the system LAPACKE standing in for BLIS
+  and LAPACK, on clang 20 with libc++ 20, with `-Werror`. The BLIS build from
+  `3rdParty/` gave 158/158 in an earlier run, before QR was added; it has not been
+  repeated with QR. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
+  for `float` and `double`. LU, Cholesky and eigendecompositions verified through
+  their residuals, and the expected errors (dimensions, aliasing, singular or
+  non-positive-definite matrix) return an explicit `Error`. QR is verified through
+  residuals, orthogonality of Q, least squares optimality (Aᵀ r = 0), rank deficiency
+  and wide matrices. Swapping Qᵀ for Q makes 10 checks fail, so the tests tell the two
+  apart. QR is a draft and has not been reviewed.
 - **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04 in earlier
   runs, not repeated for 0.1.0.
   Tests (earlier run): dense storage 70/70, sparse 30/30, arena 153/153, backends
@@ -226,7 +230,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 
 ## Using it as a library
 
@@ -298,6 +302,24 @@ ascending order, eigenvectors as columns) from LAPACKE. A complete program using
 these three was compiled with `-Werror` and run against the `3rdParty/` build; the
 snippet above is an excerpt.
 
+QR (draft, not reviewed) is a Householder factorization of a matrix of any shape.
+Least squares is provided for m ≥ n with full column rank. Q is never formed: it is
+applied to a matrix. Rank is judged by a threshold on the diagonal of R, which is a
+heuristic and not a rank-revealing factorization.
+
+```cpp
+// Least squares with one right-hand side: factors A, consumes it.
+auto x = numina::backend::least_squares(std::move(A), std::span<const double>(b));
+if (x) { /* x is a std::vector<double> of length n */ }
+
+// Several systems with the same A: factor once, then solve.
+auto qr = numina::backend::QRFactorization<double>::factorize(std::move(A));
+if (qr) {
+    auto X1 = qr->least_squares(std::move(B1));
+    auto X2 = qr->least_squares(std::move(B2));
+}
+```
+
 The test is in the `numina_dense_ops_tests` target. Enable it with
 `-DNUMINA_BUILD_DENSE_OPS_TESTS=ON -DNUMINA_BLIS_DIR=$PWD/3rdParty/install -DNUMINA_LAPACK_DIR=$PWD/3rdParty/install`.
 
@@ -337,8 +359,12 @@ call still returns a value, with `converged == false`.
 - **Dense operations only for `float` and `double`, and only LP64.** With
   `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
   with an explicit message.
-- **Dense LAPACK limited** to LU, Cholesky and symmetric eigenvalues: no SVD, no QR
-  or blocked factorizations, no condition estimates.
+- **Dense LAPACK limited** to LU, Cholesky, symmetric eigenvalues and the QR draft:
+  no SVD, no pivoted QR, no minimum-norm solution for m < n, no explicit Q, no
+  blocked factorizations, no condition estimates.
+- **LAPACK workspace is allocated per call**: `QRFactorization` allocates its LAPACK
+  workspace in `factorize` and in each `apply` call, and `least_squares` also
+  allocates its result. The allocation test does not cover QR yet.
 
 ## License
 

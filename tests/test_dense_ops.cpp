@@ -396,6 +396,188 @@ void test_zero_copy() {
     CHECK(cbm->data == cA.data());
 }
 
+// ---------------------------------------------------------------------------
+// QR (Householder, geqrf + ormqr + trtrs)
+// ---------------------------------------------------------------------------
+
+template <typename T>
+void test_qr(std::mt19937& rng) {
+    using numina::backend::QRFactorization;
+    const double tol = std::is_same_v<T, double> ? 1e-12 : 1e-4;
+
+    // Tall matrix; 61 rows is not a multiple of the 64-byte line, so lda is padded.
+    const std::size_t m = 61, n = 20, nrhs = 3;
+    DenseMatrix<T> A0 = random_matrix<T>(m, n, rng);
+    DenseMatrix<T> A = A0.clone();
+
+    auto qr = QRFactorization<T>::factorize(std::move(A));
+    CHECK(qr.has_value());
+    if (!qr) return;
+    CHECK(qr->rows() == m && qr->cols() == n);
+
+    // Qᵀ A0 = [R; 0]: the top n rows are R, the rows below vanish.
+    DenseMatrix<T> QtA = A0.clone();
+    CHECK(qr->apply_qt(QtA).has_value());
+    auto R = qr->r();
+    CHECK(R.has_value());
+    if (!R) return;
+    CHECK(R->rows() == n && R->cols() == n);
+    double err_top = 0.0, err_tail = 0.0;
+    for (std::size_t j = 0; j < n; ++j)
+        for (std::size_t i = 0; i < m; ++i) {
+            if (i < n)
+                err_top = std::max(err_top, std::abs(static_cast<double>(QtA(i, j)) -
+                                                     static_cast<double>((*R)(i, j))));
+            else
+                err_tail = std::max(err_tail, std::abs(static_cast<double>(QtA(i, j))));
+        }
+    const double scale_a = 1.0 + max_abs(A0);
+    CHECK(err_top <= tol * static_cast<double>(n) * scale_a);
+    CHECK(err_tail <= tol * static_cast<double>(n) * scale_a);
+
+    // Q (Qᵀ B) = B: Q is orthogonal, so the round trip is the identity.
+    DenseMatrix<T> B = random_matrix<T>(m, nrhs, rng);
+    DenseMatrix<T> Y = B.clone();
+    CHECK(qr->apply_qt(Y).has_value());
+    CHECK(qr->apply_q(Y).has_value());
+    CHECK(max_abs_diff(Y, B) <= tol * 10.0 * (1.0 + max_abs(B)));
+
+    // Orthogonal transformations preserve the 2-norm of each column.
+    DenseMatrix<T> Z = B.clone();
+    CHECK(qr->apply_qt(Z).has_value());
+    for (std::size_t c = 0; c < nrhs; ++c) {
+        double nb = 0.0, nz = 0.0;
+        for (std::size_t i = 0; i < m; ++i) {
+            nb += static_cast<double>(B(i, c)) * static_cast<double>(B(i, c));
+            nz += static_cast<double>(Z(i, c)) * static_cast<double>(Z(i, c));
+        }
+        CHECK(std::abs(nb - nz) <= tol * 100.0 * nb);
+    }
+
+    // Consistent system: B = A0 X_true must give back X_true.
+    DenseMatrix<T> Xtrue = random_matrix<T>(n, nrhs, rng);
+    DenseMatrix<T> Bc;
+    CHECK(Bc.resize(m, nrhs).has_value());
+    for (std::size_t c = 0; c < nrhs; ++c)
+        for (std::size_t i = 0; i < m; ++i) {
+            double acc = 0.0;
+            for (std::size_t q = 0; q < n; ++q)
+                acc += static_cast<double>(A0(i, q)) * static_cast<double>(Xtrue(q, c));
+            Bc(i, c) = static_cast<T>(acc);
+        }
+    auto Xc = qr->least_squares(Bc.clone());
+    CHECK(Xc.has_value());
+    if (Xc) {
+        const double tol_x = std::is_same_v<T, double> ? 1e-10 : 1e-2;
+        CHECK(max_abs_diff(*Xc, Xtrue) <= tol_x * (1.0 + max_abs(Xtrue)));
+    }
+
+    // Inconsistent system: the least squares solution satisfies Aᵀ (A X - B) = 0.
+    auto X = qr->least_squares(B.clone());
+    CHECK(X.has_value());
+    if (!X) return;
+    CHECK(X->rows() == n && X->cols() == nrhs);
+    double worst = 0.0;
+    for (std::size_t c = 0; c < nrhs; ++c) {
+        std::vector<double> res(m);
+        for (std::size_t i = 0; i < m; ++i) {
+            double acc = -static_cast<double>(B(i, c));
+            for (std::size_t q = 0; q < n; ++q)
+                acc += static_cast<double>(A0(i, q)) * static_cast<double>((*X)(q, c));
+            res[i] = acc;
+        }
+        for (std::size_t p = 0; p < n; ++p) {
+            double acc = 0.0;
+            for (std::size_t i = 0; i < m; ++i)
+                acc += static_cast<double>(A0(i, p)) * res[i];
+            worst = std::max(worst, std::abs(acc));
+        }
+    }
+    const double scale_ls = static_cast<double>(m) *
+                            (max_abs(A0) * max_abs(A0) * max_abs(*X) + max_abs(A0) * max_abs(B));
+    CHECK(worst <= tol * 10.0 * scale_ls);
+
+    // Wrong number of rows on the right-hand side.
+    DenseMatrix<T> bad_rows = random_matrix<T>(m - 1, nrhs, rng);
+    auto bad_apply = qr->apply_qt(bad_rows);
+    CHECK(!bad_apply.has_value() && bad_apply.error() == Error::dimension_mismatch);
+    auto bad_ls = qr->least_squares(random_matrix<T>(m - 1, nrhs, rng));
+    CHECK(!bad_ls.has_value() && bad_ls.error() == Error::dimension_mismatch);
+
+    // Exact duplicate column: rank n - 1, so the solve must be refused.
+    DenseMatrix<T> D = random_matrix<T>(m, n, rng);
+    for (std::size_t i = 0; i < m; ++i)
+        D(i, n - 1) = D(i, 0);
+    auto dq = QRFactorization<T>::factorize(std::move(D));
+    CHECK(dq.has_value());
+    if (dq) {
+        auto dx = dq->least_squares(B.clone());
+        CHECK(!dx.has_value() && dx.error() == Error::singular_matrix);
+    }
+
+    // All-zero matrix: rank 0.
+    DenseMatrix<T> Zm;
+    CHECK(Zm.resize(4, 3).has_value());
+    auto zq = QRFactorization<T>::factorize(std::move(Zm));
+    CHECK(zq.has_value());
+    if (zq) {
+        auto zx = zq->least_squares(random_matrix<T>(4, 1, rng));
+        CHECK(!zx.has_value() && zx.error() == Error::singular_matrix);
+    }
+
+    // Wide matrix (m < n): factorization and R are valid, least squares is refused.
+    DenseMatrix<T> W = random_matrix<T>(4, 6, rng);
+    auto wq = QRFactorization<T>::factorize(std::move(W));
+    CHECK(wq.has_value());
+    if (wq) {
+        auto wR = wq->r();
+        CHECK(wR.has_value() && wR->rows() == 4 && wR->cols() == 6);
+        auto wx = wq->least_squares(random_matrix<T>(4, 1, rng));
+        CHECK(!wx.has_value() && wx.error() == Error::dimension_mismatch);
+    }
+}
+
+// Calling forms: qr_factorize and the two least_squares overloads.
+template <typename T>
+void test_qr_calls(std::mt19937& rng) {
+    using numina::backend::least_squares;
+    using numina::backend::qr_factorize;
+    const std::size_t m = 33, n = 7;
+    DenseMatrix<T> A0 = random_matrix<T>(m, n, rng);
+    std::uniform_real_distribution<T> dist(T(-1), T(1));
+    std::vector<T> b(m);
+    for (auto& v : b)
+        v = dist(rng);
+    DenseMatrix<T> Bm;
+    CHECK(Bm.resize(m, 1).has_value());
+    for (std::size_t i = 0; i < m; ++i)
+        Bm(i, 0) = b[i];
+
+    auto f = qr_factorize(A0.clone());
+    CHECK(f.has_value());
+    if (f) CHECK(f->rows() == m && f->cols() == n);
+
+    // Same code path underneath, so the two overloads must agree bit for bit.
+    auto xm = least_squares(A0.clone(), Bm.clone());
+    auto xv = least_squares(A0.clone(), std::span<const T>(b));
+    CHECK(xm.has_value() && xv.has_value());
+    if (xm && xv) {
+        CHECK(xv->size() == n && xm->rows() == n);
+        for (std::size_t i = 0; i < n; ++i)
+            CHECK((*xv)[i] == (*xm)(i, 0));
+    }
+
+    // Length of b different from rows of A.
+    auto short_b = least_squares(A0.clone(), std::span<const T>(b).first(m - 1));
+    CHECK(!short_b.has_value() && short_b.error() == Error::dimension_mismatch);
+
+    // Wide matrix: factorization is fine, the solve is refused.
+    auto wide = least_squares(random_matrix<T>(4, 6, rng), random_matrix<T>(4, 1, rng));
+    CHECK(!wide.has_value() && wide.error() == Error::dimension_mismatch);
+    auto wide_v = least_squares(random_matrix<T>(4, 6, rng), std::span<const T>(b).first(4));
+    CHECK(!wide_v.has_value() && wide_v.error() == Error::dimension_mismatch);
+}
+
 } // namespace
 
 int main() {
@@ -418,6 +600,10 @@ int main() {
     test_cholesky<float>(rng);
     test_eigen<double>(rng);
     test_eigen<float>(rng);
+    test_qr<double>(rng);
+    test_qr<float>(rng);
+    test_qr_calls<double>(rng);
+    test_qr_calls<float>(rng);
 
     std::printf("%d/%d checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
