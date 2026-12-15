@@ -512,7 +512,7 @@ void test_qr(std::mt19937& rng) {
     CHECK(dq.has_value());
     if (dq) {
         auto dx = dq->least_squares(B.clone());
-        CHECK(!dx.has_value() && dx.error() == Error::singular_matrix);
+        CHECK(!dx.has_value() && dx.error() == Error::rank_deficient);
     }
 
     // All-zero matrix: rank 0.
@@ -522,7 +522,7 @@ void test_qr(std::mt19937& rng) {
     CHECK(zq.has_value());
     if (zq) {
         auto zx = zq->least_squares(random_matrix<T>(4, 1, rng));
-        CHECK(!zx.has_value() && zx.error() == Error::singular_matrix);
+        CHECK(!zx.has_value() && zx.error() == Error::rank_deficient);
     }
 
     // Wide matrix (m < n): factorization and R are valid, least squares is refused.
@@ -578,6 +578,140 @@ void test_qr_calls(std::mt19937& rng) {
     CHECK(!wide_v.has_value() && wide_v.error() == Error::dimension_mismatch);
 }
 
+// Explicit Q (q()), and the pivoted minimum-norm solver (least_squares_pivoted).
+template <typename T>
+void test_qr_complete(std::mt19937& rng) {
+    using numina::backend::least_squares_pivoted;
+    using numina::backend::QRFactorization;
+    const double tol = std::is_same_v<T, double> ? 1e-12 : 1e-4;
+
+    // q(): thin Q has orthonormal columns, and Q R reproduces A.
+    const std::size_t m = 37, n = 9;
+    DenseMatrix<T> A0 = random_matrix<T>(m, n, rng);
+    auto qr = QRFactorization<T>::factorize(A0.clone());
+    CHECK(qr.has_value());
+    if (!qr) return;
+    auto Q = qr->q();
+    auto R = qr->r();
+    CHECK(Q.has_value() && R.has_value());
+    if (!Q || !R) return;
+    CHECK(Q->rows() == m && Q->cols() == n);
+    double ortho = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j) {
+            double acc = 0.0;
+            for (std::size_t p = 0; p < m; ++p)
+                acc += static_cast<double>((*Q)(p, i)) * static_cast<double>((*Q)(p, j));
+            ortho = std::max(ortho, std::abs(acc - (i == j ? 1.0 : 0.0)));
+        }
+    CHECK(ortho <= tol * 10.0 * static_cast<double>(n));
+    double recon = 0.0;
+    for (std::size_t i = 0; i < m; ++i)
+        for (std::size_t j = 0; j < n; ++j) {
+            double acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += static_cast<double>((*Q)(i, p)) * static_cast<double>((*R)(p, j));
+            recon = std::max(recon, std::abs(acc - static_cast<double>(A0(i, j))));
+        }
+    CHECK(recon <= tol * 10.0 * (1.0 + max_abs(A0)) * static_cast<double>(n));
+
+    // Full rank: the pivoted minimum-norm solution equals the QR solution.
+    DenseMatrix<T> B = random_matrix<T>(m, 2, rng);
+    auto piv = least_squares_pivoted(A0.clone(), B);
+    auto ref = qr->least_squares(B.clone());
+    CHECK(piv.has_value() && ref.has_value());
+    if (piv && ref) {
+        CHECK(piv->rank == n);
+        CHECK(max_abs_diff(piv->x, *ref) <= tol * 100.0 * (1.0 + max_abs(*ref)));
+    }
+
+    // Rank deficient: duplicate the first column into the last one. The rank drops
+    // to n - 1, and the minimum-norm solution lies in the row space of A, so it is
+    // orthogonal to the null vector e_0 - e_{n-1}: x_0 = x_{n-1}.
+    DenseMatrix<T> D = A0.clone();
+    for (std::size_t i = 0; i < m; ++i)
+        D(i, n - 1) = D(i, 0);
+    auto dpiv = least_squares_pivoted(D.clone(), B);
+    CHECK(dpiv.has_value());
+    if (dpiv) {
+        CHECK(dpiv->rank == n - 1);
+        const double scale = 1.0 + max_abs(dpiv->x);
+        for (std::size_t c = 0; c < 2; ++c)
+            CHECK(std::abs(static_cast<double>(dpiv->x(0, c)) -
+                           static_cast<double>(dpiv->x(n - 1, c))) <= tol * 100.0 * scale);
+    }
+
+    // Wide matrix (m < n): consistent system, so A x = b, and the solution is the
+    // minimum-norm one, x = Aᵀ y with (A Aᵀ) y = b, computed with the LU of this library.
+    const std::size_t wm = 4, wn = 6;
+    DenseMatrix<T> W = random_matrix<T>(wm, wn, rng);
+    DenseMatrix<T> bw = random_matrix<T>(wm, 1, rng);
+    auto wpiv = least_squares_pivoted(W.clone(), bw);
+    CHECK(wpiv.has_value());
+    if (wpiv) {
+        CHECK(wpiv->rank == wm);
+        CHECK(wpiv->x.rows() == wn && wpiv->x.cols() == 1);
+        double res = 0.0;
+        for (std::size_t i = 0; i < wm; ++i) {
+            double acc = -static_cast<double>(bw(i, 0));
+            for (std::size_t q = 0; q < wn; ++q)
+                acc += static_cast<double>(W(i, q)) * static_cast<double>(wpiv->x(q, 0));
+            res = std::max(res, std::abs(acc));
+        }
+        CHECK(res <= tol * 100.0 * (1.0 + max_abs(bw)));
+
+        DenseMatrix<T> AAt;
+        CHECK(AAt.resize(wm, wm).has_value());
+        for (std::size_t i = 0; i < wm; ++i)
+            for (std::size_t j = 0; j < wm; ++j) {
+                double acc = 0.0;
+                for (std::size_t q = 0; q < wn; ++q)
+                    acc += static_cast<double>(W(i, q)) * static_cast<double>(W(j, q));
+                AAt(i, j) = static_cast<T>(acc);
+            }
+        auto lu = numina::backend::LUFactorization<T>::factorize(std::move(AAt));
+        CHECK(lu.has_value());
+        if (lu) {
+            DenseMatrix<T> y = bw.clone();
+            CHECK(lu->solve(y).has_value());
+            double worst = 0.0, scale = 1.0 + max_abs(bw);
+            for (std::size_t q = 0; q < wn; ++q) {
+                double acc = 0.0;
+                for (std::size_t i = 0; i < wm; ++i)
+                    acc += static_cast<double>(W(i, q)) * static_cast<double>(y(i, 0));
+                worst = std::max(worst, std::abs(acc - static_cast<double>(wpiv->x(q, 0))));
+            }
+            CHECK(worst <= tol * 1000.0 * scale);
+        }
+    }
+
+    // Zero matrix: rank 0, solution zero.
+    DenseMatrix<T> Z;
+    CHECK(Z.resize(5, 3).has_value());
+    for (std::size_t i = 0; i < 5; ++i)
+        for (std::size_t j = 0; j < 3; ++j)
+            Z(i, j) = T(0);
+    auto zpiv = least_squares_pivoted(std::move(Z), random_matrix<T>(5, 1, rng));
+    CHECK(zpiv.has_value());
+    if (zpiv) {
+        CHECK(zpiv->rank == 0);
+        for (std::size_t i = 0; i < 3; ++i)
+            CHECK(zpiv->x(i, 0) == T(0));
+    }
+
+    // Wrong number of rows on the right-hand side.
+    auto bad = least_squares_pivoted(random_matrix<T>(5, 3, rng), random_matrix<T>(4, 1, rng));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+
+    // q() of a wide factorization: thin Q is m x m and orthogonal.
+    auto wqr = QRFactorization<T>::factorize(random_matrix<T>(3, 5, rng));
+    CHECK(wqr.has_value());
+    if (wqr) {
+        auto wq = wqr->q();
+        CHECK(wq.has_value() && wq->rows() == 3 && wq->cols() == 3);
+    }
+}
+
 } // namespace
 
 int main() {
@@ -604,6 +738,8 @@ int main() {
     test_qr<float>(rng);
     test_qr_calls<double>(rng);
     test_qr_calls<float>(rng);
+    test_qr_complete<double>(rng);
+    test_qr_complete<float>(rng);
 
     std::printf("%d/%d checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

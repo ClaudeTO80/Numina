@@ -50,6 +50,9 @@ enum class Error : std::uint8_t {
     singular_matrix,
     /// The output of an operation shares storage with one of its inputs.
     aliased_operands,
+    /// A least squares problem has a column dependence: the matrix does not have
+    /// full column rank, so the solution is not unique and the QR-based solve refuses it.
+    rank_deficient,
 };
 
 /**
@@ -73,6 +76,7 @@ enum class Error : std::uint8_t {
         case Error::arena_exhausted:          return "arena has no room left";
         case Error::singular_matrix:          return "matrix is singular";
         case Error::aliased_operands:         return "output aliases an input";
+        case Error::rank_deficient:           return "matrix is rank deficient";
     }
     return "unknown error";
 }
