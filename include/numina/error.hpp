@@ -46,6 +46,10 @@ enum class Error : std::uint8_t {
     invalid_option,
     /// A fixed-capacity arena has no room left for the request.
     arena_exhausted,
+    /// An LU factorization met an exactly zero pivot: the matrix is singular.
+    singular_matrix,
+    /// The output of an operation shares storage with one of its inputs.
+    aliased_operands,
 };
 
 /**
@@ -67,6 +71,8 @@ enum class Error : std::uint8_t {
         case Error::dimension_mismatch:       return "dimension mismatch";
         case Error::invalid_option:           return "solver option out of range";
         case Error::arena_exhausted:          return "arena has no room left";
+        case Error::singular_matrix:          return "matrix is singular";
+        case Error::aliased_operands:         return "output aliases an input";
     }
     return "unknown error";
 }

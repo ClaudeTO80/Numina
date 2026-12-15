@@ -226,6 +226,14 @@ public:
     }
 
     /**
+     * @brief Read-only counterpart of to_blas(), for inputs to BLAS calls.
+     * @return The pointer (to const), dimensions and lda, or an Error.
+     */
+    [[nodiscard]] std::expected<BlasMatrix<const T>, Error> to_blas() const noexcept {
+        return make_blas(buf_.data(), rows_, cols_, lda_);
+    }
+
+    /**
      * @brief Validates an arbitrary mutable view and exposes it in BLAS form.
      *
      * Enforces the rule from the design document: stride(0) must be 1, and
@@ -286,8 +294,9 @@ private:
             std::array<std::size_t, 2>{1, lda_}};
     }
 
-    [[nodiscard]] static std::expected<BlasMatrix<T>, Error>
-    make_blas(T* p, std::size_t m, std::size_t n, std::size_t lda) noexcept {
+    template <typename P>
+    [[nodiscard]] static std::expected<BlasMatrix<P>, Error>
+    make_blas(P* p, std::size_t m, std::size_t n, std::size_t lda) noexcept {
         constexpr auto max_int = static_cast<std::size_t>(std::numeric_limits<blas_int>::max());
         if (m > max_int || n > max_int || lda > max_int) {
             return std::unexpected(Error::blas_int_overflow);
@@ -295,7 +304,7 @@ private:
         if (lda < m || lda == 0) {
             return std::unexpected(Error::invalid_leading_dimension);
         }
-        return BlasMatrix<T>{p, static_cast<blas_int>(m), static_cast<blas_int>(n),
+        return BlasMatrix<P>{p, static_cast<blas_int>(m), static_cast<blas_int>(n),
                              static_cast<blas_int>(lda)};
     }
 };
