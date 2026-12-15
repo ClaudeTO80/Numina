@@ -37,7 +37,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 
 ## Verified status
 
-Version 0.1.0, tagged `v0.1.0`. Counts marked *re-run* were executed on this
+Version 0.1.0. Counts marked *re-run* were executed on this
 version. Counts marked *earlier run* come from previous runs and were not
 repeated for 0.1.0.
 
