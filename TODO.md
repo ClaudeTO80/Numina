@@ -13,9 +13,9 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] `trim_to()` to release excess memory (§3.3)
 - [x] BLAS range check **before** allocation (correction to the document)
 - [ ] Micro-matrices `2x2`, `3x3`, `4x4` with inline dispatch (§3.4)
-- [x] C++ wrappers for BLIS dense operations (`gemm`, `gemv`, `axpy`) using `to_blas()`, for float and double, with dimension and aliasing checks (`numina/backend/blas.hpp`). Verified with the BLIS build from `3rdParty/`, 158/158 checks
-- [x] LAPACKE wrappers: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, lower triangle), `symmetric_eigen` (syevd), which consume the matrix by move (`numina/backend/lapack.hpp`). Verified with LAPACK built against BLIS from `3rdParty/`, as in the README
-- [ ] Full `ILP64` support (today the flag only changes `blas_int`; the bindings use `int32`)
+- [x] C++ wrappers for BLIS dense operations (`gemm`, `gemv`, `axpy`) using `to_blas()`, for float and double, with dimension and aliasing checks (`numina/backend/blas.hpp`). Verified with the BLIS build from `3rdParty/`, 158/158 checks (earlier run); re-run for 0.1.0 with OpenBLAS standing in for BLIS, 158/158
+- [x] LAPACKE wrappers: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, lower triangle), `symmetric_eigen` (syevd), which consume the matrix by move (`numina/backend/lapack.hpp`). Verified with LAPACK built against BLIS from `3rdParty/`, as in the README (earlier run); re-run for 0.1.0 with the system LAPACKE and OpenBLAS
+- [ ] Full `ILP64` support (today the flag changes `blas_int` to 64 bit, and `blas.hpp` rejects it with a `static_assert`)
 
 ## 2. Sparse storage
 
@@ -77,17 +77,17 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Verify `cmake --install` and `find_package(Numina)` from an external project with a real toolchain
 - [x] GCC 16 job on Linux (`gcc-16-linux` in `ci.yml`, `ubuntu-toolchain-r/test` PPA): green on GitHub Actions in Release and Debug, on merge `21ef6fe`. `std::mdspan` is not in libstdc++ before GCC 16; Ubuntu's GCC 15 and GCC 14 do not have it
 - [ ] CMake superbuild that builds the dependencies in `3rdParty/` (today the recipes are manual, in the README)
-- [x] CI workflow (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 on Linux, MinGW-w64 on MSYS2, with a Release/Debug matrix. All seven jobs green on merge `21ef6fe`. Backends and dense operations are excluded from the workflow, see below
+- [x] CI workflow (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 on Linux, MinGW-w64 on MSYS2, with a Release/Debug matrix. All seven jobs green on merge `21ef6fe` (run `49500115796`). Backends and dense operations are excluded from the workflow, see below
 - [ ] API documentation with Doxygen (comments already in Doxygen style, the `Doxyfile` is missing)
 - [ ] Backends (integration tests) and dense operations in the CI workflow: they need BLIS, LAPACKE, SuiteSparse and Ginkgo, to be installed in the job with the `3rdParty/` recipes
 
 ## 6. Benchmarks and performance
 
 - [x] `bench_gemm`: storage against direct BLIS, with interleaved measurements and median of the ratio
-- [~] **Reliable measurement** on a dedicated host: the current VM (2 vCPU) has ±5–20% noise and cannot confirm the 2–3% overhead target (design §). `bench_gemm` run with the `3rdParty/` build: overhead from −1% to +2% at 250, 500, 1001 and 1024, not conclusive given the noise
+- [~] **Reliable measurement** on a dedicated host (the figures below are from an earlier run): the current VM (2 vCPU) has ±5–20% noise and cannot confirm the 2–3% overhead target (design §). `bench_gemm` run with the `3rdParty/` build: overhead from −1% to +2% at 250, 500, 1001 and 1024, not conclusive given the noise
 - [ ] SpMV benchmark: `CompressedMatrix` (via Ginkgo) against direct Ginkgo
 - [ ] Factorization benchmark: CHOLMOD and UMFPACK, with and without `refactor()`
-- [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (3 per call), `convert` (4). Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
+- [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (3 per call), `convert` (4). Re-run for 0.1.0: 20 checks (storage and arena) and 30 checks (with BLAS and LAPACKE), 0 failures; the test also fails on a planted allocation. Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
 - [ ] Measure the CSR↔CSC conversion cost normalized by `nnz`
 
 ## 7. Code quality

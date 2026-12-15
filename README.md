@@ -37,13 +37,18 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 
 ## Verified status
 
-- **Dense storage**: 70/70 checks.
-- **Arena**: 153/153 checks. 64-byte alignment, exhaustion without invalidating
+Version 0.1.0, tagged `v0.1.0`. Counts marked *re-run* were executed on this
+version. Counts marked *earlier run* come from previous runs and were not
+repeated for 0.1.0.
+
+- **Dense storage**: 70/70 checks (re-run).
+- **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
   arena and deduplicates in place.
-- **Sparse storage**: 30/30 checks. Includes assembly from triplets, CSR↔CSC
+- **Sparse storage**: 30/30 checks (re-run). Includes assembly from triplets, CSR↔CSC
   conversion, `validate()`, and `update_values()` without reallocation.
-- **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`):
+- **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
+  re-run: 20 and 30 checks, 0 failures):
   the test replaces the global `operator new` and `operator delete` and counts
   allocations. Zero for resize within capacity, views, moves, the arena,
   `update_values`, `gemm`, `gemv`, `axpy`, and the LU and Cholesky solves.
@@ -51,29 +56,33 @@ The development plan and open tasks are in [TODO.md](TODO.md).
   `from_triplets` (3 per call with an explicit arena), and `convert` (4). The
   test detects an allocation planted on purpose. The MinGW branch that uses
   `_aligned_malloc` is not verified.
-- **Backends** (integration tests, 47/47). Ginkgo computes `b = A·x` on a 200×200
+- **Backends** (integration tests, 47/47; earlier run, SuiteSparse and Ginkgo are not
+  available in the 0.1.0 verification environment). Ginkgo computes `b = A·x` on a 200×200
   matrix; CHOLMOD and UMFPACK recover `x`:
   - CHOLMOD (SPD): maximum error ~9·10⁻¹⁴
   - UMFPACK (nonsymmetric): maximum error ~4·10⁻¹⁶
   - `refactor()` with the same pattern: error ~2·10⁻¹⁶
-- **Krylov solvers** (Ginkgo, Jacobi preconditioner, tolerance 10⁻¹²):
+- **Krylov solvers** (Ginkgo, Jacobi preconditioner, tolerance 10⁻¹²; earlier run):
   - GMRES(50) and BiCGSTAB on a nonsymmetric matrix: error ~10⁻¹³ or lower
   - CG on an SPD Laplacian: error ~10⁻¹³
   - The iteration count (2–14) reflects the spectrum of these matrices, not
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
-- **Dense operations** (BLIS and LAPACKE): 158/158 checks. `gemm`, `gemv` and
+- **Dense operations** (BLIS and LAPACKE): 158/158 checks. Re-run for 0.1.0 with
+  OpenBLAS and the system LAPACKE standing in for BLIS and LAPACK; the BLIS build
+  from `3rdParty/` gave the same count in an earlier run. `gemm`, `gemv` and
   `axpy` compared with a hand-written reference, for `float` and `double`. LU,
   Cholesky and eigendecompositions verified through their residuals, and the
   expected errors (dimensions, aliasing, singular or non-positive-definite
   matrix) return an explicit `Error`.
-- **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04.
-  Tests: dense storage 70/70, sparse 30/30, arena 153/153, backends 47/47, dense
-  operations 158/158.
+- **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04 in earlier
+  runs, not repeated for 0.1.0.
+  Tests (earlier run): dense storage 70/70, sparse 30/30, arena 153/153, backends
+  47/47, dense operations 158/158.
 - **Sanitizers**: all tests of this version pass under ASan and UBSan with
   clang 20 and libc++ 20 (earlier runs used clang 18). Backends under sanitizers
   are not verified yet.
-- **Benchmark** (`bench_gemm`, one run on 2 vCPU): storage overhead against direct
+- **Benchmark** (`bench_gemm`, one earlier run on 2 vCPU): storage overhead against direct
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
 Performance is not yet measured reliably. See [TODO.md](TODO.md).
@@ -248,8 +257,11 @@ allocation test is part of `ctest`, so it runs in every job below.
 Runner images (`ubuntu-24.04`, `windows-latest`) are not pinned to a specific
 image build, so the exact OS image can change over time.
 
-> **Last green run on GitHub Actions**: on merge `21ef6fe`, all seven jobs passed
-> (the two Clang jobs, the sanitizer job, two GCC 16 jobs, and two MinGW jobs).
+> **Last green run on GitHub Actions**: merge `21ef6fe`, run `49500115796`. All
+> seven jobs succeeded: Clang 20 Release and Debug, the sanitizer job, GCC 16
+> Release and Debug, and MinGW-w64 Release and Debug (checked through the GitHub API).
+> The allocation test added on branch `test/alloc-after-warmup` has not run in CI yet:
+> it runs when a pull request is opened or the branch is merged to `main`.
 
 The backend integration tests and the dense operations tests are not in the
 workflow. They need the dependencies built in `3rdParty/`.
