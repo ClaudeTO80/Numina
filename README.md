@@ -22,7 +22,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization` (draft), the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
@@ -48,7 +48,7 @@ repeated for 0.1.0.
 - **Sparse storage**: 30/30 checks (re-run). Includes assembly from triplets, CSR↔CSC
   conversion, `validate()`, and `update_values()` without reallocation.
 - **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
-  re-run: 20 and 30 checks, 0 failures):
+  re-run 2026-12-16: 20 and 34 checks, 0 failures):
   the test replaces the global `operator new` and `operator delete` and counts
   allocations. Zero for resize within capacity, views, moves, the arena,
   `update_values`, `gemm`, `gemv`, `axpy`, the LU and Cholesky solves, and the QR
@@ -71,24 +71,27 @@ repeated for 0.1.0.
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
 - **Dense operations** (BLIS and LAPACKE): 306/306 checks, with the QR code included.
-  Run with OpenBLAS and the system LAPACKE standing in for BLIS and LAPACK, on clang 20
-  with libc++ 20, with `-Werror` and under ASan and UBSan. The BLIS build from
-  `3rdParty/` gave 158/158 in an earlier run, before QR was added; it has not been
-  repeated with QR. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
+  Re-run 2026-12-16 with the `3rdParty/` build of BLIS and LAPACK 3.12.1 (see below),
+  with clang 18 and libc++ 18, and `-Werror`. The same suite also passed with OpenBLAS
+  and the system LAPACKE, under ASan and UBSan. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
   for `float` and `double`. LU, Cholesky and eigendecompositions verified through
   their residuals, and the expected errors (dimensions, aliasing, singular or
   non-positive-definite matrix) return an explicit `Error`. QR is verified through
   residuals, orthogonality of Q and Q R = A, least squares optimality (Aᵀ r = 0),
   rank deficiency with the rank reported, the minimum-norm solution for m < n, and
   wide matrices. Swapping Qᵀ for Q, and dropping the reflectors in `q()`, make checks
-  fail, so the tests tell these apart. QR is a draft and has not been reviewed.
-- **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04 in earlier
-  runs, not repeated for 0.1.0.
-  Tests (earlier run): dense storage 70/70, sparse 30/30, arena 153/153, backends
-  47/47, dense operations 158/158.
-- **Sanitizers**: all tests of this version pass under ASan and UBSan with
-  clang 20 and libc++ 20 (earlier runs used clang 18). Backends under sanitizers
-  are not verified yet.
+  fail, so the tests tell these apart. QR was reviewed by reading the code against
+  the LAPACK calls and the error paths; this is not a peer review.
+- **Build from `3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
+  LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
+  recipes, with the default GCC 13 and gfortran 13. The dense operations tests
+  (306/306 and 34/34) were built and run against this build with clang 18 and libc++ 18.
+  Backends (Ginkgo, SuiteSparse) were not built. Earlier runs, not repeated: sparse
+  30/30, arena 153/153, backends 47/47.
+- **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
+  leak detection, and UBSan, with clang 18 and libc++ 18 and OpenBLAS standing in for
+  BLIS. Not yet run against the `3rdParty/` build or with clang 20. Backends under
+  sanitizers are not verified yet.
 - **Benchmark** (`bench_gemm`, one earlier run on 2 vCPU): storage overhead against direct
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
@@ -305,7 +308,7 @@ ascending order, eigenvectors as columns) from LAPACKE. A complete program using
 these three was compiled with `-Werror` and run against the `3rdParty/` build; the
 snippet above is an excerpt.
 
-QR (draft, not reviewed) is a Householder factorization of a matrix of any shape.
+QR is a Householder factorization of a matrix of any shape.
 `QRFactorization` provides least squares for m ≥ n with full column rank. Q is not
 formed by default: `apply_q` and `apply_qt` apply it to a matrix, and `q()` returns
 the thin Q explicitly. Rank in `QRFactorization` is judged by a threshold on the
@@ -373,7 +376,7 @@ call still returns a value, with `converged == false`.
 - **Dense operations only for `float` and `double`, and only LP64.** With
   `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
   with an explicit message.
-- **Dense LAPACK limited** to LU, Cholesky, symmetric eigenvalues and the QR draft:
+- **Dense LAPACK limited** to LU, Cholesky, symmetric eigenvalues and QR:
   no SVD, no blocked factorizations, no condition estimates. `least_squares_pivoted`
   decides the rank with a relative threshold, not with a singular value decomposition.
 - **QR allocations**: the factorization owns its LAPACK workspace, so `apply_qt` and
