@@ -27,7 +27,7 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] `validate()` che controlla puntatori monotoni, range e ordinamento
 - [ ] Separazione esplicita **topologia / valori** (`TopologyHandle`, §4.1): oggi il pattern è copiato dentro ogni matrice
 - [ ] Riuso dei buffer nella conversione CSR↔CSC (§4.5): oggi `convert()` alloca il risultato
-- [x] Staging COO in arena (§4.2): `from_triplets` usa l'arena e deduplica sul posto, senza il secondo buffer. Il wrapper senza arena crea un'arena di servizio. Non misurato: il numero di allocazioni non è ancora contato
+- [x] Staging COO in arena (§4.2): `from_triplets` usa l'arena e deduplica sul posto, senza il secondo buffer. Il wrapper senza arena crea un'arena di servizio. Allocazioni misurate: 3 per chiamata con arena esplicita (vedi sezione 6)
 - [ ] Riordino di righe/colonne: RCM per la banda, AMD/COLAMD per il fill-in (§4.3). Nota: UMFPACK e CHOLMOD già riordinano internamente, quindi serve solo per controllo esplicito
 - [ ] Operazioni sparse di base (SpMV, SpMM) su `CompressedMatrix`, oggi solo tramite Ginkgo
 
@@ -85,7 +85,7 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [~] **Misura affidabile** su host dedicato: la VM attuale (2 vCPU) ha rumore ±5–20% e non permette di confermare l'obiettivo del 2–3% di overhead (§ design). Eseguito `bench_gemm` con la build di `3rdParty/`: overhead da −1% a +2% su 250, 500, 1001 e 1024, non conclusivo per il rumore
 - [ ] Benchmark di SpMV: `CompressedMatrix` (via Ginkgo) contro Ginkgo diretto
 - [ ] Benchmark di fattorizzazione: CHOLMOD e UMFPACK, con e senza `refactor()`
-- [ ] Contare allocazioni nei cicli numerici (obiettivo: zero dopo il warm-up, §2)
+- [x] Contare allocazioni nei cicli numerici (obiettivo: zero dopo il warm-up, §2): `tests/test_alloc.cpp`, con sostituzione globale di `operator new`/`delete`. Asserite a zero: resize, viste, move, arena, `update_values`, `view`/`validate`, `gemm`/`gemv`/`axpy`, solve LU e Cholesky. Riportate: clone, trim_to, factorize, eigen, `from_triplets`, `convert`. Non coperti: backend Ginkgo e SuiteSparse (non presenti nell'ambiente di verifica)
 - [ ] Misurare il costo della conversione CSR↔CSC normalizzato su `nnz`
 
 ## 7. Qualità del codice

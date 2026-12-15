@@ -20,7 +20,7 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 | `include/numina/backend/ginkgo_solvers.hpp` | Solutori Krylov (CG, BiCGSTAB, GMRES) con Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: Cholesky LLᵀ con CHOLMOD |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU con UMFPACK e `refactor()` |
-| `tests/` | Test di storage denso, sparso, arena, integrazione dei backend e operazioni dense |
+| `tests/` | Test di storage denso, sparso, arena, allocazioni dopo il warm-up, integrazione dei backend e operazioni dense |
 | `benchmarks/bench_gemm.cpp` | `gemm` su `DenseMatrix` contro BLIS diretto |
 | `prototypes/ginkgo_zero_copy.cpp` | Prototipo originale della verifica zero-copy con Ginkgo |
 | `scripts/fetch-3rdparty.sh` | Scarica le dipendenze alle versioni fissate |
@@ -36,6 +36,13 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
   `from_triplets` usa l'arena e deduplica sul posto.
 - **Storage sparso**: 30/30 check. Include assemblaggio da triplette, conversione
   CSR↔CSC, `validate()`, `update_values()` senza riallocazione.
+- **Allocazioni dopo il warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`):
+  il test sostituisce `operator new` e `operator delete` e conta le allocazioni.
+  Zero per resize entro la capacità, viste, move, arena, `update_values`,
+  `gemm`, `gemv`, `axpy` e i solve LU e Cholesky. Riportate ma non asserite:
+  `clone`, `trim_to`, factorize, `symmetric_eigen`, `from_triplets` (3 per chiamata
+  con arena esplicita) e `convert` (4). Il test rileva un'allocazione introdotta
+  di proposito. Il ramo MinGW con `_aligned_malloc` non è verificato.
 - **Backend** (test di integrazione, 47/47). Ginkgo calcola `b = A·x` su una
   matrice 200×200; CHOLMOD e UMFPACK recuperano `x`:
   - CHOLMOD (SPD): errore massimo ~9·10⁻¹⁴
@@ -56,8 +63,9 @@ Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
 - **Build da `3rdParty/`**: le ricette sotto sono state eseguite su Ubuntu 24.04.
   Test: storage 70/70, sparso 30/30, arena 153/153, backend 47/47, operazioni
   dense 158/158.
-- **Sanitizer**: storage, sparso, arena e operazioni dense passano con ASan e
-  UBSan (clang 18, libc++ 18). Backend con sanitizer non ancora verificati.
+- **Sanitizer**: storage, sparso, arena, allocazioni e operazioni dense passano con
+  ASan e UBSan con clang 20 e libc++ 20 su tutti i test di questa versione (le
+  esecuzioni precedenti erano con clang 18). Backend con sanitizer non ancora verificati.
 - **Benchmark** (`bench_gemm`, una esecuzione su 2 vCPU): l'overhead dello storage
   rispetto a BLIS diretto va da −1% a +2%. Il rumore della VM è ±5%, quindi il
   risultato non è conclusivo.
@@ -198,7 +206,7 @@ verifica minimale e si compila con `-DNUMINA_BUILD_PROTOTYPES=ON`.
 
 | Opzione | Default | Significato |
 |---|---|---|
-| `NUMINA_BUILD_TESTS` | `ON` | Test di storage denso e sparso |
+| `NUMINA_BUILD_TESTS` | `ON` | Test di storage denso e sparso, arena e allocazioni dopo il warm-up |
 | `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` a 64 bit. Va allineato alla build di BLIS e LAPACK. Non supportato dai binding CHOLMOD e UMFPACK, che usano `int32` |
 | `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Test di integrazione (richiede `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (richiede `NUMINA_BLIS_DIR`) |
