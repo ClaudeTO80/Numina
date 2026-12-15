@@ -73,10 +73,11 @@ I riferimenti `§` puntano al documento di design `design_storage_array_high_per
 - [x] Script `scripts/fetch-3rdparty.sh` con versioni fissate in `3rdParty/versions.txt`
 - [x] Build delle dipendenze da `3rdParty/` con le ricette del README (BLIS, LAPACKE, SuiteSparse, Ginkgo). Due correzioni alle ricette: SuiteSparse non usa il toolchain di Clang (è C puro, `-stdlib=libc++` nei flag di link fa fallire il compilatore C); LAPACK richiede `gfortran`, non incluso nel sistema di partenza
 - [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno con un toolchain reale
-- [~] Job GCC 16 su Linux (`gcc-16-linux` in `ci.yml`, PPA `ubuntu-toolchain-r/test`): aggiunto, ma non ancora eseguito su GitHub Actions. `std::mdspan` non è in libstdc++ prima di GCC 16; GCC 15 di Ubuntu e GCC 14 non lo hanno. Rimuovere la dipendenza da libc++ richiede un GCC che lo fornisca, e il job dimostra che GCC 16 lo fornisce
+- [x] Job GCC 16 su Linux (`gcc-16-linux` in `ci.yml`, PPA `ubuntu-toolchain-r/test`): verde su GitHub Actions in Release e Debug, sul merge `21ef6fe`. `std::mdspan` non è in libstdc++ prima di GCC 16; GCC 15 di Ubuntu e GCC 14 non lo hanno
 - [ ] Superbuild CMake che compili le dipendenze in `3rdParty/` (oggi le ricette sono manuali, nel README)
-- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 su Linux, MinGW-w64 su MSYS2, con matrice Release/Debug. Eseguiti in locale i comandi di Clang 20 e ASan; il job GCC 16 e il job MinGW non sono stati eseguiti su GitHub Actions dall'ambiente di sviluppo. Backend e operazioni dense esclusi
+- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 su Linux, MinGW-w64 su MSYS2, con matrice Release/Debug. Tutti e sette i job verdi sul merge `21ef6fe`. Backend e operazioni dense esclusi dal workflow, vedi sotto
 - [ ] Documentazione API con Doxygen (commenti già in stile Doxygen, manca il `Doxyfile`)
+- [ ] Backend (test di integrazione) e operazioni dense nel workflow CI: richiedono BLIS, LAPACKE, SuiteSparse e Ginkgo, da installare nel job con le ricette di `3rdParty/`
 
 ## 6. Benchmark e prestazioni
 

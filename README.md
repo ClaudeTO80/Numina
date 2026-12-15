@@ -234,9 +234,9 @@ Ogni job configura, compila ed esegue `ctest`. I test di backend e quelli di
 operazioni dense non sono nel workflow, perché richiedono la build delle
 dipendenze in `3rdParty/`.
 
-> **Non ancora eseguito su GitHub Actions:** il job GCC 16 non è stato provato,
-> perché il PPA non è raggiungibile dall'ambiente di sviluppo. Il resto del
-> workflow è stato validato come YAML.
+> **Eseguito su GitHub Actions** sul merge `21ef6fe`: tutti e sette i job sono
+> verdi, incluso GCC 16 su Linux in Release e Debug. Il job GCC 16 è l'unico
+> compilatore Linux con `std::mdspan` nel workflow.
 
 ## Operazioni dense (BLIS e LAPACKE)
 
