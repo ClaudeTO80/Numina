@@ -15,12 +15,12 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Micro-matrices `2x2`, `3x3`, `4x4` with inline dispatch (§3.4)
 - [x] C++ wrappers for BLIS dense operations (`gemm`, `gemv`, `axpy`) using `to_blas()`, for float and double, with dimension and aliasing checks (`numina/backend/blas.hpp`). Verified with the BLIS build from `3rdParty/`, 158/158 checks (earlier run); re-run for 0.1.0 with OpenBLAS standing in for BLIS, 158/158
 - [x] LAPACKE wrappers: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, lower triangle), `symmetric_eigen` (syevd), which consume the matrix by move (`numina/backend/lapack.hpp`). Verified with LAPACK built against BLIS from `3rdParty/`, as in the README (earlier run); re-run for 0.1.0 with the system LAPACKE and OpenBLAS
-- [~] QR factorization `QRFactorization<T>` (`numina/backend/lapack.hpp`), draft: `geqrf` + `ormqr` + `trtrs`, with `apply_qt`, `apply_q`, `r()` and `least_squares` for m ≥ n and full column rank. Calling functions `qr_factorize(A)` and `least_squares(A, B)` (matrix or `std::span` right-hand side) on top of the class. Rank test on |R_ii| against a threshold relative to the largest diagonal entry, reusing `singular_matrix`. Verified: 248/248 checks in `test_dense_ops` with OpenBLAS and LAPACKE 3.12 standing in for BLIS and the `3rdParty/` build (not yet with the `3rdParty/` build); swapping Qᵀ for Q makes 10 checks fail. Draft: not yet reviewed
-- [ ] QR: caller-provided workspace, so that factorize and the apply calls do not allocate (today each call allocates its own LAPACK workspace)
-- [ ] QR: rank-revealing least squares with column pivoting (`geqp3`, `gelsy`) instead of the diagonal threshold
-- [ ] QR: minimum-norm solution for m < n (`gelsd` or LQ); today refused with `dimension_mismatch`
-- [ ] QR: explicit Q (`orgqr`), only if a consumer needs it
-- [ ] QR: dedicated error code for rank deficiency, instead of reusing `singular_matrix`
+- [~] QR factorization `QRFactorization<T>` (`numina/backend/lapack.hpp`): `geqrf` + `ormqr` + `trtrs`, with `apply_qt`, `apply_q`, `q()`, `r()` and `least_squares` for m ≥ n and full column rank. Calling functions `qr_factorize(A)`, `least_squares(A, B)` (matrix or `std::span` right-hand side) and `least_squares_pivoted(A, B, rcond)` (xGELSY, any shape and rank, returns the rank). Rank test in `QRFactorization::least_squares` on |R_ii| against a threshold relative to the largest diagonal entry, reports `rank_deficient`. Verified: 306/306 checks in `test_dense_ops` with OpenBLAS and LAPACKE 3.12 standing in for BLIS and the `3rdParty/` build (not yet with the `3rdParty/` build), clang 20 + libc++ 20, `-Werror`, ASan/UBSan clean. Mutations on Qᵀ/Q and on the reflectors in `q()` are caught. Draft: not yet reviewed
+- [x] QR: workspace kept in the factorization and reused by `apply_qt`/`apply_q`: zero allocations after warm-up (asserted in `test_alloc`). Not a caller-provided workspace; the factorization owns it, and it is not thread-safe
+- [x] QR: rank-revealing minimum-norm least squares with column pivoting (`least_squares_pivoted`, xGELSY). Default `rcond` is ε·max(m,n): plain ε misses an exact duplicate column (measured: rank 9 instead of 8)
+- [x] QR: minimum-norm solution for m < n, through `least_squares_pivoted` (xGELSY). Full-rank m < n is checked against Aᵀ (A Aᵀ)⁻¹ b
+- [x] QR: explicit thin Q via `q()` (`orgqr`), checked for orthonormal columns and for Q R = A
+- [x] QR: dedicated `Error::rank_deficient` for rank deficiency; `singular_matrix` is now only for LU
 - [ ] Full `ILP64` support (today the flag changes `blas_int` to 64 bit, and `blas.hpp` rejects it with a `static_assert`)
 
 ## 2. Sparse storage
@@ -96,7 +96,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (3 per call), `convert` (4). Re-run for 0.1.0: 20 checks (storage and arena) and 30 checks (with BLAS and LAPACKE), 0 failures; the test also fails on a planted allocation. Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
 - [ ] Measure the CSR↔CSC conversion cost normalized by `nnz`
 - [ ] Check whether LAPACKE high-level routines call `malloc` internally: the `operator new` counter in `test_alloc.cpp` does not see it. The QR draft uses the `_work` variants, so it should not, but this is unverified
-- [ ] Add QR (`factorize`, `apply_qt`, `least_squares`) to the allocation report of `test_alloc.cpp`, once the workspace item above is done
+- [x] QR (`factorize`, `apply_qt`, `apply_q`, `q`, `least_squares_pivoted`) in the allocation report of `test_alloc.cpp`: apply is asserted at zero after warm-up, the rest is reported
 
 ## 7. Code quality
 
@@ -106,7 +106,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] `-Werror` also on the backend tests: built and passed with clang 18 + libc++ 18, Ginkgo 57101be, system SuiteSparse. It surfaced the deprecated `apply` call in Ginkgo, fixed with `apply_vector`
 - [ ] Static analysis (clang-tidy) with the project configuration
 - [ ] Robustness tests on malformed input (negative indices, huge nnz) beyond those already present
-- [~] QR tests in `test_dense_ops.cpp`: residual of Qᵀ A = [R; 0], round trip Q (Qᵀ B) = B, norm preservation, consistent system recovered, least squares optimality (Aᵀ r = 0), rank deficiency, zero matrix, wide matrix refused. Run for `float` and `double`; not yet in the `3rdParty/` build
+- [x] QR tests in `test_dense_ops.cpp`: residual of Qᵀ A = [R; 0], round trip Q (Qᵀ B) = B, norm preservation, consistent system recovered, least squares optimality (Aᵀ r = 0), rank deficiency with the rank reported, minimum-norm null-space check, wide matrix (m < n) against Aᵀ (A Aᵀ)⁻¹ b, explicit Q orthonormal and Q R = A, zero matrix, wrong shapes. `float` and `double`. Not yet in the `3rdParty/` build
 
 ## 8. Known limitations
 

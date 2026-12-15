@@ -427,6 +427,33 @@ void dense_ops_tests() {
     steady_state("backend::LUFactorization::solve (B preallocated)", [&] {
         return lu->solve(rhs_l).has_value();
     });
+
+    // QR: applying Q reuses the workspace kept by the factorization, so it is
+    // asserted. Factorize, q and the pivoted solver allocate their results and
+    // are reported.
+    std::optional<numina::backend::QRFactorization<double>> qrf;
+    single_call("backend::QRFactorization::factorize", [&] {
+        auto f = numina::backend::QRFactorization<double>::factorize(G.clone());
+        if (f) {
+            qrf.emplace(std::move(*f));
+        }
+    });
+    if (!qrf) {
+        CHECK(false);
+        return;
+    }
+    DenseMatrix<double> qrhs;
+    (void)qrhs.resize(n, nrhs);
+    steady_state("backend::QRFactorization::apply_qt (B preallocated)", [&] {
+        return qrf->apply_qt(qrhs).has_value();
+    });
+    steady_state("backend::QRFactorization::apply_q (B preallocated)", [&] {
+        return qrf->apply_q(qrhs).has_value();
+    });
+    single_call("backend::QRFactorization::q", [&] { (void)qrf->q(); });
+    single_call("backend::least_squares_pivoted", [&] {
+        (void)numina::backend::least_squares_pivoted(G.clone(), rhs_l);
+    });
 }
 #endif
 

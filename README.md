@@ -22,7 +22,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization` (draft) and the calls `qr_factorize`, `least_squares`, through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization` (draft), the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
@@ -51,8 +51,10 @@ repeated for 0.1.0.
   re-run: 20 and 30 checks, 0 failures):
   the test replaces the global `operator new` and `operator delete` and counts
   allocations. Zero for resize within capacity, views, moves, the arena,
-  `update_values`, `gemm`, `gemv`, `axpy`, and the LU and Cholesky solves.
+  `update_values`, `gemm`, `gemv`, `axpy`, the LU and Cholesky solves, and the QR
+  `apply_qt` and `apply_q` (after warm-up, the workspace is reused).
   Reported but not asserted: `clone`, `trim_to`, factorize, `symmetric_eigen`,
+  QR factorize, `q()`, `least_squares_pivoted`,
   `from_triplets` (3 per call with an explicit arena), and `convert` (4). The
   test detects an allocation planted on purpose. The MinGW branch that uses
   `_aligned_malloc` is not verified.
@@ -68,17 +70,18 @@ repeated for 0.1.0.
   - The iteration count (2–14) reflects the spectrum of these matrices, not
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
-- **Dense operations** (BLIS and LAPACKE): 248/248 checks in the current draft, which
-  includes the QR draft. Run with OpenBLAS and the system LAPACKE standing in for BLIS
-  and LAPACK, on clang 20 with libc++ 20, with `-Werror`. The BLIS build from
+- **Dense operations** (BLIS and LAPACKE): 306/306 checks, with the QR code included.
+  Run with OpenBLAS and the system LAPACKE standing in for BLIS and LAPACK, on clang 20
+  with libc++ 20, with `-Werror` and under ASan and UBSan. The BLIS build from
   `3rdParty/` gave 158/158 in an earlier run, before QR was added; it has not been
   repeated with QR. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
   for `float` and `double`. LU, Cholesky and eigendecompositions verified through
   their residuals, and the expected errors (dimensions, aliasing, singular or
   non-positive-definite matrix) return an explicit `Error`. QR is verified through
-  residuals, orthogonality of Q, least squares optimality (Aᵀ r = 0), rank deficiency
-  and wide matrices. Swapping Qᵀ for Q makes 10 checks fail, so the tests tell the two
-  apart. QR is a draft and has not been reviewed.
+  residuals, orthogonality of Q and Q R = A, least squares optimality (Aᵀ r = 0),
+  rank deficiency with the rank reported, the minimum-norm solution for m < n, and
+  wide matrices. Swapping Qᵀ for Q, and dropping the reflectors in `q()`, make checks
+  fail, so the tests tell these apart. QR is a draft and has not been reviewed.
 - **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04 in earlier
   runs, not repeated for 0.1.0.
   Tests (earlier run): dense storage 70/70, sparse 30/30, arena 153/153, backends
@@ -303,9 +306,16 @@ these three was compiled with `-Werror` and run against the `3rdParty/` build; t
 snippet above is an excerpt.
 
 QR (draft, not reviewed) is a Householder factorization of a matrix of any shape.
-Least squares is provided for m ≥ n with full column rank. Q is never formed: it is
-applied to a matrix. Rank is judged by a threshold on the diagonal of R, which is a
-heuristic and not a rank-revealing factorization.
+`QRFactorization` provides least squares for m ≥ n with full column rank. Q is not
+formed by default: `apply_q` and `apply_qt` apply it to a matrix, and `q()` returns
+the thin Q explicitly. Rank in `QRFactorization` is judged by a threshold on the
+diagonal of R, which is a heuristic. For rank deficiency, m < n, or an explicit rank
+threshold, use `least_squares_pivoted`, which runs LAPACK's xGELSY.
+
+Memory: `factorize` consumes the matrix and factors it in place, so R and the
+reflectors share the buffer of the input and no copy of the matrix is made. `r()`,
+`q()` and the solutions returned by `least_squares` and `least_squares_pivoted` are
+new matrices, so they allocate.
 
 ```cpp
 // Least squares with one right-hand side: factors A, consumes it.
@@ -318,6 +328,10 @@ if (qr) {
     auto X1 = qr->least_squares(std::move(B1));
     auto X2 = qr->least_squares(std::move(B2));
 }
+
+// Any shape and rank: minimum-norm solution and the rank found.
+auto p = numina::backend::least_squares_pivoted(std::move(A), B);  // B is not modified
+if (p) { /* p->x is n x k, p->rank is the effective rank */ }
 ```
 
 The test is in the `numina_dense_ops_tests` target. Enable it with
@@ -360,11 +374,13 @@ call still returns a value, with `converged == false`.
   `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
   with an explicit message.
 - **Dense LAPACK limited** to LU, Cholesky, symmetric eigenvalues and the QR draft:
-  no SVD, no pivoted QR, no minimum-norm solution for m < n, no explicit Q, no
-  blocked factorizations, no condition estimates.
-- **LAPACK workspace is allocated per call**: `QRFactorization` allocates its LAPACK
-  workspace in `factorize` and in each `apply` call, and `least_squares` also
-  allocates its result. The allocation test does not cover QR yet.
+  no SVD, no blocked factorizations, no condition estimates. `least_squares_pivoted`
+  decides the rank with a relative threshold, not with a singular value decomposition.
+- **QR allocations**: the factorization owns its LAPACK workspace, so `apply_qt` and
+  `apply_q` do not allocate after warm-up. `factorize`, `q()`, `least_squares` and
+  `least_squares_pivoted` allocate their results. The allocation test counts only
+  `operator new`, so heap allocations made inside LAPACKE are not counted.
+- **QR is not thread-safe per object**: the workspace is shared by the const methods.
 
 ## License
 
