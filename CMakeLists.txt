@@ -60,6 +60,15 @@ if(NUMINA_BUILD_TESTS)
         target_compile_options(numina_arena_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
     add_test(NAME numina_arena COMMAND numina_arena_tests)
+
+    # Heap allocations after warm-up. Replaces the global operator new, so it
+    # is a separate executable with no other test linked in.
+    add_executable(numina_alloc_tests tests/test_alloc.cpp)
+    target_link_libraries(numina_alloc_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_alloc_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_alloc COMMAND numina_alloc_tests)
 endif()
 
 option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)
@@ -121,6 +130,17 @@ if(NUMINA_BUILD_DENSE_OPS_TESTS)
     target_include_directories(numina_dense_ops_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
     target_compile_options(numina_dense_ops_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_dense_ops COMMAND numina_dense_ops_tests)
+
+    # Allocations of the BLAS and LAPACKE wrappers after warm-up. The BLAS
+    # threads are fixed to one, so that worker threads do not add to the count.
+    add_executable(numina_alloc_dense_tests tests/test_alloc.cpp)
+    target_compile_definitions(numina_alloc_dense_tests PRIVATE NUMINA_ALLOC_WITH_BLAS)
+    target_link_libraries(numina_alloc_dense_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB} ${NUMINA_LAPACKE_LIB})
+    target_include_directories(numina_alloc_dense_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
+    target_compile_options(numina_alloc_dense_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_alloc_dense COMMAND numina_alloc_dense_tests)
+    set_tests_properties(numina_alloc_dense PROPERTIES
+        ENVIRONMENT "OPENBLAS_NUM_THREADS=1;BLIS_NUM_THREADS=1;OMP_NUM_THREADS=1")
 endif()
 
 # Install and export so that downstream projects can use find_package(Numina).

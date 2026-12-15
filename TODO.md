@@ -1,118 +1,121 @@
-# TODO — Piano di sviluppo di Numina
+# TODO — Numina development plan
 
-Stato legenda: `[x]` fatto e verificato · `[ ]` da fare · `[~]` parziale.
-I riferimenti `§` puntano al documento di design `design_storage_array_high_performance_c_23.md` (non incluso nel repository).
+Legend: `[x]` done and verified · `[ ]` to do · `[~]` partial.
+References `§` point to the design document `design_storage_array_high_performance_c_23.md` (not included in the repository).
 
-## 1. Storage denso
+## 1. Dense storage
 
-- [x] `AlignedAllocator<T, 64>` basato su `operator new(..., align_val_t)` (§3.1)
-- [x] `DenseMatrix<T>` column-major con `lda` padded a multipli di cache line (§3.2)
-- [x] Vista `std::mdspan` con `layout_stride`, validazione `stride(0) == 1` (§3.2)
-- [x] Move-only con movimento esplicito che svuota la sorgente, `clone()` esplicito
-- [x] `resize()` con riuso della capacità; contenuto indefinito dopo il resize (scelta documentata)
-- [x] `trim_to()` per rilasciare la memoria in eccesso (§3.3)
-- [x] Controllo di range BLAS **prima** dell'allocazione (correzione rispetto al documento)
-- [ ] Micro-matrici `2x2`, `3x3`, `4x4` con dispatch inline (§3.4)
-- [x] Wrapper C++ per le operazioni dense di BLIS (`gemm`, `gemv`, `axpy`) che usino `to_blas()`, per float e double, con controllo di dimensioni e aliasing (`numina/backend/blas.hpp`). Verificato con la build di BLIS da `3rdParty/`, 158/158 check
-- [x] Wrapper LAPACKE: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, triangolo inferiore), `symmetric_eigen` (syevd), che consumano la matrice per move (`numina/backend/lapack.hpp`). Verificato con LAPACK compilato contro BLIS da `3rdParty/`, come nel README
-- [ ] Supporto `ILP64` completo (oggi il flag cambia solo `blas_int`; i binding usano `int32`)
+- [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)
+- [x] `DenseMatrix<T>` column-major with `lda` padded to cache-line multiples (§3.2)
+- [x] `std::mdspan` view with `layout_stride`, validation of `stride(0) == 1` (§3.2)
+- [x] Move-only, with explicit move that empties the source, and explicit `clone()`
+- [x] `resize()` reuses capacity; contents undefined after resize (documented choice)
+- [x] `trim_to()` to release excess memory (§3.3)
+- [x] BLAS range check **before** allocation (correction to the document)
+- [ ] Micro-matrices `2x2`, `3x3`, `4x4` with inline dispatch (§3.4)
+- [x] C++ wrappers for BLIS dense operations (`gemm`, `gemv`, `axpy`) using `to_blas()`, for float and double, with dimension and aliasing checks (`numina/backend/blas.hpp`). Verified with the BLIS build from `3rdParty/`, 158/158 checks (earlier run); re-run for 0.1.0 with OpenBLAS standing in for BLIS, 158/158
+- [x] LAPACKE wrappers: `LUFactorization` (getrf/getrs), `CholeskyFactorization` (potrf/potrs, lower triangle), `symmetric_eigen` (syevd), which consume the matrix by move (`numina/backend/lapack.hpp`). Verified with LAPACK built against BLIS from `3rdParty/`, as in the README (earlier run); re-run for 0.1.0 with the system LAPACKE and OpenBLAS
+- [ ] Full `ILP64` support (today the flag changes `blas_int` to 64 bit, and `blas.hpp` rejects it with a `static_assert`)
 
-## 2. Storage sparso
+## 2. Sparse storage
 
-- [x] `CompressedMatrix<T, I, Major>` con alias `SparseMatrixCSR` e `SparseMatrixCSC`
-- [x] Tre array allineati a 64 byte, viste non proprietarie `CompressedView` (§4)
-- [x] Assemblaggio da triplette: ordinamento, somma dei duplicati, un passaggio sequenziale (§4.2)
-- [x] Conversione CSR↔CSC in tempo lineare, indici minori strettamente crescenti (§4.3, §4.5)
-- [x] `update_values()` senza riallocazione (§4.1)
-- [x] `validate()` che controlla puntatori monotoni, range e ordinamento
-- [ ] Separazione esplicita **topologia / valori** (`TopologyHandle`, §4.1): oggi il pattern è copiato dentro ogni matrice
-- [ ] Riuso dei buffer nella conversione CSR↔CSC (§4.5): oggi `convert()` alloca il risultato
-- [x] Staging COO in arena (§4.2): `from_triplets` usa l'arena e deduplica sul posto, senza il secondo buffer. Il wrapper senza arena crea un'arena di servizio. Non misurato: il numero di allocazioni non è ancora contato
-- [ ] Riordino di righe/colonne: RCM per la banda, AMD/COLAMD per il fill-in (§4.3). Nota: UMFPACK e CHOLMOD già riordinano internamente, quindi serve solo per controllo esplicito
-- [ ] Operazioni sparse di base (SpMV, SpMM) su `CompressedMatrix`, oggi solo tramite Ginkgo
+- [x] `CompressedMatrix<T, I, Major>` with aliases `SparseMatrixCSR` and `SparseMatrixCSC`
+- [x] Three arrays aligned to 64 bytes, non-owning `CompressedView` (§4)
+- [x] Assembly from triplets: sorting, summing of duplicates, one sequential pass (§4.2)
+- [x] CSR↔CSC conversion in linear time, strictly increasing minor indices (§4.3, §4.5)
+- [x] `update_values()` without reallocation (§4.1)
+- [x] `validate()` checks monotonic pointers, ranges and ordering
+- [ ] Explicit separation **topology / values** (`TopologyHandle`, §4.1): today the pattern is copied into each matrix
+- [ ] Buffer reuse in CSR↔CSC conversion (§4.5): today `convert()` allocates the result
+- [x] COO staging in arena (§4.2): `from_triplets` uses the arena and deduplicates in place, without the second buffer. The wrapper without an arena creates a service arena. Allocation count measured: 3 per call with an explicit arena (see section 6)
+- [ ] Row/column reordering: RCM for bandwidth, AMD/COLAMD for fill-in (§4.3). Note: UMFPACK and CHOLMOD already reorder internally, so this is only needed for explicit control
+- [ ] Basic sparse operations (SpMV, SpMM) on `CompressedMatrix`, today only through Ginkgo
 
-## 3. Arena e temporanei
+## 3. Arena and temporaries
 
-- [x] Arena lineare a checkpoint allineata a 64 byte (§5): `numina/arena.hpp`, 153/153 check, ASan/UBSan puliti su arena e sparso
-- [x] Reset a costo zero e vincolo di ciclo di vita delle viste (§5): `rollback()` e `reset()` riportano l'offset senza costi. Le viste prese dopo un checkpoint non vanno usate dopo il rollback, ma questo è documentato, non imposto dal tipo
-- [x] Uso dell'arena nello staging
-- [ ] Uso dell'arena nella conversione CSR↔CSC (il risultato resta allocato in `std::vector`)
+- [x] Linear checkpoint arena aligned to 64 bytes (§5): `numina/arena.hpp`, 153/153 checks, ASan/UBSan clean on arena and sparse
+- [x] Zero-cost reset and view lifetime constraint (§5): `rollback()` and `reset()` restore the offset at no cost. Views taken after a checkpoint must not be used after rollback; this is documented, not enforced by the type
+- [x] Arena used in staging
+- [ ] Arena used in CSR↔CSC conversion (the result is still allocated in a `std::vector`)
 
-## 4. Backend
+## 4. Backends
 
 ### Ginkgo
-- [x] `bind_csr()` zero-copy, verificato per puntatori; `copy_detected` se la libreria copia
+- [x] `bind_csr()` zero-copy, verified by pointer; `copy_detected` if the library copies
 - [x] `bind_vector()` zero-copy
-- [x] Prototipo di verifica zero-copy (`prototypes/`)
-- [x] Solutore iterativo: GMRES(m) e BiCGSTAB con precondizionatore Jacobi (`numina/backend/ginkgo_solvers.hpp`). Verificato sulla matrice non simmetrica: errore ~10⁻¹³, risultati espliciti su non convergenza e input non validi
-- [x] Solutore SPD (CG) con lo stesso precondizionatore: verificato sul Laplaciano, errore ~10⁻¹³. Il confronto di prestazioni con CHOLMOD resta nella sezione benchmark
-- [ ] Build con executor OpenMP (`GINKGO_BUILD_OMP`) e test del binding su di esso
-- [ ] Build CUDA/HIP, da valutare quando c'è un target GPU
-- [ ] Rimuovere il prototipo quando i test di integrazione lo coprono pienamente
+- [x] Zero-copy verification prototype (`prototypes/`)
+- [x] Iterative solver: GMRES(m) and BiCGSTAB with Jacobi preconditioner (`numina/backend/ginkgo_solvers.hpp`). Verified on the nonsymmetric matrix: error ~10⁻¹³, explicit results on non-convergence and invalid input
+- [x] SPD solver (CG) with the same preconditioner: verified on the Laplacian, error ~10⁻¹³. The performance comparison with CHOLMOD stays in the benchmark section
+- [ ] Build with OpenMP executor (`GINKGO_BUILD_OMP`) and tests of the binding on it
+- [ ] CUDA/HIP build, to be evaluated when a GPU target exists
+- [ ] Remove the prototype once the integration tests fully cover it
 
 ### SuiteSparse
-- [x] `CholmodCholesky`: LLᵀ con `final_ll = 1`, triangolo superiore, rifiuta entry sotto la diagonale e matrici non definite positive
-- [x] `UmfpackLU`: LU con `refactor()` che riusa l'analisi simbolica e rifiuta pattern diversi
-- [ ] Zero-copy verificato per CHOLMOD e UMFPACK. Oggi la garanzia è per costruzione: i puntatori non sono verificati come per Ginkgo
-- [ ] Ridurre la copia dei valori di UMFPACK (oggi `nnz` doubles in più per il raffinamento iterativo)
-- [ ] Silenziare o intercettare il warning di CHOLMOD per matrici non definite positive (oggi va su stderr)
-- [ ] Supporto `int64` (`cholmod_l_*`, `umfpack_dl_*`) per problemi con `nnz` oltre `2³¹`
-- [ ] Adapter per `SPQR` (ortogonale, minimi quadrati) e `KLU` (circuiti), se servono
+- [x] `CholmodCholesky`: LLᵀ with `final_ll = 1`, upper triangle, rejects entries below the diagonal and non-positive-definite matrices
+- [x] `UmfpackLU`: LU with `refactor()` that reuses the symbolic analysis and rejects different patterns
+- [ ] Zero-copy verified for CHOLMOD and UMFPACK. Today the guarantee holds by construction: pointers are not checked as they are for Ginkgo
+- [ ] Reduce the value copy in UMFPACK (today `nnz` extra doubles for iterative refinement)
+- [ ] Silence or intercept the CHOLMOD warning for non-positive-definite matrices (today it goes to stderr)
+- [ ] `int64` support (`cholmod_l_*`, `umfpack_dl_*`) for problems with `nnz` above `2³¹`
+- [ ] Adapter for `SPQR` (orthogonal, least squares) and `KLU` (circuits), if needed
 
-### Test di integrazione
-- [x] Cross-backend: Ginkgo calcola `b = A·x`, CHOLMOD e UMFPACK recuperano `x`
-- [ ] Test con matrici reali (es. Matrix Market) invece di quelle generate
-- [ ] Test di regressione sulla tolleranza: soglia per backend fissata e documentata
+### Integration tests
+- [x] Cross-backend: Ginkgo computes `b = A·x`, CHOLMOD and UMFPACK recover `x`
+- [ ] Tests with real matrices (e.g. Matrix Market) instead of generated ones
+- [ ] Tolerance regression tests: a threshold per backend, fixed and documented
 
-## 5. Build, packaging e distribuzione
+## 5. Build, packaging and distribution
 
-- [x] CMake con target `numina` header-only, opzioni per test, backend, benchmark, prototipi
-- [x] Check di `std::mdspan` al configure, condiviso in `cmake/NuminaRequirements.cmake`
-- [x] Stesso check di `std::mdspan` nel pacchetto installato (`NuminaConfig.cmake`), con messaggio che indica il toolchain (provato con stub di `mdspan`)
-- [x] Toolchain Clang 20 + libc++ (`cmake/toolchains/`), senza compilatori C o Fortran non usati
-- [x] Script `scripts/fetch-3rdparty.sh` con versioni fissate in `3rdParty/versions.txt`
-- [x] Build delle dipendenze da `3rdParty/` con le ricette del README (BLIS, LAPACKE, SuiteSparse, Ginkgo). Due correzioni alle ricette: SuiteSparse non usa il toolchain di Clang (è C puro, `-stdlib=libc++` nei flag di link fa fallire il compilatore C); LAPACK richiede `gfortran`, non incluso nel sistema di partenza
-- [ ] Verificare `cmake --install` e `find_package(Numina)` da un progetto esterno con un toolchain reale
-- [x] Job GCC 16 su Linux (`gcc-16-linux` in `ci.yml`, PPA `ubuntu-toolchain-r/test`): verde su GitHub Actions in Release e Debug, sul merge `21ef6fe`. `std::mdspan` non è in libstdc++ prima di GCC 16; GCC 15 di Ubuntu e GCC 14 non lo hanno
-- [ ] Superbuild CMake che compili le dipendenze in `3rdParty/` (oggi le ricette sono manuali, nel README)
-- [x] Workflow CI (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 su Linux, MinGW-w64 su MSYS2, con matrice Release/Debug. Tutti e sette i job verdi sul merge `21ef6fe`. Backend e operazioni dense esclusi dal workflow, vedi sotto
-- [ ] Documentazione API con Doxygen (commenti già in stile Doxygen, manca il `Doxyfile`)
-- [ ] Backend (test di integrazione) e operazioni dense nel workflow CI: richiedono BLIS, LAPACKE, SuiteSparse e Ginkgo, da installare nel job con le ricette di `3rdParty/`
+- [x] CMake with header-only `numina` target, options for tests, backends, benchmarks, prototypes
+- [x] `std::mdspan` check at configure time, shared in `cmake/NuminaRequirements.cmake`
+- [x] Same `std::mdspan` check in the installed package (`NuminaConfig.cmake`), with a message naming the toolchain (exercised with an `mdspan` stub)
+- [x] Clang 20 + libc++ toolchain (`cmake/toolchains/`), without unused C or Fortran compilers
+- [x] `scripts/fetch-3rdparty.sh` script with versions pinned in `3rdParty/versions.txt`
+- [x] Dependencies built from `3rdParty/` with the README recipes (BLIS, LAPACKE, SuiteSparse, Ginkgo). Two corrections to the recipes: SuiteSparse does not use the Clang toolchain (it is pure C, and `-stdlib=libc++` in the link flags breaks the C compiler); LAPACK requires `gfortran`, which is not in the starting system
+- [x] Project version 0.1.0 (`project()` in `CMakeLists.txt`), propagated to the package version file
+- [x] MIT license (`LICENSE`)
+- [ ] Verify `cmake --install` and `find_package(Numina)` from an external project with a real toolchain
+- [x] GCC 16 job on Linux (`gcc-16-linux` in `ci.yml`, `ubuntu-toolchain-r/test` PPA): green on GitHub Actions in Release and Debug, on merge `21ef6fe`. `std::mdspan` is not in libstdc++ before GCC 16; Ubuntu's GCC 15 and GCC 14 do not have it
+- [ ] CMake superbuild that builds the dependencies in `3rdParty/` (today the recipes are manual, in the README)
+- [x] CI workflow (GitHub Actions) in `.github/workflows/ci.yml`: Clang 20 + libc++, ASan/UBSan, GCC 16 on Linux, MinGW-w64 on MSYS2, with a Release/Debug matrix. All seven jobs green on merge `21ef6fe` (run `49500115796`). Backends and dense operations are excluded from the workflow, see below
+- [ ] API documentation with Doxygen (comments already in Doxygen style, the `Doxyfile` is missing)
+- [ ] Backends (integration tests) and dense operations in the CI workflow: they need BLIS, LAPACKE, SuiteSparse and Ginkgo, to be installed in the job with the `3rdParty/` recipes
 
-## 6. Benchmark e prestazioni
+## 6. Benchmarks and performance
 
-- [x] `bench_gemm`: confronto storage vs BLIS diretto, con alternanza delle misure e mediana del rapporto
-- [~] **Misura affidabile** su host dedicato: la VM attuale (2 vCPU) ha rumore ±5–20% e non permette di confermare l'obiettivo del 2–3% di overhead (§ design). Eseguito `bench_gemm` con la build di `3rdParty/`: overhead da −1% a +2% su 250, 500, 1001 e 1024, non conclusivo per il rumore
-- [ ] Benchmark di SpMV: `CompressedMatrix` (via Ginkgo) contro Ginkgo diretto
-- [ ] Benchmark di fattorizzazione: CHOLMOD e UMFPACK, con e senza `refactor()`
-- [ ] Contare allocazioni nei cicli numerici (obiettivo: zero dopo il warm-up, §2)
-- [ ] Misurare il costo della conversione CSR↔CSC normalizzato su `nnz`
+- [x] `bench_gemm`: storage against direct BLIS, with interleaved measurements and median of the ratio
+- [~] **Reliable measurement** on a dedicated host (the figures below are from an earlier run): the current VM (2 vCPU) has ±5–20% noise and cannot confirm the 2–3% overhead target (design §). `bench_gemm` run with the `3rdParty/` build: overhead from −1% to +2% at 250, 500, 1001 and 1024, not conclusive given the noise
+- [ ] SpMV benchmark: `CompressedMatrix` (via Ginkgo) against direct Ginkgo
+- [ ] Factorization benchmark: CHOLMOD and UMFPACK, with and without `refactor()`
+- [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (3 per call), `convert` (4). Re-run for 0.1.0: 20 checks (storage and arena) and 30 checks (with BLAS and LAPACKE), 0 failures; the test also fails on a planted allocation. Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
+- [ ] Measure the CSR↔CSC conversion cost normalized by `nnz`
 
-## 7. Qualità del codice
+## 7. Code quality
 
-- [x] Test di storage, sparso, arena, integrazione dei backend e operazioni dense: 70 + 30 + 153 + 47 + 158 check, con la build di `3rdParty/`
-- [x] Test con ASan e UBSan, inclusa la rilevazione di perdite
-- [x] `-Wall -Wextra -Wpedantic -Werror` sui test di storage e sparso
-- [x] Attivare `-Werror` anche sui test di backend: compilati e passati con clang 18 + libc++ 18, Ginkgo 57101be, SuiteSparse di sistema. Ha fatto emergere la chiamata `apply` deprecata in Ginkgo, corretta con `apply_vector`
-- [ ] Analisi statica (clang-tidy) con configurazione del progetto
-- [ ] Test di robustezza su input malformati (indici negativi, nnz enormi) oltre a quelli già presenti
+- [x] Tests for storage, sparse, arena, backend integration and dense operations: 70 + 30 + 153 + 47 + 158 checks, with the `3rdParty/` build
+- [x] Tests with ASan and UBSan, including leak detection
+- [x] `-Wall -Wextra -Wpedantic -Werror` on the storage and sparse tests
+- [x] `-Werror` also on the backend tests: built and passed with clang 18 + libc++ 18, Ginkgo 57101be, system SuiteSparse. It surfaced the deprecated `apply` call in Ginkgo, fixed with `apply_vector`
+- [ ] Static analysis (clang-tidy) with the project configuration
+- [ ] Robustness tests on malformed input (negative indices, huge nnz) beyond those already present
 
-## 8. Limiti noti
+## 8. Known limitations
 
-Elenco ripreso dal README, da risolvere o da documentare:
+Taken from the README, to be fixed or documented:
 
-- [ ] Indici solo `int32` nei backend CHOLMOD e UMFPACK
-- [ ] Copia dei valori in UMFPACK per il raffinamento iterativo
-- [ ] Warning di CHOLMOD su stderr
-- [ ] Ginkgo solo con executor reference nella build attuale
-- [ ] Operazioni dense solo `float` e `double`, solo LP64 (`ILP64` è rifiutato a compile-time)
-- [ ] Prestazioni non misurate in modo affidabile
+- [ ] Only `int32` indices in the CHOLMOD and UMFPACK backends
+- [ ] Value copy in UMFPACK for iterative refinement
+- [ ] CHOLMOD warning on stderr
+- [ ] Ginkgo only with the reference executor in the current build
+- [ ] Dense operations only `float` and `double`, only LP64 (`ILP64` is rejected at compile time)
+- [ ] Performance not measured reliably
 
-## Ordine di lavoro proposto
+## Proposed work order
 
-1. ~~Solutore iterativo Ginkgo (GMRES/BiCGSTAB + Jacobi) come terzo confronto.~~ Fatto.
-2. Arena e staging COO (§4.2, §5): elimina le allocazioni nei cicli.
-3. Benchmark affidabili su un host dedicato (§6): senza di essi le prestazioni restano non dimostrate.
-4. Packaging verificato (`cmake --install`, `find_package` da progetto esterno) e CI eseguita su GitHub Actions.
-5. ~~Wrapper LAPACK e BLIS per le operazioni dense, ora che il link è corretto.~~ Fatto (vedi sezione 1), con i limiti di verifica indicati lì.
-6. Riduzione della copia in UMFPACK e supporto `int64`.
+1. ~~Iterative Ginkgo solver (GMRES/BiCGSTAB + Jacobi) as the third comparison.~~ Done.
+2. Arena and COO staging (§4.2, §5): removes allocations in loops. Staging and arena are done; the remaining item is using the arena in CSR↔CSC conversion.
+3. Allocation counting (§6). Done, see section 6.
+4. Reliable benchmarks on a dedicated host (§6): without them, performance remains unproven.
+5. Verified packaging (`cmake --install`, `find_package` from an external project) and CI run on GitHub Actions.
+6. ~~LAPACK and BLIS wrappers for dense operations, now that linking is correct.~~ Done (see section 1), with the verification limits stated there.
+7. Reduction of the UMFPACK copy and `int64` support.

@@ -1,87 +1,110 @@
 # Numina
 
-Livello di storage per vettori e matrici dense e sparse in C++23, progettato per
-essere usato senza copie da BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK) e Ginkgo.
+[![CI](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CMakeLists.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)](CMakeLists.txt)
+[![Compilers](https://img.shields.io/badge/compilers-Clang%2020%20%7C%20GCC%2016%20%7C%20MinGW--w64-lightgrey)](#continuous-integration)
 
-Il piano di sviluppo e i compiti aperti sono in [TODO.md](TODO.md).
+Storage layer for dense and sparse vectors and matrices in C++23. It is designed
+to be passed without copies to BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK) and
+Ginkgo.
 
-## Cosa contiene il repository
+The development plan and open tasks are in [TODO.md](TODO.md).
 
-| Percorso | Contenuto |
+## Repository contents
+
+| Path | Contents |
 |---|---|
-| `include/numina/aligned_allocator.hpp` | Allocatore allineato a 64 byte, costante `kAlignment` |
-| `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, `lda` padded, viste `std::mdspan`, `to_blas()` |
-| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, alias `SparseMatrixCSR` e `SparseMatrixCSC`, `Triplet<T>` |
-| `include/numina/error.hpp` | Enum `Error`, usato con `std::expected` |
-| `include/numina/arena.hpp` | Arena lineare a checkpoint, allineata a 64 byte |
-| `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` su `DenseMatrix` con CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` con LAPACKE |
-| `include/numina/backend/ginkgo.hpp` | Binding zero-copy di CSR e vettori verso Ginkgo |
-| `include/numina/backend/ginkgo_solvers.hpp` | Solutori Krylov (CG, BiCGSTAB, GMRES) con Ginkgo |
-| `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: Cholesky LLᵀ con CHOLMOD |
-| `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU con UMFPACK e `refactor()` |
-| `tests/` | Test di storage denso, sparso, arena, integrazione dei backend e operazioni dense |
-| `benchmarks/bench_gemm.cpp` | `gemm` su `DenseMatrix` contro BLIS diretto |
-| `prototypes/ginkgo_zero_copy.cpp` | Prototipo originale della verifica zero-copy con Ginkgo |
-| `scripts/fetch-3rdparty.sh` | Scarica le dipendenze alle versioni fissate |
-| `3rdParty/versions.txt` | URL e commit delle dipendenze esterne |
-| `cmake/` | Toolchain Clang 20 + libc++, file di package `NuminaConfig.cmake`, modulo dei requisiti condiviso `NuminaRequirements.cmake` |
-| `.github/workflows/ci.yml` | Workflow di build e test: Clang 20 + libc++, ASan/UBSan, GCC 16 su Linux, MinGW-w64 |
+| `include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
+| `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
+| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>` |
+| `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
+| `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
+| `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` through LAPACKE |
+| `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
+| `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
+| `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
+| `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
+| `tests/` | Tests for dense storage, sparse storage, arena, allocations after warm-up, backend integration and dense operations |
+| `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
+| `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
+| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
+| `3rdParty/versions.txt` | URLs and commits of the external dependencies |
+| `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
+| `.github/workflows/ci.yml` | Build and test workflow, see [Continuous integration](#continuous-integration) |
 
-## Stato verificato
+## Verified status
 
-- **Storage denso**: 70/70 check.
-- **Arena**: 153/153 check. Allineamento a 64 byte, esaurimento senza invalidare
-  le viste precedenti, checkpoint/rollback, spostamento. Lo staging di
-  `from_triplets` usa l'arena e deduplica sul posto.
-- **Storage sparso**: 30/30 check. Include assemblaggio da triplette, conversione
-  CSR↔CSC, `validate()`, `update_values()` senza riallocazione.
-- **Backend** (test di integrazione, 47/47). Ginkgo calcola `b = A·x` su una
-  matrice 200×200; CHOLMOD e UMFPACK recuperano `x`:
-  - CHOLMOD (SPD): errore massimo ~9·10⁻¹⁴
-  - UMFPACK (non simmetrica): errore massimo ~4·10⁻¹⁶
-  - `refactor()` con stesso pattern: errore ~2·10⁻¹⁶
-- **Solutori Krylov** (Ginkgo, precondizionatore Jacobi, tolleranza 10⁻¹²):
-  - GMRES(50) e BiCGSTAB su matrice non simmetrica: errore ~10⁻¹³ o inferiore
-  - CG su Laplaciano SPD: errore ~10⁻¹³
-  - Il numero di iterazioni (2–14) riflette lo spettro di queste matrici, non
-    prestazioni: le misure vere sono nella sezione benchmark del TODO.
-  - Il caso di non convergenza e gli input non validi restituiscono un
-    risultato esplicito, non un'eccezione.
-- **Operazioni dense** (BLIS e LAPACKE): 158/158 check. `gemm`, `gemv` e `axpy`
-  confrontati con un riferimento scritto a mano, per `float` e `double`. LU,
-  Cholesky e autovalori verificati con il residuo, e gli errori attesi
-  (dimensioni, aliasing, matrice singolare o non definita positiva) restituiscono
-  un `Error` esplicito.
-- **Build da `3rdParty/`**: le ricette sotto sono state eseguite su Ubuntu 24.04.
-  Test: storage 70/70, sparso 30/30, arena 153/153, backend 47/47, operazioni
-  dense 158/158.
-- **Sanitizer**: storage, sparso, arena e operazioni dense passano con ASan e
-  UBSan (clang 18, libc++ 18). Backend con sanitizer non ancora verificati.
-- **Benchmark** (`bench_gemm`, una esecuzione su 2 vCPU): l'overhead dello storage
-  rispetto a BLIS diretto va da −1% a +2%. Il rumore della VM è ±5%, quindi il
-  risultato non è conclusivo.
+Version 0.1.0. Counts marked *re-run* were executed on this
+version. Counts marked *earlier run* come from previous runs and were not
+repeated for 0.1.0.
 
-Non ancora misurato con precisione: le prestazioni. Vedi [TODO.md](TODO.md).
+- **Dense storage**: 70/70 checks (re-run).
+- **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
+  earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
+  arena and deduplicates in place.
+- **Sparse storage**: 30/30 checks (re-run). Includes assembly from triplets, CSR↔CSC
+  conversion, `validate()`, and `update_values()` without reallocation.
+- **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
+  re-run: 20 and 30 checks, 0 failures):
+  the test replaces the global `operator new` and `operator delete` and counts
+  allocations. Zero for resize within capacity, views, moves, the arena,
+  `update_values`, `gemm`, `gemv`, `axpy`, and the LU and Cholesky solves.
+  Reported but not asserted: `clone`, `trim_to`, factorize, `symmetric_eigen`,
+  `from_triplets` (3 per call with an explicit arena), and `convert` (4). The
+  test detects an allocation planted on purpose. The MinGW branch that uses
+  `_aligned_malloc` is not verified.
+- **Backends** (integration tests, 47/47; earlier run, SuiteSparse and Ginkgo are not
+  available in the 0.1.0 verification environment). Ginkgo computes `b = A·x` on a 200×200
+  matrix; CHOLMOD and UMFPACK recover `x`:
+  - CHOLMOD (SPD): maximum error ~9·10⁻¹⁴
+  - UMFPACK (nonsymmetric): maximum error ~4·10⁻¹⁶
+  - `refactor()` with the same pattern: error ~2·10⁻¹⁶
+- **Krylov solvers** (Ginkgo, Jacobi preconditioner, tolerance 10⁻¹²; earlier run):
+  - GMRES(50) and BiCGSTAB on a nonsymmetric matrix: error ~10⁻¹³ or lower
+  - CG on an SPD Laplacian: error ~10⁻¹³
+  - The iteration count (2–14) reflects the spectrum of these matrices, not
+    performance. Real measurements are in the benchmark section of the TODO.
+  - Non-convergence and invalid inputs return an explicit result, not an exception.
+- **Dense operations** (BLIS and LAPACKE): 158/158 checks. Re-run for 0.1.0 with
+  OpenBLAS and the system LAPACKE standing in for BLIS and LAPACK; the BLIS build
+  from `3rdParty/` gave the same count in an earlier run. `gemm`, `gemv` and
+  `axpy` compared with a hand-written reference, for `float` and `double`. LU,
+  Cholesky and eigendecompositions verified through their residuals, and the
+  expected errors (dimensions, aliasing, singular or non-positive-definite
+  matrix) return an explicit `Error`.
+- **Build from `3rdParty/`**: the recipes below were run on Ubuntu 24.04 in earlier
+  runs, not repeated for 0.1.0.
+  Tests (earlier run): dense storage 70/70, sparse 30/30, arena 153/153, backends
+  47/47, dense operations 158/158.
+- **Sanitizers**: all tests of this version pass under ASan and UBSan with
+  clang 20 and libc++ 20 (earlier runs used clang 18). Backends under sanitizers
+  are not verified yet.
+- **Benchmark** (`bench_gemm`, one earlier run on 2 vCPU): storage overhead against direct
+  BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
+
+Performance is not yet measured reliably. See [TODO.md](TODO.md).
 
 ## Build
 
 ### Toolchain
 
-`std::mdspan` non è disponibile in libstdc++ 13 né 14 (Ubuntu 24.04), ma lo è
-in libc++ 20. Il progetto usa quindi Clang 20 + libc++, con il file
-`cmake/toolchains/clang20-libcxx.cmake`. Il check di `std::mdspan` è in
-`cmake/NuminaRequirements.cmake` e gira al configure sia del progetto sia del
-pacchetto installato: un compilatore senza `mdspan` si ferma subito con un
-messaggio che indica il toolchain da usare.
+`std::mdspan` is not available in libstdc++ 13 or 14 (Ubuntu 24.04), but it is
+available in libc++ 20. The project therefore uses Clang 20 + libc++, through the
+file `cmake/toolchains/clang20-libcxx.cmake`. The `std::mdspan` check in
+`cmake/NuminaRequirements.cmake` runs at configure time for both the project and
+the installed package: a compiler without `mdspan` stops immediately with a
+message naming the toolchain to use.
 
-Il workflow CI compila anche con GCC 16 su Linux, installato dal PPA
-`ubuntu-toolchain-r/test`: `std::mdspan` non è in libstdc++ prima di GCC 16, e
-Ubuntu 24.04 fornisce solo GCC 14. La build con MinGW-w64 GCC su MSYS2 è nel
-workflow descritto nella sezione seguente. Il check di configurazione rifiuta
-comunque un compilatore senza `mdspan`.
+The CI workflow also builds with GCC 16 on Linux, installed from the
+`ubuntu-toolchain-r/test` PPA: `std::mdspan` is not in libstdc++ before GCC 16,
+and Ubuntu 24.04 provides only GCC 14. The MinGW-w64 GCC build on MSYS2 is in the
+workflow described in [Continuous integration](#continuous-integration). The
+configure check rejects any compiler without `mdspan` in any case.
 
-### Storage e test (nessuna dipendenza esterna)
+### Storage and tests (no external dependencies)
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug \
@@ -90,7 +113,7 @@ cmake --build build -j
 ctest --test-dir build --output-on-failure
 ```
 
-Con sanitizer:
+With sanitizers:
 
 ```bash
 cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug \
@@ -100,19 +123,20 @@ cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug \
 cmake --build build-asan && ctest --test-dir build-asan --output-on-failure
 ```
 
-### Dipendenze esterne
+### External dependencies
 
-Le dipendenze si scaricano con lo script, alle versioni in `3rdParty/versions.txt`:
+Dependencies are downloaded with the script, at the versions in
+`3rdParty/versions.txt`:
 
 ```bash
 scripts/fetch-3rdparty.sh
 ```
 
-Poi si compilano in `3rdParty/install/`. Le ricette seguenti sono quelle che
-hanno funzionato su Ubuntu 24.04 con 2 core: ogni deviazione dalla ricetta ha
-prodotto errori reali, documentati qui sotto.
+Then they are built into `3rdParty/install/`. The recipes below are the ones that
+worked on Ubuntu 24.04 with 2 cores. Each deviation from a recipe produced real
+errors, documented below.
 
-**BLIS** (BLAS e CBLAS, LP64):
+**BLIS** (BLAS and CBLAS, LP64):
 
 ```bash
 cd 3rdParty/blis
@@ -120,9 +144,9 @@ cd 3rdParty/blis
 make -j2 && make install
 ```
 
-**LAPACK con LAPACKE, collegato a BLIS**. Va disattivata l'API estesa `_64`:
-con BLIS in LP64 le varianti `_64` lasciano 136 simboli indefiniti, e il link
-di qualunque eseguibile fallisce.
+**LAPACK with LAPACKE, linked to BLIS**. The extended `_64` API must be disabled:
+with BLIS in LP64, the `_64` variants leave 136 undefined symbols, and linking any
+executable fails.
 
 ```bash
 cmake -S 3rdParty/lapack -B 3rdParty/lapack/build \
@@ -134,14 +158,13 @@ cmake -S 3rdParty/lapack -B 3rdParty/lapack/build \
 cmake --build 3rdParty/lapack/build -j2 && cmake --install 3rdParty/lapack/build
 ```
 
-Richiede `gfortran`.
+Requires `gfortran`.
 
-**SuiteSparse** (CHOLMOD e UMFPACK). Senza `BLA_VENDOR` la configurazione
-fallisce; i demo vengono compilati ma non sono necessari. Non si usa il
-toolchain di Clang: SuiteSparse è in puro C, e il toolchain aggiunge
-`-stdlib=libc++` ai flag di link, che il compilatore C rifiuta (`cc: error:
-unrecognized command-line option '-stdlib=libc++'`). Il toolchain serve a
-Numina e a Ginkgo, che sono C++.
+**SuiteSparse** (CHOLMOD and UMFPACK). Without `BLA_VENDOR` the configure fails.
+The demos are built but not needed. The Clang toolchain is not used: SuiteSparse
+is pure C, and the toolchain adds `-stdlib=libc++` to the link flags, which the C
+compiler rejects (`cc: error: unrecognized command-line option '-stdlib=libc++'`).
+The toolchain is for Numina and Ginkgo, which are C++.
 
 ```bash
 cmake -S 3rdParty/SuiteSparse -B 3rdParty/ss-build \
@@ -155,7 +178,7 @@ cmake -S 3rdParty/SuiteSparse -B 3rdParty/ss-build \
 cmake --build 3rdParty/ss-build -j2 && cmake --install 3rdParty/ss-build
 ```
 
-**Ginkgo** (solo executor reference, per ora):
+**Ginkgo** (reference executor only, for now):
 
 ```bash
 cmake -S 3rdParty/ginkgo -B 3rdParty/ginkgo-build \
@@ -168,7 +191,7 @@ cmake -S 3rdParty/ginkgo -B 3rdParty/ginkgo-build \
 cmake --build 3rdParty/ginkgo-build -j2 && cmake --install 3rdParty/ginkgo-build
 ```
 
-### Test di integrazione dei backend
+### Backend integration tests
 
 ```bash
 cmake -S . -B build-be -DCMAKE_BUILD_TYPE=Release \
@@ -180,10 +203,10 @@ cmake --build build-be --target numina_backend_tests
 LD_LIBRARY_PATH=$PWD/3rdParty/install/lib ./build-be/numina_backend_tests
 ```
 
-### Benchmark e prototipi
+### Benchmarks and prototypes
 
 ```bash
-# gemm: storage Numina contro BLIS diretto
+# gemm: Numina storage against direct BLIS
 cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang20-libcxx.cmake \
       -DNUMINA_BUILD_BENCHMARKS=ON -DNUMINA_BLIS_DIR=$PWD/3rdParty/install
@@ -191,60 +214,65 @@ cmake --build build-bench --target bench_gemm
 LD_LIBRARY_PATH=$PWD/3rdParty/install/lib ./build-bench/bench_gemm
 ```
 
-Il prototipo `ginkgo_zero_copy` è coperto dai test di integrazione; resta come
-verifica minimale e si compila con `-DNUMINA_BUILD_PROTOTYPES=ON`.
+The `ginkgo_zero_copy` prototype is covered by the integration tests. It stays as a
+minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 
-### Opzioni CMake
+### CMake options
 
-| Opzione | Default | Significato |
+| Option | Default | Meaning |
 |---|---|---|
-| `NUMINA_BUILD_TESTS` | `ON` | Test di storage denso e sparso |
-| `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` a 64 bit. Va allineato alla build di BLIS e LAPACK. Non supportato dai binding CHOLMOD e UMFPACK, che usano `int32` |
-| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Test di integrazione (richiede `NUMINA_SUITESPARSE_DIR`) |
-| `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (richiede `NUMINA_BLIS_DIR`) |
-| `NUMINA_BUILD_PROTOTYPES` | `OFF` | Prototipo Ginkgo (richiede Ginkgo via `CMAKE_PREFIX_PATH`) |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Test dei wrapper BLIS (`gemm`, `gemv`, `axpy`) e LAPACKE (LU, Cholesky, autovalori). Richiede `NUMINA_BLIS_DIR` e `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_TESTS` | `ON` | Dense and sparse storage tests, arena, and allocations after warm-up |
+| `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` as 64 bit. Must match the BLIS and LAPACK build. Not supported by the CHOLMOD and UMFPACK bindings, which use `int32` |
+| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
+| `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 
-## Uso come libreria
+## Using it as a library
 
-Il target è header-only. L'uso previsto è via `find_package`:
+The target is header-only. The intended use is through `find_package`:
 
 ```cmake
 find_package(Numina REQUIRED)
 target_link_libraries(my_app PRIVATE Numina::numina)
 ```
 
-> **Non verificato:** `NuminaConfig.cmake` è generato e il suo check di `mdspan`
-> è stato provato, ma non ho ancora eseguito `cmake --install` né un progetto
-> esterno che lo consuma con un toolchain reale. Vedi TODO.
+> **Not verified:** `NuminaConfig.cmake` is generated and its `mdspan` check has
+> been exercised, but `cmake --install` has not been run yet, and no external
+> project consuming it has been built with a real toolchain. See TODO.
 
-## Integrazione continua
+## Continuous integration
 
-Il workflow `.github/workflows/ci.yml` gira su push verso `main`, sulle pull
-request e a richiesta manuale. Ha quattro job:
+The workflow `.github/workflows/ci.yml` runs on pushes to `main`, on pull requests,
+and on manual dispatch. Every job configures, builds and runs `ctest`. The
+allocation test is part of `ctest`, so it runs in every job below.
 
-| Job | Runner | Build type | Compilatore |
-|---|---|---|---|
-| Clang 20 + libc++ | `ubuntu-24.04` | Release, Debug | `clang++-20` con il toolchain del repository |
-| Clang 20 + libc++, sanitizer | `ubuntu-24.04` | Debug + ASan/UBSan | `clang++-20` |
-| GCC 16 su Linux | `ubuntu-24.04` | Release, Debug | `g++-16` dal PPA `ubuntu-toolchain-r/test` |
-| MinGW-w64 GCC | `windows-latest`, MSYS2 MINGW64 | Release, Debug | `g++` di MSYS2 |
+| Job | Runner | Build type | Compiler | Notes |
+|---|---|---|---|---|
+| Clang 20 + libc++ 20 | `ubuntu-24.04` | Release, Debug | `clang++-20` from LLVM 20 (apt.llvm.org), with `libc++-20-dev` and `libc++abi-20-dev`, using `cmake/toolchains/clang20-libcxx.cmake` | |
+| Clang 20 + libc++ 20, sanitizers | `ubuntu-24.04` | Debug | `clang++-20`, same libc++ | `-fsanitize=address,undefined`, `UBSAN_OPTIONS=halt_on_error=1` |
+| GCC 16 on Linux | `ubuntu-24.04` | Release, Debug | `g++-16` from the `ubuntu-toolchain-r/test` PPA, with the system libstdc++ | Only Linux compiler in the workflow with `std::mdspan` |
+| MinGW-w64 GCC | `windows-latest`, MSYS2 MINGW64 | Release, Debug | `g++` from `mingw-w64-x86_64-gcc`, with CMake and Ninja from MSYS2 | Version not pinned in the workflow; a comment in the file says GCC 15 |
 
-Ogni job configura, compila ed esegue `ctest`. I test di backend e quelli di
-operazioni dense non sono nel workflow, perché richiedono la build delle
-dipendenze in `3rdParty/`.
+Runner images (`ubuntu-24.04`, `windows-latest`) are not pinned to a specific
+image build, so the exact OS image can change over time.
 
-> **Eseguito su GitHub Actions** sul merge `21ef6fe`: tutti e sette i job sono
-> verdi, incluso GCC 16 su Linux in Release e Debug. Il job GCC 16 è l'unico
-> compilatore Linux con `std::mdspan` nel workflow.
+> **Last green run on GitHub Actions**: merge `21ef6fe`, run `49500115796`. All
+> seven jobs succeeded: Clang 20 Release and Debug, the sanitizer job, GCC 16
+> Release and Debug, and MinGW-w64 Release and Debug (checked through the GitHub API).
+> The allocation test added on branch `test/alloc-after-warmup` has not run in CI yet:
+> it runs when a pull request is opened or the branch is merged to `main`.
 
-## Operazioni dense (BLIS e LAPACKE)
+The backend integration tests and the dense operations tests are not in the
+workflow. They need the dependencies built in `3rdParty/`.
 
-`numina/backend/blas.hpp` e `numina/backend/lapack.hpp` operano sui `DenseMatrix`
-senza copie: i puntatori passati alle librerie sono quelli dei buffer Numina.
-Ogni operazione controlla dimensioni e aliasing prima della chiamata e restituisce
-un `std::expected`. Le fattorizzazioni consumano la matrice per move: `std::move(A)`
-evita la copia, `A.clone()` la conserva.
+## Dense operations (BLIS and LAPACKE)
+
+`numina/backend/blas.hpp` and `numina/backend/lapack.hpp` operate on `DenseMatrix`
+without copies: the pointers passed to the libraries are those of Numina's buffers.
+Each operation checks dimensions and aliasing before the call and returns a
+`std::expected`. Factorizations consume the matrix by move: `std::move(A)` avoids
+the copy, `A.clone()` keeps it.
 
 ```cpp
 #include <utility>
@@ -260,24 +288,24 @@ auto r = numina::backend::gemm(Op::none, Op::none, 2.0, A, B, 1.0, C);
 
 // Solve A X = B: factorize consumes A, solve overwrites B with X.
 auto lu = numina::backend::LUFactorization<double>::factorize(std::move(A));
-if (lu && lu->solve(B)) { /* B contiene X */ }
+if (lu && lu->solve(B)) { /* B now holds X */ }
 ```
 
-Disponibili per `float` e `double`: `gemm`, `gemv` e `axpy` da BLIS;
-`LUFactorization` (LU con pivoting parziale), `CholeskyFactorization` (usa il
-triangolo inferiore, il superiore non viene letto) e `symmetric_eigen` (autovalori
-in ordine crescente, autovettori in colonna) da LAPACKE. Un programma completo
-con questi tre usi è stato compilato con `-Werror` e eseguito con la build di
-`3rdParty/`; il frammento sopra ne è l'estratto.
+Available for `float` and `double`: `gemm`, `gemv` and `axpy` from BLIS;
+`LUFactorization` (LU with partial pivoting), `CholeskyFactorization` (uses the
+lower triangle, the upper one is not read) and `symmetric_eigen` (eigenvalues in
+ascending order, eigenvectors as columns) from LAPACKE. A complete program using
+these three was compiled with `-Werror` and run against the `3rdParty/` build; the
+snippet above is an excerpt.
 
-Il test è nel target `numina_dense_ops_tests`, da attivare con
+The test is in the `numina_dense_ops_tests` target. Enable it with
 `-DNUMINA_BUILD_DENSE_OPS_TESTS=ON -DNUMINA_BLIS_DIR=$PWD/3rdParty/install -DNUMINA_LAPACK_DIR=$PWD/3rdParty/install`.
 
-## Solutori iterativi
+## Iterative solvers
 
-`numina/backend/ginkgo_solvers.hpp` risolve `A x = b` con CG, BiCGSTAB o GMRES(m),
-con precondizionatore Jacobi. La matrice e i vettori sono legati senza copia.
-`x` è il punto di partenza e contiene la soluzione al termine.
+`numina/backend/ginkgo_solvers.hpp` solves `A x = b` with CG, BiCGSTAB or GMRES(m),
+with a Jacobi preconditioner. The matrix and vectors are bound without copies.
+`x` is the starting point and holds the solution on return.
 
 ```cpp
 #include "numina/backend/ginkgo_solvers.hpp"
@@ -286,34 +314,32 @@ auto exec = gko::ReferenceExecutor::create();
 numina::backend::KrylovOptions opts{.max_iters = 500, .reduction = 1e-10};
 auto r = numina::backend::solve_krylov(numina::backend::KrylovMethod::gmres,
                                        exec, A, b, x, opts);
-if (r && r->converged) { /* x contiene la soluzione */ }
+if (r && r->converged) { /* x holds the solution */ }
 ```
 
-`r->converged` dice se la tolleranza è stata raggiunta: se si arriva a
-`max_iters` la chiamata restituisce comunque un valore, con `converged == false`.
+`r->converged` tells whether the tolerance was reached. If `max_iters` is hit, the
+call still returns a value, with `converged == false`.
 
-## Limiti noti
+## Known limitations
 
-- **Sparso e backend solo con indici `int32`.** I binding CHOLMOD e UMFPACK
-  accettano solo `int32`, anche se `CompressedMatrix` è parametrico in `I`.
-- **UMFPACK conserva una copia dei valori**, necessaria per il raffinamento
-  iterativo in `solve()`: costa `nnz` doubles in più. Non è uno zero-copy
-  completo.
-- **CHOLMOD stampa un warning su stderr** quando la matrice non è definita
-  positiva. Il comportamento è della libreria, e non è ancora silenziato.
-- **Benchmark non conclusivo** su VM con 2 vCPU: il rumore (±5%) è maggiore
-  dell'overhead che si vuole misurare.
-- **Ginkgo solo con executor reference**: CUDA, HIP, OpenMP e SYCL non sono
-  compilati.
-- **Solutori Krylov con sola diagonale (Jacobi)** e workspace riallocato a ogni
-  chiamata. Nessun precondizionatore più forte e nessun riuso tra più
-  right-hand side.
-- **Operazioni dense solo `float` e `double`, solo LP64.** Con
-  `NUMINA_BLAS_ILP64` la compilazione di `numina/backend/blas.hpp` e `lapack.hpp`
-  fallisce con un messaggio esplicito.
-- **Dense LAPACK limitato** a LU, Cholesky e autovalori simmetrici: niente SVD,
-  niente fattorizzazioni QR o a blocchi, niente condizionamento.
+- **Sparse storage and backends use only `int32` indices.** The CHOLMOD and UMFPACK
+  bindings accept only `int32`, even though `CompressedMatrix` is parametric in `I`.
+- **UMFPACK keeps a copy of the values**, needed for the iterative refinement in
+  `solve()`: this costs `nnz` extra doubles. It is not a complete zero-copy path.
+- **CHOLMOD prints a warning on stderr** when the matrix is not positive definite.
+  The behaviour comes from the library and is not silenced yet.
+- **Benchmark not conclusive** on a 2-vCPU VM: the noise (±5%) is larger than the
+  overhead being measured.
+- **Ginkgo with the reference executor only**: CUDA, HIP, OpenMP and SYCL are not built.
+- **Krylov solvers use only diagonal (Jacobi) preconditioning**, and reallocate
+  their workspace on every call. There is no stronger preconditioner and no reuse
+  across several right-hand sides.
+- **Dense operations only for `float` and `double`, and only LP64.** With
+  `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
+  with an explicit message.
+- **Dense LAPACK limited** to LU, Cholesky and symmetric eigenvalues: no SVD, no QR
+  or blocked factorizations, no condition estimates.
 
-## Licenza
+## License
 
-MIT, vedi [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
