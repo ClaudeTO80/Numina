@@ -22,7 +22,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen`, `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
@@ -70,7 +70,9 @@ repeated for 0.1.0.
   - The iteration count (2–14) reflects the spectrum of these matrices, not
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
-- **Dense operations** (BLIS and LAPACKE): 306/306 checks, with the QR code included.
+- **Dense operations** (BLIS and LAPACKE): 328/328 checks, with the QR code and the
+  symmetric eigensolver drivers included. The eigenvalue checks compare the values-only
+  path with both drivers, and the QR driver's vectors with `A v = λ v` and `VᵀV = I`.
   Re-run 2026-12-16 with the `3rdParty/` build of BLIS and LAPACK 3.12.1 (see below),
   with clang 18 and libc++ 18, and `-Werror`. The same suite also passed with OpenBLAS
   and the system LAPACKE, under ASan and UBSan. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
@@ -85,7 +87,7 @@ repeated for 0.1.0.
 - **Build from `3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
   LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
   recipes, with the default GCC 13 and gfortran 13. The dense operations tests
-  (306/306 and 34/34) were built and run against this build with clang 18 and libc++ 18.
+  (328/328 and 34/34) were built and run against this build with clang 18 and libc++ 18.
   Backends (Ginkgo, SuiteSparse) were not built. Earlier runs, not repeated: sparse
   30/30, arena 153/153, backends 47/47.
 - **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
@@ -169,6 +171,11 @@ cmake --build 3rdParty/lapack/build -j2 && cmake --install 3rdParty/lapack/build
 ```
 
 Requires `gfortran`.
+
+At run time, put `3rdParty/install/lib` first in `LD_LIBRARY_PATH`
+(`export LD_LIBRARY_PATH=$PWD/3rdParty/install/lib`). Without it, the dynamic loader
+finds the system `liblapacke.so.3`, which is linked to the system OpenBLAS, and the
+programs run against a different BLAS than the one verified here.
 
 **SuiteSparse** (CHOLMOD and UMFPACK). Without `BLA_VENDOR` the configure fails.
 The demos are built but not needed. The Clang toolchain is not used: SuiteSparse
@@ -303,8 +310,12 @@ if (lu && lu->solve(B)) { /* B now holds X */ }
 
 Available for `float` and `double`: `gemm`, `gemv` and `axpy` from BLIS;
 `LUFactorization` (LU with partial pivoting), `CholeskyFactorization` (uses the
-lower triangle, the upper one is not read) and `symmetric_eigen` (eigenvalues in
-ascending order, eigenvectors as columns) from LAPACKE. A complete program using
+lower triangle, the upper one is not read), `symmetric_eigen` (eigenvalues in
+ascending order, eigenvectors as columns) and `symmetric_eigenvalues` (eigenvalues
+only, which is cheaper) from LAPACKE. `symmetric_eigen` takes an optional
+`EigenDriver`: `divide_and_conquer` (syevd, the default) or `qr_iteration` (syev).
+Without eigenvectors the two drivers compute the eigenvalues with the same
+algorithm, so the driver is only meaningful in `symmetric_eigen`. A complete program using
 these three was compiled with `-Werror` and run against the `3rdParty/` build; the
 snippet above is an excerpt.
 

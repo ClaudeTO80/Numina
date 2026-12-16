@@ -81,11 +81,23 @@ inline lapack_int lapacke_potrs(lapack_int n, lapack_int nrhs, const float* a,
     return LAPACKE_spotrs(LAPACK_COL_MAJOR, 'L', n, nrhs, a, lda, b, ldb);
 }
 
-inline lapack_int lapacke_syevd(lapack_int n, double* a, lapack_int lda, double* w) {
-    return LAPACKE_dsyevd(LAPACK_COL_MAJOR, 'V', 'L', n, a, lda, w);
+// Symmetric eigensolvers. jobz is 'V' (values and vectors) or 'N' (values only).
+// Both read the lower triangle. syevd is divide-and-conquer, syev is QR iteration.
+inline lapack_int lapacke_syevd(char jobz, lapack_int n, double* a, lapack_int lda,
+                                double* w) {
+    return LAPACKE_dsyevd(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
 }
-inline lapack_int lapacke_syevd(lapack_int n, float* a, lapack_int lda, float* w) {
-    return LAPACKE_ssyevd(LAPACK_COL_MAJOR, 'V', 'L', n, a, lda, w);
+inline lapack_int lapacke_syevd(char jobz, lapack_int n, float* a, lapack_int lda,
+                                float* w) {
+    return LAPACKE_ssyevd(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
+}
+inline lapack_int lapacke_syev(char jobz, lapack_int n, double* a, lapack_int lda,
+                               double* w) {
+    return LAPACKE_dsyev(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
+}
+inline lapack_int lapacke_syev(char jobz, lapack_int n, float* a, lapack_int lda,
+                               float* w) {
+    return LAPACKE_ssyev(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
 }
 
 // The _work variants take a caller-provided workspace, so that no allocation
@@ -312,18 +324,79 @@ struct SymmetricEigen {
 };
 
 /**
- * @brief Computes all eigenvalues and eigenvectors of a symmetric matrix.
+ * @brief Symmetric eigensolver used by symmetric_eigen and symmetric_eigenvalues.
  *
- * Uses LAPACK's divide-and-conquer driver (syevd). Only the lower triangle of
- * A is read. A is consumed: its buffer holds the eigenvectors on return.
+ * - divide_and_conquer: LAPACK syevd. The default, and the fastest for large n.
+ * - qr_iteration: LAPACK syev, implicit QL/QR iteration. Slower for large n;
+ *   kept as a second, independent backend for cross-checking.
+ */
+enum class EigenDriver { divide_and_conquer, qr_iteration };
+
+namespace detail {
+
+/// Dispatches to the selected LAPACKE driver. jobz is 'V' or 'N'.
+template <typename T>
+lapack_int lapacke_symmetric_eigen(EigenDriver driver, char jobz, lapack_int n, T* a,
+                                   lapack_int lda, T* w) {
+    return driver == EigenDriver::qr_iteration ? lapacke_syev(jobz, n, a, lda, w)
+                                               : lapacke_syevd(jobz, n, a, lda, w);
+}
+
+} // namespace detail
+
+/**
+ * @brief Computes the eigenvalues of a symmetric matrix, without the eigenvectors.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer is overwritten
+ * by the solver and must not be used afterwards. It is cheaper than
+ * symmetric_eigen when the vectors are not needed.
+ *
+ * There is no driver argument: without eigenvectors, LAPACK computes the
+ * eigenvalues with the same tridiagonal solver (dsterf) for both syevd and syev,
+ * so the choice would have no effect. The driver matters only in
+ * symmetric_eigen, where it selects the eigenvector algorithm.
  *
  * @tparam T float or double.
  * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @return The eigenvalues in ascending order, dimension_mismatch if A is not
+ *         square, or backend_failure if the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<T>, Error> symmetric_eigenvalues(DenseMatrix<T> A) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    if (n == 0) {
+        return std::vector<T>{};
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<T> w(n);
+    const lapack_int info = detail::lapacke_syevd('N', bA->n, bA->data, bA->lda, w.data());
+    if (info != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    return w;
+}
+
+/**
+ * @brief Computes all eigenvalues and eigenvectors of a symmetric matrix.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer holds the
+ * eigenvectors on return.
+ *
+ * @tparam T float or double.
+ * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param driver Eigensolver to use. The default is divide-and-conquer.
  * @return The decomposition, dimension_mismatch if A is not square, or
  *         backend_failure if the solver does not converge.
  */
 template <typename T>
-[[nodiscard]] std::expected<SymmetricEigen<T>, Error> symmetric_eigen(DenseMatrix<T> A) {
+[[nodiscard]] std::expected<SymmetricEigen<T>, Error>
+symmetric_eigen(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
     if (A.rows() != A.cols()) {
         return std::unexpected(Error::dimension_mismatch);
     }
@@ -336,7 +409,8 @@ template <typename T>
         return std::unexpected(bA.error());
     }
     std::vector<T> w(n);
-    const lapack_int info = detail::lapacke_syevd(bA->n, bA->data, bA->lda, w.data());
+    const lapack_int info =
+        detail::lapacke_symmetric_eigen<T>(driver, 'V', bA->n, bA->data, bA->lda, w.data());
     if (info != 0) {
         return std::unexpected(Error::backend_failure);
     }

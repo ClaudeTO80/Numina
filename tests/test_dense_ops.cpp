@@ -379,6 +379,78 @@ void test_eigen(std::mt19937& rng) {
     CHECK(!rect.has_value() && rect.error() == Error::dimension_mismatch);
 }
 
+// The two eigensolvers and the values-only path must agree with each other and
+// with the reference residual test above.
+template <typename T>
+void test_eigen_drivers(std::mt19937& rng) {
+    const std::size_t n = 25;
+    DenseMatrix<T> G = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> S;
+    CHECK(S.resize(n, n).has_value());
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+            S(i, j) = static_cast<T>(0.5 * (static_cast<double>(G(i, j)) +
+                                            static_cast<double>(G(j, i))));
+    const double tol = std::is_same_v<T, double> ? 1e-10 : 1e-3;
+    const double scale = 1.0 + max_abs(S);
+    using numina::backend::EigenDriver;
+
+    // Values only.
+    DenseMatrix<T> S1 = S.clone();
+    auto w = numina::backend::symmetric_eigenvalues<T>(std::move(S1));
+    CHECK(w.has_value());
+    if (!w) return;
+    CHECK(w->size() == n);
+    CHECK(std::is_sorted(w->begin(), w->end()));
+
+    // Both drivers with vectors: the values-only path matches each of them.
+    DenseMatrix<T> S2 = S.clone();
+    auto dc = numina::backend::symmetric_eigen<T>(std::move(S2));
+    DenseMatrix<T> S3 = S.clone();
+    auto qr = numina::backend::symmetric_eigen<T>(std::move(S3), EigenDriver::qr_iteration);
+    CHECK(dc.has_value() && qr.has_value());
+    if (!dc || !qr) return;
+
+    double worst_path = 0.0, worst_drivers = 0.0;
+    for (std::size_t i = 0; i < n; ++i) {
+        worst_path = std::max(worst_path, std::abs(static_cast<double>((*w)[i]) -
+                                                   static_cast<double>(dc->values[i])));
+        worst_drivers = std::max(worst_drivers, std::abs(static_cast<double>(dc->values[i]) -
+                                                         static_cast<double>(qr->values[i])));
+    }
+    CHECK(worst_path <= tol * scale);
+    CHECK(worst_drivers <= tol * scale);
+
+    // The QR driver, with vectors, satisfies A v = lambda v and stays orthonormal.
+    double worst_res = 0.0, worst_orth = 0.0;
+    for (std::size_t c = 0; c < n; ++c)
+        for (std::size_t i = 0; i < n; ++i) {
+            double acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += static_cast<double>(S(i, p)) * static_cast<double>(qr->vectors(p, c));
+            worst_res = std::max(worst_res,
+                                 std::abs(acc - static_cast<double>(qr->values[c]) *
+                                                    static_cast<double>(qr->vectors(i, c))));
+        }
+    for (std::size_t a = 0; a < n; ++a)
+        for (std::size_t b = 0; b < n; ++b) {
+            double acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += static_cast<double>(qr->vectors(p, a)) * static_cast<double>(qr->vectors(p, b));
+            worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+        }
+    CHECK(worst_res <= tol * scale);
+    CHECK(worst_orth <= tol);
+
+    // Errors and the empty case of the values-only path.
+    DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
+    auto bad = numina::backend::symmetric_eigenvalues<T>(std::move(R));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+    DenseMatrix<T> E;
+    auto empty = numina::backend::symmetric_eigenvalues<T>(std::move(E));
+    CHECK(empty.has_value() && empty->empty());
+}
+
 // ---------------------------------------------------------------------------
 // Zero-copy: the pointers handed to the libraries are the Numina buffers.
 // ---------------------------------------------------------------------------
@@ -734,6 +806,8 @@ int main() {
     test_cholesky<float>(rng);
     test_eigen<double>(rng);
     test_eigen<float>(rng);
+    test_eigen_drivers<double>(rng);
+    test_eigen_drivers<float>(rng);
     test_qr<double>(rng);
     test_qr<float>(rng);
     test_qr_calls<double>(rng);
