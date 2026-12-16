@@ -28,6 +28,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
+| `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
@@ -259,6 +260,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_TESTS` | `ON` | Dense and sparse storage tests, arena, and allocations after warm-up |
 | `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` as 64 bit. Must match the BLIS and LAPACK build. Not supported by the CHOLMOD and UMFPACK bindings, which use `int32` |
 | `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | Generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |

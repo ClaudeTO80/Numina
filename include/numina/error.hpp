@@ -53,6 +53,9 @@ enum class Error : std::uint8_t {
     /// A least squares problem has a column dependence: the matrix does not have
     /// full column rank, so the solution is not unique and the QR-based solve refuses it.
     rank_deficient,
+    /// The operation exists in the API but the backend in use does not implement
+    /// it (for example refactor() on a CHOLMOD factorization).
+    unsupported_operation,
 };
 
 /**
@@ -77,6 +80,7 @@ enum class Error : std::uint8_t {
         case Error::singular_matrix:          return "matrix is singular";
         case Error::aliased_operands:         return "output aliases an input";
         case Error::rank_deficient:           return "matrix is rank deficient";
+        case Error::unsupported_operation:    return "operation not supported by this backend";
     }
     return "unknown error";
 }

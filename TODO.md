@@ -60,11 +60,14 @@ References `§` point to the design document `design_storage_array_high_performa
 ### SuiteSparse
 - [x] `CholmodCholesky`: LLᵀ with `final_ll = 1`, upper triangle, rejects entries below the diagonal and non-positive-definite matrices
 - [x] `UmfpackLU`: LU with `refactor()` that reuses the symbolic analysis and rejects different patterns
+- [x] Generic entry point `factorize_sparse()` (`numina/backend/sparse_direct.hpp`): O(nnz) structural analysis (square, pattern and value symmetry, positive diagonal); automatic routing to CHOLMOD (symmetric with positive diagonal) with fallback to UMFPACK on `backend_failure`, or forced method. Returns a common handle with `solve(b, x)` writing into the caller's buffer, `refactor()` (UMFPACK only; CHOLMOD returns `unsupported_operation`) and `report()` (backend used, fallback flag). Forcing CHOLMOD on a non-symmetric matrix is refused with `invalid_structure`. Verified 33/33 with GCC 13 and Clang 18 + libc++ 18, `-Werror`, with SuiteSparse 7.6.1; not yet run in CI and not run with ASan/UBSan
+- [ ] Generic entry point: its solve still allocates the output inside the specific backend; remove once the specific solvers write into a caller buffer
 - [ ] Zero-copy verified for CHOLMOD and UMFPACK. Today the guarantee holds by construction: pointers are not checked as they are for Ginkgo
 - [ ] Reduce the value copy in UMFPACK (today `nnz` extra doubles for iterative refinement)
 - [ ] UMFPACK: keep a `TopologyHandle` instead of copying `ptr_` and `idx_` in `UmfpackLU`, and compare handles in `same_pattern()` (pointer comparison, with the content comparison as fallback for matrices built separately). Needs the SuiteSparse headers to compile; not done in this step because they are not available in the verification environment
 - [ ] Silence or intercept the CHOLMOD warning for non-positive-definite matrices (today it goes to stderr)
 - [ ] `int64` support (`cholmod_l_*`, `umfpack_dl_*`) for problems with `nnz` above `2³¹`
+- [ ] Register the generic sparse direct tests in CI (`NUMINA_BUILD_SPARSE_DIRECT_TESTS`, needs SuiteSparse in the job)
 - [ ] Adapter for `SPQR` (orthogonal, least squares) and `KLU` (circuits), if needed
 
 ### Integration tests

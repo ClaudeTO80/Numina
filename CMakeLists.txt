@@ -36,8 +36,9 @@ endif()
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/NuminaRequirements.cmake)
 numina_require_mdspan(NUMINA_HAS_MDSPAN)
 
+enable_testing()
+
 if(NUMINA_BUILD_TESTS)
-    enable_testing()
     add_executable(numina_tests tests/test_storage.cpp)
     target_link_libraries(numina_tests PRIVATE numina)
     if(MSVC)
@@ -114,6 +115,22 @@ if(NUMINA_BUILD_BACKEND_TESTS)
     target_include_directories(numina_backend_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
     target_compile_options(numina_backend_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_backends COMMAND numina_backend_tests)
+endif()
+
+# Generic sparse direct entry point (factorize_sparse): needs SuiteSparse only, not Ginkgo.
+option(NUMINA_BUILD_SPARSE_DIRECT_TESTS "Build the generic sparse direct tests (CHOLMOD and UMFPACK only)" OFF)
+
+if(NUMINA_BUILD_SPARSE_DIRECT_TESTS)
+    if(NOT NUMINA_SUITESPARSE_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_SPARSE_DIRECT_TESTS needs NUMINA_SUITESPARSE_DIR")
+    endif()
+    find_library(NUMINA_SD_CHOLMOD_LIB cholmod PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+    find_library(NUMINA_SD_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+    add_executable(numina_sparse_direct_tests tests/test_sparse_direct.cpp)
+    target_link_libraries(numina_sparse_direct_tests PRIVATE numina ${NUMINA_SD_CHOLMOD_LIB} ${NUMINA_SD_UMFPACK_LIB})
+    target_include_directories(numina_sparse_direct_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
+    target_compile_options(numina_sparse_direct_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_sparse_direct COMMAND numina_sparse_direct_tests)
 endif()
 
 # Dense operations: BLIS (CBLAS) level 1-3 wrappers and LAPACKE factorizations.
