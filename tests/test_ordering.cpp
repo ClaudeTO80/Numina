@@ -280,7 +280,122 @@ void test_errors_and_empty_input() {
 
 } // namespace
 
+// Dense symmetric matrix of size k: every node is adjacent to every other.
+Csr clique_matrix(std::size_t k) {
+    std::vector<Tr> t;
+    for (std::size_t i = 0; i < k; ++i)
+        for (std::size_t j = 0; j < k; ++j) t.push_back({i, j, i == j ? 2.0 : 1.0});
+    return Csr::from_triplets(k, k, t).value();
+}
+
+void test_amd_is_a_permutation() {
+    const std::size_t n = 60;
+    std::mt19937 gen(11);
+    std::uniform_real_distribution<double> u(0.0, 1.0);
+    std::vector<Tr> t;
+    for (std::size_t i = 0; i < n; ++i) {
+        t.push_back({i, i, 1.0});
+        for (std::size_t j = 0; j < n; ++j)
+            if (i != j && u(gen) < 0.06) t.push_back({i, j, 1.0});
+    }
+    const Csr random = Csr::from_triplets(n, n, t).value();
+    auto p = numina::approximate_minimum_degree_order(random);
+    CHECK(p.has_value() && numina::ordering::is_permutation(*p, n));
+
+    auto arrow = numina::approximate_minimum_degree_order(arrow_matrix(50));
+    CHECK(arrow.has_value() && numina::ordering::is_permutation(*arrow, 50));
+
+    auto clique = numina::approximate_minimum_degree_order(clique_matrix(9));
+    CHECK(clique.has_value() && numina::ordering::is_permutation(*clique, 9));
+
+    auto empty = numina::approximate_minimum_degree_order(Csr::from_triplets(0, 0, {}).value());
+    CHECK(empty.has_value() && empty->empty());
+
+    auto rect = Csr::from_triplets(3, 4, std::vector<Tr>{{0, 0, 1.0}}).value();
+    CHECK(numina::approximate_minimum_degree_order(rect).error() == numina::Error::dimension_mismatch);
+}
+
+void test_amd_path_and_arrow_have_no_fill() {
+    const std::size_t n = 40;
+    auto path = numina::approximate_minimum_degree_order(path_matrix(n));
+    CHECK(path.has_value());
+    auto fill_path = numina::elimination_fill(path_matrix(n), *path);
+    CHECK(fill_path.has_value() && *fill_path == n - 1);
+
+    const Csr A = arrow_matrix(n);
+    auto p = numina::approximate_minimum_degree_order(A);
+    CHECK(p.has_value());
+    auto fill = numina::elimination_fill(A, *p);
+    CHECK(fill.has_value() && *fill == n - 1);  // the hub must not be eliminated first
+}
+
+void test_amd_merges_indistinguishable_nodes() {
+    // In a clique every order has the same fill, k(k-1)/2, whatever the merging does.
+    // A wrong supervariable merge would change the permutation's validity or this count.
+    const std::size_t k = 12;
+    const Csr A = clique_matrix(k);
+    auto p = numina::approximate_minimum_degree_order(A);
+    CHECK(p.has_value() && numina::ordering::is_permutation(*p, k));
+    auto fill = numina::elimination_fill(A, *p);
+    CHECK(fill.has_value() && *fill == k * (k - 1) / 2);
+}
+
+void test_amd_fill_close_to_minimum_degree_on_grid() {
+    const Csr A = grid_matrix(20);
+    const std::size_t n = A.rows();
+    numina::Permutation id(n);
+    std::iota(id.begin(), id.end(), std::size_t{0});
+    auto natural = numina::elimination_fill(A, id);
+    auto md = numina::minimum_degree_order(A);
+    auto amd = numina::approximate_minimum_degree_order(A);
+    CHECK(natural.has_value() && md.has_value() && amd.has_value());
+    if (!(natural && md && amd)) return;
+    auto fill_md = numina::elimination_fill(A, *md);
+    auto fill_amd = numina::elimination_fill(A, *amd);
+    CHECK(fill_md.has_value() && fill_amd.has_value());
+    if (!(fill_md && fill_amd)) return;
+    CHECK(*fill_amd < *natural);
+    // Measured: AMD 3293 against exact minimum degree 3329 on this grid. The bound
+    // is loose on purpose: the approximation may differ, but not by much.
+    CHECK(*fill_amd <= *fill_md * 3 / 2);
+}
+
+void test_amd_handles_false_twins() {
+    // Path of 6 base nodes, each duplicated: the copies are not adjacent to their
+    // twin but have the same neighbours, so AMD merges them into supervariables.
+    const std::size_t m = 6;
+    std::vector<std::size_t> owner;
+    for (std::size_t i = 0; i < m; ++i) {
+        owner.push_back(i);
+        owner.push_back(i);
+    }
+    const std::size_t n = owner.size();
+    std::vector<Tr> t;
+    for (std::size_t x = 0; x < n; ++x) {
+        t.push_back({x, x, 2.0});
+        for (std::size_t y = 0; y < n; ++y) {
+            const std::size_t a = owner[x], b = owner[y];
+            if (a + 1 == b || b + 1 == a) t.push_back({x, y, -1.0});
+        }
+    }
+    const Csr A = Csr::from_triplets(n, n, t).value();
+    auto p = numina::approximate_minimum_degree_order(A);
+    CHECK(p.has_value() && numina::ordering::is_permutation(*p, n));
+    if (!p) return;
+    numina::Permutation id(n);
+    std::iota(id.begin(), id.end(), std::size_t{0});
+    auto fill_amd = numina::elimination_fill(A, *p);
+    auto fill_nat = numina::elimination_fill(A, id);
+    CHECK(fill_amd.has_value() && fill_nat.has_value());
+    if (fill_amd && fill_nat) CHECK(*fill_amd <= *fill_nat);
+}
+
 int main() {
+    test_amd_handles_false_twins();
+    test_amd_is_a_permutation();
+    test_amd_path_and_arrow_have_no_fill();
+    test_amd_merges_indistinguishable_nodes();
+    test_amd_fill_close_to_minimum_degree_on_grid();
     test_permutation_validity();
     test_rcm_recovers_band_of_scrambled_path();
     test_rcm_handles_disconnected_graph();

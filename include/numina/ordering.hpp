@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <expected>
 #include <numeric>
 #include <set>
@@ -120,6 +121,210 @@ inline std::size_t pseudo_peripheral(const std::vector<std::vector<std::size_t>>
         far = next;
         ecc = e;
     }
+}
+
+/**
+ * @brief Approximate minimum degree on the quotient graph (Amestoy, Davis, Duff, 1996).
+ *
+ * The elimination graph is kept as variables and elements. A[i] holds the
+ * variable neighbours of i, E[i] the elements adjacent to i, and L[e] the
+ * variables of element e. A pivot becomes an element: its adjacent elements are
+ * absorbed into it, and the edges it covers are dropped. Variables with the same
+ * adjacency are merged into one supervariable. A variable whose only neighbour
+ * is the pivot is eliminated at once (mass elimination). Degrees are the AMD
+ * upper bounds, not exact values; the output is a valid permutation whatever the
+ * degrees are.
+ *
+ * Not included: aggressive absorption of elements covered by others, and the
+ * special handling of dense rows, which SuiteSparse AMD has.
+ *
+ * @param graph Symmetric adjacency lists without self loops, sorted.
+ * @return The elimination order, in the convention of Permutation.
+ */
+inline Permutation approximate_minimum_degree(const std::vector<std::vector<std::size_t>>& graph) {
+    enum : std::uint8_t { kVariable, kElement, kDone };
+    const std::size_t n = graph.size();
+    Permutation order;
+    order.reserve(n);
+
+    std::vector<std::vector<std::size_t>> A(graph);
+    std::vector<std::vector<std::size_t>> E(n);
+    std::vector<std::vector<std::size_t>> L(n);
+    std::vector<std::vector<std::size_t>> members(n);  // indistinguishable variables merged into i
+    std::vector<std::size_t> weight(n, 1);             // number of original nodes of supervariable i
+    std::vector<std::size_t> degree(n, 0);
+    std::vector<std::size_t> mark(n, 0);               // stamp: v is in the current Lp
+    std::vector<std::size_t> wseen(n, 0);              // stamp: welem[e] is valid for this pivot
+    std::vector<std::size_t> welem(n, 0);              // weighted |L_e \ Lp|
+    std::vector<std::uint8_t> state(n, kVariable);
+    std::set<std::pair<std::size_t, std::size_t>> queue;  // (approximate degree, variable)
+    for (std::size_t v = 0; v < n; ++v) {
+        degree[v] = A[v].size();
+        queue.insert({degree[v], v});
+    }
+    std::size_t remaining = n;  // total weight of the live variables
+    std::size_t stamp = 0;
+
+    while (!queue.empty()) {
+        const std::size_t p = queue.begin()->second;
+        queue.erase(queue.begin());
+        ++stamp;
+
+        // Lp: live variables adjacent to p, directly or through an element of p.
+        std::vector<std::size_t> lp;
+        auto add = [&](std::size_t v) {
+            if (v != p && state[v] == kVariable && mark[v] != stamp) {
+                mark[v] = stamp;
+                lp.push_back(v);
+            }
+        };
+        for (std::size_t v : A[p]) {
+            add(v);
+        }
+        for (std::size_t e : E[p]) {
+            for (std::size_t v : L[e]) {
+                add(v);
+            }
+        }
+
+        // p becomes an element and absorbs the elements it was adjacent to.
+        for (std::size_t e : E[p]) {
+            state[e] = kDone;
+            L[e].clear();
+        }
+        E[p].clear();
+        A[p].clear();
+        state[p] = kElement;
+        remaining -= weight[p];
+        order.push_back(p);
+        order.insert(order.end(), members[p].begin(), members[p].end());
+        members[p].clear();
+
+        for (std::size_t i : lp) {
+            queue.erase({degree[i], i});
+        }
+
+        // Drop the variable edges that element p now covers, drop the absorbed
+        // elements, and record p as an element of each variable of Lp.
+        for (std::size_t i : lp) {
+            std::erase_if(A[i], [&](std::size_t v) {
+                return v == p || state[v] != kVariable || mark[v] == stamp;
+            });
+            std::erase_if(E[i], [&](std::size_t e) { return state[e] != kElement; });
+            E[i].push_back(p);
+        }
+
+        // Mass elimination: a variable whose only neighbour is p has no fill left.
+        std::vector<std::size_t> keep;
+        for (std::size_t i : lp) {
+            if (A[i].empty() && E[i].size() == 1) {
+                state[i] = kDone;
+                remaining -= weight[i];
+                order.push_back(i);
+                order.insert(order.end(), members[i].begin(), members[i].end());
+                members[i].clear();
+                E[i].clear();
+            } else {
+                keep.push_back(i);
+            }
+        }
+
+        // Supervariables: variables with identical adjacency are indistinguishable.
+        for (std::size_t i : keep) {
+            std::sort(A[i].begin(), A[i].end());
+            std::sort(E[i].begin(), E[i].end());
+        }
+        std::vector<std::pair<std::size_t, std::size_t>> hashed;  // (hash, variable)
+        for (std::size_t i : keep) {
+            std::size_t h = 1469598103934665603ULL;
+            for (std::size_t v : A[i]) h = (h ^ (v + 1)) * 1099511628211ULL;
+            h = (h ^ 0x9e3779b97f4a7c15ULL) * 1099511628211ULL;
+            for (std::size_t e : E[i]) h = (h ^ (e + 1)) * 1099511628211ULL;
+            hashed.push_back({h, i});
+        }
+        std::sort(hashed.begin(), hashed.end());
+        for (std::size_t a = 0; a < hashed.size(); ++a) {
+            const std::size_t i = hashed[a].second;
+            if (state[i] != kVariable) {
+                continue;
+            }
+            for (std::size_t b = a + 1; b < hashed.size() && hashed[b].first == hashed[a].first; ++b) {
+                const std::size_t j = hashed[b].second;
+                if (state[j] != kVariable || A[i] != A[j] || E[i] != E[j]) {
+                    continue;
+                }
+                // Merge j into i: same neighbours, so only the bookkeeping changes.
+                weight[i] += weight[j];
+                members[i].push_back(j);
+                members[i].insert(members[i].end(), members[j].begin(), members[j].end());
+                members[j].clear();
+                state[j] = kDone;
+                for (std::size_t k : A[j]) {
+                    if (state[k] == kVariable) {
+                        std::erase(A[k], j);
+                    }
+                }
+                for (std::size_t e : E[j]) {
+                    std::erase(L[e], j);
+                }
+                A[j].clear();
+                E[j].clear();
+            }
+        }
+
+        std::vector<std::size_t> live;
+        for (std::size_t i : keep) {
+            if (state[i] == kVariable) {
+                live.push_back(i);
+            }
+        }
+        std::size_t wlp = 0;
+        for (std::size_t i : live) {
+            wlp += weight[i];
+        }
+
+        // welem[e] = weighted |L_e \ Lp| for every other element e touching Lp.
+        for (std::size_t i : live) {
+            for (std::size_t e : E[i]) {
+                if (e != p && wseen[e] != stamp) {
+                    wseen[e] = stamp;
+                    welem[e] = 0;
+                    for (std::size_t v : L[e]) {
+                        welem[e] += weight[v];
+                    }
+                }
+            }
+        }
+        for (std::size_t i : live) {
+            for (std::size_t e : E[i]) {
+                if (e != p) {
+                    welem[e] -= weight[i];
+                }
+            }
+        }
+
+        L[p] = live;
+
+        // AMD degree bounds for the variables of Lp.
+        for (std::size_t i : live) {
+            std::size_t ext = 0;
+            for (std::size_t v : A[i]) {
+                ext += weight[v];
+            }
+            std::size_t elem = 0;
+            for (std::size_t e : E[i]) {
+                if (e != p) {
+                    elem += welem[e];
+                }
+            }
+            const std::size_t others = wlp - weight[i];
+            const std::size_t d = std::min({degree[i] + others, ext + others + elem,
+                                            remaining - weight[i]});
+            degree[i] = d;
+            queue.insert({d, i});
+        }
+    }
+    return order;
 }
 
 } // namespace ordering
@@ -232,6 +437,25 @@ minimum_degree_order(const CompressedMatrix<T, I, M>& A) {
         g[v].clear();
     }
     return order;
+}
+
+/**
+ * @brief Approximate minimum degree ordering of a square matrix (AMD).
+ *
+ * Same contract as minimum_degree_order(), but with the quotient-graph
+ * approximation that makes AMD fast on large graphs. The degrees are upper
+ * bounds, so the order can differ from the exact minimum degree; it is not
+ * guaranteed to produce less fill-in.
+ *
+ * @return The permutation, or dimension_mismatch if A is not square.
+ */
+template <typename T, typename I, Major M>
+[[nodiscard]] std::expected<Permutation, Error>
+approximate_minimum_degree_order(const CompressedMatrix<T, I, M>& A) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    return ordering::approximate_minimum_degree(ordering::symmetric_graph(A));
 }
 
 /**
