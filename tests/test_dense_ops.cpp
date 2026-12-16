@@ -467,7 +467,7 @@ void test_general_eigen(std::mt19937& rng) {
     CHECK(eig.has_value());
     if (!eig) return;
     CHECK(eig->values.size() == n);
-    CHECK(eig->vectors.rows() == n && eig->vectors.cols() == n);
+    CHECK(eig->right.rows() == n && eig->right.cols() == n);
 
     bool has_complex = false;
     for (const auto& lam : eig->values) has_complex = has_complex || lam.imag() != 0.0;
@@ -480,10 +480,10 @@ void test_general_eigen(std::mt19937& rng) {
         for (std::size_t i = 0; i < n; ++i) {
             C acc = 0.0;
             for (std::size_t p = 0; p < n; ++p) {
-                const C v(eig->vectors(p, c).real(), eig->vectors(p, c).imag());
+                const C v(eig->right(p, c).real(), eig->right(p, c).imag());
                 acc += static_cast<double>(M0(i, p)) * v;
             }
-            const C vi(eig->vectors(i, c).real(), eig->vectors(i, c).imag());
+            const C vi(eig->right(i, c).real(), eig->right(i, c).imag());
             worst_res = std::max(worst_res, std::abs(acc - lam * vi));
             norm2 += std::norm(vi);
         }
@@ -548,6 +548,294 @@ void test_general_eigen(std::mt19937& rng) {
     DenseMatrix<T> E;
     auto empty = numina::backend::general_eigen<T>(std::move(E));
     CHECK(empty.has_value() && empty->values.empty());
+}
+
+// Residual helpers for the nonsymmetric decomposition, in double complex arithmetic.
+template <typename T>
+double right_residual(const DenseMatrix<T>& M0, const numina::backend::GeneralEigen<T>& e) {
+    using C = std::complex<double>;
+    const std::size_t n = M0.rows();
+    double worst = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const C lam(e.values[c].real(), e.values[c].imag());
+        for (std::size_t i = 0; i < n; ++i) {
+            C acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += static_cast<double>(M0(i, p)) * C(e.right(p, c).real(), e.right(p, c).imag());
+            const C vi(e.right(i, c).real(), e.right(i, c).imag());
+            worst = std::max(worst, std::abs(acc - lam * vi));
+        }
+    }
+    return worst;
+}
+
+template <typename T>
+double left_residual(const DenseMatrix<T>& M0, const numina::backend::GeneralEigen<T>& e) {
+    using C = std::complex<double>;
+    const std::size_t n = M0.rows();
+    double worst = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const C lam(e.values[c].real(), e.values[c].imag());
+        for (std::size_t i = 0; i < n; ++i) {
+            // (u^H A)_i = sum_p conj(u_p) A(p, i) must equal lambda conj(u_i).
+            C acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += std::conj(C(e.left(p, c).real(), e.left(p, c).imag())) *
+                       static_cast<double>(M0(p, i));
+            const C ui(e.left(i, c).real(), e.left(i, c).imag());
+            worst = std::max(worst, std::abs(acc - lam * std::conj(ui)));
+        }
+    }
+    return worst;
+}
+
+// Largest deviation of a column norm from 1. A zero column has norm 0 and fails it,
+// which the residual alone does not: A 0 - lambda 0 = 0 always.
+template <typename C>
+double column_norm_error(const DenseMatrix<C>& Q) {
+    double worst = 0.0;
+    for (std::size_t c = 0; c < Q.cols(); ++c) {
+        double n2 = 0.0;
+        for (std::size_t p = 0; p < Q.rows(); ++p) n2 += std::norm(Q(p, c));
+        worst = std::max(worst, std::abs(std::sqrt(n2) - 1.0));
+    }
+    return worst;
+}
+
+// Options of general_eigen: which vectors, and the order of the output.
+template <typename T>
+void test_general_options(std::mt19937& rng) {
+    using numina::backend::EigenOrder;
+    using numina::backend::GeneralEigenOptions;
+    using numina::backend::Vectors;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 20;
+    DenseMatrix<T> M = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> M0 = M.clone();
+    const double scale = (1.0 + max_abs(M0)) * static_cast<double>(n);
+
+    GeneralEigenOptions none_opts;
+    none_opts.vectors = Vectors::none;
+    auto none = numina::backend::general_eigen<T>(M.clone(), none_opts);
+    CHECK(none.has_value() && none->values.size() == n);
+    if (none) CHECK(none->right.rows() == 0 && none->left.rows() == 0);
+
+    GeneralEigenOptions both_opts;
+    both_opts.vectors = Vectors::both;
+    auto both = numina::backend::general_eigen<T>(M.clone(), both_opts);
+    CHECK(both.has_value());
+    if (!both) return;
+    CHECK(both->right.rows() == n && both->right.cols() == n);
+    CHECK(both->left.rows() == n && both->left.cols() == n);
+    CHECK(right_residual(M0, *both) <= tol * scale);
+    CHECK(left_residual(M0, *both) <= tol * scale);
+    CHECK(column_norm_error(both->right) <= tol && column_norm_error(both->left) <= tol);
+
+    // Sorting permutes the eigenvectors with their eigenvalues: residuals still hold.
+    GeneralEigenOptions asc_opts;
+    asc_opts.vectors = Vectors::right;
+    asc_opts.order = EigenOrder::real_ascending;
+    auto asc = numina::backend::general_eigen<T>(M.clone(), asc_opts);
+    CHECK(asc.has_value());
+    if (asc) {
+        bool sorted = true;
+        for (std::size_t k = 1; k < n; ++k) {
+            const auto& a = asc->values[k - 1];
+            const auto& b = asc->values[k];
+            sorted = sorted && (a.real() < b.real() || (a.real() == b.real() && a.imag() <= b.imag()));
+        }
+        CHECK(sorted);
+        CHECK(right_residual(M0, *asc) <= tol * scale);
+        CHECK(column_norm_error(asc->right) <= tol);
+    }
+
+    GeneralEigenOptions mod_opts;
+    mod_opts.vectors = Vectors::left;
+    mod_opts.order = EigenOrder::modulus_descending;
+    auto mod = numina::backend::general_eigen<T>(M.clone(), mod_opts);
+    CHECK(mod.has_value());
+    if (mod) {
+        bool sorted = true;
+        for (std::size_t k = 1; k < n; ++k)
+            sorted = sorted && std::abs(mod->values[k - 1]) >= std::abs(mod->values[k]);
+        CHECK(sorted);
+        CHECK(mod->right.rows() == 0);
+        CHECK(left_residual(M0, *mod) <= tol * scale);
+        CHECK(column_norm_error(mod->left) <= tol);
+    }
+
+    // Eigenvalues only, with the order option.
+    auto vals = numina::backend::general_eigenvalues<T>(M0.clone(), EigenOrder::real_descending);
+    CHECK(vals.has_value());
+    if (vals) {
+        bool sorted = true;
+        for (std::size_t k = 1; k < n; ++k)
+            sorted = sorted && (*vals)[k - 1].real() >= (*vals)[k].real();
+        CHECK(sorted);
+    }
+}
+
+// Singular value decomposition, for each job and for several shapes.
+template <typename T>
+void test_svd(std::mt19937& rng) {
+    using numina::backend::SvdJob;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::pair<std::size_t, std::size_t> shapes[] = {{7, 4}, {4, 7}, {9, 9}};
+    for (const auto& [m, n] : shapes) {
+        const std::size_t k = std::min(m, n);
+        DenseMatrix<T> A = random_matrix<T>(m, n, rng);
+        DenseMatrix<T> A0 = A.clone();
+        const double scale = (1.0 + max_abs(A0)) * static_cast<double>(k);
+
+        auto vals = numina::backend::svd<T>(A.clone(), SvdJob::values_only);
+        auto eco = numina::backend::svd<T>(A.clone(), SvdJob::economy);
+        auto ful = numina::backend::svd<T>(std::move(A), SvdJob::full);
+        CHECK(vals.has_value() && eco.has_value() && ful.has_value());
+        if (!vals || !eco || !ful) continue;
+
+        CHECK(vals->s.size() == k && eco->s.size() == k && ful->s.size() == k);
+        CHECK(vals->U.rows() == 0 && vals->Vt.rows() == 0);
+        CHECK(eco->U.rows() == m && eco->U.cols() == k && eco->Vt.rows() == k && eco->Vt.cols() == n);
+        CHECK(ful->U.rows() == m && ful->U.cols() == m && ful->Vt.rows() == n && ful->Vt.cols() == n);
+
+        bool descending = true;
+        for (std::size_t i = 0; i < k; ++i) {
+            descending = descending && eco->s[i] >= T(0);
+            if (i > 0) descending = descending && eco->s[i - 1] >= eco->s[i];
+        }
+        CHECK(descending);
+
+        double worst_vals = 0.0;
+        for (std::size_t i = 0; i < k; ++i) {
+            worst_vals = std::max(worst_vals, std::abs(static_cast<double>(vals->s[i]) -
+                                                       static_cast<double>(eco->s[i])));
+            worst_vals = std::max(worst_vals, std::abs(static_cast<double>(ful->s[i]) -
+                                                       static_cast<double>(eco->s[i])));
+        }
+        CHECK(worst_vals <= tol * scale);
+
+        // A = U diag(s) Vt with the first k singular triplets, for both economy and full.
+        for (const auto* d : {&*eco, &*ful}) {
+            double worst = 0.0;
+            for (std::size_t i = 0; i < m; ++i)
+                for (std::size_t j = 0; j < n; ++j) {
+                    double acc = 0.0;
+                    for (std::size_t l = 0; l < k; ++l)
+                        acc += static_cast<double>(d->U(i, l)) * static_cast<double>(d->s[l]) *
+                               static_cast<double>(d->Vt(l, j));
+                    worst = std::max(worst, std::abs(acc - static_cast<double>(A0(i, j))));
+                }
+            CHECK(worst <= tol * scale);
+        }
+
+        // Orthonormal columns of U and orthonormal rows of Vt.
+        auto orth = [](const DenseMatrix<T>& Q, bool by_columns) {
+            const std::size_t r = by_columns ? Q.cols() : Q.rows();
+            const std::size_t len = by_columns ? Q.rows() : Q.cols();
+            double worst = 0.0;
+            for (std::size_t a = 0; a < r; ++a)
+                for (std::size_t b = 0; b < r; ++b) {
+                    double acc = 0.0;
+                    for (std::size_t p = 0; p < len; ++p)
+                        acc += by_columns ? static_cast<double>(Q(p, a)) * static_cast<double>(Q(p, b))
+                                          : static_cast<double>(Q(a, p)) * static_cast<double>(Q(b, p));
+                    worst = std::max(worst, std::abs(acc - (a == b ? 1.0 : 0.0)));
+                }
+            return worst;
+        };
+        CHECK(orth(ful->U, true) <= tol);
+        CHECK(orth(ful->Vt, false) <= tol);
+        CHECK(orth(eco->U, true) <= tol);
+        CHECK(orth(eco->Vt, false) <= tol);
+    }
+}
+
+// Real Schur decomposition: orthogonality, A Z = Z T, quasi triangular form,
+// eigenvalues, and the selection order.
+template <typename T>
+void test_real_schur(std::mt19937& rng) {
+    using numina::backend::SchurOrder;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 16;
+    DenseMatrix<T> A = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> A0 = A.clone();
+    const double scale = (1.0 + max_abs(A0)) * static_cast<double>(n);
+
+    auto F = numina::backend::real_schur<T>(std::move(A));
+    CHECK(F.has_value());
+    if (!F) return;
+    const auto& Z = F->vectors;
+    const auto& Tm = F->form;
+
+    // Z orthogonal.
+    double worst_orth = 0.0;
+    for (std::size_t a = 0; a < n; ++a)
+        for (std::size_t b = 0; b < n; ++b) {
+            double acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += static_cast<double>(Z(p, a)) * static_cast<double>(Z(p, b));
+            worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+        }
+    CHECK(worst_orth <= tol);
+
+    // A Z = Z T.
+    double worst_az = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j) {
+            double lhs = 0.0, rhs = 0.0;
+            for (std::size_t p = 0; p < n; ++p) {
+                lhs += static_cast<double>(A0(i, p)) * static_cast<double>(Z(p, j));
+                rhs += static_cast<double>(Z(i, p)) * static_cast<double>(Tm(p, j));
+            }
+            worst_az = std::max(worst_az, std::abs(lhs - rhs));
+        }
+    CHECK(worst_az <= tol * scale);
+
+    // Quasi upper triangular: zero below the first subdiagonal; each nonzero
+    // subdiagonal entry is a 2x2 block in standard form.
+    bool quasi = true;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j + 1 < i; ++j)
+            quasi = quasi && std::abs(static_cast<double>(Tm(i, j))) <= tol * scale;
+    for (std::size_t i = 0; i + 1 < n; ++i) {
+        if (std::abs(static_cast<double>(Tm(i + 1, i))) > tol * scale) {
+            quasi = quasi && std::abs(static_cast<double>(Tm(i, i) - Tm(i + 1, i + 1))) <= tol * scale;
+            quasi = quasi && static_cast<double>(Tm(i, i + 1)) * static_cast<double>(Tm(i + 1, i)) < 0.0;
+        }
+    }
+    CHECK(quasi);
+
+    // The diagonal blocks give the spectrum of A.
+    auto ref = numina::backend::general_eigenvalues<T>(A0.clone());
+    CHECK(ref.has_value());
+    if (ref) {
+        auto key = [](const std::complex<T>& a, const std::complex<T>& b) {
+            return a.real() != b.real() ? a.real() < b.real() : a.imag() < b.imag();
+        };
+        std::vector<std::complex<T>> a = F->values, b = *ref;
+        std::sort(a.begin(), a.end(), key);
+        std::sort(b.begin(), b.end(), key);
+        double worst = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+            worst = std::max(worst, std::abs(static_cast<double>(a[i].real() - b[i].real())) +
+                                        std::abs(static_cast<double>(a[i].imag() - b[i].imag())));
+        CHECK(worst <= tol * scale);
+    }
+
+    // Ordering: the selected eigenvalues come first, the others after.
+    for (SchurOrder order : {SchurOrder::lhp_first, SchurOrder::rhp_first}) {
+        const bool lhp = order == SchurOrder::lhp_first;
+        auto sorted = numina::backend::real_schur<T>(A0.clone(), false, order);
+        CHECK(sorted.has_value());
+        if (!sorted) continue;
+        bool split = true;
+        for (std::size_t k = 0; k < n; ++k) {
+            const double re = static_cast<double>(sorted->values[k].real());
+            const bool selected_here = lhp ? re < 0.0 : re > 0.0;
+            split = split && (k < sorted->selected ? selected_here : !selected_here);
+        }
+        CHECK(split);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -909,6 +1197,12 @@ int main() {
     test_eigen_drivers<float>(rng);
     test_general_eigen<double>(rng);
     test_general_eigen<float>(rng);
+    test_general_options<double>(rng);
+    test_general_options<float>(rng);
+    test_svd<double>(rng);
+    test_svd<float>(rng);
+    test_real_schur<double>(rng);
+    test_real_schur<float>(rng);
     test_qr<double>(rng);
     test_qr<float>(rng);
     test_qr_calls<double>(rng);
