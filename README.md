@@ -18,7 +18,8 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 |---|---|
 | `include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
 | `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
-| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>` |
+| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern |
+| `include/numina/ordering.hpp` | Symmetric reordering: `reverse_cuthill_mckee`, `minimum_degree_order` (exact minimum degree, not AMD), `elimination_fill`, `permute_symmetric` |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
@@ -49,7 +50,8 @@ repeated for 0.1.0.
   ASan and UBSan). Includes assembly from triplets, CSR↔CSC conversion, `validate()`,
   `update_values()` without reallocation, the split between the sparsity pattern
   (`Topology`, shared through `TopologyHandle`) and the values of each matrix
-  (`from_topology()` builds a matrix on an existing pattern without copying it), and
+  (`from_topology()` builds a matrix on an existing pattern without copying it),
+  `convert_into()` (reuses the destination buffers), and
   `convert_into()`, which reuses the buffers of its destination.
 - **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
   re-run 2026-12-16: 20 and 34 checks, 0 failures):

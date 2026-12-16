@@ -69,6 +69,13 @@ if(NUMINA_BUILD_TESTS)
         target_compile_options(numina_alloc_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
     add_test(NAME numina_alloc COMMAND numina_alloc_tests)
+
+    add_executable(numina_ordering_tests tests/test_ordering.cpp)
+    target_link_libraries(numina_ordering_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_ordering_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_ordering COMMAND numina_ordering_tests)
 endif()
 
 option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)
