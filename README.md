@@ -47,12 +47,14 @@ repeated for 0.1.0.
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
   arena and deduplicates in place.
-- **Sparse storage**: 109/109 checks (re-run 2026-12-16, Clang 20 + libc++ 20, and clean under
+- **Sparse storage**: 112/112 checks (re-run 2026-12-16, Clang 20 + libc++ 20, and clean under
   ASan and UBSan). Includes assembly from triplets, CSR↔CSC conversion, `validate()`,
   `update_values()` without reallocation, the split between the sparsity pattern
   (`Topology`, shared through `TopologyHandle`) and the values of each matrix
   (`from_topology()` builds a matrix on an existing pattern without copying it),
-  `convert_into()`, which reuses the buffers of its destination.
+  `convert_into()`, which reuses the buffers of its destination. `from_triplets()`
+  returns `Error::allocation_failed` when the system cannot provide the pointer array,
+  tested in a child process with a memory cap (skipped under sanitizers).
 - **Ordering** (`numina_ordering_tests`, re-run 2026-12-16, Clang 20 + libc++ 20, clean under
   ASan and UBSan): 82/82 checks. Reverse Cuthill-McKee, approximate minimum degree (AMD),
   exact minimum degree, COLAMD-style column ordering, fill counts (`elimination_fill`,
@@ -61,7 +63,7 @@ repeated for 0.1.0.
   graphs, 300 false-twin graphs and 400 random rectangular matrices with valid permutations
   throughout.
 - **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
-  re-run 2026-12-16: 20 and 34 checks, 0 failures):
+  re-run 2026-12-16: 22 and 36 checks, 0 failures; the dense one with OpenBLAS in place of BLIS):
   the test replaces the global `operator new` and `operator delete` and counts
   allocations. Zero for resize within capacity, views, moves, the arena,
   `update_values`, `gemm`, `gemv`, `axpy`, the LU and Cholesky solves, and the QR
@@ -93,7 +95,8 @@ repeated for 0.1.0.
   eigenvalue checks compare the values-only path with both drivers, and the QR
   driver's vectors with `A v = λ v` and `VᵀV = I`.
   Re-run 2026-12-16 with the `3rdParty/` build of BLIS and LAPACK 3.12.1 (see below),
-  with clang 18 and libc++ 18, and `-Werror`. The same suite also passed with OpenBLAS
+  with clang 18 and libc++ 18, and `-Werror`. Re-run again 2026-12-16 with Clang 20 + libc++ 20, OpenBLAS and the system LAPACKE
+  3.12.0: 510/510, and 36/36 for the allocation test. The same suite also passed with OpenBLAS
   and the system LAPACKE, under ASan and UBSan. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
   for `float` and `double`. LU, Cholesky and eigendecompositions verified through
   their residuals, and the expected errors (dimensions, aliasing, singular or
@@ -103,6 +106,9 @@ repeated for 0.1.0.
   wide matrices. Swapping Qᵀ for Q, and dropping the reflectors in `q()`, make checks
   fail, so the tests tell these apart. QR was reviewed by reading the code against
   the LAPACK calls and the error paths; this is not a peer review.
+- **Generic sparse direct** (`factorize_sparse`, re-run 2026-12-16 with SuiteSparse 7.6.1 from
+  the Ubuntu 24.04 packages and Clang 20 + libc++ 20): 33/33 checks, clean under ASan and UBSan
+  with leak detection. Not in CI yet.
 - **Build from `3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
   LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
   recipes, with the default GCC 13 and gfortran 13. The dense operations tests
@@ -111,8 +117,9 @@ repeated for 0.1.0.
   153/153, backends 47/47.
 - **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
   leak detection, and UBSan, with clang 18 and libc++ 18 and OpenBLAS standing in for
-  BLIS. Not yet run against the `3rdParty/` build or with clang 20. Backends under
-  sanitizers are not verified yet.
+  BLIS. Not yet run against the `3rdParty/` build or with clang 20. The generic sparse direct
+  tests (`factorize_sparse`, SuiteSparse 7.6.1) also pass under ASan and UBSan with Clang 20
+  (33/33). Ginkgo and the specific backends under sanitizers are not verified yet.
 - **Benchmark** (`bench_gemm`, one earlier run on 2 vCPU): storage overhead against direct
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
@@ -410,6 +417,10 @@ call still returns a value, with `converged == false`.
 
 ## Known limitations
 
+- **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
+  nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
+  provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as
+  the major one reduces the cost.
 - **Sparse storage and backends use only `int32` indices.** The CHOLMOD and UMFPACK
   bindings accept only `int32`, even though `CompressedMatrix` is parametric in `I`.
 - **UMFPACK keeps a copy of the values**, needed for the iterative refinement in

@@ -27,6 +27,7 @@
 #include <expected>
 #include <limits>
 #include <memory>
+#include <new>
 #include <span>
 #include <type_traits>
 #include <utility>
@@ -209,8 +210,14 @@ public:
      * @param rows Number of rows.
      * @param cols Number of columns.
      * @param entries Nonzero entries; duplicates are allowed.
+     * Memory cost: the compressed pointer array has one entry per row (CSR) or
+     * per column (CSC) plus one, whatever the number of nonzeros. A single entry
+     * in a matrix with 2^28 rows therefore needs about 1 GB for the CSR pointers.
+     * For very rectangular shapes, choose the major dimension that is smaller.
+     *
      * @return The matrix, or an Error if an index is out of range or does not
-     *         fit the index type.
+     *         fit the index type, or allocation_failed if the system cannot
+     *         provide the memory for the result.
      */
     [[nodiscard]] static std::expected<CompressedMatrix, Error>
     from_triplets(std::size_t rows, std::size_t cols, std::span<const Triplet> entries,
@@ -252,22 +259,28 @@ public:
             return std::unexpected(Error::index_overflow);
         }
 
-        const std::size_t md = major_dim(rows, cols);
-        typename topology_type::index_buffer ptr(md + 1, I{0});
-        for (const Triplet& t : uniq) {
-            ++ptr[major_of(t) + 1];
+        // The pointer array is sized by the major dimension, not by nnz, so the
+        // allocations below are where a huge shape fails. Turn that into an Error.
+        try {
+            const std::size_t md = major_dim(rows, cols);
+            typename topology_type::index_buffer ptr(md + 1, I{0});
+            for (const Triplet& t : uniq) {
+                ++ptr[major_of(t) + 1];
+            }
+            for (std::size_t i = 0; i < md; ++i) {
+                ptr[i + 1] += ptr[i];
+            }
+            typename topology_type::index_buffer idx(uniq.size());
+            value_buffer val(uniq.size());
+            for (std::size_t k = 0; k < uniq.size(); ++k) {
+                idx[k] = static_cast<I>(minor_of(uniq[k]));
+                val[k] = uniq[k].value;
+            }
+            return CompressedMatrix(make_topology(rows, cols, std::move(ptr), std::move(idx)),
+                                    std::move(val));
+        } catch (const std::bad_alloc&) {
+            return std::unexpected(Error::allocation_failed);
         }
-        for (std::size_t i = 0; i < md; ++i) {
-            ptr[i + 1] += ptr[i];
-        }
-        typename topology_type::index_buffer idx(uniq.size());
-        value_buffer val(uniq.size());
-        for (std::size_t k = 0; k < uniq.size(); ++k) {
-            idx[k] = static_cast<I>(minor_of(uniq[k]));
-            val[k] = uniq[k].value;
-        }
-        return CompressedMatrix(make_topology(rows, cols, std::move(ptr), std::move(idx)),
-                                std::move(val));
     }
 
     /**

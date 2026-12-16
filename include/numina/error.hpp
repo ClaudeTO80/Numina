@@ -56,6 +56,9 @@ enum class Error : std::uint8_t {
     /// The operation exists in the API but the backend in use does not implement
     /// it (for example refactor() on a CHOLMOD factorization).
     unsupported_operation,
+    /// A heap allocation failed (std::bad_alloc), for example because the
+    /// requested size is far beyond what the system can provide.
+    allocation_failed,
 };
 
 /**
@@ -81,6 +84,7 @@ enum class Error : std::uint8_t {
         case Error::aliased_operands:         return "output aliases an input";
         case Error::rank_deficient:           return "matrix is rank deficient";
         case Error::unsupported_operation:    return "operation not supported by this backend";
+        case Error::allocation_failed:        return "heap allocation failed";
     }
     return "unknown error";
 }
