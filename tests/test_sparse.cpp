@@ -144,6 +144,137 @@ void test_empty_matrix() {
     CHECK(csc.validate().has_value());
 }
 
+// The dense pattern of kExpectedDense with every nonzero replaced by v.
+std::vector<T> pattern_with_value(T v) {
+    std::vector<T> d = kExpectedDense;
+    for (T& x : d)
+        if (x != 0.0) x = v;
+    return d;
+}
+
+void test_topology_is_shared_not_copied() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    const std::vector<T> nv(A.nnz(), 7.0);
+    auto B = numina::SparseMatrixCSR<T>::from_topology(A.topology(), nv);
+    CHECK(B.has_value());
+    CHECK(B->shares_topology_with(A));
+    CHECK(B->major_ptr() == A.major_ptr());  // same pattern storage, no copy
+    CHECK(B->minor_idx() == A.minor_idx());
+    CHECK(B->values() != A.values());        // values belong to each matrix
+    CHECK(B->validate().has_value());
+    CHECK(to_dense(*B) == pattern_with_value(7.0));
+    CHECK(to_dense(A) == kExpectedDense);    // the sharer did not touch A
+}
+
+void test_from_topology_rejects_bad_input() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    const std::vector<T> wrong(A.nnz() + 1, 0.0);
+    auto r = numina::SparseMatrixCSR<T>::from_topology(A.topology(), wrong);
+    CHECK(!r.has_value());
+    CHECK(r.error() == numina::Error::invalid_structure);
+
+    const std::vector<T> any(5, 0.0);
+    auto n = numina::SparseMatrixCSR<T>::from_topology(nullptr, any);
+    CHECK(!n.has_value());
+    CHECK(n.error() == numina::Error::invalid_structure);
+}
+
+void test_pattern_outlives_its_first_owner() {
+    numina::TopologyHandle<std::int32_t, numina::Major::row> topo;
+    {
+        auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+        topo = A.topology();
+        CHECK(topo.use_count() == 2);  // A and our local handle
+    }
+    CHECK(topo.use_count() == 1);       // A is gone, the pattern is still alive
+    const std::vector<T> nv(topo->nnz(), 2.0);
+    auto B = numina::SparseMatrixCSR<T>::from_topology(topo, nv).value();
+    CHECK(topo.use_count() == 2);
+    CHECK(B.validate().has_value());
+    CHECK(to_dense(B) == pattern_with_value(2.0));
+}
+
+void test_one_pattern_many_value_sets() {
+    // Time-stepping pattern: one topology, several matrices with their own values.
+    auto base = numina::SparseMatrixCSC<T>::from_triplets(3, 4, sample_triplets()).value();
+    std::vector<numina::SparseMatrixCSC<T>> steps;
+    for (int s = 1; s <= 3; ++s) {
+        const std::vector<T> nv(base.nnz(), static_cast<T>(s));
+        steps.push_back(numina::SparseMatrixCSC<T>::from_topology(base.topology(), nv).value());
+    }
+    for (std::size_t s = 0; s < steps.size(); ++s) {
+        CHECK(steps[s].shares_topology_with(base));
+        CHECK(steps[s].validate().has_value());
+        CHECK(to_dense(steps[s]) == pattern_with_value(static_cast<T>(s + 1)));
+    }
+    const auto base_topo = base.topology();  // named: a temporary would add one to use_count
+    CHECK(base_topo.use_count() == static_cast<long>(2 + steps.size()));
+}
+
+void test_update_values_does_not_affect_sharers() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto B = numina::SparseMatrixCSR<T>::from_topology(
+                 A.topology(), std::vector<T>(A.nnz(), 1.0))
+                 .value();
+    const auto topo_before = B.topology();
+    const T a_first = A.values()[0];
+    const std::vector<T> nv(B.nnz(), 9.0);
+    CHECK(B.update_values(nv).has_value());
+    CHECK(B.topology() == topo_before);     // the pattern is untouched
+    CHECK(A.values()[0] == a_first);        // the sharer keeps its values
+    CHECK(B.values()[0] == 9.0);
+    CHECK(to_dense(A) == kExpectedDense);
+}
+
+void test_move_transfers_pattern() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    const auto topo = A.topology();
+    numina::SparseMatrixCSR<T> B(std::move(A));
+    CHECK(B.topology() == topo);
+    CHECK(A.topology() == nullptr);
+    CHECK(A.nnz() == 0 && A.values() == nullptr);
+    CHECK(A.view().major_ptr == nullptr);
+
+    numina::SparseMatrixCSR<T> C;
+    C = std::move(B);
+    CHECK(C.topology() == topo);
+    CHECK(B.topology() == nullptr);
+    CHECK(C.validate().has_value());
+}
+
+void test_clone_shares_pattern_copies_values() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto C = A.clone();
+    CHECK(C.shares_topology_with(A));
+    CHECK(C.values() != A.values());
+    CHECK(to_dense(C) == kExpectedDense);
+    const std::vector<T> zeros(C.nnz(), 0.0);
+    CHECK(C.update_values(zeros).has_value());
+    CHECK(to_dense(A) == kExpectedDense);   // A is independent of the clone's values
+}
+
+void test_convert_builds_its_own_pattern() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto csc = A.convert<numina::Major::col>();
+    const auto csc_topo = csc.topology();    // named: a temporary would add one to use_count
+    const auto a_topo = A.topology();
+    CHECK(csc_topo != nullptr);
+    CHECK(csc_topo.use_count() == 2);        // csc and csc_topo: a new pattern, not a shared one
+    CHECK(a_topo.use_count() == 2);          // A and a_topo: the source pattern is unaffected
+    CHECK(csc.validate().has_value());
+    CHECK(to_dense(csc) == kExpectedDense);
+}
+
+void test_default_constructed_is_empty() {
+    numina::SparseMatrixCSR<T> E;
+    CHECK(E.topology() == nullptr);
+    CHECK(E.rows() == 0 && E.cols() == 0 && E.nnz() == 0);
+    CHECK(E.view().major_ptr == nullptr);
+    CHECK(!E.validate().has_value());
+    auto c = E.convert<numina::Major::col>();
+    CHECK(c.topology() == nullptr && c.nnz() == 0);
+}
+
 } // namespace
 
 int main() {
@@ -155,6 +286,15 @@ int main() {
     test_buffers_are_aligned();
     test_move_leaves_source_empty();
     test_empty_matrix();
+    test_topology_is_shared_not_copied();
+    test_from_topology_rejects_bad_input();
+    test_pattern_outlives_its_first_owner();
+    test_one_pattern_many_value_sets();
+    test_update_values_does_not_affect_sharers();
+    test_move_transfers_pattern();
+    test_clone_shares_pattern_copies_values();
+    test_convert_builds_its_own_pattern();
+    test_default_constructed_is_empty();
 
     std::printf("%d/%d sparse checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

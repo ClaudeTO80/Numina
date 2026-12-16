@@ -32,9 +32,9 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] CSR↔CSC conversion in linear time, strictly increasing minor indices (§4.3, §4.5)
 - [x] `update_values()` without reallocation (§4.1)
 - [x] `validate()` checks monotonic pointers, ranges and ordering
-- [ ] Explicit separation **topology / values** (`TopologyHandle`, §4.1): today the pattern is copied into each matrix
+- [x] Explicit separation **topology / values** (`TopologyHandle`, §4.1): `Topology<I,M>` holds the pointer and index arrays, is immutable after construction and is shared through `std::shared_ptr<const Topology>`. Each matrix owns only its values. `from_topology()` builds a matrix on an existing pattern without copying it, `shares_topology_with()` tests sharing, `clone()` shares the pattern and copies the values. Verified 2026-12-16 (84/84 sparse checks, Clang 20 + libc++ 20, ASan/UBSan clean). Not yet used by the UMFPACK binding (see the backends section)
 - [ ] Buffer reuse in CSR↔CSC conversion (§4.5): today `convert()` allocates the result
-- [x] COO staging in arena (§4.2): `from_triplets` uses the arena and deduplicates in place, without the second buffer. The wrapper without an arena creates a service arena. Allocation count measured: 3 per call with an explicit arena (see section 6)
+- [x] COO staging in arena (§4.2): `from_triplets` uses the arena and deduplicates in place, without the second buffer. The wrapper without an arena creates a service arena. Allocation count measured: 4 per call with an explicit arena, since the shared `Topology` object is one more allocation (see section 6)
 - [ ] Row/column reordering: RCM for bandwidth, AMD/COLAMD for fill-in (§4.3). Note: UMFPACK and CHOLMOD already reorder internally, so this is only needed for explicit control
 - [ ] Basic sparse operations (SpMV, SpMM) on `CompressedMatrix`, today only through Ginkgo
 
@@ -62,6 +62,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] `UmfpackLU`: LU with `refactor()` that reuses the symbolic analysis and rejects different patterns
 - [ ] Zero-copy verified for CHOLMOD and UMFPACK. Today the guarantee holds by construction: pointers are not checked as they are for Ginkgo
 - [ ] Reduce the value copy in UMFPACK (today `nnz` extra doubles for iterative refinement)
+- [ ] UMFPACK: keep a `TopologyHandle` instead of copying `ptr_` and `idx_` in `UmfpackLU`, and compare handles in `same_pattern()` (pointer comparison, with the content comparison as fallback for matrices built separately). Needs the SuiteSparse headers to compile; not done in this step because they are not available in the verification environment
 - [ ] Silence or intercept the CHOLMOD warning for non-positive-definite matrices (today it goes to stderr)
 - [ ] `int64` support (`cholmod_l_*`, `umfpack_dl_*`) for problems with `nnz` above `2³¹`
 - [ ] Adapter for `SPQR` (orthogonal, least squares) and `KLU` (circuits), if needed
@@ -94,7 +95,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [~] **Reliable measurement** on a dedicated host (the figures below are from an earlier run): the current VM (2 vCPU) has ±5–20% noise and cannot confirm the 2–3% overhead target (design §). `bench_gemm` run with the `3rdParty/` build: overhead from −1% to +2% at 250, 500, 1001 and 1024, not conclusive given the noise
 - [ ] SpMV benchmark: `CompressedMatrix` (via Ginkgo) against direct Ginkgo
 - [ ] Factorization benchmark: CHOLMOD and UMFPACK, with and without `refactor()`
-- [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (3 per call), `convert` (4). Re-run 2026-12-16: 20 checks (storage and arena) and 34 checks (with BLAS and LAPACKE), 0 failures; the test also fails on a planted allocation. Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
+- [x] Count allocations in numerical loops (target: zero after warm-up, §2). `tests/test_alloc.cpp` replaces the global `operator new`/`operator delete` and asserts zero allocations after warm-up for: resize within capacity, views, moves, arena checkpoints, `update_values`, `view`/`validate`, and with BLAS/LAPACKE `gemm`, `gemv`, `axpy`, LU and Cholesky solves. Reported, not asserted: clone, trim_to, factorize, `symmetric_eigen`, `from_triplets` (4 per call), `convert` (5). Re-run 2026-12-16: 20 checks (storage and arena) and 34 checks (with BLAS and LAPACKE), 0 failures; the test also fails on a planted allocation. Not covered: Ginkgo and SuiteSparse backends (their libraries are not available in the verification environment)
 - [ ] Measure the CSR↔CSC conversion cost normalized by `nnz`
 - [ ] Check whether LAPACKE high-level routines call `malloc` internally: the `operator new` counter in `test_alloc.cpp` does not see it. The QR draft uses the `_work` variants, so it should not, but this is unverified
 - [x] QR (`factorize`, `apply_qt`, `apply_q`, `q`, `least_squares_pivoted`) in the allocation report of `test_alloc.cpp`: apply is asserted at zero after warm-up, the rest is reported

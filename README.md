@@ -45,8 +45,11 @@ repeated for 0.1.0.
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
   arena and deduplicates in place.
-- **Sparse storage**: 30/30 checks (re-run). Includes assembly from triplets, CSR↔CSC
-  conversion, `validate()`, and `update_values()` without reallocation.
+- **Sparse storage**: 84/84 checks (re-run 2026-12-16, Clang 20 + libc++ 20, and clean under
+  ASan and UBSan). Includes assembly from triplets, CSR↔CSC conversion, `validate()`,
+  `update_values()` without reallocation, and the split between the sparsity pattern
+  (`Topology`, shared through `TopologyHandle`) and the values of each matrix:
+  `from_topology()` builds a matrix on an existing pattern without copying it.
 - **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
   re-run 2026-12-16: 20 and 34 checks, 0 failures):
   the test replaces the global `operator new` and `operator delete` and counts
@@ -55,7 +58,8 @@ repeated for 0.1.0.
   `apply_qt` and `apply_q` (after warm-up, the workspace is reused).
   Reported but not asserted: `clone`, `trim_to`, factorize, `symmetric_eigen`,
   QR factorize, `q()`, `least_squares_pivoted`,
-  `from_triplets` (3 per call with an explicit arena), and `convert` (4). The
+  `from_triplets` (4 per call with an explicit arena), and `convert` (5). The
+  extra allocation over the previous 3 and 4 is the shared `Topology` object. The
   test detects an allocation planted on purpose. The MinGW branch that uses
   `_aligned_malloc` is not verified.
 - **Backends** (integration tests, 47/47; earlier run, SuiteSparse and Ginkgo are not
@@ -91,8 +95,8 @@ repeated for 0.1.0.
   LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
   recipes, with the default GCC 13 and gfortran 13. The dense operations tests
   (510/510 and 34/34) were built and run against this build with clang 18 and libc++ 18.
-  Backends (Ginkgo, SuiteSparse) were not built. Earlier runs, not repeated: sparse
-  30/30, arena 153/153, backends 47/47.
+  Backends (Ginkgo, SuiteSparse) were not built. Earlier run, not repeated: arena
+  153/153, backends 47/47.
 - **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
   leak detection, and UBSan, with clang 18 and libc++ 18 and OpenBLAS standing in for
   BLIS. Not yet run against the `3rdParty/` build or with clang 20. Backends under
