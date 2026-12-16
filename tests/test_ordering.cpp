@@ -390,7 +390,148 @@ void test_amd_handles_false_twins() {
     if (fill_amd && fill_nat) CHECK(*fill_amd <= *fill_nat);
 }
 
+// Random rectangular matrix with the given density, triplets in row-major order.
+Csr random_rect(std::size_t m, std::size_t n, double dens, unsigned seed) {
+    std::mt19937 gen(seed);
+    std::uniform_real_distribution<double> u(0.0, 1.0);
+    std::vector<Tr> t;
+    for (std::size_t i = 0; i < m; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+            if (u(gen) < dens) t.push_back({i, j, 1.0 + static_cast<double>(i + 2 * j)});
+    return Csr::from_triplets(m, n, t).value();
+}
+
+// Dense row-major copy of a rectangular matrix, for the oracle comparisons.
+template <typename M>
+std::vector<T> dense_rect(const M& m) {
+    return to_dense(m);
+}
+
+void test_column_graph_matches_dense_oracle() {
+    // Columns i and j are adjacent iff some row has a nonzero in both.
+    const std::size_t m = 15, n = 11;
+    const Csr A = random_rect(m, n, 0.25, 5);
+    const auto d = dense_rect(A);
+    const auto adj = numina::ordering::column_graph(A);
+    CHECK(adj.size() == n);
+    bool ok = true;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j) {
+            if (i == j) continue;
+            bool share = false;
+            for (std::size_t r = 0; r < m; ++r)
+                share = share || (d[r * n + i] != 0.0 && d[r * n + j] != 0.0);
+            const bool listed = std::binary_search(adj[i].begin(), adj[i].end(), j);
+            ok = ok && (share == listed);
+        }
+    CHECK(ok);
+
+    // The same graph from the CSC copy of A.
+    const auto csc = numina::SparseMatrixCSC<T>::from_triplets(m, n, [&] {
+        std::vector<Tr> t;
+        for (std::size_t i = 0; i < m; ++i)
+            for (std::size_t j = 0; j < n; ++j)
+                if (d[i * n + j] != 0.0) t.push_back({i, j, d[i * n + j]});
+        return t;
+    }()).value();
+    CHECK(numina::ordering::column_graph(csc) == adj);
+}
+
+void test_permute_columns_matches_dense_oracle() {
+    const std::size_t m = 9, n = 7;
+    const Csr A = random_rect(m, n, 0.4, 8);
+    const auto d = dense_rect(A);
+    Permutation q(n);
+    std::iota(q.begin(), q.end(), std::size_t{0});
+    std::mt19937 gen(21);
+    std::shuffle(q.begin(), q.end(), gen);
+    auto B = numina::permute_columns(A, q);
+    CHECK(B.has_value());
+    if (!B) return;
+    const auto db = dense_rect(*B);
+    bool ok = true;
+    for (std::size_t r = 0; r < m; ++r)
+        for (std::size_t k = 0; k < n; ++k) ok = ok && db[r * n + k] == d[r * n + q[k]];
+    CHECK(ok);
+    CHECK(numina::permute_columns(A, {0, 1}).error() == numina::Error::invalid_structure);
+}
+
+void test_colamd_handles_rectangular_matrices() {
+    for (auto [m, n] : {std::pair<std::size_t, std::size_t>{40, 30}, {30, 40}, {1, 9}, {9, 1}}) {
+        const Csr A = random_rect(m, n, 0.2, 13);
+        auto q = numina::colamd_order(A);
+        CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
+        auto fill = numina::column_fill(A, *q);
+        CHECK(fill.has_value());
+    }
+    const Csr empty = Csr::from_triplets(4, 0, {}).value();
+    auto qe = numina::colamd_order(empty);
+    CHECK(qe.has_value() && qe->empty());
+}
+
+void test_colamd_puts_dense_column_last() {
+    // Column 0 has an entry in every row; the other columns have one entry each
+    // in their own row. AᵀA is an arrow centred on column 0: it must come last.
+    const std::size_t n = 60;
+    std::vector<Tr> t;
+    for (std::size_t i = 0; i < n; ++i) {
+        t.push_back({i, 0, 1.0});
+        if (i > 0) t.push_back({i, i, 2.0});
+    }
+    const Csr A = Csr::from_triplets(n, n, t).value();
+    auto q = numina::colamd_order(A);
+    CHECK(q.has_value());
+    if (!q) return;
+    // With two nodes of degree 1 left, the tie goes to the smaller index, so the
+    // centre may be second to last. Both positions give zero extra fill.
+    CHECK(q->back() == 0 || (*q)[n - 2] == 0);
+    auto fill = numina::column_fill(A, *q);
+    CHECK(fill.has_value() && *fill == n - 1);
+    numina::Permutation id(n);
+    std::iota(id.begin(), id.end(), std::size_t{0});
+    auto fill_nat = numina::column_fill(A, id);
+    CHECK(fill_nat.has_value() && *fill_nat > *fill);
+}
+
+void test_colamd_block_clique_fill() {
+    // Column blocks of size s, each block sharing one row: AᵀA is a disjoint union
+    // of cliques K_s. Every order gives the same fill, s(s-1)/2 per block.
+    const std::size_t blocks = 5, size = 4, n = blocks * size;
+    std::vector<Tr> t;
+    for (std::size_t b = 0; b < blocks; ++b)
+        for (std::size_t c = 0; c < size; ++c)
+            t.push_back({b * size, b * size + c, 1.0});
+    const Csr A = Csr::from_triplets(blocks * size, n, t).value();
+    auto q = numina::colamd_order(A);
+    CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
+    if (!q) return;
+    auto fill = numina::column_fill(A, *q);
+    CHECK(fill.has_value() && *fill == blocks * (size * (size - 1) / 2));
+}
+
+void test_colamd_skips_dense_row_in_ordering_only() {
+    // Row 0 is dense (every column). With n = 200 the threshold is 10*sqrt(200) ≈ 141,
+    // so the row is left out of the ordering graph. The result must still be a permutation.
+    const std::size_t n = 200;
+    std::vector<Tr> t;
+    for (std::size_t j = 0; j < n; ++j) t.push_back({0, j, 1.0});
+    for (std::size_t i = 1; i < n; ++i) t.push_back({i, i, 2.0});
+    const Csr A = Csr::from_triplets(n, n, t).value();
+    auto q = numina::colamd_order(A);
+    CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
+    // With the dense row ignored, every column is alone in the ordering graph.
+    CHECK(numina::ordering::column_graph(A, 141).size() == n);
+    CHECK(numina::ordering::column_graph(A, 141)[5].empty());
+    CHECK(!numina::ordering::column_graph(A)[5].empty());
+}
+
 int main() {
+    test_column_graph_matches_dense_oracle();
+    test_permute_columns_matches_dense_oracle();
+    test_colamd_handles_rectangular_matrices();
+    test_colamd_puts_dense_column_last();
+    test_colamd_block_clique_fill();
+    test_colamd_skips_dense_row_in_ordering_only();
     test_amd_handles_false_twins();
     test_amd_is_a_permutation();
     test_amd_path_and_arrow_have_no_fill();

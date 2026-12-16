@@ -24,8 +24,10 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cmath>
 #include <cstdint>
 #include <expected>
+#include <limits>
 #include <numeric>
 #include <set>
 #include <utility>
@@ -327,6 +329,78 @@ inline Permutation approximate_minimum_degree(const std::vector<std::vector<std:
     return order;
 }
 
+/// Off-diagonal nonzeros of the factor for a symmetric graph eliminated in order perm.
+/// perm must be a permutation of the nodes of graph (checked by the callers).
+inline std::size_t fill_of_order(const std::vector<std::vector<std::size_t>>& graph,
+                                 const Permutation& perm) {
+    const std::size_t n = graph.size();
+    std::vector<std::set<std::size_t>> g(n);
+    for (std::size_t v = 0; v < n; ++v) {
+        g[v].insert(graph[v].begin(), graph[v].end());
+    }
+    std::size_t fill = 0;
+    for (std::size_t v : perm) {
+        const std::vector<std::size_t> nbrs(g[v].begin(), g[v].end());
+        fill += nbrs.size();
+        for (std::size_t u : nbrs) {
+            g[u].erase(v);
+        }
+        for (std::size_t u : nbrs) {
+            for (std::size_t w : nbrs) {
+                if (u != w) {
+                    g[u].insert(w);
+                }
+            }
+        }
+        g[v].clear();
+    }
+    return fill;
+}
+
+/**
+ * @brief Column intersection graph: columns i and j are adjacent when they share a row.
+ *
+ * Rows longer than \p max_row_len are skipped, which is the dense-row rule of
+ * colamd_order(). With the default, every row is used.
+ *
+ * @return Sorted adjacency lists over the columns, without self loops.
+ */
+template <typename T, typename I, Major M>
+std::vector<std::vector<std::size_t>>
+column_graph(const CompressedMatrix<T, I, M>& A,
+             std::size_t max_row_len = std::numeric_limits<std::size_t>::max()) {
+    const auto v = A.view();
+    const std::size_t md = (M == Major::row) ? v.rows : v.cols;
+    // cols_of_row[r]: the columns that have an entry in row r.
+    std::vector<std::vector<std::size_t>> cols_of_row(v.rows);
+    for (std::size_t major = 0; major < md; ++major) {
+        for (auto k = v.major_ptr[major]; k < v.major_ptr[major + 1]; ++k) {
+            const auto minor = static_cast<std::size_t>(v.minor_idx[k]);
+            const std::size_t r = (M == Major::row) ? major : minor;
+            const std::size_t c = (M == Major::row) ? minor : major;
+            cols_of_row[r].push_back(c);
+        }
+    }
+    std::vector<std::vector<std::size_t>> adj(v.cols);
+    for (const auto& cols : cols_of_row) {
+        if (cols.size() > max_row_len) {
+            continue;
+        }
+        for (std::size_t a : cols) {
+            for (std::size_t b : cols) {
+                if (a != b) {
+                    adj[a].push_back(b);
+                }
+            }
+        }
+    }
+    for (auto& list : adj) {
+        std::sort(list.begin(), list.end());
+        list.erase(std::unique(list.begin(), list.end()), list.end());
+    }
+    return adj;
+}
+
 } // namespace ordering
 
 /**
@@ -477,28 +551,81 @@ elimination_fill(const CompressedMatrix<T, I, M>& A, const Permutation& perm) {
     if (!ordering::is_permutation(perm, n)) {
         return std::unexpected(Error::invalid_structure);
     }
-    const auto adj = ordering::symmetric_graph(A);
-    std::vector<std::set<std::size_t>> g(n);
-    for (std::size_t v = 0; v < n; ++v) {
-        g[v].insert(adj[v].begin(), adj[v].end());
+    return ordering::fill_of_order(ordering::symmetric_graph(A), perm);
+}
+
+/**
+ * @brief Fill-in bound for column reordering: the symbolic fill of AᵀA in column order.
+ *
+ * The Cholesky factor of AᵀA, with the columns in order \p colperm, bounds the
+ * fill of the LU factors of A Q with partial pivoting, and of the R factor of
+ * the QR factorization. It is the standard measure for column orderings. The
+ * count is the number of off-diagonal nonzeros of that factor; the graph is the
+ * full column intersection graph, not the reduced one used by colamd_order().
+ *
+ * @return The count, or invalid_structure if \p colperm is not a permutation of the columns.
+ */
+template <typename T, typename I, Major M>
+[[nodiscard]] std::expected<std::size_t, Error>
+column_fill(const CompressedMatrix<T, I, M>& A, const Permutation& colperm) {
+    if (!ordering::is_permutation(colperm, A.cols())) {
+        return std::unexpected(Error::invalid_structure);
     }
-    std::size_t fill = 0;
-    for (std::size_t v : perm) {
-        const std::vector<std::size_t> nbrs(g[v].begin(), g[v].end());
-        fill += nbrs.size();
-        for (std::size_t u : nbrs) {
-            g[u].erase(v);
-        }
-        for (std::size_t u : nbrs) {
-            for (std::size_t w : nbrs) {
-                if (u != w) {
-                    g[u].insert(w);
-                }
-            }
-        }
-        g[v].clear();
+    return ordering::fill_of_order(ordering::column_graph(A), colperm);
+}
+
+/**
+ * @brief Column ordering for sparse LU and QR: an approximate minimum degree on AᵀA.
+ *
+ * Works on the column intersection graph (columns adjacent when they share a
+ * row) with the AMD of approximate_minimum_degree(). This is the heuristic that
+ * COLAMD approximates, but it is not COLAMD: COLAMD works on the bipartite
+ * row-column graph and never forms AᵀA. As in COLAMD, rows denser than
+ * max(16, 10·sqrt(cols)) are left out of the graph, since a dense row alone
+ * makes AᵀA a clique. The result is always a valid permutation, for rectangular
+ * matrices too.
+ *
+ * @return The column permutation (position k holds original column perm[k]).
+ */
+template <typename T, typename I, Major M>
+[[nodiscard]] std::expected<Permutation, Error>
+colamd_order(const CompressedMatrix<T, I, M>& A) {
+    const auto dense = std::max<std::size_t>(
+        16, static_cast<std::size_t>(10.0 * std::sqrt(static_cast<double>(A.cols()))));
+    return ordering::approximate_minimum_degree(ordering::column_graph(A, dense));
+}
+
+/**
+ * @brief Returns A Q: the columns reordered so that new column k is old column colperm[k].
+ *
+ * The result has the same direction as A and a new pattern. Values are carried
+ * along.
+ *
+ * @return The permuted matrix, or invalid_structure if \p colperm is not a permutation of the columns.
+ */
+template <typename T, typename I, Major M>
+[[nodiscard]] std::expected<CompressedMatrix<T, I, M>, Error>
+permute_columns(const CompressedMatrix<T, I, M>& A, const Permutation& colperm) {
+    if (!ordering::is_permutation(colperm, A.cols())) {
+        return std::unexpected(Error::invalid_structure);
     }
-    return fill;
+    std::vector<std::size_t> inv(A.cols());
+    for (std::size_t k = 0; k < colperm.size(); ++k) {
+        inv[colperm[k]] = k;
+    }
+    const auto v = A.view();
+    const std::size_t md = (M == Major::row) ? v.rows : v.cols;
+    std::vector<Triplet<T>> entries;
+    entries.reserve(v.nnz);
+    for (std::size_t major = 0; major < md; ++major) {
+        for (auto k = v.major_ptr[major]; k < v.major_ptr[major + 1]; ++k) {
+            const auto minor = static_cast<std::size_t>(v.minor_idx[k]);
+            const std::size_t r = (M == Major::row) ? major : minor;
+            const std::size_t c = (M == Major::row) ? minor : major;
+            entries.push_back({r, inv[c], v.values[k]});
+        }
+    }
+    return CompressedMatrix<T, I, M>::from_triplets(v.rows, v.cols, entries);
 }
 
 /**
