@@ -28,7 +28,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
-| `tests/` | Tests for dense storage, sparse storage, arena, allocations after warm-up, backend integration and dense operations |
+| `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
 | `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
@@ -51,8 +51,14 @@ repeated for 0.1.0.
   `update_values()` without reallocation, the split between the sparsity pattern
   (`Topology`, shared through `TopologyHandle`) and the values of each matrix
   (`from_topology()` builds a matrix on an existing pattern without copying it),
-  `convert_into()` (reuses the destination buffers), and
   `convert_into()`, which reuses the buffers of its destination.
+- **Ordering** (`numina_ordering_tests`, re-run 2026-12-16, Clang 20 + libc++ 20, clean under
+  ASan and UBSan): 82/82 checks. Reverse Cuthill-McKee, approximate minimum degree (AMD),
+  exact minimum degree, COLAMD-style column ordering, fill counts (`elimination_fill`,
+  `column_fill`), and symmetric and column permutations. Checked against dense oracles,
+  on structured cases (path, arrow, grid, clique, false twins), and by fuzzing 400 random
+  graphs, 300 false-twin graphs and 400 random rectangular matrices with valid permutations
+  throughout.
 - **Allocations after warm-up** (`numina_alloc_tests`, `numina_alloc_dense_tests`;
   re-run 2026-12-16: 20 and 34 checks, 0 failures):
   the test replaces the global `operator new` and `operator delete` and counts
@@ -405,7 +411,13 @@ call still returns a value, with `converged == false`.
 - **Sparse storage and backends use only `int32` indices.** The CHOLMOD and UMFPACK
   bindings accept only `int32`, even though `CompressedMatrix` is parametric in `I`.
 - **UMFPACK keeps a copy of the values**, needed for the iterative refinement in
-  `solve()`: this costs `nnz` extra doubles. It is not a complete zero-copy path.
+  `solve()`: this costs `nnz` extra doubles. It also keeps a copy of the sparsity
+  pattern, which the shared `Topology` would avoid; that change needs the SuiteSparse
+  headers to compile and is not done yet. It is not a complete zero-copy path.
+- **Ordering is not SuiteSparse.** AMD has no aggressive absorption and no dense-row
+  handling. COLAMD-style ordering is minimum degree on the bipartite column-row graph,
+  not the COLAMD library. Quality has been measured against fill counts and the exact
+  minimum degree only, not yet against SuiteSparse.
 - **CHOLMOD prints a warning on stderr** when the matrix is not positive definite.
   The behaviour comes from the library and is not silenced yet.
 - **Benchmark not conclusive** on a 2-vCPU VM: the noise (±5%) is larger than the
