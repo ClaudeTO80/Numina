@@ -6,7 +6,15 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <limits>
 #include <vector>
+
+#if defined(__unix__) || defined(__APPLE__)
+#include <sys/resource.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 #include "numina/sparse_matrix.hpp"
 
@@ -360,9 +368,56 @@ void test_default_constructed_is_empty() {
     CHECK(c.topology() == nullptr && c.nnz() == 0);
 }
 
+#if defined(__unix__) || defined(__APPLE__)
+#define NUMINA_TEST_POSIX 1
+#endif
+
+// ASan reserves a large virtual address range at start-up, so RLIMIT_AS cannot
+// be lowered under it: the allocation-failure test is skipped there.
+#if defined(__SANITIZE_ADDRESS__)
+#define NUMINA_TEST_UNDER_ASAN 1
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define NUMINA_TEST_UNDER_ASAN 1
+#endif
+#endif
+
+/**
+ * @brief An allocation that the system cannot satisfy is reported as an Error.
+ *
+ * The pointer array of CSR for 2^31-1 rows is about 8 GB. With the address
+ * space capped at 512 MB, the allocation fails and from_triplets must return
+ * allocation_failed instead of letting std::bad_alloc escape. The check runs in
+ * a child process so that the cap does not affect the rest of the suite.
+ */
+void test_from_triplets_allocation_failure_is_an_error() {
+#if defined(NUMINA_TEST_POSIX) && !defined(NUMINA_TEST_UNDER_ASAN)
+    const pid_t pid = fork();
+    CHECK(pid >= 0);
+    if (pid == 0) {
+        rlimit lim{512ULL << 20, 512ULL << 20};
+        if (setrlimit(RLIMIT_AS, &lim) != 0) {
+            _exit(2);
+        }
+        const std::vector<Tr> one{{0, 0, 1.0}};
+        const auto r = numina::SparseMatrixCSR<T>::from_triplets(
+            static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max()), 1, one);
+        _exit(!r && r.error() == numina::Error::allocation_failed ? 0 : 1);
+    }
+    if (pid > 0) {
+        int status = 0;
+        CHECK(waitpid(pid, &status, 0) == pid);
+        CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    }
+#else
+    std::printf("skipped: allocation-failure check needs POSIX and no sanitizer\n");
+#endif
+}
+
 } // namespace
 
 int main() {
+    test_from_triplets_allocation_failure_is_an_error();
     test_from_triplets_csr();
     test_from_triplets_rejects_out_of_range();
     test_convert_csr_to_csc_and_back();
