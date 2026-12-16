@@ -265,6 +265,91 @@ void test_convert_builds_its_own_pattern() {
     CHECK(to_dense(csc) == kExpectedDense);
 }
 
+void test_convert_into_matches_convert() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::SparseMatrixCSC<T> out;
+    A.convert_into(out);
+    CHECK(out.validate().has_value());
+    CHECK(out.nnz() == A.nnz());
+    CHECK(to_dense(out) == kExpectedDense);
+}
+
+void test_convert_into_reuses_buffers() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::SparseMatrixCSC<T> out;
+    A.convert_into(out);
+    // Raw pointers, not handles: a live handle would raise use_count and,
+    // correctly, stop convert_into from reusing the pattern.
+    const void* topo = out.topology().get();
+    const auto* ptr = out.major_ptr();
+    const auto* idx = out.minor_idx();
+    const auto* val = out.values();
+
+    A.convert_into(out);  // same size: every buffer is reused
+    CHECK(out.topology().get() == topo);
+    CHECK(out.major_ptr() == ptr);
+    CHECK(out.minor_idx() == idx);
+    CHECK(out.values() == val);
+    CHECK(out.validate().has_value());
+    CHECK(to_dense(out) == kExpectedDense);
+}
+
+void test_convert_into_keeps_shared_pattern_intact() {
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::SparseMatrixCSC<T> out = A.convert<numina::Major::col>();
+    const auto held = out.topology();  // another owner of the current pattern
+    const std::vector<std::int32_t> before(held->minor_idx(), held->minor_idx() + held->nnz());
+
+    A.convert_into(out);
+    CHECK(out.topology() != held);     // out moved to a new pattern
+    CHECK(held.use_count() == 1);      // only our local handle still holds the old one
+    CHECK(std::equal(before.begin(), before.end(), held->minor_idx()));
+    CHECK(held->validate().has_value());
+    CHECK(out.validate().has_value());
+    CHECK(to_dense(out) == kExpectedDense);
+}
+
+void test_convert_into_resizes_destination() {
+    // The destination starts with a different shape and size.
+    const std::vector<Tr> two = {{0, 0, 1.0}, {1, 1, 2.0}};
+    auto small = numina::SparseMatrixCSR<T>::from_triplets(2, 2, two).value();
+    numina::SparseMatrixCSC<T> out = small.convert<numina::Major::col>();
+    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    A.convert_into(out);
+    CHECK(out.rows() == 3 && out.cols() == 4);
+    CHECK(out.nnz() == A.nnz());
+    CHECK(out.validate().has_value());
+    CHECK(to_dense(out) == kExpectedDense);
+}
+
+void test_convert_into_round_trip() {
+    std::vector<Tr> t;
+    for (std::size_t i = 0; i < 20; ++i)
+        for (std::size_t j = 0; j < 20; ++j)
+            if ((i * 7 + j * 3) % 5 == 0) t.push_back({i, j, static_cast<T>(i * 100 + j)});
+    auto csr = numina::SparseMatrixCSR<T>::from_triplets(20, 20, t).value();
+    const auto want = to_dense(csr);
+
+    numina::SparseMatrixCSC<T> csc;
+    csr.convert_into(csc);
+    numina::SparseMatrixCSR<T> back;
+    csc.convert_into(back);
+    CHECK(csc.validate().has_value());
+    CHECK(back.validate().has_value());
+    CHECK(to_dense(csc) == want);
+    CHECK(to_dense(back) == want);
+}
+
+void test_convert_into_empty_source() {
+    numina::SparseMatrixCSR<T> E;
+    numina::SparseMatrixCSC<T> out = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets())
+                                         .value()
+                                         .convert<numina::Major::col>();
+    E.convert_into(out);
+    CHECK(out.topology() == nullptr);
+    CHECK(out.nnz() == 0);
+}
+
 void test_default_constructed_is_empty() {
     numina::SparseMatrixCSR<T> E;
     CHECK(E.topology() == nullptr);
@@ -295,6 +380,12 @@ int main() {
     test_clone_shares_pattern_copies_values();
     test_convert_builds_its_own_pattern();
     test_default_constructed_is_empty();
+    test_convert_into_matches_convert();
+    test_convert_into_reuses_buffers();
+    test_convert_into_keeps_shared_pattern_intact();
+    test_convert_into_resizes_destination();
+    test_convert_into_round_trip();
+    test_convert_into_empty_source();
 
     std::printf("%d/%d sparse checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

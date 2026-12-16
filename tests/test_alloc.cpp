@@ -329,6 +329,14 @@ void sparse_tests() {
         return v.nnz == A.nnz() && A.validate().has_value();
     });
 
+    // Reuse of the destination buffers: the first call sizes them (warm-up),
+    // then every conversion into the same matrix must be allocation-free.
+    numina::SparseMatrixCSC<double> C;
+    steady_state("CompressedMatrix::convert_into (reused destination)", [&] {
+        A.convert_into(C);
+        return C.validate().has_value() && C.nnz() == A.nnz();
+    });
+
     // Allocating by nature: reported for reference.
     auto explicit_arena = numina::Arena::create(trips.size() * sizeof(numina::Triplet<double>) +
                                                 numina::kArenaAlignment);

@@ -366,10 +366,34 @@ public:
     template <Major N>
         requires(N != M)
     [[nodiscard]] CompressedMatrix<T, I, N> convert() const {
-        using Out = CompressedMatrix<T, I, N>;
+        CompressedMatrix<T, I, N> out;
+        convert_into(out);
+        return out;
+    }
+
+    /**
+     * @brief Converts into an existing matrix, reusing its buffers when possible.
+     *
+     * Same result as convert(). When \p out is the only owner of its pattern,
+     * the pattern arrays and the value array keep their capacity, so repeated
+     * conversions of a matrix of the same size make no heap allocation after
+     * the first one. If the pattern of \p out is shared with another matrix, that
+     * pattern is left untouched and \p out gets a new one.
+     *
+     * The counting sort needs no scratch array: the row pointers are advanced as
+     * write cursors, then shifted back into place.
+     *
+     * @tparam N Target direction; must differ from M.
+     * @param out Destination. Its previous contents are replaced.
+     */
+    template <Major N>
+        requires(N != M)
+    void convert_into(CompressedMatrix<T, I, N>& out) const {
         if (!topo_) {
-            return Out{};
+            out = CompressedMatrix<T, I, N>{};
+            return;
         }
+        using Dst = Topology<I, N>;
         const std::size_t rows = topo_->rows();
         const std::size_t cols = topo_->cols();
         const std::size_t md_out = topo_->minor_dim();
@@ -378,7 +402,21 @@ public:
         const I* in_ptr = topo_->major_ptr();
         const I* in_idx = topo_->minor_idx();
 
-        typename Topology<I, N>::index_buffer ptr(md_out + 1, I{0});
+        // Topologies are created non-const (see make_topology), so when this
+        // matrix is the only owner, its arrays can be rewritten in place.
+        std::shared_ptr<Dst> dst;
+        if (out.topo_ && out.topo_.use_count() == 1) {
+            dst = std::const_pointer_cast<Dst>(out.topo_);
+        } else {
+            dst = std::make_shared<Dst>(typename Dst::PrivateKey{}, rows, cols,
+                                        typename Dst::index_buffer{}, typename Dst::index_buffer{});
+        }
+        dst->rows_ = rows;
+        dst->cols_ = cols;
+        typename Dst::index_buffer& ptr = dst->ptr_;
+        typename Dst::index_buffer& idx = dst->idx_;
+
+        ptr.assign(md_out + 1, I{0});
         for (std::size_t k = 0; k < nnz; ++k) {
             ++ptr[static_cast<std::size_t>(in_idx[k]) + 1];
         }
@@ -386,20 +424,25 @@ public:
             ptr[j + 1] += ptr[j];
         }
 
-        std::vector<I> next(ptr.begin(), ptr.end() - 1);
-        typename Topology<I, N>::index_buffer idx(nnz);
-        value_buffer val(nnz);
+        // ptr[j] is now the start of minor slice j and serves as its write cursor.
+        idx.resize(nnz);
+        out.val_.resize(nnz);
         for (std::size_t i = 0; i < md_in; ++i) {
             for (I k = in_ptr[i]; k < in_ptr[i + 1]; ++k) {
                 const auto j = static_cast<std::size_t>(in_idx[k]);
-                const auto pos = static_cast<std::size_t>(next[j]++);
+                const auto pos = static_cast<std::size_t>(ptr[j]++);
                 idx[pos] = static_cast<I>(i);
-                val[pos] = val_[k];
+                out.val_[pos] = val_[k];
             }
         }
-        return CompressedMatrix<T, I, N>(
-            CompressedMatrix<T, I, N>::make_topology(rows, cols, std::move(ptr), std::move(idx)),
-            std::move(val));
+        // Each cursor now holds the end of its slice, i.e. the start of the next
+        // one: shift right by one to restore the row pointers.
+        for (std::size_t j = md_out; j > 0; --j) {
+            ptr[j] = ptr[j - 1];
+        }
+        ptr[0] = I{0};
+
+        out.topo_ = std::move(dst);
     }
 
     /**
