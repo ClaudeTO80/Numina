@@ -140,28 +140,44 @@ inline std::size_t pseudo_peripheral(const std::vector<std::vector<std::size_t>>
  * Not included: aggressive absorption of elements covered by others, and the
  * special handling of dense rows, which SuiteSparse AMD has.
  *
- * @param graph Symmetric adjacency lists without self loops, sorted.
+ * @param n        Number of variables.
+ * @param A        Variable adjacency lists of the variables (may be empty lists).
+ * @param elements Initial elements: elements[r] lists the variables of element r,
+ *                 sorted. For a graph, pass none; for COLAMD, one per row.
  * @return The elimination order, in the convention of Permutation.
  */
-inline Permutation approximate_minimum_degree(const std::vector<std::vector<std::size_t>>& graph) {
+inline Permutation quotient_minimum_degree(std::size_t n, std::vector<std::vector<std::size_t>> A,
+                                           const std::vector<std::vector<std::size_t>>& elements) {
     enum : std::uint8_t { kVariable, kElement, kDone };
-    const std::size_t n = graph.size();
+    // Ids: a variable keeps its id; the element created by pivot p has id p; the
+    // initial element r has id n + r.
+    const std::size_t total = n + elements.size();
     Permutation order;
     order.reserve(n);
 
-    std::vector<std::vector<std::size_t>> A(graph);
-    std::vector<std::vector<std::size_t>> E(n);
-    std::vector<std::vector<std::size_t>> L(n);
+    std::vector<std::vector<std::size_t>> E(total);
+    std::vector<std::vector<std::size_t>> L(total);
     std::vector<std::vector<std::size_t>> members(n);  // indistinguishable variables merged into i
     std::vector<std::size_t> weight(n, 1);             // number of original nodes of supervariable i
     std::vector<std::size_t> degree(n, 0);
-    std::vector<std::size_t> mark(n, 0);               // stamp: v is in the current Lp
-    std::vector<std::size_t> wseen(n, 0);              // stamp: welem[e] is valid for this pivot
-    std::vector<std::size_t> welem(n, 0);              // weighted |L_e \ Lp|
-    std::vector<std::uint8_t> state(n, kVariable);
+    std::vector<std::size_t> mark(total, 0);           // stamp: v is in the current Lp
+    std::vector<std::size_t> wseen(total, 0);          // stamp: welem[e] is valid for this pivot
+    std::vector<std::size_t> welem(total, 0);          // weighted |L_e \ Lp|
+    std::vector<std::uint8_t> state(total, kVariable);
+    for (std::size_t r = 0; r < elements.size(); ++r) {
+        L[n + r] = elements[r];
+        state[n + r] = kElement;
+        for (std::size_t v : elements[r]) {
+            E[v].push_back(n + r);
+        }
+    }
     std::set<std::pair<std::size_t, std::size_t>> queue;  // (approximate degree, variable)
     for (std::size_t v = 0; v < n; ++v) {
-        degree[v] = A[v].size();
+        std::size_t d = A[v].size();
+        for (std::size_t e : E[v]) {
+            d += L[e].size() - 1;  // every element of v contains v, so this is >= 0
+        }
+        degree[v] = std::min(d, n - 1);
         queue.insert({degree[v], v});
     }
     std::size_t remaining = n;  // total weight of the live variables
@@ -329,6 +345,11 @@ inline Permutation approximate_minimum_degree(const std::vector<std::vector<std:
     return order;
 }
 
+/// Approximate minimum degree on a symmetric graph (no initial elements).
+inline Permutation approximate_minimum_degree(const std::vector<std::vector<std::size_t>>& graph) {
+    return quotient_minimum_degree(graph.size(), graph, {});
+}
+
 /// Off-diagonal nonzeros of the factor for a symmetric graph eliminated in order perm.
 /// perm must be a permutation of the nodes of graph (checked by the callers).
 inline std::size_t fill_of_order(const std::vector<std::vector<std::size_t>>& graph,
@@ -399,6 +420,41 @@ column_graph(const CompressedMatrix<T, I, M>& A,
         list.erase(std::unique(list.begin(), list.end()), list.end());
     }
     return adj;
+}
+
+/**
+ * @brief Column lists of the rows of A, as COLAMD uses them.
+ *
+ * Each row becomes one initial element of the quotient graph. Rows with fewer
+ * than two entries add no adjacency and are skipped; rows longer than
+ * \p max_row_len are skipped as dense.
+ *
+ * @return Sorted, duplicate-free column lists, one per kept row.
+ */
+template <typename T, typename I, Major M>
+std::vector<std::vector<std::size_t>>
+row_lists(const CompressedMatrix<T, I, M>& A,
+          std::size_t max_row_len = std::numeric_limits<std::size_t>::max()) {
+    const auto v = A.view();
+    const std::size_t md = (M == Major::row) ? v.rows : v.cols;
+    std::vector<std::vector<std::size_t>> cols_of_row(v.rows);
+    for (std::size_t major = 0; major < md; ++major) {
+        for (auto k = v.major_ptr[major]; k < v.major_ptr[major + 1]; ++k) {
+            const auto minor = static_cast<std::size_t>(v.minor_idx[k]);
+            const std::size_t r = (M == Major::row) ? major : minor;
+            const std::size_t c = (M == Major::row) ? minor : major;
+            cols_of_row[r].push_back(c);
+        }
+    }
+    std::vector<std::vector<std::size_t>> kept;
+    for (auto& cols : cols_of_row) {
+        std::sort(cols.begin(), cols.end());
+        cols.erase(std::unique(cols.begin(), cols.end()), cols.end());
+        if (cols.size() >= 2 && cols.size() <= max_row_len) {
+            kept.push_back(std::move(cols));
+        }
+    }
+    return kept;
 }
 
 } // namespace ordering
@@ -575,15 +631,19 @@ column_fill(const CompressedMatrix<T, I, M>& A, const Permutation& colperm) {
 }
 
 /**
- * @brief Column ordering for sparse LU and QR: an approximate minimum degree on AᵀA.
+ * @brief Column ordering for sparse LU and QR (COLAMD-style).
  *
- * Works on the column intersection graph (columns adjacent when they share a
- * row) with the AMD of approximate_minimum_degree(). This is the heuristic that
- * COLAMD approximates, but it is not COLAMD: COLAMD works on the bipartite
- * row-column graph and never forms AᵀA. As in COLAMD, rows denser than
- * max(16, 10·sqrt(cols)) are left out of the graph, since a dense row alone
- * makes AᵀA a clique. The result is always a valid permutation, for rectangular
- * matrices too.
+ * Minimum degree on the bipartite column-row graph: the columns are the
+ * variables, and each row is an initial element holding its columns. The
+ * quotient-graph machinery of quotient_minimum_degree() then eliminates columns
+ * in order of approximate degree, so AᵀA is never formed; its cliques are
+ * represented by the row elements. Rows denser than max(16, 10·sqrt(cols)) are
+ * left out, as in COLAMD, since a dense row alone makes AᵀA a clique. The result
+ * is always a valid permutation, for rectangular matrices too.
+ *
+ * Not included: the aggressive absorption, the dense-column handling and the
+ * data layout of SuiteSparse COLAMD. The degrees are upper bounds, so the order
+ * is COLAMD-style rather than identical to COLAMD's.
  *
  * @return The column permutation (position k holds original column perm[k]).
  */
@@ -592,7 +652,8 @@ template <typename T, typename I, Major M>
 colamd_order(const CompressedMatrix<T, I, M>& A) {
     const auto dense = std::max<std::size_t>(
         16, static_cast<std::size_t>(10.0 * std::sqrt(static_cast<double>(A.cols()))));
-    return ordering::approximate_minimum_degree(ordering::column_graph(A, dense));
+    return ordering::quotient_minimum_degree(
+        A.cols(), std::vector<std::vector<std::size_t>>(A.cols()), ordering::row_lists(A, dense));
 }
 
 /**
