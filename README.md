@@ -70,7 +70,7 @@ repeated for 0.1.0.
   - The iteration count (2–14) reflects the spectrum of these matrices, not
     performance. Real measurements are in the benchmark section of the TODO.
   - Non-convergence and invalid inputs return an explicit result, not an exception.
-- **Dense operations** (BLIS and LAPACKE): 506/506 checks, with the QR code, the
+- **Dense operations** (BLIS and LAPACKE): 510/510 checks, with the QR code, the
   symmetric eigensolver drivers, the nonsymmetric eigensolver, the SVD and the real Schur form included. The
   nonsymmetric residuals are computed in complex arithmetic (`A v = λ v`, unit norm),
   and a deliberately broken conjugate-pair unpacking makes the checks fail. The
@@ -90,7 +90,7 @@ repeated for 0.1.0.
 - **Build from `3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
   LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
   recipes, with the default GCC 13 and gfortran 13. The dense operations tests
-  (506/506 and 34/34) were built and run against this build with clang 18 and libc++ 18.
+  (510/510 and 34/34) were built and run against this build with clang 18 and libc++ 18.
   Backends (Ginkgo, SuiteSparse) were not built. Earlier runs, not repeated: sparse
   30/30, arena 153/153, backends 47/47.
 - **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
@@ -318,7 +318,8 @@ ascending order, eigenvectors as columns) and `symmetric_eigenvalues` (eigenvalu
 only, which is cheaper) from LAPACKE. `symmetric_eigen` takes an optional
 `EigenDriver`: `divide_and_conquer` (syevd, the default) or `qr_iteration` (syev).
 Without eigenvectors the two drivers compute the eigenvalues with the same
-algorithm, so the driver is only meaningful in `symmetric_eigen`.
+algorithm, so `symmetric_eigenvalues` accepts the driver for symmetry and returns the same
+values with either: the driver changes the eigenvector algorithm only in `symmetric_eigen`.
 `general_eigen` handles nonsymmetric matrices through LAPACK `geev`. Its `GeneralEigenOptions`
 choose the vectors (`Vectors::none`, `right`, `left` or `both`) and the output order
 (`EigenOrder`: LAPACK order, by real part, or by modulus, ascending or descending). The

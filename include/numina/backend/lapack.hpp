@@ -399,18 +399,22 @@ lapack_int lapacke_symmetric_eigen(EigenDriver driver, char jobz, lapack_int n, 
  * by the solver and must not be used afterwards. It is cheaper than
  * symmetric_eigen when the vectors are not needed.
  *
- * There is no driver argument: without eigenvectors, LAPACK computes the
- * eigenvalues with the same tridiagonal solver (dsterf) for both syevd and syev,
- * so the choice would have no effect. The driver matters only in
- * symmetric_eigen, where it selects the eigenvector algorithm.
+ * The driver is accepted for symmetry with symmetric_eigen, and it selects the
+ * LAPACK routine called. The computation is not different, though: without
+ * eigenvectors, both syevd and syev compute the eigenvalues with the same
+ * tridiagonal solver (dsterf), so the two drivers return the same values.
+ * The choice therefore changes no result and no cost, only the routine named
+ * in the call. The driver changes the algorithm only in symmetric_eigen.
  *
  * @tparam T float or double.
  * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param driver Driver to call. The default is divide-and-conquer.
  * @return The eigenvalues in ascending order, dimension_mismatch if A is not
  *         square, or backend_failure if the solver does not converge.
  */
 template <typename T>
-[[nodiscard]] std::expected<std::vector<T>, Error> symmetric_eigenvalues(DenseMatrix<T> A) {
+[[nodiscard]] std::expected<std::vector<T>, Error>
+symmetric_eigenvalues(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
     if (A.rows() != A.cols()) {
         return std::unexpected(Error::dimension_mismatch);
     }
@@ -423,7 +427,8 @@ template <typename T>
         return std::unexpected(bA.error());
     }
     std::vector<T> w(n);
-    const lapack_int info = detail::lapacke_syevd('N', bA->n, bA->data, bA->lda, w.data());
+    const lapack_int info =
+        detail::lapacke_symmetric_eigen<T>(driver, 'N', bA->n, bA->data, bA->lda, w.data());
     if (info != 0) {
         return std::unexpected(Error::backend_failure);
     }

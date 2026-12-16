@@ -395,13 +395,23 @@ void test_eigen_drivers(std::mt19937& rng) {
     const double scale = 1.0 + max_abs(S);
     using numina::backend::EigenDriver;
 
-    // Values only.
+    // Values only, with each driver. Both call dsterf, so the values agree to rounding.
     DenseMatrix<T> S1 = S.clone();
     auto w = numina::backend::symmetric_eigenvalues<T>(std::move(S1));
     CHECK(w.has_value());
     if (!w) return;
     CHECK(w->size() == n);
     CHECK(std::is_sorted(w->begin(), w->end()));
+    DenseMatrix<T> S1q = S.clone();
+    auto wq = numina::backend::symmetric_eigenvalues<T>(std::move(S1q), EigenDriver::qr_iteration);
+    CHECK(wq.has_value());
+    if (!wq) return;
+    double worst_values_drivers = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        worst_values_drivers = std::max(worst_values_drivers,
+                                        std::abs(static_cast<double>((*w)[i]) -
+                                                 static_cast<double>((*wq)[i])));
+    CHECK(worst_values_drivers <= tol * scale);
 
     // Both drivers with vectors: the values-only path matches each of them.
     DenseMatrix<T> S2 = S.clone();
