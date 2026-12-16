@@ -1,6 +1,6 @@
 /**
  * @file lapack.hpp
- * @brief Dense factorizations and symmetric eigenproblems on Numina storage, executed by LAPACKE.
+ * @brief Dense factorizations and eigenproblems on Numina storage, executed by LAPACKE.
  *
  * Factorizations overwrite their input, so they take the matrix by value and
  * consume it: the caller passes std::move(A) to factor in place, or A.clone()
@@ -25,6 +25,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <complex>
 #include <cstddef>
 #include <expected>
 #include <limits>
@@ -98,6 +99,21 @@ inline lapack_int lapacke_syev(char jobz, lapack_int n, double* a, lapack_int ld
 inline lapack_int lapacke_syev(char jobz, lapack_int n, float* a, lapack_int lda,
                                float* w) {
     return LAPACKE_ssyev(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
+}
+
+// General (nonsymmetric) eigensolver. jobvl and jobvr are 'N' or 'V'. The left
+// vectors are never requested here, so vl is null and ldvl is 1. Eigenvalues are
+// returned as real and imaginary parts; complex pairs are packed in vr, see
+// general_eigen.
+inline lapack_int lapacke_geev(char jobvr, lapack_int n, double* a, lapack_int lda,
+                               double* wr, double* wi, double* vr, lapack_int ldvr) {
+    return LAPACKE_dgeev(LAPACK_COL_MAJOR, 'N', jobvr, n, a, lda, wr, wi, nullptr, 1, vr,
+                         ldvr);
+}
+inline lapack_int lapacke_geev(char jobvr, lapack_int n, float* a, lapack_int lda,
+                               float* wr, float* wi, float* vr, lapack_int ldvr) {
+    return LAPACKE_sgeev(LAPACK_COL_MAJOR, 'N', jobvr, n, a, lda, wr, wi, nullptr, 1, vr,
+                         ldvr);
 }
 
 // The _work variants take a caller-provided workspace, so that no allocation
@@ -415,6 +431,127 @@ symmetric_eigen(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_c
         return std::unexpected(Error::backend_failure);
     }
     return SymmetricEigen<T>{std::move(w), std::move(A)};
+}
+
+/**
+ * @brief Eigen-decomposition of a general square matrix, with right eigenvectors.
+ *
+ * Complex eigenvalues come in conjugate pairs. The eigenvectors are complex
+ * even when the matrix is real: column j is the eigenvector of values[j].
+ * Eigenvectors have unit Euclidean norm, and for a complex pair the entry of
+ * largest modulus is real (LAPACK convention). The order of the eigenvalues is
+ * the order LAPACK returns, which is not sorted.
+ *
+ * @tparam T float or double.
+ */
+template <typename T>
+struct GeneralEigen {
+    std::vector<std::complex<T>> values;          ///< Eigenvalues, in LAPACK order.
+    DenseMatrix<std::complex<T>> vectors;         ///< Right eigenvectors, one per column.
+};
+
+namespace detail {
+
+/// Runs geev on a validated BLAS view. vr is filled only when vectors is true.
+template <typename T>
+lapack_int run_geev(const BlasMatrix<T>& bA, bool vectors, std::vector<T>& wr,
+                    std::vector<T>& wi, std::vector<T>& vr) {
+    return lapacke_geev(vectors ? 'V' : 'N', bA.n, bA.data, bA.lda, wr.data(), wi.data(),
+                        vectors ? vr.data() : nullptr, vectors ? bA.n : 1);
+}
+
+} // namespace detail
+
+/**
+ * @brief Computes the eigenvalues of a general square matrix, without the eigenvectors.
+ *
+ * A is consumed: its buffer is overwritten by the solver. It is cheaper than
+ * general_eigen when the vectors are not needed.
+ *
+ * @tparam T float or double.
+ * @param A Square matrix. Pass std::move(A) to avoid a copy.
+ * @return The eigenvalues, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<std::complex<T>>, Error>
+general_eigenvalues(DenseMatrix<T> A) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    if (n == 0) {
+        return std::vector<std::complex<T>>{};
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<T> wr(n), wi(n), unused;
+    if (detail::run_geev(*bA, false, wr, wi, unused) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    std::vector<std::complex<T>> values(n);
+    for (std::size_t j = 0; j < n; ++j) {
+        values[j] = {wr[j], wi[j]};
+    }
+    return values;
+}
+
+/**
+ * @brief Computes the eigenvalues and right eigenvectors of a general square matrix.
+ *
+ * A is consumed: its buffer is overwritten by the solver. The LAPACK output is
+ * unpacked here: for a real eigenvalue the column is real; for a complex pair
+ * (wi > 0 at j, wi < 0 at j+1) the two columns are conjugate vectors.
+ *
+ * @tparam T float or double.
+ * @param A Square matrix. Pass std::move(A) to avoid a copy.
+ * @return The decomposition, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<GeneralEigen<T>, Error> general_eigen(DenseMatrix<T> A) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    GeneralEigen<T> out;
+    if (n == 0) {
+        return out;
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<T> wr(n), wi(n), vr(n * n);
+    if (detail::run_geev(*bA, true, wr, wi, vr) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    out.values.resize(n);
+    for (std::size_t j = 0; j < n; ++j) {
+        out.values[j] = {wr[j], wi[j]};
+    }
+    if (auto r = out.vectors.resize(n, n); !r) {
+        return std::unexpected(r.error());
+    }
+    for (std::size_t j = 0; j < n; ++j) {
+        if (wi[j] == T(0)) {
+            for (std::size_t i = 0; i < n; ++i) {
+                out.vectors(i, j) = {vr[i + j * n], T(0)};
+            }
+        } else {
+            // Complex pair at (j, j+1): v = vr(:,j) + i vr(:,j+1), and its conjugate.
+            for (std::size_t i = 0; i < n; ++i) {
+                const T re = vr[i + j * n];
+                const T im = vr[i + (j + 1) * n];
+                out.vectors(i, j) = {re, im};
+                out.vectors(i, j + 1) = {re, -im};
+            }
+            ++j; // the conjugate column is already filled
+        }
+    }
+    return out;
 }
 
 /**

@@ -451,6 +451,105 @@ void test_eigen_drivers(std::mt19937& rng) {
     CHECK(empty.has_value() && empty->empty());
 }
 
+// Nonsymmetric eigenproblem. Residuals are computed in double complex arithmetic,
+// so the check is the same for float and double.
+template <typename T>
+void test_general_eigen(std::mt19937& rng) {
+    using C = std::complex<double>;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+
+    // Random nonsymmetric matrix: the complex-pair unpacking is exercised.
+    const std::size_t n = 30;
+    DenseMatrix<T> M = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> M0 = M.clone();
+    const double scale = 1.0 + max_abs(M0);
+    auto eig = numina::backend::general_eigen<T>(std::move(M));
+    CHECK(eig.has_value());
+    if (!eig) return;
+    CHECK(eig->values.size() == n);
+    CHECK(eig->vectors.rows() == n && eig->vectors.cols() == n);
+
+    bool has_complex = false;
+    for (const auto& lam : eig->values) has_complex = has_complex || lam.imag() != 0.0;
+    CHECK(has_complex);
+
+    double worst_res = 0.0, worst_norm = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const C lam(eig->values[c].real(), eig->values[c].imag());
+        double norm2 = 0.0;
+        for (std::size_t i = 0; i < n; ++i) {
+            C acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p) {
+                const C v(eig->vectors(p, c).real(), eig->vectors(p, c).imag());
+                acc += static_cast<double>(M0(i, p)) * v;
+            }
+            const C vi(eig->vectors(i, c).real(), eig->vectors(i, c).imag());
+            worst_res = std::max(worst_res, std::abs(acc - lam * vi));
+            norm2 += std::norm(vi);
+        }
+        worst_norm = std::max(worst_norm, std::abs(std::sqrt(norm2) - 1.0));
+    }
+    CHECK(worst_res <= tol * scale * static_cast<double>(n));
+    CHECK(worst_norm <= tol * static_cast<double>(n));
+
+    // The values-only path returns the same spectrum (compared as sorted multisets).
+    auto vals = numina::backend::general_eigenvalues<T>(M0.clone());
+    CHECK(vals.has_value());
+    if (vals) {
+        auto key = [](const std::complex<T>& a, const std::complex<T>& b) {
+            return a.real() != b.real() ? a.real() < b.real() : a.imag() < b.imag();
+        };
+        std::vector<std::complex<T>> a = eig->values, b = *vals;
+        std::sort(a.begin(), a.end(), key);
+        std::sort(b.begin(), b.end(), key);
+        double worst_spec = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+            worst_spec = std::max(worst_spec, std::abs(static_cast<double>(a[i].real()) -
+                                                       static_cast<double>(b[i].real())) +
+                                                  std::abs(static_cast<double>(a[i].imag()) -
+                                                           static_cast<double>(b[i].imag())));
+        CHECK(worst_spec <= tol * scale * static_cast<double>(n));
+    }
+
+    // 2x2 rotation: eigenvalues +i and -i, exactly.
+    DenseMatrix<T> R;
+    CHECK(R.resize(2, 2).has_value());
+    R(0, 0) = T(0); R(0, 1) = T(-1); R(1, 0) = T(1); R(1, 1) = T(0);
+    auto rot = numina::backend::general_eigen<T>(std::move(R));
+    CHECK(rot.has_value());
+    if (rot) {
+        CHECK(std::abs(rot->values[0].real()) < tol && std::abs(std::abs(rot->values[0].imag()) - 1.0) < tol);
+        CHECK(std::abs(rot->values[1].real()) < tol && std::abs(std::abs(rot->values[1].imag()) - 1.0) < tol);
+        CHECK(std::abs(rot->values[0] + rot->values[1]) < tol); // conjugate pair
+    }
+
+    // Upper triangular: the eigenvalues are the diagonal, all real.
+    DenseMatrix<T> U;
+    CHECK(U.resize(3, 3).has_value());
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 3; ++j)
+            U(i, j) = (i == j) ? T(i + 1) : (j > i ? T(0.5) : T(0));
+    auto tri = numina::backend::general_eigen<T>(U.clone());
+    CHECK(tri.has_value());
+    if (tri) {
+        std::vector<double> re;
+        for (const auto& lam : tri->values) {
+            CHECK(std::abs(lam.imag()) < tol);
+            re.push_back(lam.real());
+        }
+        std::sort(re.begin(), re.end());
+        CHECK(std::abs(re[0] - 1.0) < tol && std::abs(re[1] - 2.0) < tol && std::abs(re[2] - 3.0) < tol);
+    }
+
+    // Errors: non-square input, and the empty matrix.
+    DenseMatrix<T> W = random_matrix<T>(3, 4, rng);
+    auto bad = numina::backend::general_eigen<T>(std::move(W));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+    DenseMatrix<T> E;
+    auto empty = numina::backend::general_eigen<T>(std::move(E));
+    CHECK(empty.has_value() && empty->values.empty());
+}
+
 // ---------------------------------------------------------------------------
 // Zero-copy: the pointers handed to the libraries are the Numina buffers.
 // ---------------------------------------------------------------------------
@@ -808,6 +907,8 @@ int main() {
     test_eigen<float>(rng);
     test_eigen_drivers<double>(rng);
     test_eigen_drivers<float>(rng);
+    test_general_eigen<double>(rng);
+    test_general_eigen<float>(rng);
     test_qr<double>(rng);
     test_qr<float>(rng);
     test_qr_calls<double>(rng);
