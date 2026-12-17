@@ -6,7 +6,7 @@ References `§` point to the design document `design_storage_array_high_performa
 ## 0. Moduli numerici
 
 - [x] Unione in un unico repository: `modules/interpolation/` (da Approxima 0.12.0) e `modules/spectral/` (da Spectrum++ 1.0.0). Namespace e percorsi di include invariati. Verificato con la build unificata: 14/14 test CTest, senza warning (GCC 13.3, Release)
-- [ ] Verificare la CI di GitHub con i moduli inclusi: in particolare i test di stress spettrali nel job con sanitizer
+- [~] Verificare la CI di GitHub con i moduli inclusi: il run `CI` su `1dda191` (2026-12-17) è verde e i moduli sono attivi di default (`NUMINA_BUILD_INTERPOLATION`, `NUMINA_BUILD_SPECTRAL`). Resta da controllare nei log che il job con sanitizer esegua davvero i test di stress spettrali
 - [ ] Eliminare i repository `ClaudeTO80/Approxima` e `ClaudeTO80/Spectrum-` dopo conferma esplicita
 - [x] Namespace uniformati sotto `numina::`: `numina::matrix`, `numina::linalg`, `numina::approxima`, `numina::spectrum`. Verificato con clang 20 + libc++ 20: 19/19 test di default, 510/510 dense ops, 36/36 allocazioni dense, 33/33 sparse direct
 - [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
