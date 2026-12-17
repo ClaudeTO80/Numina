@@ -1,0 +1,20 @@
+<map id="numina/arena.hpp" name="numina/arena.hpp">
+<area shape="rect" id="Node000001" title="Fixed&#45;capacity linear arena with checkpoints, for temporary buffers." alt="" coords="306,5,446,31"/>
+<area shape="rect" id="Node000002" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="278,79,474,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,44,379,79,373,79,373,44"/>
+<area shape="rect" id="Node000003" href="$ginkgo_8hpp.html" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="5,152,211,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,110,152,154,151,149,319,105"/>
+<area shape="rect" id="Node000004" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="90,225,267,265"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="352,114,205,227,202,223,349,110"/>
+<area shape="rect" id="Node000005" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="365,225,541,265"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="352,115,338,129,327,144,322,160,326,176,338,191,353,204,387,223,384,228,349,208,334,195,322,179,317,160,322,142,334,125,348,111"/>
+<area shape="rect" id="Node000006" href="$suitesparse_8hpp.html" title="Sparse Cholesky solver on top of SuiteSparse CHOLMOD." alt="" coords="335,152,571,177"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="400,111,442,150,439,154,397,115"/>
+<area shape="rect" id="Node000007" href="$umfpack_8hpp.html" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="596,152,815,177"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="443,104,653,149,651,154,441,109"/>
+<area shape="rect" id="Node000008" href="$ordering_8hpp.html" title="Symmetric reordering of sparse matrices: reverse Cuthill&#45;McKee and minimum degree." alt="" coords="839,152,996,177"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="477,103,839,150,838,156,476,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="129,186,164,223,160,227,125,189"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="456,191,456,225,451,225,451,191"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="656,184,515,228,513,223,655,179"/>
+</map>

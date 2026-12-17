@@ -1,0 +1,57 @@
+<map id="numina/backend/suitesparse.hpp" name="numina/backend/suitesparse.hpp">
+<area shape="rect" id="Node000001" title="Sparse Cholesky solver on top of SuiteSparse CHOLMOD." alt="" coords="473,5,709,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="23,152,108,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="534,33,437,54,327,81,210,117,111,150,109,145,208,112,326,76,436,49,533,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="435,299,501,324"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="709,18,871,23,1049,33,1199,50,1251,62,1279,77,1283,90,1280,104,1279,188,1275,206,1268,222,1255,238,1237,253,1195,267,1121,279,913,297,686,307,515,312,515,306,686,302,912,291,1120,274,1194,262,1235,248,1252,234,1263,219,1270,204,1273,188,1275,104,1278,90,1275,80,1249,67,1198,56,1049,39,871,29,709,24"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="1064,225,1147,251"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="685,28,799,46,923,72,981,88,1033,106,1074,127,1102,150,1110,165,1114,181,1113,212,1108,212,1109,182,1105,167,1098,154,1071,132,1031,111,980,93,922,77,798,51,684,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="132,152,209,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="554,33,403,81,214,150,212,145,402,76,552,28"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="1171,225,1224,251"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="709,19,865,24,1036,34,1179,51,1228,63,1255,77,1266,93,1269,112,1268,131,1262,150,1242,186,1219,216,1215,213,1238,184,1257,148,1262,130,1264,112,1261,95,1251,81,1226,68,1178,56,1035,40,865,29,709,24"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="234,152,297,177"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="566,33,305,149,302,144,563,28"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1151,79,1241,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="709,27,907,48,1132,76,1137,77,1137,82,1132,81,907,53,708,33"/>
+<area shape="rect" id="Node000009" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="281,225,415,251"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="473,31,344,46,205,71,141,87,85,106,41,128,13,154,8,165,13,176,29,188,53,199,118,216,195,226,268,231,268,237,194,231,117,221,51,204,26,193,8,179,3,165,8,150,38,124,83,101,139,82,204,66,343,41,472,26"/>
+<area shape="rect" id="Node000011" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="493,79,689,104"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="593,31,593,65,588,65,588,31"/>
+<area shape="poly" id="edge9_Node000009_Node000003" title=" " alt="" coords="369,248,438,289,435,294,366,253"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="299,299,397,324"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="351,251,351,285,345,285,345,251"/>
+<area shape="poly" id="edge12_Node000011_Node000002" title=" " alt="" coords="493,105,324,125,122,154,121,149,323,120,492,100"/>
+<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="579,106,559,127,538,153,501,224,478,287,473,285,497,222,534,151,555,124,576,102"/>
+<area shape="poly" id="edge15_Node000011_Node000004" title=" " alt="" coords="689,91,793,95,905,104,1006,122,1045,134,1074,150,1086,163,1095,179,1105,211,1100,213,1090,181,1082,166,1070,154,1043,139,1004,127,904,109,792,100,689,96"/>
+<area shape="poly" id="edge17_Node000011_Node000005" title=" " alt="" coords="513,107,223,155,222,149,512,101"/>
+<area shape="poly" id="edge19_Node000011_Node000006" title=" " alt="" coords="689,95,915,113,1024,128,1068,138,1101,150,1125,163,1146,179,1181,212,1177,216,1143,183,1122,167,1099,154,1066,143,1023,134,915,118,689,100"/>
+<area shape="poly" id="edge22_Node000011_Node000007" title=" " alt="" coords="538,107,317,155,311,156,309,151,315,149,537,101"/>
+<area shape="poly" id="edge36_Node000011_Node000009" title=" " alt="" coords="509,107,421,126,385,139,362,154,354,167,349,181,347,212,342,212,344,180,349,164,358,150,382,134,419,121,508,101"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="839,225,910,251"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="678,102,743,119,776,133,807,150,839,179,863,211,859,215,835,183,804,154,774,138,742,124,676,107"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="372,152,431,177"/>
+<area shape="poly" id="edge16_Node000011_Node000013" title=" " alt="" coords="561,107,445,150,443,145,559,102"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="579,225,629,251"/>
+<area shape="poly" id="edge18_Node000011_Node000014" title=" " alt="" coords="579,106,553,138,546,157,548,176,561,197,578,215,574,219,557,201,543,178,540,156,548,135,575,103"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="723,225,815,251"/>
+<area shape="poly" id="edge20_Node000011_Node000015" title=" " alt="" coords="689,96,716,104,743,115,766,130,786,151,793,166,794,182,785,213,780,212,788,182,788,167,782,153,763,134,740,119,715,109,688,102"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="949,225,1009,251"/>
+<area shape="poly" id="edge21_Node000011_Node000016" title=" " alt="" coords="689,96,909,116,1003,131,1035,140,1052,150,1058,160,1059,170,1051,188,1035,206,1014,220,1011,216,1031,202,1047,185,1054,169,1053,161,1049,154,1033,145,1002,136,909,121,689,101"/>
+<area shape="rect" id="Node000017" href="$aligned__allocator_8hpp.html" title="Allocator guaranteeing over&#45;alignment for SIMD and cache&#45;line use." alt="" coords="557,152,771,177"/>
+<area shape="poly" id="edge23_Node000011_Node000017" title=" " alt="" coords="605,102,644,140,640,144,601,106"/>
+<area shape="rect" id="Node000019" href="$arena_8hpp.html" title="Fixed&#45;capacity linear arena with checkpoints, for temporary buffers." alt="" coords="898,152,1038,177"/>
+<area shape="poly" id="edge28_Node000011_Node000019" title=" " alt="" coords="652,101,894,147,893,152,651,107"/>
+<area shape="poly" id="edge25_Node000017_Node000012" title=" " alt="" coords="699,175,829,218,827,223,697,180"/>
+<area shape="poly" id="edge26_Node000017_Node000014" title=" " alt="" coords="656,179,624,217,620,213,652,176"/>
+<area shape="poly" id="edge27_Node000017_Node000015" title=" " alt="" coords="682,175,742,215,739,220,679,180"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="653,225,691,251"/>
+<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="668,177,672,212,666,212,663,178"/>
+<area shape="poly" id="edge30_Node000019_Node000004" title=" " alt="" coords="991,175,1072,217,1070,221,989,180"/>
+<area shape="poly" id="edge32_Node000019_Node000006" title=" " alt="" coords="1006,175,1158,222,1157,227,1004,180"/>
+<area shape="poly" id="edge35_Node000019_Node000009" title=" " alt="" coords="898,177,428,230,428,225,897,171"/>
+<area shape="poly" id="edge29_Node000019_Node000012" title=" " alt="" coords="955,179,902,219,899,215,951,175"/>
+<area shape="poly" id="edge31_Node000019_Node000014" title=" " alt="" coords="898,179,782,199,643,228,642,223,781,193,897,174"/>
+<area shape="poly" id="edge33_Node000019_Node000015" title=" " alt="" coords="937,180,816,223,814,218,935,175"/>
+<area shape="poly" id="edge34_Node000019_Node000016" title=" " alt="" coords="972,177,978,211,972,212,967,178"/>
+</map>

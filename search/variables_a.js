@@ -1,0 +1,8 @@
+var searchData=
+[
+  ['rank_0',['rank',['../structnumina_1_1linalg_1_1PivotedLeastSquares.html#a03cc0aab855fc37ede9a3868071c42c6',1,'numina::linalg::PivotedLeastSquares']]],
+  ['reduction_1',['reduction',['../structnumina_1_1linalg_1_1KrylovOptions.html#a6b86ec2626e3babd78b436416d8eed0d',1,'numina::linalg::KrylovOptions']]],
+  ['right_2',['right',['../structnumina_1_1linalg_1_1GeneralEigen.html#a76f80cc8d1b4a188c39c031f773d0bf7',1,'numina::linalg::GeneralEigen']]],
+  ['row_3',['row',['../structnumina_1_1matrix_1_1Triplet.html#afc56d2864648ca9fb01444c3a59d5e42',1,'numina::matrix::Triplet']]],
+  ['rows_4',['rows',['../structnumina_1_1matrix_1_1CompressedView.html#af9ad42429f6823887d57d97298190908',1,'numina::matrix::CompressedView']]]
+];

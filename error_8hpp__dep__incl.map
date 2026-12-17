@@ -1,0 +1,38 @@
+<map id="numina/error.hpp" name="numina/error.hpp">
+<area shape="rect" id="Node000001" title="Error codes shared by the Numina storage layer." alt="" coords="451,5,584,31"/>
+<area shape="rect" id="Node000002" href="$arena_8hpp.html" title="Fixed&#45;capacity linear arena with checkpoints, for temporary buffers." alt="" coords="448,79,588,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,44,520,79,515,79,515,44"/>
+<area shape="rect" id="Node000003" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="528,152,724,177"/>
+<area shape="poly" id="edge24_Node000001_Node000003" title=" " alt="" coords="554,36,579,54,601,77,619,117,627,151,622,152,614,118,597,80,575,58,551,40"/>
+<area shape="rect" id="Node000004" href="$ginkgo_8hpp.html" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="112,225,318,251"/>
+<area shape="poly" id="edge13_Node000001_Node000004" title=" " alt="" coords="437,25,371,30,295,41,215,57,137,81,71,106,47,123,25,153,20,168,21,180,28,190,39,200,71,214,112,224,111,229,70,219,36,204,24,194,16,181,15,167,21,151,43,119,68,101,135,76,213,52,294,35,370,25,437,19"/>
+<area shape="rect" id="Node000005" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="126,299,304,339"/>
+<area shape="poly" id="edge14_Node000001_Node000005" title=" " alt="" coords="438,25,340,31,232,41,133,58,94,68,66,81,37,101,17,122,8,147,9,161,15,176,27,198,43,217,81,251,123,277,163,296,161,301,120,282,78,255,39,221,23,201,10,178,4,162,3,146,12,119,34,97,63,76,92,63,132,52,231,36,340,25,437,20"/>
+<area shape="rect" id="Node000006" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="598,299,774,339"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="598,16,720,26,792,38,866,56,939,83,1007,119,1068,165,1094,193,1117,224,1123,238,1117,252,1094,270,1060,284,1019,295,971,304,869,315,774,319,774,314,869,309,970,299,1017,290,1059,279,1091,265,1113,249,1117,238,1113,227,1090,196,1064,169,1004,123,936,88,864,61,791,43,720,31,598,21"/>
+<area shape="rect" id="Node000007" href="$suitesparse_8hpp.html" title="Sparse Cholesky solver on top of SuiteSparse CHOLMOD." alt="" coords="442,225,678,251"/>
+<area shape="poly" id="edge17_Node000001_Node000007" title=" " alt="" coords="573,33,616,50,662,75,705,108,723,128,737,151,743,166,741,180,734,192,723,202,691,217,653,228,651,223,689,212,720,198,730,189,736,178,737,167,733,153,718,131,701,112,659,79,614,55,571,38"/>
+<area shape="rect" id="Node000008" href="$umfpack_8hpp.html" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="703,225,922,251"/>
+<area shape="poly" id="edge18_Node000001_Node000008" title=" " alt="" coords="596,32,650,49,701,76,740,112,772,154,795,194,810,224,805,226,791,197,767,157,736,116,697,81,647,54,595,37"/>
+<area shape="rect" id="Node000009" href="$ordering_8hpp.html" title="Symmetric reordering of sparse matrices: reverse Cuthill&#45;McKee and minimum degree." alt="" coords="946,225,1103,251"/>
+<area shape="poly" id="edge23_Node000001_Node000009" title=" " alt="" coords="586,31,658,50,733,76,816,114,895,155,1008,223,1005,227,892,160,814,118,731,81,656,55,584,36"/>
+<area shape="rect" id="Node000010" href="$blas_8hpp.html" title="Dense BLAS level&#45;3, level&#45;2 and level&#45;1 operations on Numina storage, executed by CBLAS (BLIS)." alt="" coords="36,152,224,177"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="437,26,361,32,279,43,207,59,180,69,161,81,148,97,139,116,133,152,127,152,134,115,143,94,157,77,178,64,206,54,278,38,360,27,437,21"/>
+<area shape="rect" id="Node000011" href="$lapack_8hpp.html" title="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..." alt="" coords="300,152,504,177"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="485,40,460,58,437,80,417,118,407,153,401,151,412,116,433,77,456,54,482,36"/>
+<area shape="rect" id="Node000012" href="$dense__matrix_8hpp.html" title="Move&#45;only, column&#45;major dense matrix with padded leading dimension." alt="" coords="171,79,363,104"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="465,37,308,81,307,76,463,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="548,109,609,150,607,154,545,114"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="547,182,282,228,281,223,546,177"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="565,183,494,203,417,228,328,265,253,301,250,296,326,260,415,223,492,198,564,178"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="515,181,473,192,440,206,429,215,424,225,425,236,432,249,457,267,497,282,598,303,597,309,496,287,454,271,428,252,420,237,419,224,425,212,437,202,471,187,514,176"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="608,189,573,227,569,223,604,186"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="669,180,783,223,781,228,667,185"/>
+<area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="704,177,960,223,959,228,703,182"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,264,218,299,212,299,212,264"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="592,256,657,296,654,301,589,260"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="784,260,718,301,715,296,781,256"/>
+<area shape="poly" id="edge21_Node000012_Node000004" title=" " alt="" coords="261,118,222,226,217,224,256,116"/>
+<area shape="poly" id="edge20_Node000012_Node000010" title=" " alt="" coords="234,113,153,154,151,149,232,108"/>
+<area shape="poly" id="edge22_Node000012_Node000011" title=" " alt="" coords="302,108,381,149,378,154,299,113"/>
+</map>

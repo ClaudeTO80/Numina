@@ -1,0 +1,5 @@
+<map id="numina/backend/ginkgo.hpp" name="numina/backend/ginkgo.hpp">
+<area shape="rect" id="Node000001" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="5,5,211,31"/>
+<area shape="rect" id="Node000002" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="19,79,197,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,44,111,79,105,79,105,44"/>
+</map>

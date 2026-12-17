@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['r_0',['r',['../classnumina_1_1linalg_1_1QRFactorization.html#af34c8f9ec14407199bc75a3f9f19b310',1,'numina::linalg::QRFactorization']]],
+  ['rank_1',['rank',['../structnumina_1_1linalg_1_1PivotedLeastSquares.html#a03cc0aab855fc37ede9a3868071c42c6',1,'numina::linalg::PivotedLeastSquares']]],
+  ['rank_5fdeficient_2',['rank_deficient',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ad0bd7fac8dfed66d51b53a0dbee5f408',1,'numina']]],
+  ['real_5fascending_3',['real_ascending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a8e0f998ed39d97ac8150785b7e0b7f64',1,'numina::linalg']]],
+  ['real_5fdescending_4',['real_descending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a99c4d50ac1a25fc790d928c8f43302a9',1,'numina::linalg']]],
+  ['real_5fschur_5',['real_schur',['../lapack_8hpp.html#ae95c78825929af5d4085329d02232a5b',1,'numina::linalg']]],
+  ['realschur_6',['RealSchur',['../structnumina_1_1linalg_1_1RealSchur.html',1,'numina::linalg']]],
+  ['rebind_7',['rebind',['../structnumina_1_1matrix_1_1AlignedAllocator_1_1rebind.html',1,'numina::matrix::AlignedAllocator']]],
+  ['reduction_8',['reduction',['../structnumina_1_1linalg_1_1KrylovOptions.html#a6b86ec2626e3babd78b436416d8eed0d',1,'numina::linalg::KrylovOptions']]],
+  ['refactor_9',['refactor',['../classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906',1,'numina::linalg::SparseDirectFactorization::refactor()'],['../classnumina_1_1linalg_1_1UmfpackLU.html#ab609479172a31911f3a97254d2439add',1,'numina::linalg::UmfpackLU::refactor()']]],
+  ['reordering_10',['Reordering',['../index.html#autotoc_md8',1,'']]],
+  ['report_11',['report',['../classnumina_1_1linalg_1_1SparseDirectFactorization.html#a9eb3aafe5c1d7c325bac7139f606aabe',1,'numina::linalg::SparseDirectFactorization']]],
+  ['reset_12',['reset',['../classnumina_1_1matrix_1_1Arena.html#a412ddfa6c182be3c945e5d117738da07',1,'numina::matrix::Arena']]],
+  ['resize_13',['resize',['../classnumina_1_1matrix_1_1DenseMatrix.html#a33a12e24de57c980a3b8768fe971fe95',1,'numina::matrix::DenseMatrix']]],
+  ['reverse_5fcuthill_5fmckee_14',['reverse_cuthill_mckee',['../ordering_8hpp.html#a375eb75b48a27a8c76d86afdbbe6e966',1,'numina::matrix']]],
+  ['rhp_5ffirst_15',['rhp_first',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a2f246e7fc9c49c89fa47c28a95679a08',1,'numina::linalg']]],
+  ['right_16',['right',['../structnumina_1_1linalg_1_1GeneralEigen.html#a76f80cc8d1b4a188c39c031f773d0bf7',1,'numina::linalg::GeneralEigen']]],
+  ['rollback_17',['rollback',['../classnumina_1_1matrix_1_1Arena.html#aba547d1c9edee56c8c238c513f0944bb',1,'numina::matrix::Arena']]],
+  ['row_18',['row',['../index.html#autotoc_md5',1,'Compressed sparse row'],['../structnumina_1_1matrix_1_1Triplet.html#afc56d2864648ca9fb01444c3a59d5e42',1,'numina::matrix::Triplet::row']]],
+  ['row_5flists_19',['row_lists',['../ordering_8hpp.html#af0740169a69e397b0abd65a221bd3dfa',1,'numina::matrix::ordering']]],
+  ['rows_20',['rows',['../classnumina_1_1linalg_1_1QRFactorization.html#a90b79b6accb98ee35a7130d762ff95d2',1,'numina::linalg::QRFactorization::rows()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a8c5801a95a26781b299eb7bebfa8e3e1',1,'numina::matrix::CompressedMatrix::rows()'],['../classnumina_1_1matrix_1_1Topology.html#a12717ec8dcf3167dadc718ee3c68b544',1,'numina::matrix::Topology::rows()'],['../classnumina_1_1matrix_1_1DenseMatrix.html#ae6e5807b7f492c67658706a1c99ef602',1,'numina::matrix::DenseMatrix::rows()'],['../structnumina_1_1matrix_1_1CompressedView.html#af9ad42429f6823887d57d97298190908',1,'numina::matrix::CompressedView::rows']]],
+  ['rule_21',['Zero-copy rule',['../index.html#autotoc_md11',1,'']]]
+];

@@ -1,0 +1,5 @@
+<map id="numina/backend/umfpack.hpp" name="numina/backend/umfpack.hpp">
+<area shape="rect" id="Node000001" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="5,5,224,31"/>
+<area shape="rect" id="Node000002" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="27,79,203,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,44,117,79,112,79,112,44"/>
+</map>
