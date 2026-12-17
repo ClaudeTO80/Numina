@@ -1,0 +1,14 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(@APPROXIMA_WITH_OPENMP@)
+    find_dependency(OpenMP COMPONENTS CXX)
+endif()
+message(DEPRECATION "find_package(NumInterp) is deprecated: use find_package(Approxima) and Approxima::Approxima.")
+include("${CMAKE_CURRENT_LIST_DIR}/../Approxima/ApproximaTargets.cmake")
+if(NOT TARGET NumInterp::NumInterp)
+    add_library(NumInterp::NumInterp INTERFACE IMPORTED)
+    set_property(TARGET NumInterp::NumInterp PROPERTY
+        INTERFACE_LINK_LIBRARIES Approxima::Approxima)
+endif()
+check_required_components(NumInterp)

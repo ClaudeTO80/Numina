@@ -29,6 +29,8 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
+| `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
+| `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `Spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
 | `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
@@ -37,12 +39,39 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
 | `.github/workflows/ci.yml` | Build and test workflow, see [Continuous integration](#continuous-integration) |
 
+## Numerical modules
+
+The repository is a set of numerical modules. The storage layer and the
+solver bindings are in `include/numina/` (headers only). The modules below are
+separate CMake projects under `modules/`, each with its own sources, tests and
+install rules. They were merged from the standalone repositories Approxima and
+Spectrum++, whose history is not carried over into this repository.
+
+| Module | Namespace or headers | Target | Standard | Options |
+|---|---|---|---|---|
+| Interpolation and approximation | `approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
+| Spectral (FFT) | `Spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
+
+The top-level `CMakeLists.txt` adds both modules with `add_subdirectory`, so a
+single configure and build covers all of them. The top-level minimum CMake
+version is 3.25, required by the spectral module. Each module's public headers
+keep their original paths, so existing code that includes `approxima/...` or
+`fft/...` does not change.
+
 ## Verified status
 
 Version 0.1.0. Counts marked *re-run* were executed on this
 version. Counts marked *earlier run* come from previous runs and were not
 repeated for 0.1.0.
 
+- **Merged modules** (2026-12-17, GCC 13.3, Release, Ninja, OpenMP on for Approxima):
+  the combined tree configures, builds without warnings and passes 14/14 CTest targets:
+  Approxima 9/9 and FFT 5/5, the last including the stress tests. This was run with the
+  `std::mdspan` configure check bypassed through the cache variable `_numina_has_mdspan`,
+  because no compiler in this environment provides `<mdspan>`. The storage, LinAlg and
+  backend tests were not built here, so this verification does not cover them. The install
+  step produces separate CMake packages (`Numina`, `Approxima`, `NumInterp`, `FFT`) and
+  include directories that do not overlap.
 - **Dense storage**: 70/70 checks (re-run).
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
@@ -309,6 +338,13 @@ image build, so the exact OS image can change over time.
 
 The backend integration tests and the dense operations tests are not in the
 workflow. They need the dependencies built in `3rdParty/`.
+
+The workflow configures the whole repository, so the numerical modules are built
+and tested in every job as well: the interpolation module (`NUMINA_BUILD_INTERPOLATION`)
+and the spectral module (`NUMINA_BUILD_SPECTRAL`), both ON by default. Two effects to
+watch: the spectral stress tests run in each job, including the sanitizer job, where
+they are slower than the rest; and the top-level CMake minimum is now 3.25. Neither
+has been observed on GitHub Actions yet, so the first run after the merge is the check.
 
 ## Dense operations (BLIS and LAPACKE)
 

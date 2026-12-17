@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.25)
 
 project(Numina
     VERSION 0.1.0
@@ -165,6 +165,20 @@ if(NUMINA_BUILD_DENSE_OPS_TESTS)
     add_test(NAME numina_alloc_dense COMMAND numina_alloc_dense_tests)
     set_tests_properties(numina_alloc_dense PROPERTIES
         ENVIRONMENT "OPENBLAS_NUM_THREADS=1;BLIS_NUM_THREADS=1;OMP_NUM_THREADS=1")
+endif()
+
+# Numerical modules. Each one is a self-contained project with its own tests,
+# sources and install rules, kept under modules/. Their namespaces and header
+# paths are unchanged from the standalone repositories they come from.
+option(NUMINA_BUILD_INTERPOLATION "Build the interpolation and approximation module (modules/interpolation)" ON)
+option(NUMINA_BUILD_SPECTRAL "Build the spectral module, FFT and filters (modules/spectral)" ON)
+
+if(NUMINA_BUILD_INTERPOLATION)
+    add_subdirectory(modules/interpolation)
+endif()
+
+if(NUMINA_BUILD_SPECTRAL)
+    add_subdirectory(modules/spectral)
 endif()
 
 # Install and export so that downstream projects can use find_package(Numina).

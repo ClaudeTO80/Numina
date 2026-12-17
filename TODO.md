@@ -3,6 +3,14 @@
 Legend: `[x]` done and verified · `[ ]` to do · `[~]` partial.
 References `§` point to the design document `design_storage_array_high_performance_c_23.md` (not included in the repository).
 
+## 0. Moduli numerici
+
+- [x] Unione in un unico repository: `modules/interpolation/` (da Approxima 0.12.0) e `modules/spectral/` (da Spectrum++ 1.0.0). Namespace e percorsi di include invariati. Verificato con la build unificata: 14/14 test CTest, senza warning (GCC 13.3, Release)
+- [ ] Verificare la CI di GitHub con i moduli inclusi: in particolare i test di stress spettrali nel job con sanitizer
+- [ ] Eliminare i repository `ClaudeTO80/Approxima` e `ClaudeTO80/Spectrum-` dopo conferma esplicita
+- [ ] Decidere se uniformare i namespace (`approxima::`, `Spectrum::`) sotto `numina::`
+- [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
+
 ## 1. Dense storage
 
 - [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)

@@ -1,0 +1,5 @@
+#pragma once
+#define FFT_VERSION_MAJOR 1
+#define FFT_VERSION_MINOR 0
+#define FFT_VERSION_PATCH 0
+#define FFT_VERSION_STRING "1.0.0"
