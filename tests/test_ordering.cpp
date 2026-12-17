@@ -32,22 +32,22 @@ int g_checks = 0;
     } while (0)
 
 using T = double;
-using Tr = numina::Triplet<T>;
-using Csr = numina::SparseMatrixCSR<T>;
-using Csc = numina::SparseMatrixCSC<T>;
-using numina::Permutation;
+using Tr = numina::matrix::Triplet<T>;
+using Csr = numina::matrix::SparseMatrixCSR<T>;
+using Csc = numina::matrix::SparseMatrixCSC<T>;
+using numina::matrix::Permutation;
 
 // Dense row-major copy, used as the oracle for every comparison.
 template <typename M>
 std::vector<T> to_dense(const M& m) {
     const auto v = m.view();
     std::vector<T> d(v.rows * v.cols, 0.0);
-    const std::size_t md = (M::major == numina::Major::row) ? v.rows : v.cols;
+    const std::size_t md = (M::major == numina::matrix::Major::row) ? v.rows : v.cols;
     for (std::size_t i = 0; i < md; ++i)
         for (auto k = v.major_ptr[i]; k < v.major_ptr[i + 1]; ++k) {
             const auto j = static_cast<std::size_t>(v.minor_idx[k]);
-            const std::size_t r = (M::major == numina::Major::row) ? i : j;
-            const std::size_t c = (M::major == numina::Major::row) ? j : i;
+            const std::size_t r = (M::major == numina::matrix::Major::row) ? i : j;
+            const std::size_t c = (M::major == numina::matrix::Major::row) ? j : i;
             d[r * v.cols + c] = v.values[k];
         }
     return d;
@@ -113,7 +113,7 @@ Csr arrow_matrix(std::size_t n) {
 }
 
 void test_permutation_validity() {
-    using namespace numina::ordering;
+    using namespace numina::matrix::ordering;
     CHECK(is_permutation({2, 0, 1}, 3));
     CHECK(!is_permutation({0, 0, 1}, 3));  // duplicate
     CHECK(!is_permutation({0, 1, 3}, 3));  // out of range
@@ -129,8 +129,8 @@ void test_permutation_validity() {
             if (i != j && u(gen) < 0.05) t.push_back({i, j, 1.0});
     }
     auto A = Csr::from_triplets(n, n, t).value();
-    auto rcm = numina::reverse_cuthill_mckee(A);
-    auto md = numina::minimum_degree_order(A);
+    auto rcm = numina::matrix::reverse_cuthill_mckee(A);
+    auto md = numina::matrix::minimum_degree_order(A);
     CHECK(rcm.has_value() && is_permutation(*rcm, n));
     CHECK(md.has_value() && is_permutation(*md, n));
 }
@@ -141,12 +141,12 @@ void test_rcm_recovers_band_of_scrambled_path() {
     std::mt19937 gen(42);
     Permutation scramble = identity(n);
     std::shuffle(scramble.begin(), scramble.end(), gen);
-    auto scrambled = numina::permute_symmetric(A, scramble).value();
+    auto scrambled = numina::matrix::permute_symmetric(A, scramble).value();
     CHECK(bandwidth(scrambled) > 10);  // the shuffle really spread the band out
 
-    auto perm = numina::reverse_cuthill_mckee(scrambled);
+    auto perm = numina::matrix::reverse_cuthill_mckee(scrambled);
     CHECK(perm.has_value());
-    auto banded = numina::permute_symmetric(scrambled, *perm).value();
+    auto banded = numina::matrix::permute_symmetric(scrambled, *perm).value();
     CHECK(bandwidth(banded) == 1);     // a path has bandwidth 1 once ordered
 }
 
@@ -164,9 +164,9 @@ void test_rcm_handles_disconnected_graph() {
         }
     }
     auto A = Csr::from_triplets(n, n, t).value();
-    auto perm = numina::reverse_cuthill_mckee(A);
-    CHECK(perm.has_value() && numina::ordering::is_permutation(*perm, n));
-    auto B = numina::permute_symmetric(A, *perm).value();
+    auto perm = numina::matrix::reverse_cuthill_mckee(A);
+    CHECK(perm.has_value() && numina::matrix::ordering::is_permutation(*perm, n));
+    auto B = numina::matrix::permute_symmetric(A, *perm).value();
     CHECK(bandwidth(B) <= 2);  // each path is banded on its own
     CHECK(B.validate().has_value());
 }
@@ -177,7 +177,7 @@ void test_minimum_degree_eliminates_hub_late() {
     // Either position gives zero fill-in; this checks the hub is among the last two.
     const std::size_t n = 50;
     const Csr A = arrow_matrix(n);
-    auto perm = numina::minimum_degree_order(A);
+    auto perm = numina::matrix::minimum_degree_order(A);
     CHECK(perm.has_value());
     CHECK(perm->size() >= 2 && (perm->back() == 0 || (*perm)[n - 2] == 0));
 }
@@ -185,10 +185,10 @@ void test_minimum_degree_eliminates_hub_late() {
 void test_minimum_degree_removes_arrow_fill() {
     const std::size_t n = 50;
     const Csr A = arrow_matrix(n);
-    auto natural = numina::elimination_fill(A, identity(n));
-    auto md = numina::minimum_degree_order(A);
+    auto natural = numina::matrix::elimination_fill(A, identity(n));
+    auto md = numina::matrix::minimum_degree_order(A);
     CHECK(natural.has_value() && md.has_value());
-    auto fill = numina::elimination_fill(A, *md);
+    auto fill = numina::matrix::elimination_fill(A, *md);
     CHECK(fill.has_value());
     // Natural order eliminates the hub first and fills the whole lower triangle.
     CHECK(*natural == (n - 1) * (n - 2) / 2 + (n - 1));
@@ -199,10 +199,10 @@ void test_minimum_degree_removes_arrow_fill() {
 void test_minimum_degree_beats_natural_on_grid() {
     const Csr A = grid_matrix(12);
     const std::size_t n = A.rows();
-    auto natural = numina::elimination_fill(A, identity(n));
-    auto md = numina::minimum_degree_order(A);
+    auto natural = numina::matrix::elimination_fill(A, identity(n));
+    auto md = numina::matrix::minimum_degree_order(A);
     CHECK(natural.has_value() && md.has_value());
-    auto fill = numina::elimination_fill(A, *md);
+    auto fill = numina::matrix::elimination_fill(A, *md);
     CHECK(fill.has_value());
     CHECK(*fill < *natural);
 }
@@ -210,7 +210,7 @@ void test_minimum_degree_beats_natural_on_grid() {
 void test_fill_of_tridiagonal_is_none() {
     const std::size_t n = 30;
     const Csr A = path_matrix(n);
-    auto fill = numina::elimination_fill(A, identity(n));
+    auto fill = numina::matrix::elimination_fill(A, identity(n));
     CHECK(fill.has_value());
     CHECK(*fill == n - 1);  // one subdiagonal entry per column, no fill-in
 }
@@ -224,13 +224,13 @@ void test_permute_symmetric_moves_entries() {
         for (std::size_t j = 0; j < n; ++j)
             if (u(gen) > 0.3) t.push_back({i, j, u(gen)});
     auto A = Csr::from_triplets(n, n, t).value();
-    auto C = numina::SparseMatrixCSC<T>::from_triplets(n, n, t).value();
+    auto C = numina::matrix::SparseMatrixCSC<T>::from_triplets(n, n, t).value();
 
     Permutation p = identity(n);
     std::shuffle(p.begin(), p.end(), gen);
     const auto dA = to_dense(A);
 
-    auto Bp = numina::permute_symmetric(A, p);
+    auto Bp = numina::matrix::permute_symmetric(A, p);
     CHECK(Bp.has_value());
     if (Bp) {
         const auto dB = to_dense(*Bp);
@@ -243,7 +243,7 @@ void test_permute_symmetric_moves_entries() {
     }
 
     // The same permutation on the CSC matrix gives the same result.
-    auto Cp = numina::permute_symmetric(C, p);
+    auto Cp = numina::matrix::permute_symmetric(C, p);
     CHECK(Cp.has_value());
     if (Cp) {
         const auto dC = to_dense(*Cp);
@@ -259,21 +259,21 @@ void test_errors_and_empty_input() {
     // Non-square input.
     const std::vector<Tr> one = {{0, 0, 1.0}};
     auto rect = Csr::from_triplets(3, 4, one).value();
-    CHECK(!numina::reverse_cuthill_mckee(rect).has_value());
-    CHECK(numina::reverse_cuthill_mckee(rect).error() == numina::Error::dimension_mismatch);
-    CHECK(!numina::minimum_degree_order(rect).has_value());
-    CHECK(!numina::permute_symmetric(rect, identity(3)).has_value());
+    CHECK(!numina::matrix::reverse_cuthill_mckee(rect).has_value());
+    CHECK(numina::matrix::reverse_cuthill_mckee(rect).error() == numina::Error::dimension_mismatch);
+    CHECK(!numina::matrix::minimum_degree_order(rect).has_value());
+    CHECK(!numina::matrix::permute_symmetric(rect, identity(3)).has_value());
 
     // A permutation of the wrong length or with a repeat is rejected.
     const Csr A = path_matrix(4);
-    CHECK(!numina::permute_symmetric(A, {0, 1, 2}).has_value());
-    CHECK(numina::permute_symmetric(A, {0, 1, 1, 3}).error() == numina::Error::invalid_structure);
-    CHECK(!numina::elimination_fill(A, {0, 0, 1, 2}).has_value());
+    CHECK(!numina::matrix::permute_symmetric(A, {0, 1, 2}).has_value());
+    CHECK(numina::matrix::permute_symmetric(A, {0, 1, 1, 3}).error() == numina::Error::invalid_structure);
+    CHECK(!numina::matrix::elimination_fill(A, {0, 0, 1, 2}).has_value());
 
     // Empty matrix: valid, with empty orderings.
     const Csr E = Csr::from_triplets(0, 0, {}).value();
-    auto re = numina::reverse_cuthill_mckee(E);
-    auto me = numina::minimum_degree_order(E);
+    auto re = numina::matrix::reverse_cuthill_mckee(E);
+    auto me = numina::matrix::minimum_degree_order(E);
     CHECK(re.has_value() && re->empty());
     CHECK(me.has_value() && me->empty());
 }
@@ -299,33 +299,33 @@ void test_amd_is_a_permutation() {
             if (i != j && u(gen) < 0.06) t.push_back({i, j, 1.0});
     }
     const Csr random = Csr::from_triplets(n, n, t).value();
-    auto p = numina::approximate_minimum_degree_order(random);
-    CHECK(p.has_value() && numina::ordering::is_permutation(*p, n));
+    auto p = numina::matrix::approximate_minimum_degree_order(random);
+    CHECK(p.has_value() && numina::matrix::ordering::is_permutation(*p, n));
 
-    auto arrow = numina::approximate_minimum_degree_order(arrow_matrix(50));
-    CHECK(arrow.has_value() && numina::ordering::is_permutation(*arrow, 50));
+    auto arrow = numina::matrix::approximate_minimum_degree_order(arrow_matrix(50));
+    CHECK(arrow.has_value() && numina::matrix::ordering::is_permutation(*arrow, 50));
 
-    auto clique = numina::approximate_minimum_degree_order(clique_matrix(9));
-    CHECK(clique.has_value() && numina::ordering::is_permutation(*clique, 9));
+    auto clique = numina::matrix::approximate_minimum_degree_order(clique_matrix(9));
+    CHECK(clique.has_value() && numina::matrix::ordering::is_permutation(*clique, 9));
 
-    auto empty = numina::approximate_minimum_degree_order(Csr::from_triplets(0, 0, {}).value());
+    auto empty = numina::matrix::approximate_minimum_degree_order(Csr::from_triplets(0, 0, {}).value());
     CHECK(empty.has_value() && empty->empty());
 
     auto rect = Csr::from_triplets(3, 4, std::vector<Tr>{{0, 0, 1.0}}).value();
-    CHECK(numina::approximate_minimum_degree_order(rect).error() == numina::Error::dimension_mismatch);
+    CHECK(numina::matrix::approximate_minimum_degree_order(rect).error() == numina::Error::dimension_mismatch);
 }
 
 void test_amd_path_and_arrow_have_no_fill() {
     const std::size_t n = 40;
-    auto path = numina::approximate_minimum_degree_order(path_matrix(n));
+    auto path = numina::matrix::approximate_minimum_degree_order(path_matrix(n));
     CHECK(path.has_value());
-    auto fill_path = numina::elimination_fill(path_matrix(n), *path);
+    auto fill_path = numina::matrix::elimination_fill(path_matrix(n), *path);
     CHECK(fill_path.has_value() && *fill_path == n - 1);
 
     const Csr A = arrow_matrix(n);
-    auto p = numina::approximate_minimum_degree_order(A);
+    auto p = numina::matrix::approximate_minimum_degree_order(A);
     CHECK(p.has_value());
-    auto fill = numina::elimination_fill(A, *p);
+    auto fill = numina::matrix::elimination_fill(A, *p);
     CHECK(fill.has_value() && *fill == n - 1);  // the hub must not be eliminated first
 }
 
@@ -334,24 +334,24 @@ void test_amd_merges_indistinguishable_nodes() {
     // A wrong supervariable merge would change the permutation's validity or this count.
     const std::size_t k = 12;
     const Csr A = clique_matrix(k);
-    auto p = numina::approximate_minimum_degree_order(A);
-    CHECK(p.has_value() && numina::ordering::is_permutation(*p, k));
-    auto fill = numina::elimination_fill(A, *p);
+    auto p = numina::matrix::approximate_minimum_degree_order(A);
+    CHECK(p.has_value() && numina::matrix::ordering::is_permutation(*p, k));
+    auto fill = numina::matrix::elimination_fill(A, *p);
     CHECK(fill.has_value() && *fill == k * (k - 1) / 2);
 }
 
 void test_amd_fill_close_to_minimum_degree_on_grid() {
     const Csr A = grid_matrix(20);
     const std::size_t n = A.rows();
-    numina::Permutation id(n);
+    numina::matrix::Permutation id(n);
     std::iota(id.begin(), id.end(), std::size_t{0});
-    auto natural = numina::elimination_fill(A, id);
-    auto md = numina::minimum_degree_order(A);
-    auto amd = numina::approximate_minimum_degree_order(A);
+    auto natural = numina::matrix::elimination_fill(A, id);
+    auto md = numina::matrix::minimum_degree_order(A);
+    auto amd = numina::matrix::approximate_minimum_degree_order(A);
     CHECK(natural.has_value() && md.has_value() && amd.has_value());
     if (!(natural && md && amd)) return;
-    auto fill_md = numina::elimination_fill(A, *md);
-    auto fill_amd = numina::elimination_fill(A, *amd);
+    auto fill_md = numina::matrix::elimination_fill(A, *md);
+    auto fill_amd = numina::matrix::elimination_fill(A, *amd);
     CHECK(fill_md.has_value() && fill_amd.has_value());
     if (!(fill_md && fill_amd)) return;
     CHECK(*fill_amd < *natural);
@@ -379,13 +379,13 @@ void test_amd_handles_false_twins() {
         }
     }
     const Csr A = Csr::from_triplets(n, n, t).value();
-    auto p = numina::approximate_minimum_degree_order(A);
-    CHECK(p.has_value() && numina::ordering::is_permutation(*p, n));
+    auto p = numina::matrix::approximate_minimum_degree_order(A);
+    CHECK(p.has_value() && numina::matrix::ordering::is_permutation(*p, n));
     if (!p) return;
-    numina::Permutation id(n);
+    numina::matrix::Permutation id(n);
     std::iota(id.begin(), id.end(), std::size_t{0});
-    auto fill_amd = numina::elimination_fill(A, *p);
-    auto fill_nat = numina::elimination_fill(A, id);
+    auto fill_amd = numina::matrix::elimination_fill(A, *p);
+    auto fill_nat = numina::matrix::elimination_fill(A, id);
     CHECK(fill_amd.has_value() && fill_nat.has_value());
     if (fill_amd && fill_nat) CHECK(*fill_amd <= *fill_nat);
 }
@@ -412,7 +412,7 @@ void test_column_graph_matches_dense_oracle() {
     const std::size_t m = 15, n = 11;
     const Csr A = random_rect(m, n, 0.25, 5);
     const auto d = dense_rect(A);
-    const auto adj = numina::ordering::column_graph(A);
+    const auto adj = numina::matrix::ordering::column_graph(A);
     CHECK(adj.size() == n);
     bool ok = true;
     for (std::size_t i = 0; i < n; ++i)
@@ -427,14 +427,14 @@ void test_column_graph_matches_dense_oracle() {
     CHECK(ok);
 
     // The same graph from the CSC copy of A.
-    const auto csc = numina::SparseMatrixCSC<T>::from_triplets(m, n, [&] {
+    const auto csc = numina::matrix::SparseMatrixCSC<T>::from_triplets(m, n, [&] {
         std::vector<Tr> t;
         for (std::size_t i = 0; i < m; ++i)
             for (std::size_t j = 0; j < n; ++j)
                 if (d[i * n + j] != 0.0) t.push_back({i, j, d[i * n + j]});
         return t;
     }()).value();
-    CHECK(numina::ordering::column_graph(csc) == adj);
+    CHECK(numina::matrix::ordering::column_graph(csc) == adj);
 }
 
 void test_permute_columns_matches_dense_oracle() {
@@ -445,7 +445,7 @@ void test_permute_columns_matches_dense_oracle() {
     std::iota(q.begin(), q.end(), std::size_t{0});
     std::mt19937 gen(21);
     std::shuffle(q.begin(), q.end(), gen);
-    auto B = numina::permute_columns(A, q);
+    auto B = numina::matrix::permute_columns(A, q);
     CHECK(B.has_value());
     if (!B) return;
     const auto db = dense_rect(*B);
@@ -453,19 +453,19 @@ void test_permute_columns_matches_dense_oracle() {
     for (std::size_t r = 0; r < m; ++r)
         for (std::size_t k = 0; k < n; ++k) ok = ok && db[r * n + k] == d[r * n + q[k]];
     CHECK(ok);
-    CHECK(numina::permute_columns(A, {0, 1}).error() == numina::Error::invalid_structure);
+    CHECK(numina::matrix::permute_columns(A, {0, 1}).error() == numina::Error::invalid_structure);
 }
 
 void test_colamd_handles_rectangular_matrices() {
     for (auto [m, n] : {std::pair<std::size_t, std::size_t>{40, 30}, {30, 40}, {1, 9}, {9, 1}}) {
         const Csr A = random_rect(m, n, 0.2, 13);
-        auto q = numina::colamd_order(A);
-        CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
-        auto fill = numina::column_fill(A, *q);
+        auto q = numina::matrix::colamd_order(A);
+        CHECK(q.has_value() && numina::matrix::ordering::is_permutation(*q, n));
+        auto fill = numina::matrix::column_fill(A, *q);
         CHECK(fill.has_value());
     }
     const Csr empty = Csr::from_triplets(4, 0, {}).value();
-    auto qe = numina::colamd_order(empty);
+    auto qe = numina::matrix::colamd_order(empty);
     CHECK(qe.has_value() && qe->empty());
 }
 
@@ -479,17 +479,17 @@ void test_colamd_puts_dense_column_last() {
         if (i > 0) t.push_back({i, i, 2.0});
     }
     const Csr A = Csr::from_triplets(n, n, t).value();
-    auto q = numina::colamd_order(A);
+    auto q = numina::matrix::colamd_order(A);
     CHECK(q.has_value());
     if (!q) return;
     // With two nodes of degree 1 left, the tie goes to the smaller index, so the
     // centre may be second to last. Both positions give zero extra fill.
     CHECK(q->back() == 0 || (*q)[n - 2] == 0);
-    auto fill = numina::column_fill(A, *q);
+    auto fill = numina::matrix::column_fill(A, *q);
     CHECK(fill.has_value() && *fill == n - 1);
-    numina::Permutation id(n);
+    numina::matrix::Permutation id(n);
     std::iota(id.begin(), id.end(), std::size_t{0});
-    auto fill_nat = numina::column_fill(A, id);
+    auto fill_nat = numina::matrix::column_fill(A, id);
     CHECK(fill_nat.has_value() && *fill_nat > *fill);
 }
 
@@ -502,10 +502,10 @@ void test_colamd_block_clique_fill() {
         for (std::size_t c = 0; c < size; ++c)
             t.push_back({b * size, b * size + c, 1.0});
     const Csr A = Csr::from_triplets(blocks * size, n, t).value();
-    auto q = numina::colamd_order(A);
-    CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
+    auto q = numina::matrix::colamd_order(A);
+    CHECK(q.has_value() && numina::matrix::ordering::is_permutation(*q, n));
     if (!q) return;
-    auto fill = numina::column_fill(A, *q);
+    auto fill = numina::matrix::column_fill(A, *q);
     CHECK(fill.has_value() && *fill == blocks * (size * (size - 1) / 2));
 }
 
@@ -517,12 +517,12 @@ void test_colamd_skips_dense_row_in_ordering_only() {
     for (std::size_t j = 0; j < n; ++j) t.push_back({0, j, 1.0});
     for (std::size_t i = 1; i < n; ++i) t.push_back({i, i, 2.0});
     const Csr A = Csr::from_triplets(n, n, t).value();
-    auto q = numina::colamd_order(A);
-    CHECK(q.has_value() && numina::ordering::is_permutation(*q, n));
+    auto q = numina::matrix::colamd_order(A);
+    CHECK(q.has_value() && numina::matrix::ordering::is_permutation(*q, n));
     // With the dense row ignored, every column is alone in the ordering graph.
-    CHECK(numina::ordering::column_graph(A, 141).size() == n);
-    CHECK(numina::ordering::column_graph(A, 141)[5].empty());
-    CHECK(!numina::ordering::column_graph(A)[5].empty());
+    CHECK(numina::matrix::ordering::column_graph(A, 141).size() == n);
+    CHECK(numina::matrix::ordering::column_graph(A, 141)[5].empty());
+    CHECK(!numina::matrix::ordering::column_graph(A)[5].empty());
 }
 
 void test_colamd_beats_natural_on_grid() {
@@ -532,11 +532,11 @@ void test_colamd_beats_natural_on_grid() {
     const std::size_t n = A.cols();
     Permutation id(n);
     std::iota(id.begin(), id.end(), std::size_t{0});
-    auto fill_nat = numina::column_fill(A, id);
-    auto q = numina::colamd_order(A);
+    auto fill_nat = numina::matrix::column_fill(A, id);
+    auto q = numina::matrix::colamd_order(A);
     CHECK(fill_nat.has_value() && q.has_value());
     if (!(fill_nat && q)) return;
-    auto fill = numina::column_fill(A, *q);
+    auto fill = numina::matrix::column_fill(A, *q);
     CHECK(fill.has_value() && *fill < *fill_nat);
 }
 

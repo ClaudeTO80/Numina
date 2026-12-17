@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 // Shape-preserving piecewise cubic Hermite interpolation (PCHIP).
 // This implementation intentionally targets scalar arithmetic ordinates:
@@ -225,4 +225,4 @@ private:
     std::vector<double> h_, delta_, slopes_;
 };
 
-} // namespace approxima
+} // namespace numina::approxima

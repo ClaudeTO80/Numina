@@ -26,7 +26,7 @@
 
 #include "numina/error.hpp"
 
-namespace numina {
+namespace numina::matrix {
 
 /// Alignment of every block the arena hands out, in bytes.
 inline constexpr std::size_t kArenaAlignment = 64;
@@ -156,6 +156,6 @@ private:
     std::size_t offset_;
 };
 
-} // namespace numina
+} // namespace numina::matrix
 
 #endif // NUMINA_ARENA_HPP

@@ -23,7 +23,7 @@
 #include "fft_internal.hpp"
 #include "nd_internal.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Internal state of RealFFTPlanND. Member order matches the constructor.
@@ -210,4 +210,4 @@ template class RealFFTPlanND<double, 1>;
 template class RealFFTPlanND<double, 2>;
 template class RealFFTPlanND<double, 3>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

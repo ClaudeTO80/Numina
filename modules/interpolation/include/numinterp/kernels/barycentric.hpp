@@ -1,4 +1,4 @@
 #pragma once
 // DEPRECATED: forwards to <approxima/kernels/barycentric.hpp>. See numinterp/numinterp.hpp.
 #include <approxima/kernels/barycentric.hpp>
-namespace numinterp = approxima;
+namespace numinterp = numina::approxima;

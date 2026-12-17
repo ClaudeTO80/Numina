@@ -82,8 +82,8 @@ std::vector<unsigned char> clean_with_lowpass(const std::vector<unsigned char>& 
     for (int c = 0; c < kChannels; ++c) {
         for (std::size_t i = 0; i < plane.size(); ++i)
             plane[i] = noisy[i * kChannels + static_cast<std::size_t>(c)];
-        const auto filtered = Spectrum::filter_real_2d(plane, rows, cols,
-                                                       Spectrum::FilterType::LowPass, cutoff);
+        const auto filtered = numina::spectrum::filter_real_2d(plane, rows, cols,
+                                                       numina::spectrum::FilterType::LowPass, cutoff);
         for (std::size_t i = 0; i < filtered.size(); ++i) {
             const double v = std::clamp(std::round(filtered[i]), 0.0, 255.0);
             out[i * kChannels + static_cast<std::size_t>(c)] = static_cast<unsigned char>(v);

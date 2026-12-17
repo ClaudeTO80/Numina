@@ -31,7 +31,7 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
 /// Krylov method to use. CG needs a symmetric positive definite matrix.
 enum class KrylovMethod : std::uint8_t {
@@ -97,7 +97,7 @@ residual_criterion(std::shared_ptr<const gko::Executor> exec, double reduction) 
 template <typename T, typename I>
 [[nodiscard]] std::expected<KrylovReport, Error>
 solve_krylov(KrylovMethod method, std::shared_ptr<const gko::Executor> exec,
-             const SparseMatrixCSR<T, I>& A,
+             const matrix::SparseMatrixCSR<T, I>& A,
              std::span<const std::type_identity_t<T>> b,
              std::span<std::type_identity_t<T>> x,
              const KrylovOptions& opts = {}) {
@@ -163,6 +163,6 @@ solve_krylov(KrylovMethod method, std::shared_ptr<const gko::Executor> exec,
     return KrylovReport{conv->has_converged(), conv->get_num_iterations()};
 }
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_GINKGO_SOLVERS_HPP

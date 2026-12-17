@@ -1,10 +1,10 @@
 # Algorithms and Their Cost {#algorithms}
 
 This page describes what each plan computes and how the library picks an algorithm. The
-entry points are \ref Spectrum::FFTPlan (complex, one dimension), \ref Spectrum::RealFFTPlan
-(real input), \ref Spectrum::FFTPlanND (grids) and \ref Spectrum::FilterPlan (filters). The
-sign and scaling conventions are those of \ref Spectrum::Direction and
-\ref Spectrum::Normalization.
+entry points are \ref numina::spectrum::FFTPlan (complex, one dimension), \ref numina::spectrum::RealFFTPlan
+(real input), \ref numina::spectrum::FFTPlanND (grids) and \ref numina::spectrum::FilterPlan (filters). The
+sign and scaling conventions are those of \ref numina::spectrum::Direction and
+\ref numina::spectrum::Normalization.
 
 ## 1. The definition
 
@@ -21,7 +21,7 @@ rewrites the same sum with fewer operations, so the output is the same (up to ro
 ## 2. Algorithm selection
 
 The plan chooses the algorithm from the length alone, in the order shown. The selection is
-fixed at construction and reported by \ref Spectrum::FFTPlan::algorithm.
+fixed at construction and reported by \ref numina::spectrum::FFTPlan::algorithm.
 
 \dot
 digraph selection {
@@ -96,7 +96,7 @@ split recursively to every factor gives \f$O(N \log N)\f$ for powers of two.
   complex multiplications, because \f$W_N^{N/4} = -i\f$ needs no multiplication.
 - **MixedRadix** handles any composite length by one split per prime factor. It is recursive
   (the recursion is intended; see the note in `todo.md`). Its workspace is \f$N\f$ elements,
-  see \ref Spectrum::FFTPlan::workspace_size.
+  see \ref numina::spectrum::FFTPlan::workspace_size.
 
 Reference: Cooley and Tukey (1965), see the \ref mainpage "main page" references.
 
@@ -131,28 +131,28 @@ X_k = c_k \sum_{n=0}^{N-1} \left( x_n c_n \right) \overline{c_{k-n}}.
 
 The convolution is computed with a power-of-two transform of length \f$M \ge 2N-1\f$, so the
 cost is \f$O(M \log M)\f$ for any \f$N\f$. The workspace holds two buffers of length \f$M\f$,
-which is what \ref Spectrum::FFTPlan::workspace_size reports.
+which is what \ref numina::spectrum::FFTPlan::workspace_size reports.
 
 Reference: Bluestein (1970), see the \ref mainpage "main page" references.
 
 ## 6. Real input
 
 A real sequence has a Hermitian spectrum, \f$X_{N-k} = \overline{X_k}\f$. For even \f$N\f$,
-\ref Spectrum::RealFFTPlan packs the input as \f$z_j = x_{2j} + i\, x_{2j+1}\f$, transforms the
+\ref numina::spectrum::RealFFTPlan packs the input as \f$z_j = x_{2j} + i\, x_{2j+1}\f$, transforms the
 complex sequence of length \f$N/2\f$, and unpacks the \f$N/2 + 1\f$ independent bins. The work
 is about half that of the complex transform. For odd \f$N\f$ there is no packing: the plan
-runs a complex transform of length \f$N\f$ directly. \ref Spectrum::RealFFTPlanND applies the same idea to
+runs a complex transform of length \f$N\f$ directly. \ref numina::spectrum::RealFFTPlanND applies the same idea to
 the last axis of a grid.
 
 ## 7. Normalization and round trip
 
-For the default \ref Spectrum::Normalization::Inverse, the inverse divides by \f$N\f$, so that
+For the default \ref numina::spectrum::Normalization::Inverse, the inverse divides by \f$N\f$, so that
 
 \f[
 x_n = \frac{1}{N} \sum_{k=0}^{N-1} X_k \, e^{+2\pi i \, k n / N}.
 \f]
 
-Forward followed by inverse returns the input. With \ref Spectrum::Normalization::Ortho both
+Forward followed by inverse returns the input. With \ref numina::spectrum::Normalization::Ortho both
 directions carry \f$1/\sqrt{N}\f$, and the transform is unitary: \f$\sum |X_k|^2 = \sum |x_n|^2\f$
 (Parseval).
 
@@ -174,7 +174,7 @@ G(f) = 1 - \tfrac{1}{2}\left[1 - \cos\!\left(\pi\, \mathrm{clamp}\!\left(\tfrac{
 which falls from 1 to 0 across \f$[f_c - \Delta f/2,\; f_c + \Delta f/2]\f$, with \f$G = 0.5\f$ at
 \f$f_c\f$. With \f$\Delta f = 0\f$ the gain is the indicator of the kept band. High-pass,
 band-pass and band-stop are built from the same raised-cosine edges, as implemented in
-\ref Spectrum::detail::mask_gain.
+\ref numina::spectrum::detail::mask_gain.
 
 Two effects limit a brick-wall mask:
 
@@ -189,7 +189,7 @@ Two effects limit a brick-wall mask:
 ## 9. The seam (edge modes)
 
 The discrete transform treats the record as periodic. If the first and last samples differ,
-the wrap-around creates a jump that leaks into every bin. \ref Spectrum::EdgeMode selects
+the wrap-around creates a jump that leaks into every bin. \ref numina::spectrum::EdgeMode selects
 how to fill the padding of \f$N/2\f$ samples on each side:
 
 \dot
@@ -223,14 +223,14 @@ f_r = \sqrt{f_x^2 + f_y^2}, \qquad f_x = \frac{\min(k_x, C-k_x)}{C}, \qquad f_y 
 \f]
 
 The mask is the same radial function, with cutoffs in \f$[0, \sqrt{1/2}]\f$, the largest
-radial frequency of the grid. \ref Spectrum::FilterPlan2D applies it to row-major planes;
-\ref Spectrum::filter_real_2d is the one-shot form.
+radial frequency of the grid. \ref numina::spectrum::FilterPlan2D applies it to row-major planes;
+\ref numina::spectrum::filter_real_2d is the one-shot form.
 
 ## 11. Costs and reuse
 
 Building a plan computes the transform tables and the mask. Executing it does not modify the
 plan. Reuse is therefore the main lever for speed: in the measurements in the roadmap, a
 reused plan with N = 4096 takes about 46 microseconds against about 110 microseconds for a
-one-shot call that builds the plan each time. \ref Spectrum::FilterPlan::execute_batch with a
+one-shot call that builds the plan each time. \ref numina::spectrum::FilterPlan::execute_batch with a
 thread count distributes records over threads with one workspace per thread, which gave a
 1.95 speed-up on two cores.

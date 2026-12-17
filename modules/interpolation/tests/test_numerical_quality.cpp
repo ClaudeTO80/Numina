@@ -32,7 +32,7 @@ std::vector<double> uniform_coordinates(double first, double last, int intervals
 }
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
 
     // Derivative and second-derivative consistency on a smooth analytic function.
     {

@@ -25,14 +25,14 @@
 #include "numina/dense_matrix.hpp"
 
 // CBLAS takes `int` dimensions, so this benchmark is valid only for LP64.
-static_assert(sizeof(numina::blas_int) == sizeof(int),
+static_assert(sizeof(numina::matrix::blas_int) == sizeof(int),
               "bench_gemm requires the LP64 BLAS interface");
 
 namespace {
 
 using clock_type = std::chrono::steady_clock;
 
-void fill_random(numina::DenseMatrix<double>& m, std::mt19937& rng) {
+void fill_random(numina::matrix::DenseMatrix<double>& m, std::mt19937& rng) {
     std::uniform_real_distribution<double> dist(-1.0, 1.0);
     for (std::size_t j = 0; j < m.cols(); ++j)
         for (std::size_t i = 0; i < m.rows(); ++i)
@@ -56,7 +56,7 @@ int run_size(std::size_t n, int reps) {
     std::mt19937 rng(42);
 
     // Numina storage: padded lda.
-    numina::DenseMatrix<double> A, B, C;
+    numina::matrix::DenseMatrix<double> A, B, C;
     if (!A.resize(n, n) || !B.resize(n, n) || !C.resize(n, n)) {
         std::fprintf(stderr, "resize failed for n=%zu\n", n);
         return EXIT_FAILURE;
@@ -66,7 +66,7 @@ int run_size(std::size_t n, int reps) {
 
     // Raw storage: same values, lda = n. It uses the same 64-byte aligned
     // allocator, so the only difference from the Numina run is the padding.
-    std::vector<double, numina::AlignedAllocator<double>> rA(n * n), rB(n * n), rC(n * n);
+    std::vector<double, numina::matrix::AlignedAllocator<double>> rA(n * n), rB(n * n), rC(n * n);
     for (std::size_t j = 0; j < n; ++j)
         for (std::size_t i = 0; i < n; ++i) {
             rA[i + j * n] = A(i, j);

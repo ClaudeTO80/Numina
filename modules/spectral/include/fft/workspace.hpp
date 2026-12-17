@@ -12,7 +12,7 @@
 
 #include "exceptions.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Reusable scratch memory for plan execution.
@@ -88,4 +88,4 @@ private:
     std::vector<T> real_;
 };
 
-} // namespace Spectrum
+} // namespace numina::spectrum

@@ -29,8 +29,8 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
-| `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
-| `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `Spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
+| `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
+| `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
 | `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
@@ -49,8 +49,15 @@ Spectrum++, whose history is not carried over into this repository.
 
 | Module | Namespace or headers | Target | Standard | Options |
 |---|---|---|---|---|
-| Interpolation and approximation | `approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
-| Spectral (FFT) | `Spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
+| Interpolation and approximation | `numina::approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
+| Spectral (FFT) | `numina::spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
+
+Namespaces: everything is under `numina`. The storage module is `numina::matrix`
+(`DenseMatrix`, `CompressedMatrix`, `Arena`, `numina::matrix::ordering`), the linear
+algebra backends are `numina::linalg` (BLAS, LAPACK, sparse direct, Ginkgo), the
+interpolation module is `numina::approxima` and the spectral module is
+`numina::spectrum`. The former `numina::backend` and `numina::ordering` names are gone,
+and `numinterp` is a deprecated alias of `numina::approxima`.
 
 The top-level `CMakeLists.txt` adds both modules with `add_subdirectory`, so a
 single configure and build covers all of them. The top-level minimum CMake
@@ -360,14 +367,14 @@ the copy, `A.clone()` keeps it.
 #include "numina/backend/blas.hpp"
 #include "numina/backend/lapack.hpp"
 
-using numina::DenseMatrix;
-using numina::backend::Op;
+using numina::matrix::DenseMatrix;
+using numina::linalg::Op;
 
 // C := 2 A B + C
-auto r = numina::backend::gemm(Op::none, Op::none, 2.0, A, B, 1.0, C);
+auto r = numina::linalg::gemm(Op::none, Op::none, 2.0, A, B, 1.0, C);
 
 // Solve A X = B: factorize consumes A, solve overwrites B with X.
-auto lu = numina::backend::LUFactorization<double>::factorize(std::move(A));
+auto lu = numina::linalg::LUFactorization<double>::factorize(std::move(A));
 if (lu && lu->solve(B)) { /* B now holds X */ }
 ```
 
@@ -414,18 +421,18 @@ new matrices, so they allocate.
 
 ```cpp
 // Least squares with one right-hand side: factors A, consumes it.
-auto x = numina::backend::least_squares(std::move(A), std::span<const double>(b));
+auto x = numina::linalg::least_squares(std::move(A), std::span<const double>(b));
 if (x) { /* x is a std::vector<double> of length n */ }
 
 // Several systems with the same A: factor once, then solve.
-auto qr = numina::backend::QRFactorization<double>::factorize(std::move(A));
+auto qr = numina::linalg::QRFactorization<double>::factorize(std::move(A));
 if (qr) {
     auto X1 = qr->least_squares(std::move(B1));
     auto X2 = qr->least_squares(std::move(B2));
 }
 
 // Any shape and rank: minimum-norm solution and the rank found.
-auto p = numina::backend::least_squares_pivoted(std::move(A), B);  // B is not modified
+auto p = numina::linalg::least_squares_pivoted(std::move(A), B);  // B is not modified
 if (p) { /* p->x is n x k, p->rank is the effective rank */ }
 ```
 
@@ -442,8 +449,8 @@ with a Jacobi preconditioner. The matrix and vectors are bound without copies.
 #include "numina/backend/ginkgo_solvers.hpp"
 
 auto exec = gko::ReferenceExecutor::create();
-numina::backend::KrylovOptions opts{.max_iters = 500, .reduction = 1e-10};
-auto r = numina::backend::solve_krylov(numina::backend::KrylovMethod::gmres,
+numina::linalg::KrylovOptions opts{.max_iters = 500, .reduction = 1e-10};
+auto r = numina::linalg::solve_krylov(numina::linalg::KrylovMethod::gmres,
                                        exec, A, b, x, opts);
 if (r && r->converged) { /* x holds the solution */ }
 ```

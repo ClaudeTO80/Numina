@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <vector>
 #include <cstddef>
-namespace approxima::search {
+namespace numina::approxima::search {
 template<class X>
 std::size_t interval(const std::vector<X>& x, X q) {
     if (q <= x.front()) return 0;

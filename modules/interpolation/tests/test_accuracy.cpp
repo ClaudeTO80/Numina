@@ -89,22 +89,22 @@ std::vector<double> uniform_axis(int n, double length) {
 
 /** @brief Builds a bilinear model of f on the tensor grid xs x ys (row-major, x slowest). */
 template<class F>
-approxima::MultilinearInterpolator<double, 2, double>
+numina::approxima::MultilinearInterpolator<double, 2, double>
 build_2d(const std::vector<double>& xs, const std::vector<double>& ys, F f) {
     std::vector<double> values;
     values.reserve(xs.size() * ys.size());
     for (double x : xs)
         for (double y : ys) values.push_back(f(x, y));
-    auto grid = approxima::GridND<double, 2, double>::create(
+    auto grid = numina::approxima::GridND<double, 2, double>::create(
         std::array<std::vector<double>, 2>{xs, ys}, std::move(values));
     assert(grid);
-    return approxima::MultilinearInterpolator<double, 2, double>(std::move(grid).value());
+    return numina::approxima::MultilinearInterpolator<double, 2, double>(std::move(grid).value());
 }
 
 } // namespace
 
 int main(int argc, char** argv) {
-    using namespace approxima;
+    using namespace numina::approxima;
     constexpr double pi = 3.14159265358979323846;
     std::vector<Record> records;
 

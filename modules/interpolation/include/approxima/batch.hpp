@@ -16,7 +16,7 @@
 #include <utility>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 /**
  * @brief Evaluates @p model at every query point.
@@ -48,4 +48,4 @@ template<class Model, class X>
     return results;
 }
 
-} // namespace approxima
+} // namespace numina::approxima

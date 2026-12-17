@@ -63,7 +63,7 @@
 #include "types.hpp"
 #include "workspace.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Shape of the spectral mask applied by the filter functions.
@@ -1042,4 +1042,4 @@ template<std::floating_point T>
                           transition, edge);
 }
 
-} // namespace Spectrum
+} // namespace numina::spectrum

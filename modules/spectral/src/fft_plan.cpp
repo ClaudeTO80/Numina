@@ -14,7 +14,7 @@
 #include "fft/exceptions.hpp"
 #include "fft_internal.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 namespace {
 
@@ -1080,4 +1080,4 @@ void FFTPlan<T>::execute_batch(Direction direction,
 template class FFTPlan<float>;
 template class FFTPlan<double>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

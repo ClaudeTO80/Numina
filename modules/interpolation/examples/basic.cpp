@@ -3,7 +3,7 @@
 #include <vector>
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
     auto data=SampleSet<double,double>::create({0.0,1.0,2.0},{0.0,1.0,4.0});
     if(!data) { std::cerr << data.error().message << '\n'; return 1; }
     LinearInterpolator<double,double> linear(std::move(data).value());

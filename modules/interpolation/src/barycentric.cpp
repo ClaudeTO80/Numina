@@ -7,7 +7,7 @@
 #include <cfloat>
 #include <cmath>
 
-namespace approxima::kernels {
+namespace numina::approxima::kernels {
 
 void barycentric_weights(const double* x, std::size_t n, double* w) noexcept {
     // Signed index and a single parallel-for directive: the subset of OpenMP 2.0 that
@@ -37,4 +37,4 @@ double barycentric_rounding_estimate(const double* x, const double* w,
     return DBL_EPSILON * (absolute_sum / std::abs(sum));
 }
 
-} // namespace approxima::kernels
+} // namespace numina::approxima::kernels

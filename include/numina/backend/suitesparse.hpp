@@ -25,10 +25,10 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
 /// Compressed sparse column matrix with the index and value types CHOLMOD is built with.
-using CholmodMatrix = SparseMatrixCSC<double, std::int32_t>;
+using CholmodMatrix = matrix::SparseMatrixCSC<double, std::int32_t>;
 
 /**
  * @brief Sparse Cholesky factorization of a symmetric positive definite matrix.
@@ -124,7 +124,7 @@ private:
     }
 
     /// Non-owning cholmod_sparse over Numina's buffers. Nothing is written to them.
-    [[nodiscard]] static cholmod_sparse make_sparse_view(const CompressedView<double, std::int32_t, Major::col>& v) noexcept {
+    [[nodiscard]] static cholmod_sparse make_sparse_view(const matrix::CompressedView<double, std::int32_t, matrix::Major::col>& v) noexcept {
         cholmod_sparse sp{};
         sp.nrow = v.rows;
         sp.ncol = v.cols;
@@ -148,6 +148,6 @@ private:
     cholmod_factor* L_ = nullptr;
 };
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_SUITESPARSE_HPP

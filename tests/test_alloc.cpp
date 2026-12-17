@@ -214,7 +214,7 @@ void single_call(std::string name, F&& op) {
 
 template <typename T>
 void dense_storage(const std::string& t) {
-    using numina::DenseMatrix;
+    using numina::matrix::DenseMatrix;
 
     // resize() within capacity reuses the buffer.
     DenseMatrix<T> M;
@@ -271,7 +271,7 @@ void dense_storage(const std::string& t) {
 // ---------------------------------------------------------------------------
 
 void arena_tests() {
-    auto arena = numina::Arena::create(1u << 16);
+    auto arena = numina::matrix::Arena::create(1u << 16);
     if (!arena) {
         CHECK(false);
         return;
@@ -299,11 +299,11 @@ void arena_tests() {
 // ---------------------------------------------------------------------------
 
 void sparse_tests() {
-    using Csr = numina::SparseMatrixCSR<double>;
+    using Csr = numina::matrix::SparseMatrixCSR<double>;
     constexpr std::size_t n = 200;
 
     // Tridiagonal Laplacian-like pattern: 3n - 2 entries.
-    std::vector<numina::Triplet<double>> trips;
+    std::vector<numina::matrix::Triplet<double>> trips;
     trips.reserve(3 * n);
     for (std::size_t i = 0; i < n; ++i) {
         trips.push_back({i, i, 2.0});
@@ -331,15 +331,15 @@ void sparse_tests() {
 
     // Reuse of the destination buffers: the first call sizes them (warm-up),
     // then every conversion into the same matrix must be allocation-free.
-    numina::SparseMatrixCSC<double> C;
+    numina::matrix::SparseMatrixCSC<double> C;
     steady_state("CompressedMatrix::convert_into (reused destination)", [&] {
         A.convert_into(C);
         return C.validate().has_value() && C.nnz() == A.nnz();
     });
 
     // Allocating by nature: reported for reference.
-    auto explicit_arena = numina::Arena::create(trips.size() * sizeof(numina::Triplet<double>) +
-                                                numina::kArenaAlignment);
+    auto explicit_arena = numina::matrix::Arena::create(trips.size() * sizeof(numina::matrix::Triplet<double>) +
+                                                numina::matrix::kArenaAlignment);
     if (!explicit_arena) {
         CHECK(false);
         return;
@@ -348,7 +348,7 @@ void sparse_tests() {
         (void)Csr::from_triplets(n, n, trips, *explicit_arena);
     });
     single_call("CompressedMatrix::convert<col> (CSR to CSC)", [&] {
-        (void)A.convert<numina::Major::col>();
+        (void)A.convert<numina::matrix::Major::col>();
     });
 }
 
@@ -358,8 +358,8 @@ void sparse_tests() {
 
 #if defined(NUMINA_ALLOC_WITH_BLAS)
 void dense_ops_tests() {
-    using numina::DenseMatrix;
-    using numina::backend::Op;
+    using numina::matrix::DenseMatrix;
+    using numina::linalg::Op;
 
     constexpr std::size_t n = 48;
     constexpr std::size_t nrhs = 4;
@@ -390,35 +390,35 @@ void dense_ops_tests() {
     std::vector<double> y(n, 0.0);
 
     steady_state("backend::gemm (C preallocated)", [&] {
-        return numina::backend::gemm(Op::none, Op::none, 1.0, A, A, 0.0, C).has_value();
+        return numina::linalg::gemm(Op::none, Op::none, 1.0, A, A, 0.0, C).has_value();
     });
     steady_state("backend::gemv (y preallocated)", [&] {
-        return numina::backend::gemv(Op::none, 1.0, A, std::span<const double>(x), 0.0,
+        return numina::linalg::gemv(Op::none, 1.0, A, std::span<const double>(x), 0.0,
                                      std::span<double>(y))
             .has_value();
     });
     steady_state("backend::axpy", [&] {
-        return numina::backend::axpy(0.5, std::span<const double>(x), std::span<double>(y))
+        return numina::linalg::axpy(0.5, std::span<const double>(x), std::span<double>(y))
             .has_value();
     });
 
     // Factorizations are reported once; the solves are asserted.
-    std::optional<numina::backend::CholeskyFactorization<double>> chol;
+    std::optional<numina::linalg::CholeskyFactorization<double>> chol;
     single_call("backend::CholeskyFactorization::factorize", [&] {
-        auto f = numina::backend::CholeskyFactorization<double>::factorize(S.clone());
+        auto f = numina::linalg::CholeskyFactorization<double>::factorize(S.clone());
         if (f) {
             chol.emplace(std::move(*f));
         }
     });
-    std::optional<numina::backend::LUFactorization<double>> lu;
+    std::optional<numina::linalg::LUFactorization<double>> lu;
     single_call("backend::LUFactorization::factorize", [&] {
-        auto f = numina::backend::LUFactorization<double>::factorize(G.clone());
+        auto f = numina::linalg::LUFactorization<double>::factorize(G.clone());
         if (f) {
             lu.emplace(std::move(*f));
         }
     });
     single_call("backend::symmetric_eigen", [&] {
-        (void)numina::backend::symmetric_eigen(S.clone());
+        (void)numina::linalg::symmetric_eigen(S.clone());
     });
 
     if (!chol || !lu) {
@@ -439,9 +439,9 @@ void dense_ops_tests() {
     // QR: applying Q reuses the workspace kept by the factorization, so it is
     // asserted. Factorize, q and the pivoted solver allocate their results and
     // are reported.
-    std::optional<numina::backend::QRFactorization<double>> qrf;
+    std::optional<numina::linalg::QRFactorization<double>> qrf;
     single_call("backend::QRFactorization::factorize", [&] {
-        auto f = numina::backend::QRFactorization<double>::factorize(G.clone());
+        auto f = numina::linalg::QRFactorization<double>::factorize(G.clone());
         if (f) {
             qrf.emplace(std::move(*f));
         }
@@ -460,7 +460,7 @@ void dense_ops_tests() {
     });
     single_call("backend::QRFactorization::q", [&] { (void)qrf->q(); });
     single_call("backend::least_squares_pivoted", [&] {
-        (void)numina::backend::least_squares_pivoted(G.clone(), rhs_l);
+        (void)numina::linalg::least_squares_pivoted(G.clone(), rhs_l);
     });
 }
 #endif

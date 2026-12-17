@@ -25,7 +25,7 @@
 
 #include "exceptions.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 namespace detail {
 
@@ -123,4 +123,4 @@ template<std::floating_point T>
     return rfft_frequencies_from_sample_rate(n, static_cast<T>(n) / duration);
 }
 
-} // namespace Spectrum
+} // namespace numina::spectrum

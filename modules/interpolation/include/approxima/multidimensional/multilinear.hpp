@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace approxima {
+namespace numina::approxima {
 template<Coordinate X, std::size_t N, class Y>
 requires (N>0 && N<sizeof(std::size_t)*8 && InterpolationOrdinate<Y>)
 class MultilinearInterpolator {

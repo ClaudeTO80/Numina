@@ -17,7 +17,7 @@
 It was previously published as a standalone repository. Build it from this directory or from the
 top level of Numina with `NUMINA_BUILD_SPECTRAL=ON`.
 
-A standalone C++20 Fourier transform library, published under the `Spectrum` namespace. The current release implements
+A standalone C++20 Fourier transform library, published under the `numina::spectrum` namespace. The current release implements
 complex one-dimensional transforms in single and double precision, with an
 architecture prepared for 2D and 3D transforms.
 
@@ -57,8 +57,8 @@ Not yet implemented: explicit SIMD kernels (see the roadmap for the evaluation).
 
 int main() {
     std::vector<std::complex<double>> x = {{1.0, 0.0}, {2.0, 0.0}, {3.0, 0.0}, {4.0, 0.0}};
-    auto X = Spectrum::forward(x);   // forward transform, unscaled
-    auto y = Spectrum::inverse(X);   // inverse transform, divided by N; y == x up to rounding
+    auto X = numina::spectrum::forward(x);   // forward transform, unscaled
+    auto y = numina::spectrum::inverse(X);   // inverse transform, divided by N; y == x up to rounding
 }
 ```
 
@@ -79,12 +79,12 @@ provide your own scratch memory:
 
 int main() {
     const std::size_t n = 360;
-    Spectrum::FFTPlan<float> plan(n, Spectrum::Normalization::Ortho);   // unitary scaling
+    numina::spectrum::FFTPlan<float> plan(n, numina::spectrum::Normalization::Ortho);   // unitary scaling
 
     std::vector<std::complex<float>> in(n), out(n);
-    Spectrum::Workspace<float> ws(plan.workspace_size());          // scratch, reusable
+    numina::spectrum::Workspace<float> ws(plan.workspace_size());          // scratch, reusable
 
-    plan.execute(Spectrum::Direction::Forward, in.data(), out.data(), ws);
+    plan.execute(numina::spectrum::Direction::Forward, in.data(), out.data(), ws);
 }
 ```
 
@@ -117,10 +117,10 @@ overload splits the batch into blocks, one per thread, each with its own workspa
 int main() {
     const std::size_t n = 1024, count = 256;
     std::vector<std::complex<double>> in(n * count, {1.0, 0.0}), out(n * count);
-    Spectrum::FFTPlan<double> plan(n);
-    Spectrum::Workspace<double> ws;
-    plan.execute_batch(Spectrum::Direction::Forward, in.data(), out.data(), count, n, n, ws);
-    plan.execute_batch(Spectrum::Direction::Forward, in.data(), out.data(), count, n, n, 0u);  // hardware threads
+    numina::spectrum::FFTPlan<double> plan(n);
+    numina::spectrum::Workspace<double> ws;
+    plan.execute_batch(numina::spectrum::Direction::Forward, in.data(), out.data(), count, n, n, ws);
+    plan.execute_batch(numina::spectrum::Direction::Forward, in.data(), out.data(), count, n, n, 0u);  // hardware threads
 }
 ```
 
@@ -131,11 +131,11 @@ The library links `Threads` on both targets. On 2 cores, two threads gave speedu
 
 ### Multidimensional transforms
 
-`Spectrum::FFTPlanND<T, Rank>` transforms a row-major grid of any rank. Each axis is a
+`numina::spectrum::FFTPlanND<T, Rank>` transforms a row-major grid of any rank. Each axis is a
 1D transform, and the normalization is applied once over all elements. Explicit
 instantiations exist for ranks 1, 2 and 3, and both precisions.
 
-`Spectrum::RealFFTPlanND<T, Rank>` transforms a real grid. The spectrum has the same rank,
+`numina::spectrum::RealFFTPlanND<T, Rank>` transforms a real grid. The spectrum has the same rank,
 with the last extent replaced by `N/2 + 1`; the other bins follow from Hermitian symmetry.
 The transform is separable: each row is transformed with a real 1D plan, then the other
 axes with complex 1D transforms on the halved grid. The result equals the first half of
@@ -143,7 +143,7 @@ axes with complex 1D transforms on the halved grid. The result equals the first 
 offers `forward_real_2d` and `inverse_real_2d` for 2D planes.
 
 ```cpp
-Spectrum::RealFFTPlanND<double, 2> plan(Spectrum::Shape<2>({rows, cols}));
+numina::spectrum::RealFFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({rows, cols}));
 std::vector<double> plane(rows * cols);                 // real input
 std::vector<std::complex<double>> half(plan.spectrum_size());
 plan.execute_forward(plane.data(), half.data());        // rows x (cols/2 + 1) bins
@@ -158,9 +158,9 @@ plan.execute_forward(plane.data(), half.data());        // rows x (cols/2 + 1) b
 int main() {
     const std::size_t rows = 64, cols = 48;
     std::vector<std::complex<double>> img(rows * cols, {1.0, 0.0});
-    Spectrum::FFTPlanND<double, 2> plan(Spectrum::Shape<2>({rows, cols}));
-    plan.execute_inplace(Spectrum::Direction::Forward, img.data());  // DC is rows*cols
-    plan.execute_inplace(Spectrum::Direction::Inverse, img.data());  // back to ones
+    numina::spectrum::FFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({rows, cols}));
+    plan.execute_inplace(numina::spectrum::Direction::Forward, img.data());  // DC is rows*cols
+    plan.execute_inplace(numina::spectrum::Direction::Inverse, img.data());  // back to ones
 }
 ```
 
@@ -184,13 +184,13 @@ are returned. The basic API provides this directly:
 
 int main() {
     std::vector<double> signal(1000, 1.0);
-    auto spectrum = Spectrum::forward_real(signal);      // 501 complex bins
-    auto back = Spectrum::inverse_real(spectrum, 1000);  // equals signal
+    auto spectrum = numina::spectrum::forward_real(signal);      // 501 complex bins
+    auto back = numina::spectrum::inverse_real(spectrum, 1000);  // equals signal
     std::cout << spectrum.size() << ' ' << back[0] << '\n';
 }
 ```
 
-The advanced API is `Spectrum::RealFFTPlan<T>`, with `execute_forward(const T*, complex<T>*)`
+The advanced API is `numina::spectrum::RealFFTPlan<T>`, with `execute_forward(const T*, complex<T>*)`
 and `execute_inverse(const complex<T>*, T*)`, and the same workspace overloads as
 `FFTPlan`. For even N it packs the input into an N/2-point complex transform, which
 costs about half of a complex transform of length N. For odd N it runs a full-length
@@ -208,15 +208,15 @@ so `fs = N / T` and the spacing is `1 / T`.
 ```cpp
 #include <fft/fft.hpp>
 
-auto f  = Spectrum::fft_frequencies_from_sample_rate<double>(8, 8.0);  // 0,1,2,3,-4,-3,-2,-1
-auto r  = Spectrum::rfft_frequencies_from_duration<double>(1000, 2.0); // 501 bins, 0 .. 250 Hz
+auto f  = numina::spectrum::fft_frequencies_from_sample_rate<double>(8, 8.0);  // 0,1,2,3,-4,-3,-2,-1
+auto r  = numina::spectrum::rfft_frequencies_from_duration<double>(1000, 2.0); // 501 bins, 0 .. 250 Hz
 ```
 
 Use the `rfft_` functions for the output of `forward_real()`, which has `N/2 + 1` bins.
 
 ### Filtering
 
-`Spectrum::filter_real` cleans a real signal in the frequency domain: forward transform,
+`numina::spectrum::filter_real` cleans a real signal in the frequency domain: forward transform,
 spectral mask, inverse transform. Cutoffs are given in the same unit as the sample rate
 (for example Hz). Bin `k` corresponds to frequency `k * fs / N`.
 
@@ -236,7 +236,7 @@ int main() {
                  + 0.3 * std::sin(2 * std::numbers::pi * 400 * t); // 400 Hz interference
     }
     // Keep f <= 100 Hz: removes the 400 Hz interference.
-    auto clean = Spectrum::filter_real(noisy, fs, Spectrum::FilterType::LowPass, 100.0);
+    auto clean = numina::spectrum::filter_real(noisy, fs, numina::spectrum::FilterType::LowPass, 100.0);
 }
 ```
 
@@ -262,7 +262,7 @@ the input. The argument is accepted by `filter_real` (in the cutoffs' unit) and 
 
 ```cpp
 // 60 Hz transition centred on 100 Hz
-auto soft = Spectrum::filter_real(noisy, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 60.0);
+auto soft = numina::spectrum::filter_real(noisy, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 60.0);
 ```
 
 Measured on a rectangular pulse of 400 samples at fs = 1000 Hz, low-pass at 100 Hz:
@@ -304,10 +304,10 @@ they leak with a brick-wall mask. A width of 8 bins reduces that leakage about s
 
 ```cpp
 // Keep 47 Hz and reject 300 Hz. Passband ends at 90 Hz, stopband starts at 110 Hz.
-auto clean = Spectrum::filter_real(x, 1000.0, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
+auto clean = numina::spectrum::filter_real(x, 1000.0, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
 ```
 
-For 2D planes (row-major, grayscale images), `Spectrum::filter_real_2d` applies the same
+For 2D planes (row-major, grayscale images), `numina::spectrum::filter_real_2d` applies the same
 four masks with a radial frequency in cycles per pixel. The cutoffs lie in `[0, sqrt(0.5)]`,
 the largest radius of the spectrum. It uses the real 2D transform and masks only the
 non-redundant half of the spectrum, which is exact for a radial mask.
@@ -343,8 +343,8 @@ can still lose energy above the cutoff, and that effect remains with any edge mo
 0.258 to 0.192.
 
 ```cpp
-auto clean = Spectrum::filter_real(noisy, fs, Spectrum::FilterType::LowPass, 100.0,
-                                   0.0, 0.0, Spectrum::EdgeMode::Reflect);
+auto clean = numina::spectrum::filter_real(noisy, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                   0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
 ```
 
 The padded transform is about 2.7 times slower than the periodic one (measured at N = 4096:
@@ -358,8 +358,8 @@ and the precomputed mask, and is immutable, so threads can share it. Each call s
 its own input and output buffers, and a `Workspace` per thread.
 
 ```cpp
-Spectrum::FilterPlan<double> plan(1000, 1000.0, Spectrum::FilterType::LowPass, 100.0,
-                                  0.0, 0.0, Spectrum::EdgeMode::Reflect);
+numina::spectrum::FilterPlan<double> plan(1000, 1000.0, numina::spectrum::FilterType::LowPass, 100.0,
+                                  0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
 auto ws = plan.make_workspace();              // sizes every buffer for this plan
 std::vector<double> out(plan.size());
 for (const auto& record : records)            // each of size 1000
@@ -386,7 +386,7 @@ its transition band), sampled on a fine grid, windowed and delayed so that it is
 The window is Hann by default; `FirWindow::Kaiser` with a shape parameter `beta` is the other choice:
 
 ```cpp
-Spectrum::StreamFilter<double> sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0,
+numina::spectrum::StreamFilter<double> sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0,
                                   255 /* taps, odd */, 0 /* block: taps */);
 std::vector<double> out;
 for (const auto& chunk : chunks) {                 // arbitrary chunk sizes
@@ -405,10 +405,10 @@ empirical formulas), so the filter can be sized from a specification instead of 
 
 ```cpp
 const double A = 60.0, tr = 40.0;                  // dB, transition width in Hz
-const std::size_t taps = Spectrum::StreamFilter<double>::kaiser_taps(A, tr, fs);   // 91
-const double beta = Spectrum::StreamFilter<double>::kaiser_beta(A);                // 5.653
-Spectrum::StreamFilter<double> sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, tr,
-                                  taps, 0, false, Spectrum::FirWindow::Kaiser, beta);
+const std::size_t taps = numina::spectrum::StreamFilter<double>::kaiser_taps(A, tr, fs);   // 91
+const double beta = numina::spectrum::StreamFilter<double>::kaiser_beta(A);                // 5.653
+numina::spectrum::StreamFilter<double> sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, tr,
+                                  taps, 0, false, numina::spectrum::FirWindow::Kaiser, beta);
 ```
 
 Measured with these settings (fs = 1000 Hz, low-pass at 100 Hz, transition 40 Hz): the
@@ -528,7 +528,7 @@ itself does not depend on stb.
 
 `RealFFTPlan::workspace_size()` is twice the inner length plus the inner plan's scratch.
 
-Pass a `Spectrum::Workspace` to reuse its memory across calls, and across plans, as long
+Pass a `numina::spectrum::Workspace` to reuse its memory across calls, and across plans, as long
 as no two calls use it at the same time. A workspace holds three independent buffers: the
 transform scratch (`data()`), the filter spectrum (`spectrum_data()`) and a real buffer for
 edge-padded records (`real_data()`). Filter plans size all three; `Workspace` grows any

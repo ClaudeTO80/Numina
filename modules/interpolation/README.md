@@ -110,11 +110,11 @@ To target another platform, write a toolchain file with the compiler, the sysroo
 #include <utility>
 
 int main() {
-    auto samples = approxima::SampleSet<double, double>::create(
+    auto samples = numina::approxima::SampleSet<double, double>::create(
         {0.0, 1.0, 2.0}, {0.0, 1.0, 4.0});
     if (!samples) return 1;
 
-    approxima::PchipInterpolator<double, double> interpolation(
+    numina::approxima::PchipInterpolator<double, double> interpolation(
         std::move(samples).value());
     auto value = interpolation.evaluate(1.5);
     if (!value) return 2;
@@ -122,13 +122,13 @@ int main() {
 }
 ```
 
-Every fallible operation returns `approxima::Result<T>`, which is `std::expected<T, Error>`. Check it with `if (!result)` before calling `.value()`. An `Error` holds an `ErrorCode` and a message. Calling `.value()` on an error throws `std::bad_expected_access<Error>`, which carries the `Error`.
+Every fallible operation returns `numina::approxima::Result<T>`, which is `std::expected<T, Error>`. Check it with `if (!result)` before calling `.value()`. An `Error` holds an `ErrorCode` and a message. Calling `.value()` on an error throws `std::bad_expected_access<Error>`, which carries the `Error`.
 
 Batch evaluation:
 
 ```cpp
 std::vector<double> queries = {0.5, 1.5, 2.5};
-auto results = approxima::evaluate_all(interpolation, std::span<const double>(queries));
+auto results = numina::approxima::evaluate_all(interpolation, std::span<const double>(queries));
 ```
 
 Link the library. The headers call compiled code:
@@ -155,10 +155,10 @@ Minimax is discrete: it minimises the error over the given samples, so denser sa
 
 ### Least-squares approximation
 
-`approxima::LeastSquaresPolynomial` fits a polynomial of degree *k* to a sample set by minimising the squared residuals. Unlike the interpolators, it does not pass through the samples.
+`numina::approxima::LeastSquaresPolynomial` fits a polynomial of degree *k* to a sample set by minimising the squared residuals. Unlike the interpolators, it does not pass through the samples.
 
 ```cpp
-auto fit = approxima::LeastSquaresPolynomial<double,double>::fit(samples, 3);
+auto fit = numina::approxima::LeastSquaresPolynomial<double,double>::fit(samples, 3);
 if (fit) {
     double y = fit->evaluate(0.5).value();
     double rms = fit->rms_residual();
@@ -169,7 +169,7 @@ The basis is Chebyshev on the scaled domain, and the system is solved by Househo
 
 ### Deprecated names
 
-The `numinterp` namespace, the `numinterp/` include paths, `find_package(NumInterp)` and `NumInterp::NumInterp` still work, but they are deprecated and will be removed in the next major series. Migrate to `approxima` and `<approxima/approxima.hpp>`. Define `APPROXIMA_NO_LEGACY_WARNING` to silence the deprecation message from the `numinterp/` headers.
+The `numinterp` namespace, the `numinterp/` include paths, `find_package(NumInterp)` and `NumInterp::NumInterp` still work, but they are deprecated and will be removed in the next major series. `numinterp` is an alias of `numina::approxima`. Migrate to `numina::approxima` and `<approxima/approxima.hpp>`. Define `APPROXIMA_NO_LEGACY_WARNING` to silence the deprecation message from the `numinterp/` headers.
 
 ## Choosing a method
 

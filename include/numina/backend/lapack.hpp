@@ -38,10 +38,10 @@
 #include "numina/dense_matrix.hpp"
 #include "numina/error.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
-static_assert(sizeof(lapack_int) == sizeof(blas_int),
-              "numina::backend LAPACK wrappers require lapack_int and blas_int of the same size");
+static_assert(sizeof(lapack_int) == sizeof(matrix::blas_int),
+              "numina::linalg LAPACK wrappers require lapack_int and matrix::blas_int of the same size");
 
 namespace detail {
 
@@ -233,7 +233,7 @@ public:
      * @return The factorization, dimension_mismatch if A is not square,
      *         singular_matrix if a pivot is exactly zero, or backend_failure.
      */
-    [[nodiscard]] static std::expected<LUFactorization, Error> factorize(DenseMatrix<T> A) {
+    [[nodiscard]] static std::expected<LUFactorization, Error> factorize(matrix::DenseMatrix<T> A) {
         if (A.rows() != A.cols()) {
             return std::unexpected(Error::dimension_mismatch);
         }
@@ -260,7 +260,7 @@ public:
      * @param B Right-hand sides, n x nrhs. Overwritten with the solution.
      * @return Success, dimension_mismatch if B.rows() != n, or backend_failure.
      */
-    [[nodiscard]] std::expected<void, Error> solve(DenseMatrix<T>& B) const {
+    [[nodiscard]] std::expected<void, Error> solve(matrix::DenseMatrix<T>& B) const {
         if (B.rows() != lu_.rows()) {
             return std::unexpected(Error::dimension_mismatch);
         }
@@ -286,7 +286,7 @@ public:
 private:
     LUFactorization() = default;
 
-    DenseMatrix<T> lu_;
+    matrix::DenseMatrix<T> lu_;
     std::vector<lapack_int> piv_;
 };
 
@@ -308,7 +308,7 @@ public:
      *         backend_failure if A is not positive definite.
      */
     [[nodiscard]] static std::expected<CholeskyFactorization, Error>
-    factorize(DenseMatrix<T> A) {
+    factorize(matrix::DenseMatrix<T> A) {
         if (A.rows() != A.cols()) {
             return std::unexpected(Error::dimension_mismatch);
         }
@@ -332,7 +332,7 @@ public:
      * @param B Right-hand sides, n x nrhs. Overwritten with the solution.
      * @return Success, dimension_mismatch if B.rows() != n, or backend_failure.
      */
-    [[nodiscard]] std::expected<void, Error> solve(DenseMatrix<T>& B) const {
+    [[nodiscard]] std::expected<void, Error> solve(matrix::DenseMatrix<T>& B) const {
         if (B.rows() != l_.rows()) {
             return std::unexpected(Error::dimension_mismatch);
         }
@@ -358,7 +358,7 @@ public:
 private:
     CholeskyFactorization() = default;
 
-    DenseMatrix<T> l_; ///< Lower triangle holds L; upper triangle is the original input.
+    matrix::DenseMatrix<T> l_; ///< Lower triangle holds L; upper triangle is the original input.
 };
 
 /**
@@ -368,7 +368,7 @@ private:
 template <typename T>
 struct SymmetricEigen {
     std::vector<T> values;  ///< Eigenvalues in ascending order.
-    DenseMatrix<T> vectors; ///< Orthonormal eigenvectors, one per column, same order as values.
+    matrix::DenseMatrix<T> vectors; ///< Orthonormal eigenvectors, one per column, same order as values.
 };
 
 /**
@@ -414,7 +414,7 @@ lapack_int lapacke_symmetric_eigen(EigenDriver driver, char jobz, lapack_int n, 
  */
 template <typename T>
 [[nodiscard]] std::expected<std::vector<T>, Error>
-symmetric_eigenvalues(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
+symmetric_eigenvalues(matrix::DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
     if (A.rows() != A.cols()) {
         return std::unexpected(Error::dimension_mismatch);
     }
@@ -449,7 +449,7 @@ symmetric_eigenvalues(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide
  */
 template <typename T>
 [[nodiscard]] std::expected<SymmetricEigen<T>, Error>
-symmetric_eigen(DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
+symmetric_eigen(matrix::DenseMatrix<T> A, EigenDriver driver = EigenDriver::divide_and_conquer) {
     if (A.rows() != A.cols()) {
         return std::unexpected(Error::dimension_mismatch);
     }
@@ -511,8 +511,8 @@ struct GeneralEigenOptions {
 template <typename T>
 struct GeneralEigen {
     std::vector<std::complex<T>> values; ///< Eigenvalues, in the requested order.
-    DenseMatrix<std::complex<T>> right;  ///< Right eigenvectors, one per column. 0x0 unless requested.
-    DenseMatrix<std::complex<T>> left;   ///< Left eigenvectors, one per column. 0x0 unless requested.
+    matrix::DenseMatrix<std::complex<T>> right;  ///< Right eigenvectors, one per column. 0x0 unless requested.
+    matrix::DenseMatrix<std::complex<T>> left;   ///< Left eigenvectors, one per column. 0x0 unless requested.
 };
 
 namespace detail {
@@ -520,9 +520,9 @@ namespace detail {
 /// Unpacks the LAPACK real layout of eigenvectors: a complex pair sits in two
 /// adjacent columns (real part, then imaginary part) and the second is conjugated.
 template <typename T>
-std::expected<DenseMatrix<std::complex<T>>, Error>
+std::expected<matrix::DenseMatrix<std::complex<T>>, Error>
 unpack_eigenvectors(const std::vector<T>& packed, const std::vector<T>& wi, std::size_t n) {
-    DenseMatrix<std::complex<T>> out;
+    matrix::DenseMatrix<std::complex<T>> out;
     if (auto r = out.resize(n, n); !r) {
         return std::unexpected(r.error());
     }
@@ -544,7 +544,7 @@ unpack_eigenvectors(const std::vector<T>& packed, const std::vector<T>& wi, std:
     return out;
 }
 
-/// Permutation that sorts the eigenvalues by order. The identity for EigenOrder::lapack.
+/// matrix::Permutation that sorts the eigenvalues by order. The identity for EigenOrder::lapack.
 template <typename T>
 std::vector<std::size_t> eigen_permutation(const std::vector<std::complex<T>>& v,
                                            EigenOrder order) {
@@ -581,9 +581,9 @@ std::vector<std::size_t> eigen_permutation(const std::vector<std::complex<T>>& v
 
 /// Copies the columns of M in the order given by p: column k of the result is column p[k].
 template <typename C>
-std::expected<DenseMatrix<C>, Error> permute_columns(const DenseMatrix<C>& M,
+std::expected<matrix::DenseMatrix<C>, Error> permute_columns(const matrix::DenseMatrix<C>& M,
                                                      const std::vector<std::size_t>& p) {
-    DenseMatrix<C> out;
+    matrix::DenseMatrix<C> out;
     if (auto r = out.resize(M.rows(), M.cols()); !r) {
         return std::unexpected(r.error());
     }
@@ -597,7 +597,7 @@ std::expected<DenseMatrix<C>, Error> permute_columns(const DenseMatrix<C>& M,
 
 /// Runs geev on a validated BLAS view. The vector arrays are used only when requested.
 template <typename T>
-lapack_int run_geev(const BlasMatrix<T>& bA, bool right, bool left, std::vector<T>& wr,
+lapack_int run_geev(const matrix::BlasMatrix<T>& bA, bool right, bool left, std::vector<T>& wr,
                     std::vector<T>& wi, std::vector<T>& vl, std::vector<T>& vr) {
     return lapacke_geev(left ? 'V' : 'N', right ? 'V' : 'N', bA.n, bA.data, bA.lda,
                         wr.data(), wi.data(), left ? vl.data() : nullptr, left ? bA.n : 1,
@@ -620,7 +620,7 @@ lapack_int run_geev(const BlasMatrix<T>& bA, bool right, bool left, std::vector<
  *         backend_failure if the solver does not converge.
  */
 template <typename T>
-[[nodiscard]] std::expected<GeneralEigen<T>, Error> general_eigen(DenseMatrix<T> A,
+[[nodiscard]] std::expected<GeneralEigen<T>, Error> general_eigen(matrix::DenseMatrix<T> A,
                                                                   GeneralEigenOptions opts = {}) {
     if (A.rows() != A.cols()) {
         return std::unexpected(Error::dimension_mismatch);
@@ -646,7 +646,7 @@ template <typename T>
     for (std::size_t j = 0; j < n; ++j) {
         values[j] = {wr[j], wi[j]};
     }
-    DenseMatrix<std::complex<T>> right, left;
+    matrix::DenseMatrix<std::complex<T>> right, left;
     if (want_right) {
         auto u = detail::unpack_eigenvectors(vr, wi, n);
         if (!u) {
@@ -705,7 +705,7 @@ template <typename T>
  */
 template <typename T>
 [[nodiscard]] std::expected<std::vector<std::complex<T>>, Error>
-general_eigenvalues(DenseMatrix<T> A, EigenOrder order = EigenOrder::lapack) {
+general_eigenvalues(matrix::DenseMatrix<T> A, EigenOrder order = EigenOrder::lapack) {
     GeneralEigenOptions opts;
     opts.vectors = Vectors::none;
     opts.order = order;
@@ -739,8 +739,8 @@ enum class SvdJob {
 template <typename T>
 struct Svd {
     std::vector<T> s;  ///< Singular values, descending. Length min(m, n).
-    DenseMatrix<T> U;  ///< Left singular vectors, one per column. Empty for values_only.
-    DenseMatrix<T> Vt; ///< Right singular vectors, one per row. Empty for values_only.
+    matrix::DenseMatrix<T> U;  ///< Left singular vectors, one per column. Empty for values_only.
+    matrix::DenseMatrix<T> Vt; ///< Right singular vectors, one per row. Empty for values_only.
 };
 
 /**
@@ -755,7 +755,7 @@ struct Svd {
  * @return The decomposition, or backend_failure if the solver does not converge.
  */
 template <typename T>
-[[nodiscard]] std::expected<Svd<T>, Error> svd(DenseMatrix<T> A, SvdJob job = SvdJob::economy) {
+[[nodiscard]] std::expected<Svd<T>, Error> svd(matrix::DenseMatrix<T> A, SvdJob job = SvdJob::economy) {
     const std::size_t m = A.rows();
     const std::size_t n = A.cols();
     const std::size_t k = std::min(m, n);
@@ -828,8 +828,8 @@ enum class SchurOrder {
  */
 template <typename T>
 struct RealSchur {
-    DenseMatrix<T> form;                 ///< Quasi upper triangular T.
-    DenseMatrix<T> vectors;              ///< Orthogonal Z. Empty unless requested.
+    matrix::DenseMatrix<T> form;                 ///< Quasi upper triangular T.
+    matrix::DenseMatrix<T> vectors;              ///< Orthogonal Z. Empty unless requested.
     std::vector<std::complex<T>> values; ///< Eigenvalues, in the order of the diagonal of form.
     std::size_t selected = 0;            ///< Eigenvalues that satisfy the order criterion. 0 for SchurOrder::lapack.
 };
@@ -848,7 +848,7 @@ lapack_logical select_rhp(const T* re, const T* /*im*/) {
 
 /// Runs gees on a validated BLAS view, with the requested ordering.
 template <typename T>
-lapack_int run_gees(const BlasMatrix<T>& bA, bool with_vectors, SchurOrder order,
+lapack_int run_gees(const matrix::BlasMatrix<T>& bA, bool with_vectors, SchurOrder order,
                     std::vector<T>& wr, std::vector<T>& wi, std::vector<T>& vs,
                     lapack_int& sdim) {
     const char jobvs = with_vectors ? 'V' : 'N';
@@ -886,7 +886,7 @@ lapack_int run_gees(const BlasMatrix<T>& bA, bool with_vectors, SchurOrder order
  *         backend_failure if the solver does not converge.
  */
 template <typename T>
-[[nodiscard]] std::expected<RealSchur<T>, Error> real_schur(DenseMatrix<T> A,
+[[nodiscard]] std::expected<RealSchur<T>, Error> real_schur(matrix::DenseMatrix<T> A,
                                                             bool with_vectors = true,
                                                             SchurOrder order = SchurOrder::lapack) {
     if (A.rows() != A.cols()) {
@@ -954,7 +954,7 @@ public:
      * @param A Matrix, m x n. Pass std::move(A) to avoid a copy.
      * @return The factorization, or backend_failure if LAPACK reports an error.
      */
-    [[nodiscard]] static std::expected<QRFactorization, Error> factorize(DenseMatrix<T> A) {
+    [[nodiscard]] static std::expected<QRFactorization, Error> factorize(matrix::DenseMatrix<T> A) {
         QRFactorization f;
         f.tau_.assign(std::min(A.rows(), A.cols()), T(0));
         if (A.rows() == 0 || A.cols() == 0) {
@@ -986,7 +986,7 @@ public:
      * @brief Overwrites B (m x k) with Qᵀ B.
      * @return Success, dimension_mismatch if B.rows() != m, or backend_failure.
      */
-    [[nodiscard]] std::expected<void, Error> apply_qt(DenseMatrix<T>& B) const {
+    [[nodiscard]] std::expected<void, Error> apply_qt(matrix::DenseMatrix<T>& B) const {
         return apply(B, 'T');
     }
 
@@ -994,7 +994,7 @@ public:
      * @brief Overwrites B (m x k) with Q B.
      * @return Success, dimension_mismatch if B.rows() != m, or backend_failure.
      */
-    [[nodiscard]] std::expected<void, Error> apply_q(DenseMatrix<T>& B) const {
+    [[nodiscard]] std::expected<void, Error> apply_q(matrix::DenseMatrix<T>& B) const {
         return apply(B, 'N');
     }
 
@@ -1009,13 +1009,13 @@ public:
      * @return The solution, dimension_mismatch if B.rows() != m or m < n,
      *         rank_deficient if R is numerically rank deficient, or backend_failure.
      */
-    [[nodiscard]] std::expected<DenseMatrix<T>, Error> least_squares(DenseMatrix<T> B) const {
+    [[nodiscard]] std::expected<matrix::DenseMatrix<T>, Error> least_squares(matrix::DenseMatrix<T> B) const {
         const std::size_t m = qr_.rows();
         const std::size_t n = qr_.cols();
         if (B.rows() != m || m < n) {
             return std::unexpected(Error::dimension_mismatch);
         }
-        DenseMatrix<T> X;
+        matrix::DenseMatrix<T> X;
         if (auto s = X.resize(n, B.cols()); !s) {
             return std::unexpected(s.error());
         }
@@ -1060,10 +1060,10 @@ public:
      * @brief Returns R as a new k x n matrix, k = min(m, n), zero below the diagonal.
      * @return The matrix, or backend_failure if the allocation cannot be made.
      */
-    [[nodiscard]] std::expected<DenseMatrix<T>, Error> r() const {
+    [[nodiscard]] std::expected<matrix::DenseMatrix<T>, Error> r() const {
         const std::size_t k = std::min(qr_.rows(), qr_.cols());
         const std::size_t n = qr_.cols();
-        DenseMatrix<T> R;
+        matrix::DenseMatrix<T> R;
         if (auto s = R.resize(k, n); !s) {
             return std::unexpected(s.error());
         }
@@ -1084,10 +1084,10 @@ public:
      *
      * @return The matrix, or backend_failure.
      */
-    [[nodiscard]] std::expected<DenseMatrix<T>, Error> q() const {
+    [[nodiscard]] std::expected<matrix::DenseMatrix<T>, Error> q() const {
         const std::size_t m = qr_.rows();
         const std::size_t k = tau_.size();
-        DenseMatrix<T> Q;
+        matrix::DenseMatrix<T> Q;
         if (auto s = Q.resize(m, k); !s) {
             return std::unexpected(s.error());
         }
@@ -1129,7 +1129,7 @@ private:
     QRFactorization() = default;
 
     // trans = 'T' applies Qᵀ, trans = 'N' applies Q.
-    [[nodiscard]] std::expected<void, Error> apply(DenseMatrix<T>& B, char trans) const {
+    [[nodiscard]] std::expected<void, Error> apply(matrix::DenseMatrix<T>& B, char trans) const {
         if (B.rows() != qr_.rows()) {
             return std::unexpected(Error::dimension_mismatch);
         }
@@ -1165,7 +1165,7 @@ private:
         return {};
     }
 
-    DenseMatrix<T> qr_;  ///< R on and above the diagonal, reflectors below.
+    matrix::DenseMatrix<T> qr_;  ///< R on and above the diagonal, reflectors below.
     std::vector<T> tau_; ///< Scalar factors of the reflectors, min(m, n) of them.
     /// LAPACK workspace, kept between calls. Mutable because the apply and q
     /// methods are const. Not safe to use one factorization from several threads.
@@ -1175,7 +1175,7 @@ private:
 /// Result of least_squares_pivoted: the minimum-norm solution and the rank found.
 template <typename T>
 struct PivotedLeastSquares {
-    DenseMatrix<T> x;  ///< Solution, n x k.
+    matrix::DenseMatrix<T> x;  ///< Solution, n x k.
     std::size_t rank = 0; ///< Effective rank of A, as decided with rcond.
 };
 
@@ -1204,7 +1204,7 @@ struct PivotedLeastSquares {
  */
 template <typename T>
 [[nodiscard]] std::expected<PivotedLeastSquares<T>, Error>
-least_squares_pivoted(DenseMatrix<T> A, const DenseMatrix<T>& B, T rcond = T(-1)) {
+least_squares_pivoted(matrix::DenseMatrix<T> A, const matrix::DenseMatrix<T>& B, T rcond = T(-1)) {
     const std::size_t m = A.rows();
     const std::size_t n = A.cols();
     const std::size_t nrhs = B.cols();
@@ -1226,7 +1226,7 @@ least_squares_pivoted(DenseMatrix<T> A, const DenseMatrix<T>& B, T rcond = T(-1)
     }
 
     const std::size_t rows_w = std::max(m, n);
-    DenseMatrix<T> W;
+    matrix::DenseMatrix<T> W;
     if (auto s = W.resize(rows_w, nrhs); !s) {
         return std::unexpected(s.error());
     }
@@ -1277,7 +1277,7 @@ least_squares_pivoted(DenseMatrix<T> A, const DenseMatrix<T>& B, T rcond = T(-1)
  * @return The factorization, or backend_failure.
  */
 template <typename T>
-[[nodiscard]] std::expected<QRFactorization<T>, Error> qr_factorize(DenseMatrix<T> A) {
+[[nodiscard]] std::expected<QRFactorization<T>, Error> qr_factorize(matrix::DenseMatrix<T> A) {
     return QRFactorization<T>::factorize(std::move(A));
 }
 
@@ -1293,8 +1293,8 @@ template <typename T>
  * @return The solution, n x k. See QRFactorization::least_squares for the errors.
  */
 template <typename T>
-[[nodiscard]] std::expected<DenseMatrix<T>, Error> least_squares(DenseMatrix<T> A,
-                                                                 DenseMatrix<T> B) {
+[[nodiscard]] std::expected<matrix::DenseMatrix<T>, Error> least_squares(matrix::DenseMatrix<T> A,
+                                                                 matrix::DenseMatrix<T> B) {
     auto f = QRFactorization<T>::factorize(std::move(A));
     if (!f) {
         return std::unexpected(f.error());
@@ -1311,12 +1311,12 @@ template <typename T>
  * @return The solution vector of length n. dimension_mismatch if b.size() != m.
  */
 template <typename T>
-[[nodiscard]] std::expected<std::vector<T>, Error> least_squares(DenseMatrix<T> A,
+[[nodiscard]] std::expected<std::vector<T>, Error> least_squares(matrix::DenseMatrix<T> A,
                                                                  std::span<const T> b) {
     if (b.size() != A.rows()) {
         return std::unexpected(Error::dimension_mismatch);
     }
-    DenseMatrix<T> B;
+    matrix::DenseMatrix<T> B;
     if (auto s = B.resize(b.size(), 1); !s) {
         return std::unexpected(s.error());
     }
@@ -1338,6 +1338,6 @@ template <typename T>
     return out;
 }
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_LAPACK_HPP

@@ -11,13 +11,13 @@ Version documented: **1.0.0**, the same as `FFT_VERSION_STRING` in `include/fft/
 
 | If you want to... | Read |
 |---|---|
-| Transform a vector once, with no setup | \ref simple.hpp "simple.hpp" (\ref Spectrum::forward, \ref Spectrum::inverse) |
-| Reuse a plan for many transforms of one length | \ref Spectrum::FFTPlan |
-| Transform real data at half the cost | \ref Spectrum::RealFFTPlan |
-| Transform grids (2D, 3D) | \ref Spectrum::FFTPlanND and \ref Spectrum::RealFFTPlanND |
-| Remove noise from a signal | \ref Spectrum::FilterPlan and \ref Spectrum::filter_real |
-| Clean a grayscale image | \ref Spectrum::FilterPlan2D and \ref Spectrum::filter_real_2d |
-| Filter a stream in blocks | \ref Spectrum::StreamFilter |
+| Transform a vector once, with no setup | \ref simple.hpp "simple.hpp" (\ref numina::spectrum::forward, \ref numina::spectrum::inverse) |
+| Reuse a plan for many transforms of one length | \ref numina::spectrum::FFTPlan |
+| Transform real data at half the cost | \ref numina::spectrum::RealFFTPlan |
+| Transform grids (2D, 3D) | \ref numina::spectrum::FFTPlanND and \ref numina::spectrum::RealFFTPlanND |
+| Remove noise from a signal | \ref numina::spectrum::FilterPlan and \ref numina::spectrum::filter_real |
+| Clean a grayscale image | \ref numina::spectrum::FilterPlan2D and \ref numina::spectrum::filter_real_2d |
+| Filter a stream in blocks | \ref numina::spectrum::StreamFilter |
 | Know how the algorithms work | \subpage algorithms |
 | Know what is planned or still open | \subpage md_todo |
 | See the layers and the ABI rules | \subpage md_docs_2architecture |
@@ -33,7 +33,7 @@ X_k = \sum_{n=0}^{N-1} x_n \, e^{-2\pi i \, k n / N}, \qquad k = 0, \ldots, N-1,
 
 and the inverse transform uses the opposite sign in the exponent. The normalization
 (none, \f$1/N\f$ on one direction, or \f$1/\sqrt{N}\f$ on both) is a parameter of the
-plan; see \ref Spectrum::Normalization. The definitions and the algorithm selection rules
+plan; see \ref numina::spectrum::Normalization. The definitions and the algorithm selection rules
 are in \subpage algorithms.
 
 ## How a filter works

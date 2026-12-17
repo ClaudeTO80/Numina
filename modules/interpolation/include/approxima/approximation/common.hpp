@@ -23,7 +23,7 @@
 #include "../core/policies.hpp"
 #include "../core/result.hpp"
 
-namespace approxima::detail {
+namespace numina::approxima::detail {
 
 /** @brief Affine map from the sample domain [lower, upper] onto t in [-1, 1]. */
 struct ScaledDomain {
@@ -203,4 +203,4 @@ inline Result<std::vector<double>> solve_least_squares(std::vector<double> a, st
     return c;
 }
 
-} // namespace approxima::detail
+} // namespace numina::approxima::detail

@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 template<Coordinate X, class Y>
 struct Sample { X x; Y y; };
 

@@ -9,7 +9,7 @@
 #include <approxima/approxima.hpp>
 
 #ifndef APPROXIMA_NO_LEGACY_WARNING
-#pragma message("numinterp/ headers are deprecated: include <approxima/approxima.hpp> and use namespace approxima. Define APPROXIMA_NO_LEGACY_WARNING to silence this message.")
+#pragma message("numinterp/ headers are deprecated: include <approxima/approxima.hpp> and use namespace numina::approxima. Define APPROXIMA_NO_LEGACY_WARNING to silence this message.")
 #endif
 
-namespace numinterp = approxima;
+namespace numinterp = numina::approxima;

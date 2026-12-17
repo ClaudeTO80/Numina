@@ -12,7 +12,7 @@
 #include <string>
 #include <utility>
 
-namespace approxima {
+namespace numina::approxima {
 
 /** @brief Category of a failed operation. */
 enum class ErrorCode {
@@ -38,4 +38,4 @@ struct Error {
 template<class T>
 using Result = std::expected<T, Error>;
 
-} // namespace approxima
+} // namespace numina::approxima

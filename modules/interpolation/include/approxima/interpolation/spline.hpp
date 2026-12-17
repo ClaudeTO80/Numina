@@ -11,7 +11,7 @@
 #include <optional>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 // Piecewise cubic spline. Supports natural and clamped endpoint conditions.
 // The tridiagonal system is solved using the Thomas algorithm; its matrix
@@ -325,4 +325,4 @@ private:
     }();
 };
 
-} // namespace approxima
+} // namespace numina::approxima

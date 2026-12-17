@@ -36,7 +36,7 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina {
+namespace numina::matrix {
 
 /// Position k holds the original index perm[k] (new -> old).
 using Permutation = std::vector<std::size_t>;
@@ -727,6 +727,6 @@ permute_symmetric(const CompressedMatrix<T, I, M>& A, const Permutation& perm) {
     return CompressedMatrix<T, I, M>::from_triplets(n, n, entries);
 }
 
-} // namespace numina
+} // namespace numina::matrix
 
 #endif // NUMINA_ORDERING_HPP

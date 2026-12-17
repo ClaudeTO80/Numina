@@ -14,7 +14,7 @@
 #include "types.hpp"
 #include "workspace.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Immutable plan for the real-to-complex (R2C) and complex-to-real (C2R)
@@ -152,4 +152,4 @@ private:
 extern template class RealFFTPlan<float>;
 extern template class RealFFTPlan<double>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

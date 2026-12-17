@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 /**
  * @brief Global polynomial interpolant evaluated in barycentric form.
@@ -129,4 +129,4 @@ private:
     std::vector<Y> endpoint_slopes_;  // [0] left end, [1] right end
 };
 
-} // namespace approxima
+} // namespace numina::approxima

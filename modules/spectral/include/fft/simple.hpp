@@ -8,7 +8,7 @@
  * transforms (forward_real, inverse_real) take a real sequence and return the
  * N/2+1 non-redundant spectrum bins. They use the
  * default normalization (forward unscaled, inverse divided by N), so that
- * Spectrum::inverse(Spectrum::forward(x)) reproduces x.
+ * numina::spectrum::inverse(numina::spectrum::forward(x)) reproduces x.
  *
  * Each call builds a new plan, so it recomputes the twiddle table. Lengths that
  * use the mixed-radix, Bluestein or Rader algorithms also allocate scratch
@@ -29,7 +29,7 @@
 #include "real_plan.hpp"
 #include "types.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Forward transform of a complex sequence.
@@ -251,4 +251,4 @@ template<std::floating_point T>
     return inverse_3d(std::span<const std::complex<T>>(input), rows, cols, depth);
 }
 
-} // namespace Spectrum
+} // namespace numina::spectrum

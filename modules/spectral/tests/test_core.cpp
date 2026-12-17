@@ -72,8 +72,8 @@ std::vector<std::complex<long double>> reference_dft(
  * @brief Runs a plan of type T on double-precision input, converting in and out.
  */
 template<typename T>
-std::vector<std::complex<double>> run_plan(const Spectrum::FFTPlan<T>& plan,
-                                           Spectrum::Direction direction,
+std::vector<std::complex<double>> run_plan(const numina::spectrum::FFTPlan<T>& plan,
+                                           numina::spectrum::Direction direction,
                                            const std::vector<std::complex<double>>& x) {
     std::vector<std::complex<T>> in(x.size());
     for (std::size_t i = 0; i < x.size(); ++i)
@@ -110,17 +110,17 @@ double max_abs_error(const std::vector<std::complex<double>>& a,
  * @brief Verifies a basic plan: size, precision, normalization and algorithm.
  */
 static void test_plan_metadata() {
-    Spectrum::FFTPlan<float> pf(256);
+    numina::spectrum::FFTPlan<float> pf(256);
     FFT_TEST_CHECK(pf.size() == 256);
-    FFT_TEST_CHECK(pf.precision() == Spectrum::Precision::Float32);
-    FFT_TEST_CHECK(pf.normalization() == Spectrum::Normalization::Inverse);
+    FFT_TEST_CHECK(pf.precision() == numina::spectrum::Precision::Float32);
+    FFT_TEST_CHECK(pf.normalization() == numina::spectrum::Normalization::Inverse);
     FFT_TEST_CHECK(pf.shape().element_count() == 256);
-    FFT_TEST_CHECK(pf.algorithm() == Spectrum::Algorithm::Radix4);  // 256 = 4^4
+    FFT_TEST_CHECK(pf.algorithm() == numina::spectrum::Algorithm::Radix4);  // 256 = 4^4
 
-    Spectrum::FFTPlan<double> pd(1024, Spectrum::Normalization::Ortho);
+    numina::spectrum::FFTPlan<double> pd(1024, numina::spectrum::Normalization::Ortho);
     FFT_TEST_CHECK(pd.size() == 1024);
-    FFT_TEST_CHECK(pd.precision() == Spectrum::Precision::Float64);
-    FFT_TEST_CHECK(pd.normalization() == Spectrum::Normalization::Ortho);
+    FFT_TEST_CHECK(pd.precision() == numina::spectrum::Precision::Float64);
+    FFT_TEST_CHECK(pd.normalization() == numina::spectrum::Normalization::Ortho);
 }
 
 /**
@@ -129,16 +129,16 @@ static void test_plan_metadata() {
 static void test_invalid_sizes() {
     bool caught = false;
     try {
-        Spectrum::FFTPlan<double> invalid(0);
-    } catch (const Spectrum::InvalidSizeException&) {
+        numina::spectrum::FFTPlan<double> invalid(0);
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
 
     caught = false;
     try {
-        Spectrum::Shape<2> invalid_shape({4, 0});
-    } catch (const Spectrum::InvalidSizeException&) {
+        numina::spectrum::Shape<2> invalid_shape({4, 0});
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
@@ -149,12 +149,12 @@ static void test_invalid_sizes() {
  */
 static void test_shape_overflow() {
     constexpr std::size_t big = std::numeric_limits<std::size_t>::max() / 2 + 1;
-    Spectrum::Shape<2> shape({big, 2});
+    numina::spectrum::Shape<2> shape({big, 2});
 
     bool caught = false;
     try {
         (void)shape.element_count();
-    } catch (const Spectrum::InvalidSizeException&) {
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
@@ -164,7 +164,7 @@ static void test_shape_overflow() {
  * @brief Verifies multi-dimensional shape metadata.
  */
 static void test_shape_metadata() {
-    Spectrum::Shape<2> shape2({64, 32});
+    numina::spectrum::Shape<2> shape2({64, 32});
     FFT_TEST_CHECK(shape2.element_count() == 2048);
     FFT_TEST_CHECK(shape2.extent(0) == 64);
     FFT_TEST_CHECK(shape2.extent(1) == 32);
@@ -174,7 +174,7 @@ static void test_shape_metadata() {
  * @brief Verifies workspace capacity and resizing.
  */
 static void test_workspace() {
-    Spectrum::Workspace<double> workspace(128);
+    numina::spectrum::Workspace<double> workspace(128);
     FFT_TEST_CHECK(workspace.capacity() == 128);
 
     workspace.resize(16);
@@ -188,48 +188,48 @@ static void test_workspace() {
 static void test_simple_api() {
     // Impulse at 0 transforms to all ones; the vector overload is used here.
     const std::vector<std::complex<double>> impulse = {{1.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}};
-    const auto X = Spectrum::forward(impulse);
+    const auto X = numina::spectrum::forward(impulse);
     FFT_TEST_CHECK(X.size() == 4);
     for (const auto& v : X)
         FFT_TEST_CHECK(std::abs(v - std::complex<double>(1.0, 0.0)) < 1e-12);
 
     // Inverse of [N, 0, ...] is all ones under the default normalization.
     const std::vector<std::complex<double>> dc = {{4.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}};
-    const auto x = Spectrum::inverse(dc);
+    const auto x = numina::spectrum::inverse(dc);
     for (const auto& v : x)
         FFT_TEST_CHECK(std::abs(v - std::complex<double>(1.0, 0.0)) < 1e-12);
 
     // Round trip reproduces the input, in both precisions.
     const auto sig = make_input(12, 2024u);
-    const auto back = Spectrum::inverse(Spectrum::forward(sig));
+    const auto back = numina::spectrum::inverse(numina::spectrum::forward(sig));
     for (std::size_t i = 0; i < sig.size(); ++i)
         FFT_TEST_CHECK(std::abs(back[i] - sig[i]) < 1e-12);
 
     std::vector<std::complex<float>> sigf(sig.size());
     for (std::size_t i = 0; i < sig.size(); ++i)
         sigf[i] = {static_cast<float>(sig[i].real()), static_cast<float>(sig[i].imag())};
-    const auto backf = Spectrum::inverse(Spectrum::forward(sigf));
+    const auto backf = numina::spectrum::inverse(numina::spectrum::forward(sigf));
     for (std::size_t i = 0; i < sigf.size(); ++i)
         FFT_TEST_CHECK(std::abs(backf[i] - sigf[i]) < 1e-4f);
 
     // The span overload agrees with the vector overload.
-    const auto via_span = Spectrum::forward(std::span<const std::complex<double>>(sig));
-    const auto via_vec = Spectrum::forward(sig);
+    const auto via_span = numina::spectrum::forward(std::span<const std::complex<double>>(sig));
+    const auto via_vec = numina::spectrum::forward(sig);
     for (std::size_t i = 0; i < sig.size(); ++i)
         FFT_TEST_CHECK(via_span[i] == via_vec[i]);
 
     // Basic API matches the advanced API with default normalization.
-    Spectrum::FFTPlan<double> plan(sig.size());
+    numina::spectrum::FFTPlan<double> plan(sig.size());
     std::vector<std::complex<double>> adv(sig.size());
-    plan.execute(Spectrum::Direction::Forward, sig.data(), adv.data());
+    plan.execute(numina::spectrum::Direction::Forward, sig.data(), adv.data());
     for (std::size_t i = 0; i < sig.size(); ++i)
         FFT_TEST_CHECK(std::abs(adv[i] - via_vec[i]) < 1e-12);
 
     // Empty input is rejected.
     bool caught = false;
     try {
-        (void)Spectrum::forward(std::vector<std::complex<double>>{});
-    } catch (const Spectrum::InvalidSizeException&) {
+        (void)numina::spectrum::forward(std::vector<std::complex<double>>{});
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
@@ -240,12 +240,12 @@ static void test_simple_api() {
  */
 static void test_radix_kernels() {
     // Powers of four select Radix4, other powers of two Radix2, the rest DirectDFT.
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(1).algorithm() == Spectrum::Algorithm::Radix2);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(4).algorithm() == Spectrum::Algorithm::Radix4);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(64).algorithm() == Spectrum::Algorithm::Radix4);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(128).algorithm() == Spectrum::Algorithm::Radix2);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(30).algorithm() == Spectrum::Algorithm::MixedRadix);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(7).algorithm() == Spectrum::Algorithm::DirectDFT);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(1).algorithm() == numina::spectrum::Algorithm::Radix2);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(4).algorithm() == numina::spectrum::Algorithm::Radix4);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(64).algorithm() == numina::spectrum::Algorithm::Radix4);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(128).algorithm() == numina::spectrum::Algorithm::Radix2);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(30).algorithm() == numina::spectrum::Algorithm::MixedRadix);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(7).algorithm() == numina::spectrum::Algorithm::DirectDFT);
 
     // Radix4 lengths (4, 16, 64, 256), Radix2 lengths (2, 8, 128, 512).
     const std::size_t sizes[] = {2, 4, 8, 16, 64, 128, 256, 512};
@@ -254,20 +254,20 @@ static void test_radix_kernels() {
         const auto ref_fwd = reference_dft(x, -1);
         const auto ref_inv = reference_dft(x, +1);
 
-        Spectrum::FFTPlan<double> pd(n, Spectrum::Normalization::None);
-        Spectrum::FFTPlan<float> pf(n, Spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<double> pd(n, numina::spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<float> pf(n, numina::spectrum::Normalization::None);
 
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Forward, x), ref_fwd) < 1e-11 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Inverse, x), ref_inv) < 1e-11 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Forward, x), ref_fwd) < 1e-4 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Inverse, x), ref_inv) < 1e-4 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-11 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-11 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-4 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-4 * static_cast<double>(n));
     }
 
     // Round trip and Parseval on a larger power-of-two length.
     const std::size_t big = 1024;
     const auto x = make_input(big, 4242u);
-    Spectrum::FFTPlan<double> ortho(big, Spectrum::Normalization::Ortho);
-    const auto X = run_plan(ortho, Spectrum::Direction::Forward, x);
+    numina::spectrum::FFTPlan<double> ortho(big, numina::spectrum::Normalization::Ortho);
+    const auto X = run_plan(ortho, numina::spectrum::Direction::Forward, x);
     double ex = 0.0, eX = 0.0;
     for (std::size_t i = 0; i < big; ++i) {
         ex += std::norm(x[i]);
@@ -275,9 +275,9 @@ static void test_radix_kernels() {
     }
     FFT_TEST_CHECK(std::abs(ex - eX) < 1e-9);
 
-    Spectrum::FFTPlan<double> plan(big);
-    const auto y = run_plan(plan, Spectrum::Direction::Inverse,
-                            run_plan(plan, Spectrum::Direction::Forward, x));
+    numina::spectrum::FFTPlan<double> plan(big);
+    const auto y = run_plan(plan, numina::spectrum::Direction::Inverse,
+                            run_plan(plan, numina::spectrum::Direction::Forward, x));
     for (std::size_t i = 0; i < big; ++i)
         FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-12);
 }
@@ -294,40 +294,40 @@ static void test_mixed_radix() {
     for (const std::size_t n : sizes) {
         // 3 and 5 are prime and use the direct DFT; the rest are composite.
         const bool prime = (n == 3 || n == 5);
-        FFT_TEST_CHECK(Spectrum::FFTPlan<double>(n).algorithm() ==
-                       (prime ? Spectrum::Algorithm::DirectDFT : Spectrum::Algorithm::MixedRadix));
+        FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(n).algorithm() ==
+                       (prime ? numina::spectrum::Algorithm::DirectDFT : numina::spectrum::Algorithm::MixedRadix));
 
         const auto x = make_input(n, static_cast<std::uint32_t>(n) * 131u + 17u);
         const auto ref_fwd = reference_dft(x, -1);
         const auto ref_inv = reference_dft(x, +1);
 
-        Spectrum::FFTPlan<double> pd(n, Spectrum::Normalization::None);
-        Spectrum::FFTPlan<float> pf(n, Spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<double> pd(n, numina::spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<float> pf(n, numina::spectrum::Normalization::None);
 
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Forward, x), ref_fwd) < 1e-11 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Inverse, x), ref_inv) < 1e-11 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Forward, x), ref_fwd) < 1e-4 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Inverse, x), ref_inv) < 1e-4 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-11 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-11 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-4 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-4 * static_cast<double>(n));
 
-        Spectrum::FFTPlan<double> plan(n);
-        const auto y = run_plan(plan, Spectrum::Direction::Inverse,
-                                run_plan(plan, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<double> plan(n);
+        const auto y = run_plan(plan, numina::spectrum::Direction::Inverse,
+                                run_plan(plan, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; ++i)
             FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-12);
     }
 
     // Unit impulse gives a flat spectrum for a composite length.
-    Spectrum::FFTPlan<double> six(6, Spectrum::Normalization::None);
+    numina::spectrum::FFTPlan<double> six(6, numina::spectrum::Normalization::None);
     std::vector<std::complex<double>> imp(6, {0.0, 0.0});
     imp[0] = {1.0, 0.0};
-    for (const auto& v : run_plan(six, Spectrum::Direction::Forward, imp))
+    for (const auto& v : run_plan(six, numina::spectrum::Direction::Forward, imp))
         FFT_TEST_CHECK(std::abs(v - std::complex<double>(1.0, 0.0)) < 1e-12);
 
     // Ortho normalization preserves energy for a composite length.
     const std::size_t n = 360;
     const auto x = make_input(n, 360u);
-    Spectrum::FFTPlan<double> ortho(n, Spectrum::Normalization::Ortho);
-    const auto X = run_plan(ortho, Spectrum::Direction::Forward, x);
+    numina::spectrum::FFTPlan<double> ortho(n, numina::spectrum::Normalization::Ortho);
+    const auto X = run_plan(ortho, numina::spectrum::Direction::Forward, x);
     double ex = 0.0, eX = 0.0;
     for (std::size_t i = 0; i < n; ++i) {
         ex += std::norm(x[i]);
@@ -342,26 +342,26 @@ static void test_mixed_radix() {
  */
 static void test_workspace_reuse() {
     // Only MixedRadix needs scratch; the radix and DFT paths report zero.
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(64).workspace_size() == 0);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(7).workspace_size() == 0);
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(360).workspace_size() == 360);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(64).workspace_size() == 0);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(7).workspace_size() == 0);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(360).workspace_size() == 360);
 
     const std::size_t n = 360;
     const auto x = make_input(n, 555u);
-    Spectrum::FFTPlan<double> plan(n);
+    numina::spectrum::FFTPlan<double> plan(n);
 
     // Exact-size workspace: no reallocation across calls.
-    Spectrum::Workspace<double> ws(plan.workspace_size());
+    numina::spectrum::Workspace<double> ws(plan.workspace_size());
     FFT_TEST_CHECK(ws.capacity() == n);
     const auto* before = ws.data();
     std::vector<std::complex<double>> y1(n), y2(n), ref(n);
-    plan.execute(Spectrum::Direction::Forward, x.data(), y1.data(), ws);
-    plan.execute(Spectrum::Direction::Inverse, y1.data(), y2.data(), ws);
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), y1.data(), ws);
+    plan.execute(numina::spectrum::Direction::Inverse, y1.data(), y2.data(), ws);
     FFT_TEST_CHECK(ws.data() == before);
     FFT_TEST_CHECK(ws.capacity() == n);
 
     // Same results as the allocating overload, bit for bit.
-    plan.execute(Spectrum::Direction::Forward, x.data(), ref.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), ref.data());
     for (std::size_t i = 0; i < n; ++i)
         FFT_TEST_CHECK(y1[i] == ref[i]);
 
@@ -370,25 +370,25 @@ static void test_workspace_reuse() {
         FFT_TEST_CHECK(std::abs(y2[i] - x[i]) < 1e-12);  // default Inverse scaling
 
     // Undersized workspace grows to the required size.
-    Spectrum::Workspace<double> small;
-    plan.execute(Spectrum::Direction::Forward, x.data(), y1.data(), small);
+    numina::spectrum::Workspace<double> small;
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), y1.data(), small);
     FFT_TEST_CHECK(small.capacity() == n);
 
     // One workspace serves plans of different lengths.
-    Spectrum::FFTPlan<double> other(60);
+    numina::spectrum::FFTPlan<double> other(60);
     const auto z = make_input(60, 9u);
     std::vector<std::complex<double>> zy(60), zref(60);
-    other.execute(Spectrum::Direction::Forward, z.data(), zy.data(), ws);
-    other.execute(Spectrum::Direction::Forward, z.data(), zref.data());
+    other.execute(numina::spectrum::Direction::Forward, z.data(), zy.data(), ws);
+    other.execute(numina::spectrum::Direction::Forward, z.data(), zref.data());
     for (std::size_t i = 0; i < 60; ++i)
         FFT_TEST_CHECK(zy[i] == zref[i]);
     FFT_TEST_CHECK(ws.capacity() == n);
 
     // Radix paths leave an empty workspace untouched.
-    Spectrum::FFTPlan<double> radix(64);
-    Spectrum::Workspace<double> unused;
+    numina::spectrum::FFTPlan<double> radix(64);
+    numina::spectrum::Workspace<double> unused;
     std::vector<std::complex<double>> rin(64, {1.0, 0.0}), rout(64);
-    radix.execute(Spectrum::Direction::Forward, rin.data(), rout.data(), unused);
+    radix.execute(numina::spectrum::Direction::Forward, rin.data(), rout.data(), unused);
     FFT_TEST_CHECK(unused.capacity() == 0);
 }
 
@@ -399,13 +399,13 @@ static void test_workspace_reuse() {
  */
 static void test_bluestein() {
     // Selection: composites with a large prime factor, and primes with p-1 not a power of two.
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(262).algorithm() == Spectrum::Algorithm::Bluestein);  // 2 * 131
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(317).algorithm() == Spectrum::Algorithm::Bluestein);  // 316 = 4 * 79
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(67).algorithm() == Spectrum::Algorithm::Bluestein);   // 66 is not a power of two
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(61).algorithm() == Spectrum::Algorithm::DirectDFT);   // prime <= 64
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(262).algorithm() == numina::spectrum::Algorithm::Bluestein);  // 2 * 131
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(317).algorithm() == numina::spectrum::Algorithm::Bluestein);  // 316 = 4 * 79
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(67).algorithm() == numina::spectrum::Algorithm::Bluestein);   // 66 is not a power of two
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(61).algorithm() == numina::spectrum::Algorithm::DirectDFT);   // prime <= 64
 
     // Scratch: two buffers of the power-of-two convolution length (317 -> 1024).
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(317).workspace_size() == 2048);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(317).workspace_size() == 2048);
 
     const std::size_t sizes[] = {67, 127, 131, 262, 317};
     for (const std::size_t n : sizes) {
@@ -413,17 +413,17 @@ static void test_bluestein() {
         const auto ref_fwd = reference_dft(x, -1);
         const auto ref_inv = reference_dft(x, +1);
 
-        Spectrum::FFTPlan<double> pd(n, Spectrum::Normalization::None);
-        Spectrum::FFTPlan<float> pf(n, Spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<double> pd(n, numina::spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<float> pf(n, numina::spectrum::Normalization::None);
 
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Forward, x), ref_fwd) < 1e-10 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Inverse, x), ref_inv) < 1e-10 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Forward, x), ref_fwd) < 1e-3 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Inverse, x), ref_inv) < 1e-3 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-10 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-10 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Forward, x), ref_fwd) < 1e-3 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Inverse, x), ref_inv) < 1e-3 * static_cast<double>(n));
 
-        Spectrum::FFTPlan<double> plan(n);
-        const auto y = run_plan(plan, Spectrum::Direction::Inverse,
-                                run_plan(plan, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<double> plan(n);
+        const auto y = run_plan(plan, numina::spectrum::Direction::Inverse,
+                                run_plan(plan, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; ++i)
             FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-11);
     }
@@ -431,11 +431,11 @@ static void test_bluestein() {
     // Workspace path gives the same bits as the allocating overload.
     const std::size_t n = 262;
     const auto x = make_input(n, 4321u);
-    Spectrum::FFTPlan<double> plan(n);
-    Spectrum::Workspace<double> ws(plan.workspace_size());
+    numina::spectrum::FFTPlan<double> plan(n);
+    numina::spectrum::Workspace<double> ws(plan.workspace_size());
     std::vector<std::complex<double>> a(n), b(n);
-    plan.execute(Spectrum::Direction::Forward, x.data(), a.data(), ws);
-    plan.execute(Spectrum::Direction::Forward, x.data(), b.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), a.data(), ws);
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), b.data());
     for (std::size_t i = 0; i < n; ++i)
         FFT_TEST_CHECK(a[i] == b[i]);
 }
@@ -468,25 +468,25 @@ static void check_sampled_bins(const std::vector<std::complex<double>>& x,
  *        accuracy, round trip, scratch sizing, and workspace agreement.
  */
 static void test_rader() {
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(257).algorithm() == Spectrum::Algorithm::Rader);    // 256 = 2^8
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(65537).algorithm() == Spectrum::Algorithm::Rader);  // 65536 = 2^16
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(1009).algorithm() == Spectrum::Algorithm::Bluestein); // 1008 is not a power of two
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(257).algorithm() == numina::spectrum::Algorithm::Rader);    // 256 = 2^8
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(65537).algorithm() == numina::spectrum::Algorithm::Rader);  // 65536 = 2^16
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(1009).algorithm() == numina::spectrum::Algorithm::Bluestein); // 1008 is not a power of two
 
     // Scratch: two buffers of p-1 elements.
-    FFT_TEST_CHECK(Spectrum::FFTPlan<double>(257).workspace_size() == 512);
+    FFT_TEST_CHECK(numina::spectrum::FFTPlan<double>(257).workspace_size() == 512);
 
     // Full reference comparison at 257.
     {
         const std::size_t n = 257;
         const auto x = make_input(n, 613u);
-        Spectrum::FFTPlan<double> pd(n, Spectrum::Normalization::None);
-        Spectrum::FFTPlan<float> pf(n, Spectrum::Normalization::None);
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Forward, x), reference_dft(x, -1)) < 1e-10 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Inverse, x), reference_dft(x, +1)) < 1e-10 * static_cast<double>(n));
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Forward, x), reference_dft(x, -1)) < 1e-3 * static_cast<double>(n));
+        numina::spectrum::FFTPlan<double> pd(n, numina::spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<float> pf(n, numina::spectrum::Normalization::None);
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Forward, x), reference_dft(x, -1)) < 1e-10 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Inverse, x), reference_dft(x, +1)) < 1e-10 * static_cast<double>(n));
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Forward, x), reference_dft(x, -1)) < 1e-3 * static_cast<double>(n));
 
-        Spectrum::FFTPlan<double> plan(n);
-        const auto y = run_plan(plan, Spectrum::Direction::Inverse, run_plan(plan, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<double> plan(n);
+        const auto y = run_plan(plan, numina::spectrum::Direction::Inverse, run_plan(plan, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; ++i)
             FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-11);
     }
@@ -495,12 +495,12 @@ static void test_rader() {
     {
         const std::size_t n = 65537;
         const auto x = make_input(n, 2024u);
-        Spectrum::FFTPlan<double> plan(n, Spectrum::Normalization::None);
-        const auto X = run_plan(plan, Spectrum::Direction::Forward, x);
+        numina::spectrum::FFTPlan<double> plan(n, numina::spectrum::Normalization::None);
+        const auto X = run_plan(plan, numina::spectrum::Direction::Forward, x);
         check_sampled_bins(x, X, {0, 1, 2, 12345, 65536}, 1e-10);
 
-        Spectrum::FFTPlan<double> ortho(n, Spectrum::Normalization::Ortho);
-        const auto Xo = run_plan(ortho, Spectrum::Direction::Forward, x);
+        numina::spectrum::FFTPlan<double> ortho(n, numina::spectrum::Normalization::Ortho);
+        const auto Xo = run_plan(ortho, numina::spectrum::Direction::Forward, x);
         double ex = 0.0, eX = 0.0;
         for (std::size_t i = 0; i < n; ++i) {
             ex += std::norm(x[i]);
@@ -508,8 +508,8 @@ static void test_rader() {
         }
         FFT_TEST_CHECK(std::abs(ex - eX) < 1e-7 * ex);
 
-        Spectrum::FFTPlan<double> inv(n);
-        const auto y = run_plan(inv, Spectrum::Direction::Inverse, run_plan(inv, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<double> inv(n);
+        const auto y = run_plan(inv, numina::spectrum::Direction::Inverse, run_plan(inv, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; i += 97)
             FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-11);
     }
@@ -517,11 +517,11 @@ static void test_rader() {
     // Workspace path agrees with the allocating path.
     const std::size_t n = 257;
     const auto x = make_input(n, 77u);
-    Spectrum::FFTPlan<double> plan(n);
-    Spectrum::Workspace<double> ws(plan.workspace_size());
+    numina::spectrum::FFTPlan<double> plan(n);
+    numina::spectrum::Workspace<double> ws(plan.workspace_size());
     std::vector<std::complex<double>> a(n), b(n);
-    plan.execute(Spectrum::Direction::Inverse, x.data(), a.data(), ws);
-    plan.execute(Spectrum::Direction::Inverse, x.data(), b.data());
+    plan.execute(numina::spectrum::Direction::Inverse, x.data(), a.data(), ws);
+    plan.execute(numina::spectrum::Direction::Inverse, x.data(), b.data());
     for (std::size_t i = 0; i < n; ++i)
         FFT_TEST_CHECK(a[i] == b[i]);
 }
@@ -532,19 +532,19 @@ static void test_rader() {
 static void test_known_spectra() {
     // Unit impulse at n = 0 has a flat spectrum of ones.
     for (const std::size_t n : {1u, 2u, 5u, 8u}) {
-        Spectrum::FFTPlan<double> plan(n, Spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<double> plan(n, numina::spectrum::Normalization::None);
         std::vector<std::complex<double>> x(n, {0.0, 0.0});
         x[0] = {1.0, 0.0};
-        const auto X = run_plan(plan, Spectrum::Direction::Forward, x);
+        const auto X = run_plan(plan, numina::spectrum::Direction::Forward, x);
         for (const auto& v : X)
             FFT_TEST_CHECK(std::abs(v - std::complex<double>(1.0, 0.0)) < 1e-12);
     }
 
     // Constant input has all energy in bin 0.
     const std::size_t n = 8;
-    Spectrum::FFTPlan<double> plan(n, Spectrum::Normalization::None);
+    numina::spectrum::FFTPlan<double> plan(n, numina::spectrum::Normalization::None);
     std::vector<std::complex<double>> ones(n, {1.0, 0.0});
-    const auto X = run_plan(plan, Spectrum::Direction::Forward, ones);
+    const auto X = run_plan(plan, numina::spectrum::Direction::Forward, ones);
     FFT_TEST_CHECK(std::abs(X[0] - std::complex<double>(8.0, 0.0)) < 1e-12);
     for (std::size_t k = 1; k < n; ++k)
         FFT_TEST_CHECK(std::abs(X[k]) < 1e-12);
@@ -561,16 +561,16 @@ static void test_against_reference() {
         const double tol_d = 1e-12 * static_cast<double>(n);
         const double tol_f = 1e-4 * static_cast<double>(n);
 
-        Spectrum::FFTPlan<double> pd(n, Spectrum::Normalization::None);
-        Spectrum::FFTPlan<float> pf(n, Spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<double> pd(n, numina::spectrum::Normalization::None);
+        numina::spectrum::FFTPlan<float> pf(n, numina::spectrum::Normalization::None);
 
         const auto ref_fwd = reference_dft(x, -1);
         const auto ref_inv = reference_dft(x, +1);
 
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Forward, x), ref_fwd) < tol_d);
-        FFT_TEST_CHECK(max_abs_error(run_plan(pd, Spectrum::Direction::Inverse, x), ref_inv) < tol_d);
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Forward, x), ref_fwd) < tol_f);
-        FFT_TEST_CHECK(max_abs_error(run_plan(pf, Spectrum::Direction::Inverse, x), ref_inv) < tol_f);
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Forward, x), ref_fwd) < tol_d);
+        FFT_TEST_CHECK(max_abs_error(run_plan(pd, numina::spectrum::Direction::Inverse, x), ref_inv) < tol_d);
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Forward, x), ref_fwd) < tol_f);
+        FFT_TEST_CHECK(max_abs_error(run_plan(pf, numina::spectrum::Direction::Inverse, x), ref_inv) < tol_f);
     }
 }
 
@@ -582,15 +582,15 @@ static void test_round_trip() {
     for (const std::size_t n : sizes) {
         const auto x = make_input(n, 42u + static_cast<std::uint32_t>(n));
 
-        Spectrum::FFTPlan<double> pd(n);  // default: Normalization::Inverse
-        const auto y = run_plan(pd, Spectrum::Direction::Inverse,
-                                run_plan(pd, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<double> pd(n);  // default: Normalization::Inverse
+        const auto y = run_plan(pd, numina::spectrum::Direction::Inverse,
+                                run_plan(pd, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; ++i)
             FFT_TEST_CHECK(std::abs(y[i] - x[i]) < 1e-12);
 
-        Spectrum::FFTPlan<float> pf(n);
-        const auto z = run_plan(pf, Spectrum::Direction::Inverse,
-                                run_plan(pf, Spectrum::Direction::Forward, x));
+        numina::spectrum::FFTPlan<float> pf(n);
+        const auto z = run_plan(pf, numina::spectrum::Direction::Inverse,
+                                run_plan(pf, numina::spectrum::Direction::Forward, x));
         for (std::size_t i = 0; i < n; ++i)
             FFT_TEST_CHECK(std::abs(z[i] - x[i]) < 1e-4);
     }
@@ -604,15 +604,15 @@ static void test_normalization_scaling() {
     const auto x = make_input(n, 7u);
     const double dn = static_cast<double>(n);
 
-    Spectrum::FFTPlan<double> none(n, Spectrum::Normalization::None);
-    Spectrum::FFTPlan<double> fwd(n, Spectrum::Normalization::Forward);
-    Spectrum::FFTPlan<double> ortho(n, Spectrum::Normalization::Ortho);
+    numina::spectrum::FFTPlan<double> none(n, numina::spectrum::Normalization::None);
+    numina::spectrum::FFTPlan<double> fwd(n, numina::spectrum::Normalization::Forward);
+    numina::spectrum::FFTPlan<double> ortho(n, numina::spectrum::Normalization::Ortho);
 
-    const auto raw = run_plan(none, Spectrum::Direction::Forward, x);
-    const auto scaled_fwd = run_plan(fwd, Spectrum::Direction::Forward, x);
-    const auto scaled_ortho = run_plan(ortho, Spectrum::Direction::Forward, x);
-    const auto raw_inv = run_plan(none, Spectrum::Direction::Inverse, x);
-    const auto fwd_inv = run_plan(fwd, Spectrum::Direction::Inverse, x);
+    const auto raw = run_plan(none, numina::spectrum::Direction::Forward, x);
+    const auto scaled_fwd = run_plan(fwd, numina::spectrum::Direction::Forward, x);
+    const auto scaled_ortho = run_plan(ortho, numina::spectrum::Direction::Forward, x);
+    const auto raw_inv = run_plan(none, numina::spectrum::Direction::Inverse, x);
+    const auto fwd_inv = run_plan(fwd, numina::spectrum::Direction::Inverse, x);
 
     for (std::size_t k = 0; k < n; ++k) {
         FFT_TEST_CHECK(std::abs(scaled_fwd[k] - raw[k] / dn) < 1e-12);
@@ -628,8 +628,8 @@ static void test_normalization_scaling() {
 static void test_ortho_parseval() {
     const std::size_t n = 30;
     const auto x = make_input(n, 99u);
-    Spectrum::FFTPlan<double> plan(n, Spectrum::Normalization::Ortho);
-    const auto X = run_plan(plan, Spectrum::Direction::Forward, x);
+    numina::spectrum::FFTPlan<double> plan(n, numina::spectrum::Normalization::Ortho);
+    const auto X = run_plan(plan, numina::spectrum::Direction::Forward, x);
 
     double ex = 0.0, eX = 0.0;
     for (std::size_t i = 0; i < n; ++i) {
@@ -643,15 +643,15 @@ static void test_ortho_parseval() {
  * @brief Verifies buffer validation: null pointers and overlapping ranges.
  */
 static void test_buffer_validation() {
-    Spectrum::FFTPlan<double> plan(4);
+    numina::spectrum::FFTPlan<double> plan(4);
     std::complex<double> buf[4] = {};
 
     auto expect_invalid_buffer = [&](const std::complex<double>* in,
                                      std::complex<double>* out) {
         bool caught = false;
         try {
-            plan.execute(Spectrum::Direction::Forward, in, out);
-        } catch (const Spectrum::InvalidBufferException&) {
+            plan.execute(numina::spectrum::Direction::Forward, in, out);
+        } catch (const numina::spectrum::InvalidBufferException&) {
             caught = true;
         }
         return caught;
@@ -668,22 +668,22 @@ static void test_buffer_validation() {
  *        Unselected, while a moved-to plan keeps working.
  */
 static void test_move_semantics() {
-    Spectrum::FFTPlan<double> a(4, Spectrum::Normalization::None);
-    Spectrum::FFTPlan<double> b(std::move(a));
+    numina::spectrum::FFTPlan<double> a(4, numina::spectrum::Normalization::None);
+    numina::spectrum::FFTPlan<double> b(std::move(a));
 
     FFT_TEST_CHECK(b.size() == 4);
-    FFT_TEST_CHECK(b.algorithm() == Spectrum::Algorithm::Radix4);
+    FFT_TEST_CHECK(b.algorithm() == numina::spectrum::Algorithm::Radix4);
 
     FFT_TEST_CHECK(a.size() == 0);
-    FFT_TEST_CHECK(a.normalization() == Spectrum::Normalization::None);
-    FFT_TEST_CHECK(a.algorithm() == Spectrum::Algorithm::Unselected);
-    FFT_TEST_CHECK(a.precision() == Spectrum::Precision::Float64);
+    FFT_TEST_CHECK(a.normalization() == numina::spectrum::Normalization::None);
+    FFT_TEST_CHECK(a.algorithm() == numina::spectrum::Algorithm::Unselected);
+    FFT_TEST_CHECK(a.precision() == numina::spectrum::Precision::Float64);
 
     std::complex<double> in[4] = {}, out[4] = {};
     bool caught = false;
     try {
-        a.execute(Spectrum::Direction::Forward, in, out);
-    } catch (const Spectrum::FFTException&) {
+        a.execute(numina::spectrum::Direction::Forward, in, out);
+    } catch (const numina::spectrum::FFTException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
@@ -691,13 +691,13 @@ static void test_move_semantics() {
     caught = false;
     try {
         (void)a.shape();
-    } catch (const Spectrum::FFTException&) {
+    } catch (const numina::spectrum::FFTException&) {
         caught = true;
     }
     FFT_TEST_CHECK(caught);
 
     // A moved-from plan can be assigned to again.
-    a = Spectrum::FFTPlan<double>(32);
+    a = numina::spectrum::FFTPlan<double>(32);
     FFT_TEST_CHECK(a.size() == 32);
 
     b = std::move(a);
@@ -728,7 +728,7 @@ static void test_real_forward_reference() {
         for (std::size_t i = 0; i < n; ++i)
             real_in[i] = x[i].real();
 
-        const Spectrum::RealFFTPlan<double> plan(n, Spectrum::Normalization::None);
+        const numina::spectrum::RealFFTPlan<double> plan(n, numina::spectrum::Normalization::None);
         FFT_TEST_CHECK(plan.spectrum_size() == n / 2 + 1);
         std::vector<std::complex<double>> X(plan.spectrum_size());
         plan.execute_forward(real_in.data(), X.data());
@@ -749,13 +749,13 @@ static void test_real_forward_float() {
     for (std::size_t i = 0; i < n; ++i)
         real_in[i] = static_cast<float>(x[i].real());
 
-    const Spectrum::RealFFTPlan<float> plan(n, Spectrum::Normalization::None);
+    const numina::spectrum::RealFFTPlan<float> plan(n, numina::spectrum::Normalization::None);
     std::vector<std::complex<float>> Xf(plan.spectrum_size());
     plan.execute_forward(real_in.data(), Xf.data());
 
     std::vector<std::complex<double>> X(Xf.begin(), Xf.end());
     FFT_TEST_CHECK(max_abs_error(X, reference_dft(x, -1)) < 1e-3);
-    FFT_TEST_CHECK(plan.precision() == Spectrum::Precision::Float32);
+    FFT_TEST_CHECK(plan.precision() == numina::spectrum::Precision::Float32);
 }
 
 /**
@@ -769,8 +769,8 @@ static void test_real_round_trip() {
         for (std::size_t i = 0; i < n; ++i)
             in[i] = x[i].real();
 
-        const Spectrum::RealFFTPlan<double> forward_plan(n);
-        const Spectrum::RealFFTPlan<double> inverse_plan(n);
+        const numina::spectrum::RealFFTPlan<double> forward_plan(n);
+        const numina::spectrum::RealFFTPlan<double> inverse_plan(n);
         std::vector<std::complex<double>> X(forward_plan.spectrum_size());
         forward_plan.execute_forward(in.data(), X.data());
         inverse_plan.execute_inverse(X.data(), back.data());
@@ -792,7 +792,7 @@ static void test_real_hermitian_bins() {
         std::vector<double> in(n);
         for (std::size_t i = 0; i < n; ++i)
             in[i] = x[i].real();
-        const Spectrum::RealFFTPlan<double> plan(n, Spectrum::Normalization::None);
+        const numina::spectrum::RealFFTPlan<double> plan(n, numina::spectrum::Normalization::None);
         std::vector<std::complex<double>> X(plan.spectrum_size());
         plan.execute_forward(in.data(), X.data());
         FFT_TEST_CHECK(std::abs(X[0].imag()) < 1e-12);
@@ -812,7 +812,7 @@ static void test_real_normalization() {
 
     // None: forward is unscaled, inverse is unscaled, so the round trip gives N*x.
     {
-        const Spectrum::RealFFTPlan<double> p(n, Spectrum::Normalization::None);
+        const numina::spectrum::RealFFTPlan<double> p(n, numina::spectrum::Normalization::None);
         std::vector<std::complex<double>> X(p.spectrum_size());
         std::vector<double> back(n);
         p.execute_forward(in.data(), X.data());
@@ -825,7 +825,7 @@ static void test_real_normalization() {
 
     // Ortho: Parseval, using the Hermitian weights of the half spectrum.
     {
-        const Spectrum::RealFFTPlan<double> p(n, Spectrum::Normalization::Ortho);
+        const numina::spectrum::RealFFTPlan<double> p(n, numina::spectrum::Normalization::Ortho);
         std::vector<std::complex<double>> X(p.spectrum_size());
         p.execute_forward(in.data(), X.data());
         double time_energy = 0.0;
@@ -848,13 +848,13 @@ static void test_real_workspace_paths() {
         std::vector<double> in(n);
         for (std::size_t i = 0; i < n; ++i)
             in[i] = x[i].real();
-        const Spectrum::RealFFTPlan<double> plan(n);
+        const numina::spectrum::RealFFTPlan<double> plan(n);
         const std::size_t m = plan.spectrum_size();
 
         std::vector<std::complex<double>> a(m), b(m), c(m);
         plan.execute_forward(in.data(), a.data());
 
-        Spectrum::Workspace<double> ws;
+        numina::spectrum::Workspace<double> ws;
         plan.execute_forward(in.data(), b.data(), ws);
         FFT_TEST_CHECK(ws.capacity() >= plan.workspace_size());
 
@@ -889,53 +889,53 @@ static bool throws_exception(F f) {
  * @brief Validation of sizes, buffers, scratch and the moved-from state.
  */
 static void test_real_validation() {
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [] { Spectrum::RealFFTPlan<double> p(0); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [] { (void)Spectrum::forward_real(std::vector<double>{}); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [] { (void)Spectrum::inverse_real(std::vector<std::complex<double>>(3), 8); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [] { numina::spectrum::RealFFTPlan<double> p(0); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [] { (void)numina::spectrum::forward_real(std::vector<double>{}); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [] { (void)numina::spectrum::inverse_real(std::vector<std::complex<double>>(3), 8); })));
 
     const std::size_t n = 16;
-    const Spectrum::RealFFTPlan<double> p(n);
+    const numina::spectrum::RealFFTPlan<double> p(n);
     std::vector<double> in(n, 1.0);
     std::vector<std::complex<double>> out(p.spectrum_size());
 
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(nullptr, out.data()); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(in.data(), nullptr); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_inverse(nullptr, in.data()); })));
 
     // Input and output that share storage overlap.
     std::vector<std::complex<double>> shared(n);
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(reinterpret_cast<const double*>(shared.data()), shared.data()); })));
 
     // Scratch smaller than workspace_size(), null when required, or overlapping the input.
     std::vector<std::complex<double>> small(p.workspace_size() - 1);
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(in.data(), out.data(), small.data(), small.size()); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(in.data(), out.data(), nullptr, 0); })));
     std::vector<std::complex<double>> big(p.workspace_size());
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
         [&] { p.execute_forward(reinterpret_cast<const double*>(big.data()), out.data(),
                                 big.data(), big.size()); })));
 
     // Moved-from plans report an empty state and reject execution.
-    Spectrum::RealFFTPlan<double> source(n, Spectrum::Normalization::Ortho);
-    Spectrum::RealFFTPlan<double> target(std::move(source));
+    numina::spectrum::RealFFTPlan<double> source(n, numina::spectrum::Normalization::Ortho);
+    numina::spectrum::RealFFTPlan<double> target(std::move(source));
     FFT_TEST_CHECK(target.size() == n);
-    FFT_TEST_CHECK(target.normalization() == Spectrum::Normalization::Ortho);
+    FFT_TEST_CHECK(target.normalization() == numina::spectrum::Normalization::Ortho);
     FFT_TEST_CHECK(source.size() == 0);
     FFT_TEST_CHECK(source.spectrum_size() == 0);
-    FFT_TEST_CHECK(source.normalization() == Spectrum::Normalization::None);
+    FFT_TEST_CHECK(source.normalization() == numina::spectrum::Normalization::None);
     FFT_TEST_CHECK(source.workspace_size() == 0);
-    FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
         [&] { source.execute_forward(in.data(), out.data()); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
         [&] { source.execute_inverse(out.data(), in.data()); })));
 }
 
@@ -949,9 +949,9 @@ static void test_real_simple_api() {
     for (std::size_t i = 0; i < n; ++i)
         in[i] = x[i].real();
 
-    const auto spectrum = Spectrum::forward_real(in);
+    const auto spectrum = numina::spectrum::forward_real(in);
     FFT_TEST_CHECK(spectrum.size() == n / 2 + 1);
-    const auto back = Spectrum::inverse_real(spectrum, n);
+    const auto back = numina::spectrum::inverse_real(spectrum, n);
     FFT_TEST_CHECK(back.size() == n);
     double worst = 0.0;
     for (std::size_t i = 0; i < n; ++i)
@@ -959,7 +959,7 @@ static void test_real_simple_api() {
     FFT_TEST_CHECK(worst < 1e-12);
 
     // The span overloads agree with the vector overloads.
-    const auto via_span = Spectrum::forward_real(std::span<const double>(in));
+    const auto via_span = numina::spectrum::forward_real(std::span<const double>(in));
     FFT_TEST_CHECK(via_span == spectrum);
 }
 
@@ -976,24 +976,24 @@ static void test_batch() {
         const auto seed_values = make_input(in.size(), 11u + static_cast<std::uint32_t>(n));
         in = seed_values;
 
-        Spectrum::FFTPlan<double> plan(n);
+        numina::spectrum::FFTPlan<double> plan(n);
 
         // Reference: one transform at a time with the allocating overload.
         std::vector<std::complex<double>> expected((count - 1) * out_dist + n);
         for (std::size_t b = 0; b < count; ++b) {
             std::vector<std::complex<double>> single(n);
-            plan.execute(Spectrum::Direction::Forward, in.data() + b * in_dist, single.data());
+            plan.execute(numina::spectrum::Direction::Forward, in.data() + b * in_dist, single.data());
             std::copy(single.begin(), single.end(), expected.begin() + static_cast<std::ptrdiff_t>(b * out_dist));
         }
 
-        Spectrum::Workspace<double> ws;
+        numina::spectrum::Workspace<double> ws;
         std::vector<std::complex<double>> seq(expected.size());
-        plan.execute_batch(Spectrum::Direction::Forward, in.data(), seq.data(), count, in_dist, out_dist, ws);
+        plan.execute_batch(numina::spectrum::Direction::Forward, in.data(), seq.data(), count, in_dist, out_dist, ws);
         FFT_TEST_CHECK(seq == expected);
 
         for (unsigned threads : {1u, 2u, 0u, 7u}) {
             std::vector<std::complex<double>> par(expected.size());
-            plan.execute_batch(Spectrum::Direction::Forward, in.data(), par.data(), count, in_dist, out_dist, threads);
+            plan.execute_batch(numina::spectrum::Direction::Forward, in.data(), par.data(), count, in_dist, out_dist, threads);
             // The output padding between transforms is not written, so compare only the transforms.
             bool same = true;
             for (std::size_t b = 0; b < count; ++b)
@@ -1006,53 +1006,53 @@ static void test_batch() {
     // A single transform with more threads than work.
     {
         const std::size_t n = 16;
-        Spectrum::FFTPlan<double> plan(n);
+        numina::spectrum::FFTPlan<double> plan(n);
         const auto in = make_input(n, 3u);
         std::vector<std::complex<double>> out(n), ref(n);
-        plan.execute(Spectrum::Direction::Inverse, in.data(), ref.data());
-        plan.execute_batch(Spectrum::Direction::Inverse, in.data(), out.data(), 1, n, n, 4u);
+        plan.execute(numina::spectrum::Direction::Inverse, in.data(), ref.data());
+        plan.execute_batch(numina::spectrum::Direction::Inverse, in.data(), out.data(), 1, n, n, 4u);
         FFT_TEST_CHECK(out == ref);
     }
 
     // Empty batch does nothing, even with null pointers.
     {
-        Spectrum::FFTPlan<double> plan(8);
-        plan.execute_batch(Spectrum::Direction::Forward, nullptr, nullptr, 0, 8, 8, 2u);
-        Spectrum::Workspace<double> ws;
-        plan.execute_batch(Spectrum::Direction::Forward, nullptr, nullptr, 0, 8, 8, ws);
+        numina::spectrum::FFTPlan<double> plan(8);
+        plan.execute_batch(numina::spectrum::Direction::Forward, nullptr, nullptr, 0, 8, 8, 2u);
+        numina::spectrum::Workspace<double> ws;
+        plan.execute_batch(numina::spectrum::Direction::Forward, nullptr, nullptr, 0, 8, 8, ws);
         FFT_TEST_CHECK(true);
     }
 
     // Validation.
     {
         const std::size_t n = 8;
-        Spectrum::FFTPlan<double> plan(n);
+        numina::spectrum::FFTPlan<double> plan(n);
         std::vector<std::complex<double>> buf(4 * n);
-        Spectrum::Workspace<double> ws;
-        FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-            [&] { plan.execute_batch(Spectrum::Direction::Forward, nullptr, buf.data(), 2, n, n, ws); })));
-        FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-            [&] { plan.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + 2 * n, 2, n, n - 1, ws); })));
+        numina::spectrum::Workspace<double> ws;
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+            [&] { plan.execute_batch(numina::spectrum::Direction::Forward, nullptr, buf.data(), 2, n, n, ws); })));
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+            [&] { plan.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + 2 * n, 2, n, n - 1, ws); })));
         // Output stride too small for count > 1.
-        FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-            [&] { plan.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + 2 * n, 2, n, n - 1, 2u); })));
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+            [&] { plan.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + 2 * n, 2, n, n - 1, 2u); })));
         // Input extent overlaps output extent.
-        FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-            [&] { plan.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + n, 2, n, n, ws); })));
-        FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-            [&] { plan.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + n, 2, n, n, 2u); })));
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+            [&] { plan.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + n, 2, n, n, ws); })));
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+            [&] { plan.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + n, 2, n, n, 2u); })));
     }
 
     // Moved-from plan rejects batches.
     {
-        Spectrum::FFTPlan<double> source(8);
-        Spectrum::FFTPlan<double> target(std::move(source));
+        numina::spectrum::FFTPlan<double> source(8);
+        numina::spectrum::FFTPlan<double> target(std::move(source));
         std::vector<std::complex<double>> buf(16);
-        Spectrum::Workspace<double> ws;
-        FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
-            [&] { source.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + 8, 1, 8, 8, ws); })));
-        FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
-            [&] { source.execute_batch(Spectrum::Direction::Forward, buf.data(), buf.data() + 8, 1, 8, 8, 2u); })));
+        numina::spectrum::Workspace<double> ws;
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
+            [&] { source.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + 8, 1, 8, 8, ws); })));
+        FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
+            [&] { source.execute_batch(numina::spectrum::Direction::Forward, buf.data(), buf.data() + 8, 1, 8, 8, 2u); })));
         (void)target;
     }
 }
@@ -1104,14 +1104,14 @@ static void test_nd_reference(const std::array<std::size_t, Rank>& dims) {
     const auto x = make_input(total, static_cast<std::uint32_t>(total) + 3u);
     const std::vector<std::size_t> dv(dims.begin(), dims.end());
 
-    const Spectrum::FFTPlanND<double, Rank> plan(Spectrum::Shape<Rank>(dims), Spectrum::Normalization::None);
+    const numina::spectrum::FFTPlanND<double, Rank> plan(numina::spectrum::Shape<Rank>(dims), numina::spectrum::Normalization::None);
     FFT_TEST_CHECK(plan.size() == total);
 
     std::vector<std::complex<double>> out(total);
-    plan.execute(Spectrum::Direction::Forward, x.data(), out.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), out.data());
     FFT_TEST_CHECK(max_abs_error(out, reference_nd(x, dv, -1)) < 1e-11 * static_cast<double>(total));
 
-    plan.execute(Spectrum::Direction::Inverse, x.data(), out.data());
+    plan.execute(numina::spectrum::Direction::Inverse, x.data(), out.data());
     FFT_TEST_CHECK(max_abs_error(out, reference_nd(x, dv, +1)) < 1e-11 * static_cast<double>(total));
 }
 
@@ -1121,12 +1121,12 @@ static void test_nd_reference(const std::array<std::size_t, Rank>& dims) {
 static void test_nd_round_trip_and_parseval() {
     const std::array<std::size_t, 2> d2[] = {{16, 15}, {64, 50}, {12, 10}};
     for (const auto& dims : d2) {
-        const Spectrum::FFTPlanND<double, 2> plan{Spectrum::Shape<2>(dims)};
+        const numina::spectrum::FFTPlanND<double, 2> plan{numina::spectrum::Shape<2>(dims)};
         const std::size_t total = dims[0] * dims[1];
         const auto x = make_input(total, 5u + static_cast<std::uint32_t>(total));
         std::vector<std::complex<double>> X(total), back(total);
-        plan.execute(Spectrum::Direction::Forward, x.data(), X.data());
-        plan.execute(Spectrum::Direction::Inverse, X.data(), back.data());
+        plan.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
+        plan.execute(numina::spectrum::Direction::Inverse, X.data(), back.data());
         double worst = 0.0;
         for (std::size_t k = 0; k < total; ++k)
             worst = std::max(worst, std::abs(back[k] - x[k]));
@@ -1135,12 +1135,12 @@ static void test_nd_round_trip_and_parseval() {
 
     const std::array<std::size_t, 3> d3[] = {{4, 5, 6}, {2, 3, 4}};
     for (const auto& dims : d3) {
-        const Spectrum::FFTPlanND<double, 3> plan{Spectrum::Shape<3>(dims)};
+        const numina::spectrum::FFTPlanND<double, 3> plan{numina::spectrum::Shape<3>(dims)};
         const std::size_t total = dims[0] * dims[1] * dims[2];
         const auto x = make_input(total, 9u);
         std::vector<std::complex<double>> X(total), back(total);
-        plan.execute(Spectrum::Direction::Forward, x.data(), X.data());
-        plan.execute(Spectrum::Direction::Inverse, X.data(), back.data());
+        plan.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
+        plan.execute(numina::spectrum::Direction::Inverse, X.data(), back.data());
         double worst = 0.0;
         for (std::size_t k = 0; k < total; ++k)
             worst = std::max(worst, std::abs(back[k] - x[k]));
@@ -1149,10 +1149,10 @@ static void test_nd_round_trip_and_parseval() {
 
     // Ortho is unitary: energy is preserved in both domains.
     const std::array<std::size_t, 2> dims{12, 10};
-    const Spectrum::FFTPlanND<double, 2> ortho(Spectrum::Shape<2>(dims), Spectrum::Normalization::Ortho);
+    const numina::spectrum::FFTPlanND<double, 2> ortho(numina::spectrum::Shape<2>(dims), numina::spectrum::Normalization::Ortho);
     const auto x = make_input(120, 21u);
     std::vector<std::complex<double>> X(120);
-    ortho.execute(Spectrum::Direction::Forward, x.data(), X.data());
+    ortho.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
     double ex = 0.0, eX = 0.0;
     for (std::size_t k = 0; k < 120; ++k) {
         ex += std::norm(x[k]);
@@ -1166,15 +1166,15 @@ static void test_nd_round_trip_and_parseval() {
  */
 static void test_nd_known_spectra() {
     const std::array<std::size_t, 2> dims{3, 4};
-    const Spectrum::FFTPlanND<double, 2> plan(Spectrum::Shape<2>(dims), Spectrum::Normalization::None);
+    const numina::spectrum::FFTPlanND<double, 2> plan(numina::spectrum::Shape<2>(dims), numina::spectrum::Normalization::None);
     std::vector<std::complex<double>> x(12, {0.0, 0.0}), X(12);
     x[0] = {1.0, 0.0};
-    plan.execute(Spectrum::Direction::Forward, x.data(), X.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
     for (const auto& v : X)
         FFT_TEST_CHECK(std::abs(v - std::complex<double>(1.0, 0.0)) < 1e-12);
 
     std::vector<std::complex<double>> ones(12, {1.0, 0.0});
-    plan.execute(Spectrum::Direction::Forward, ones.data(), X.data());
+    plan.execute(numina::spectrum::Direction::Forward, ones.data(), X.data());
     FFT_TEST_CHECK(std::abs(X[0] - std::complex<double>(12.0, 0.0)) < 1e-12);
     for (std::size_t k = 1; k < 12; ++k)
         FFT_TEST_CHECK(std::abs(X[k]) < 1e-12);
@@ -1186,21 +1186,21 @@ static void test_nd_known_spectra() {
 static void test_nd_paths_and_rank1() {
     const std::size_t n = 12;
     const auto x = make_input(n, 4u);
-    const Spectrum::FFTPlanND<double, 1> p1(Spectrum::Shape<1>({n}));
-    const Spectrum::FFTPlan<double> p(n);
+    const numina::spectrum::FFTPlanND<double, 1> p1(numina::spectrum::Shape<1>({n}));
+    const numina::spectrum::FFTPlan<double> p(n);
     std::vector<std::complex<double>> a(n), b(n);
-    p1.execute(Spectrum::Direction::Forward, x.data(), a.data());
-    p.execute(Spectrum::Direction::Forward, x.data(), b.data());
+    p1.execute(numina::spectrum::Direction::Forward, x.data(), a.data());
+    p.execute(numina::spectrum::Direction::Forward, x.data(), b.data());
     FFT_TEST_CHECK(max_abs_error(a, std::vector<std::complex<long double>>(b.begin(), b.end())) < 1e-12);
 
-    const Spectrum::FFTPlanND<double, 2> plan(Spectrum::Shape<2>({4, 6}));
+    const numina::spectrum::FFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({4, 6}));
     const auto y = make_input(24, 8u);
     std::vector<std::complex<double>> oop(24), inplace = y, ws_out(24), ws_inplace = y;
-    Spectrum::Workspace<double> ws;
-    plan.execute(Spectrum::Direction::Forward, y.data(), oop.data());
-    plan.execute_inplace(Spectrum::Direction::Forward, inplace.data());
-    plan.execute(Spectrum::Direction::Forward, y.data(), ws_out.data(), ws);
-    plan.execute_inplace(Spectrum::Direction::Forward, ws_inplace.data(), ws);
+    numina::spectrum::Workspace<double> ws;
+    plan.execute(numina::spectrum::Direction::Forward, y.data(), oop.data());
+    plan.execute_inplace(numina::spectrum::Direction::Forward, inplace.data());
+    plan.execute(numina::spectrum::Direction::Forward, y.data(), ws_out.data(), ws);
+    plan.execute_inplace(numina::spectrum::Direction::Forward, ws_inplace.data(), ws);
     FFT_TEST_CHECK(oop == inplace);
     FFT_TEST_CHECK(oop == ws_out);
     FFT_TEST_CHECK(oop == ws_inplace);
@@ -1210,26 +1210,26 @@ static void test_nd_paths_and_rank1() {
  * @brief Validation of buffers and the moved-from state.
  */
 static void test_nd_validation() {
-    const Spectrum::FFTPlanND<double, 2> plan(Spectrum::Shape<2>({4, 4}));
+    const numina::spectrum::FFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({4, 4}));
     std::vector<std::complex<double>> buf(16);
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-        [&] { plan.execute(Spectrum::Direction::Forward, nullptr, buf.data()); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-        [&] { plan.execute(Spectrum::Direction::Forward, buf.data(), nullptr); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-        [&] { plan.execute(Spectrum::Direction::Forward, buf.data(), buf.data() + 4); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidBufferException>(
-        [&] { plan.execute_inplace(Spectrum::Direction::Forward, nullptr); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+        [&] { plan.execute(numina::spectrum::Direction::Forward, nullptr, buf.data()); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+        [&] { plan.execute(numina::spectrum::Direction::Forward, buf.data(), nullptr); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+        [&] { plan.execute(numina::spectrum::Direction::Forward, buf.data(), buf.data() + 4); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidBufferException>(
+        [&] { plan.execute_inplace(numina::spectrum::Direction::Forward, nullptr); })));
 
-    Spectrum::FFTPlanND<double, 2> source(Spectrum::Shape<2>({4, 4}), Spectrum::Normalization::Ortho);
-    Spectrum::FFTPlanND<double, 2> target(std::move(source));
+    numina::spectrum::FFTPlanND<double, 2> source(numina::spectrum::Shape<2>({4, 4}), numina::spectrum::Normalization::Ortho);
+    numina::spectrum::FFTPlanND<double, 2> target(std::move(source));
     FFT_TEST_CHECK(target.size() == 16);
     FFT_TEST_CHECK(source.size() == 0);
-    FFT_TEST_CHECK(source.normalization() == Spectrum::Normalization::None);
+    FFT_TEST_CHECK(source.normalization() == numina::spectrum::Normalization::None);
     FFT_TEST_CHECK(source.workspace_size() == 0);
-    FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
-        [&] { source.execute_inplace(Spectrum::Direction::Forward, buf.data()); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::FFTException>(
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
+        [&] { source.execute_inplace(numina::spectrum::Direction::Forward, buf.data()); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::FFTException>(
         [&] { (void)source.shape(); })));
 }
 
@@ -1239,32 +1239,32 @@ static void test_nd_validation() {
 static void test_nd_simple_api() {
     const std::size_t rows = 6, cols = 10, depth = 4;
     const auto x2 = make_input(rows * cols, 13u);
-    const auto X2 = Spectrum::forward_2d(x2, rows, cols);
-    const auto back2 = Spectrum::inverse_2d(X2, rows, cols);
+    const auto X2 = numina::spectrum::forward_2d(x2, rows, cols);
+    const auto back2 = numina::spectrum::inverse_2d(X2, rows, cols);
     double worst = 0.0;
     for (std::size_t k = 0; k < x2.size(); ++k)
         worst = std::max(worst, std::abs(back2[k] - x2[k]));
     FFT_TEST_CHECK(worst < 1e-12);
 
-    const Spectrum::FFTPlanND<double, 2> plan(Spectrum::Shape<2>({rows, cols}));
+    const numina::spectrum::FFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({rows, cols}));
     std::vector<std::complex<double>> ref(x2.size());
-    plan.execute(Spectrum::Direction::Forward, x2.data(), ref.data());
+    plan.execute(numina::spectrum::Direction::Forward, x2.data(), ref.data());
     FFT_TEST_CHECK(X2 == ref);
 
     const auto x3 = make_input(rows * cols * depth, 17u);
-    const auto X3 = Spectrum::forward_3d(std::span<const std::complex<double>>(x3), rows, cols, depth);
-    const auto back3 = Spectrum::inverse_3d(X3, rows, cols, depth);
+    const auto X3 = numina::spectrum::forward_3d(std::span<const std::complex<double>>(x3), rows, cols, depth);
+    const auto back3 = numina::spectrum::inverse_3d(X3, rows, cols, depth);
     worst = 0.0;
     for (std::size_t k = 0; k < x3.size(); ++k)
         worst = std::max(worst, std::abs(back3[k] - x3[k]));
     FFT_TEST_CHECK(worst < 1e-12);
 
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [&] { (void)Spectrum::forward_2d(x2, rows, cols + 1); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [&] { (void)Spectrum::inverse_3d(X3, rows, cols, depth + 1); })));
-    FFT_TEST_CHECK((throws_exception<Spectrum::InvalidSizeException>(
-        [&] { (void)Spectrum::forward_2d(x2, 0, cols); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { (void)numina::spectrum::forward_2d(x2, rows, cols + 1); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { (void)numina::spectrum::inverse_3d(X3, rows, cols, depth + 1); })));
+    FFT_TEST_CHECK((throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { (void)numina::spectrum::forward_2d(x2, 0, cols); })));
 }
 
 /**
@@ -1307,7 +1307,7 @@ static double max_real_error(const std::vector<double>& a, const std::vector<dou
  *        by each of the four mask types.
  */
 static void test_filter_separates_tones() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     constexpr std::size_t n = 1024;
     const double fs = 1024.0;
     const auto low = real_tone(n, 10.0, 1.0);
@@ -1317,10 +1317,10 @@ static void test_filter_separates_tones() {
         mix[i] = low[i] + high[i];
 
     const double tol = 1e-10;
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real(mix, fs, FT::LowPass, 100.0), low) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real(mix, fs, FT::HighPass, 100.0), high) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real(mix, fs, FT::BandPass, 200.0, 400.0), high) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real(mix, fs, FT::BandStop, 200.0, 400.0), low) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real(mix, fs, FT::LowPass, 100.0), low) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real(mix, fs, FT::HighPass, 100.0), high) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real(mix, fs, FT::BandPass, 200.0, 400.0), high) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real(mix, fs, FT::BandStop, 200.0, 400.0), low) < tol);
 }
 
 /**
@@ -1329,15 +1329,15 @@ static void test_filter_separates_tones() {
  *        depend on exact bin alignment.
  */
 static void test_filter_complementary() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     constexpr std::size_t n = 1001;
     const double fs = 1000.0;
     const auto x = real_noise(n, 12345u);
 
-    const auto lp = Spectrum::filter_real(x, fs, FT::LowPass, 123.4);
-    const auto hp = Spectrum::filter_real(x, fs, FT::HighPass, 123.4);
-    const auto bp = Spectrum::filter_real(x, fs, FT::BandPass, 80.0, 250.0);
-    const auto bs = Spectrum::filter_real(x, fs, FT::BandStop, 80.0, 250.0);
+    const auto lp = numina::spectrum::filter_real(x, fs, FT::LowPass, 123.4);
+    const auto hp = numina::spectrum::filter_real(x, fs, FT::HighPass, 123.4);
+    const auto bp = numina::spectrum::filter_real(x, fs, FT::BandPass, 80.0, 250.0);
+    const auto bs = numina::spectrum::filter_real(x, fs, FT::BandStop, 80.0, 250.0);
 
     std::vector<double> sum_lp(n), sum_bp(n);
     for (std::size_t i = 0; i < n; ++i) {
@@ -1348,22 +1348,22 @@ static void test_filter_complementary() {
     FFT_TEST_CHECK(max_real_error(sum_bp, x) < 1e-11);
 
     // Cutoff at Nyquist keeps every bin, so the output is the input.
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real(x, fs, FT::LowPass, fs / 2.0), x) < 1e-11);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real(x, fs, FT::LowPass, fs / 2.0), x) < 1e-11);
 }
 
 /**
  * @brief The float instantiation agrees with the double result to single precision.
  */
 static void test_filter_float() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     constexpr std::size_t n = 1001;
     const auto xd = real_noise(n, 777u);
     std::vector<float> xf(n);
     for (std::size_t i = 0; i < n; ++i)
         xf[i] = static_cast<float>(xd[i]);
 
-    const auto ref = Spectrum::filter_real(xd, 1000.0, FT::LowPass, 123.4);
-    const auto got = Spectrum::filter_real(xf, 1000.0f, FT::LowPass, 123.4f);
+    const auto ref = numina::spectrum::filter_real(xd, 1000.0, FT::LowPass, 123.4);
+    const auto got = numina::spectrum::filter_real(xf, 1000.0f, FT::LowPass, 123.4f);
     double err = 0.0;
     for (std::size_t i = 0; i < n; ++i)
         err = std::max(err, std::abs(ref[i] - static_cast<double>(got[i])));
@@ -1374,29 +1374,29 @@ static void test_filter_float() {
  * @brief Invalid inputs are rejected; the cutoff_high of a non-band mask is ignored.
  */
 static void test_filter_validation() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     const std::vector<double> x(16, 1.0);
     const std::vector<double> empty;
     const double nan = std::numeric_limits<double>::quiet_NaN();
 
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(empty, 8.0, FT::LowPass, 1.0)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 0.0, FT::LowPass, 1.0)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, -8.0, FT::LowPass, 1.0)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::LowPass, -0.5)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::LowPass, 4.5)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::LowPass, nan)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::BandPass, 3.0, 2.0)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::BandStop, 1.0, 5.0)); }));
-    FFT_TEST_CHECK(!throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real(x, 8.0, FT::LowPass, 1.0, -5.0)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(empty, 8.0, FT::LowPass, 1.0)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 0.0, FT::LowPass, 1.0)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, -8.0, FT::LowPass, 1.0)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::LowPass, -0.5)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::LowPass, 4.5)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::LowPass, nan)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::BandPass, 3.0, 2.0)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::BandStop, 1.0, 5.0)); }));
+    FFT_TEST_CHECK(!throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real(x, 8.0, FT::LowPass, 1.0, -5.0)); }));
 }
 
 /**
@@ -1408,7 +1408,7 @@ static void test_filter_validation() {
  * radius 5/48 = 0.104166... cycles/pixel.
  */
 static void test_filter_2d_separates_cosines() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     constexpr std::size_t rows = 48;
     constexpr std::size_t cols = 64;
     const double two_pi = 2.0 * std::numbers::pi;
@@ -1425,10 +1425,10 @@ static void test_filter_2d_separates_cosines() {
     }
 
     const double tol = 1e-10;
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real_2d(mix, rows, cols, FT::LowPass, 0.07), x_only) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real_2d(mix, rows, cols, FT::HighPass, 0.07), y_only) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real_2d(mix, rows, cols, FT::BandPass, 0.08, 0.2), y_only) < tol);
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real_2d(mix, rows, cols, FT::BandStop, 0.08, 0.2), x_only) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real_2d(mix, rows, cols, FT::LowPass, 0.07), x_only) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real_2d(mix, rows, cols, FT::HighPass, 0.07), y_only) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real_2d(mix, rows, cols, FT::BandPass, 0.08, 0.2), y_only) < tol);
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real_2d(mix, rows, cols, FT::BandStop, 0.08, 0.2), x_only) < tol);
 }
 
 /**
@@ -1436,20 +1436,20 @@ static void test_filter_2d_separates_cosines() {
  *        bin on an odd-sized plane.
  */
 static void test_filter_2d_complementary() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     constexpr std::size_t rows = 9;
     constexpr std::size_t cols = 11;
     const auto x = real_noise(rows * cols, 4242u);
 
-    const auto lp = Spectrum::filter_real_2d(x, rows, cols, FT::LowPass, 0.2);
-    const auto hp = Spectrum::filter_real_2d(x, rows, cols, FT::HighPass, 0.2);
+    const auto lp = numina::spectrum::filter_real_2d(x, rows, cols, FT::LowPass, 0.2);
+    const auto hp = numina::spectrum::filter_real_2d(x, rows, cols, FT::HighPass, 0.2);
     std::vector<double> sum(x.size());
     for (std::size_t i = 0; i < x.size(); ++i)
         sum[i] = lp[i] + hp[i];
     FFT_TEST_CHECK(max_real_error(sum, x) < 1e-11);
 
     // Only sqrt(0.5) reaches the corner bins (largest radius), so it keeps every bin.
-    FFT_TEST_CHECK(max_real_error(Spectrum::filter_real_2d(x, rows, cols, FT::LowPass,
+    FFT_TEST_CHECK(max_real_error(numina::spectrum::filter_real_2d(x, rows, cols, FT::LowPass,
                                                            std::sqrt(0.5)), x) < 1e-11);
 }
 
@@ -1457,19 +1457,19 @@ static void test_filter_2d_complementary() {
  * @brief Invalid 2D inputs are rejected.
  */
 static void test_filter_2d_validation() {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     const std::vector<double> plane(12, 1.0);
 
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real_2d(plane, 0, 12, FT::LowPass, 0.1)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real_2d(plane, 3, 5, FT::LowPass, 0.1)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real_2d(plane, 3, 4, FT::LowPass, 0.75)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real_2d(plane, 3, 4, FT::BandStop, 0.3, 0.1)); }));
-    FFT_TEST_CHECK(throws_exception<Spectrum::InvalidSizeException>(
-        [&] { static_cast<void>(Spectrum::filter_real_2d(plane, 3, 4, FT::LowPass,
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real_2d(plane, 0, 12, FT::LowPass, 0.1)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real_2d(plane, 3, 5, FT::LowPass, 0.1)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real_2d(plane, 3, 4, FT::LowPass, 0.75)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real_2d(plane, 3, 4, FT::BandStop, 0.3, 0.1)); }));
+    FFT_TEST_CHECK(throws_exception<numina::spectrum::InvalidSizeException>(
+        [&] { static_cast<void>(numina::spectrum::filter_real_2d(plane, 3, 4, FT::LowPass,
                                                          std::numeric_limits<double>::quiet_NaN())); }));
 }
 
@@ -1510,8 +1510,8 @@ static void check_real_valued(const std::vector<std::size_t>& dims, std::uint32_
         xr[i] = {static_cast<double>(x[i].real()), 0.0};
     }
 
-    transform(Spectrum::Direction::Forward, x.data(), X.data());
-    transform(Spectrum::Direction::Inverse, X.data(), back.data());
+    transform(numina::spectrum::Direction::Forward, x.data(), X.data());
+    transform(numina::spectrum::Direction::Inverse, X.data(), back.data());
 
     const auto ref = reference_nd(xr, dims, -1);
     const double tol = std::is_same_v<T, float> ? 1e-4 : 1e-11;
@@ -1540,9 +1540,9 @@ static void check_real_valued(const std::vector<std::size_t>& dims, std::uint32_
  */
 template <typename T>
 static void test_real_valued_1d(std::size_t n) {
-    const Spectrum::FFTPlan<T> plan(n);
+    const numina::spectrum::FFTPlan<T> plan(n);
     check_real_valued<T>({n}, static_cast<std::uint32_t>(n) * 5u + 3u,
-        [&plan](Spectrum::Direction dir, const std::complex<T>* in, std::complex<T>* out) {
+        [&plan](numina::spectrum::Direction dir, const std::complex<T>* in, std::complex<T>* out) {
             plan.execute(dir, in, out);
         });
 }
@@ -1556,9 +1556,9 @@ static void test_real_valued_nd(const std::array<std::size_t, Rank>& dims) {
     std::size_t total = 1;
     for (const auto d : dv)
         total *= d;
-    const Spectrum::FFTPlanND<T, Rank> plan{Spectrum::Shape<Rank>(dims)};
+    const numina::spectrum::FFTPlanND<T, Rank> plan{numina::spectrum::Shape<Rank>(dims)};
     check_real_valued<T>(dv, static_cast<std::uint32_t>(total) * 7u + 11u,
-        [&plan](Spectrum::Direction dir, const std::complex<T>* in, std::complex<T>* out) {
+        [&plan](numina::spectrum::Direction dir, const std::complex<T>* in, std::complex<T>* out) {
             plan.execute(dir, in, out);
         });
 }
