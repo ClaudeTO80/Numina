@@ -20,11 +20,19 @@ FULL_PATH_NAMES        = YES
 STRIP_FROM_PATH        = include/
 
 # --- Input ------------------------------------------------------------------
-# The mainpage and the storage/backend headers. The two numerical modules are
-# documented by their own Doxyfile (modules/spectral/docs/doxygen/Doxyfile) and
-# are not part of this site.
+# The main page, the two module pages, and the headers of the core and the two
+# numerical modules. Each module keeps its own sources and namespaces:
+#   numina::matrix, numina::linalg   core storage and bindings (include/numina)
+#   numina::approxima                interpolation module (modules/interpolation)
+#   numina::spectrum                 spectral module (modules/spectral)
+# The module pages are the entry points into the module APIs.
 INPUT                  = docs/doxygen/mainpage.md \
-                         include/numina
+                         docs/doxygen/modules/approxima.md \
+                         docs/doxygen/modules/spectrum.md \
+                         modules/spectral/docs/doxygen/algorithms.md \
+                         include/numina \
+                         modules/interpolation/include \
+                         modules/spectral/include
 FILE_PATTERNS          = *.hpp *.md
 RECURSIVE              = YES
 USE_MDFILE_AS_MAINPAGE = docs/doxygen/mainpage.md

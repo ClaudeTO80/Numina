@@ -636,6 +636,9 @@ class FilterPlan2D {
 public:
     /**
      * @brief Builds the plan for planes of rows x cols samples.
+     * @param rows        Plane height, in samples.
+     * @param cols        Plane width, in samples.
+     * @param type        Filter family: low pass, high pass, band pass or band stop.
      * @param cutoff_low  Lower cutoff in cycles per pixel, in [0, sqrt(0.5)].
      * @param cutoff_high Upper cutoff for BandPass and BandStop, in [cutoff_low, sqrt(0.5)].
      * @param transition  Width of the transition band in cycles per pixel; finite and >= 0.

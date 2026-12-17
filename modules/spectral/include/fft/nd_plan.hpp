@@ -53,7 +53,9 @@ public:
 
     ~FFTPlanND();
 
+    /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
     FFTPlanND(FFTPlanND&&) noexcept;
+    /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     FFTPlanND& operator=(FFTPlanND&&) noexcept;
 
     FFTPlanND(const FFTPlanND&) = delete;

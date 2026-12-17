@@ -15,8 +15,20 @@ namespace numina::approxima {
 // Akima's local piecewise-cubic interpolant. Scalar ordinates are used because
 // the slope weighting is based on absolute differences between scalar secants.
 template<Coordinate X, std::floating_point Y>
+/// Akima interpolation: local piecewise cubic with reduced oscillation (Akima, 1970).
+/// @details Secants \f$\delta_i\f$ are extended by two values at each end, by linear extrapolation.
+/// The slope at node i is the weighted average
+/// \f[ m_i = \frac{|\delta_{i+1}-\delta_i|\,\delta_{i-1} + |\delta_{i-1}-\delta_{i-2}|\,\delta_i}
+///              {|\delta_{i+1}-\delta_i| + |\delta_{i-1}-\delta_{i-2}|}, \f]
+/// and the cell is the cubic Hermite interpolant with those slopes. When both weights vanish, the
+/// slope is the mean of the two adjacent secants. The weights damp the effect of a jump in the
+/// secants, so the curve flattens near outliers instead of overshooting.
+/// @see PchipInterpolator, SampleSet
 class AkimaInterpolator {
 public:
+    /// Computes the nodal slopes at construction.
+    /// @param data Validated samples, at least two.
+    /// @param options Out-of-domain policy.
     explicit AkimaInterpolator(SampleSet<X, Y> data, EvaluationOptions options = {})
         : data_(std::move(data)), options_(options) {
         const auto& s = data_.samples();
@@ -56,6 +68,7 @@ public:
         }
     }
 
+    /// Value at q, by the cubic Hermite formula on the cell that contains q.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -78,6 +91,7 @@ public:
         return result;
     }
 
+    /// First derivative at q.
     [[nodiscard]] Result<double> derivative(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -96,6 +110,7 @@ public:
     }
 
     // The second derivative is piecewise-defined and may jump at knots.
+    /// Second derivative at q, from the cubic on the cell (piecewise linear, discontinuous at nodes).
     [[nodiscard]] Result<double> second_derivative(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -112,6 +127,7 @@ public:
 
     // Exact integral of the piecewise-cubic Hermite representation.
     // Outside the sample domain, honor the configured reject/clamp/linear policy.
+    /// Exact integral over [a, b], summed cell by cell.
     [[nodiscard]] Result<double> integral(X a, X b) const {
         const double da = static_cast<double>(a), db = static_cast<double>(b);
         if (!std::isfinite(da) || !std::isfinite(db))
@@ -171,7 +187,9 @@ public:
         return total;
     }
 
+    /// The samples the interpolant was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// The Akima slope at each node.
     [[nodiscard]] const std::vector<double>& nodal_slopes() const noexcept { return slopes_; }
 
 private:
