@@ -29,7 +29,7 @@
 #include "../core/result.hpp"
 #include "../data/sample_set.hpp"
 
-namespace approxima {
+namespace numina::approxima {
 
 /**
  * @brief Weighted least-squares polynomial in a discrete orthogonal basis.
@@ -190,4 +190,4 @@ private:
     double rms_residual_{0.0};           ///< RMS residual.
 };
 
-} // namespace approxima
+} // namespace numina::approxima

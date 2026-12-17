@@ -23,7 +23,7 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
 /**
  * @brief Binds a CSR matrix to Ginkgo without copying its data.
@@ -33,7 +33,7 @@ namespace numina::backend {
  */
 template <typename T, typename I>
 [[nodiscard]] std::expected<std::unique_ptr<const gko::matrix::Csr<T, I>>, Error>
-bind_csr(std::shared_ptr<const gko::Executor> exec, const SparseMatrixCSR<T, I>& A) {
+bind_csr(std::shared_ptr<const gko::Executor> exec, const matrix::SparseMatrixCSR<T, I>& A) {
     const auto v = A.view();
     auto mat = gko::matrix::Csr<T, I>::create_const(
         exec, gko::dim<2>{v.rows, v.cols},
@@ -103,6 +103,6 @@ void apply_vector(const gko::LinOp* op, const gko::matrix::Dense<T>* in,
     op->apply(in_view.get(), out_view.get());
 }
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_GINKGO_BINDING_HPP

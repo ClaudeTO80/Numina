@@ -40,10 +40,10 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
 /// Matrix type accepted by the generic entry point (CSC, int32, double).
-using DirectMatrix = SparseMatrixCSC<double, std::int32_t>;
+using DirectMatrix = matrix::SparseMatrixCSC<double, std::int32_t>;
 
 /// Backend selection. automatic runs the analysis described above.
 enum class SparseDirectMethod : std::uint8_t {
@@ -124,7 +124,7 @@ inline Structure analyze(const DirectMatrix& A) {
     if (n == 0 || v.cols != n) {
         return s;
     }
-    const auto rows = A.convert<Major::row>();
+    const auto rows = A.convert<matrix::Major::row>();
     const auto r = rows.view();
     s.symmetric_pattern =
         std::equal(v.major_ptr, v.major_ptr + n + 1, r.major_ptr) &&
@@ -152,7 +152,7 @@ inline Structure analyze(const DirectMatrix& A) {
 /// Upper triangle (row <= col) of A, in CSC, as CHOLMOD expects it.
 inline std::expected<DirectMatrix, Error> upper_triangle(const DirectMatrix& A) {
     const auto v = A.view();
-    std::vector<numina::Triplet<double>> t;
+    std::vector<numina::matrix::Triplet<double>> t;
     t.reserve(v.nnz);
     for (std::size_t j = 0; j < v.cols; ++j) {
         for (auto k = v.major_ptr[j]; k < v.major_ptr[j + 1]; ++k) {
@@ -299,6 +299,6 @@ factorize_sparse(const DirectMatrix& A, const SparseDirectOptions& opts = {}) {
     return detail::make_umfpack(A, false);
 }
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_SPARSE_DIRECT_HPP

@@ -13,21 +13,21 @@ struct Vec2 {
     friend Vec2 operator/(const Vec2& a, double s) { return {a.x/s, a.y/s}; }
 };
 
-static_assert(approxima::Interpolator<approxima::LinearInterpolator<double,double>, double, double>);
-static_assert(approxima::Interpolator<approxima::BarycentricLagrange<double,double>, double, double>);
-static_assert(approxima::Interpolator<approxima::NewtonInterpolator<double,double>, double, double>);
-static_assert(approxima::Interpolator<approxima::PchipInterpolator<double,double>, double, double>);
-static_assert(approxima::Interpolator<approxima::AkimaInterpolator<double,double>, double, double>);
-static_assert(approxima::Interpolator<approxima::CubicSpline<double,double>, double, double>);
-static_assert(approxima::DifferentiableInterpolator<approxima::LinearInterpolator<double,double>, double>);
-static_assert(approxima::TwiceDifferentiableInterpolator<approxima::CubicSpline<double,double>, double>);
-static_assert(approxima::IntegrableInterpolator<approxima::LinearInterpolator<double,double>, double>);
-static_assert(approxima::IntegrableInterpolator<approxima::CubicSpline<double,double>, double>);
-static_assert(approxima::IntegrableInterpolator<approxima::AkimaInterpolator<double,double>, double>);
-static_assert(approxima::IntegrableInterpolator<approxima::PchipInterpolator<double,double>, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::LinearInterpolator<double,double>, double, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::BarycentricLagrange<double,double>, double, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::NewtonInterpolator<double,double>, double, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::PchipInterpolator<double,double>, double, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::AkimaInterpolator<double,double>, double, double>);
+static_assert(numina::approxima::Interpolator<numina::approxima::CubicSpline<double,double>, double, double>);
+static_assert(numina::approxima::DifferentiableInterpolator<numina::approxima::LinearInterpolator<double,double>, double>);
+static_assert(numina::approxima::TwiceDifferentiableInterpolator<numina::approxima::CubicSpline<double,double>, double>);
+static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::LinearInterpolator<double,double>, double>);
+static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::CubicSpline<double,double>, double>);
+static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::AkimaInterpolator<double,double>, double>);
+static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::PchipInterpolator<double,double>, double>);
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
     auto s=SampleSet<double,double>::create({0,1,2},{0,1,4}); assert(s);
     LinearInterpolator<double,double> l(std::move(s).value());
     auto v=l.evaluate(1.5); assert(v && std::abs(v.value()-2.5)<1e-12);

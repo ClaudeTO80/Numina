@@ -15,7 +15,7 @@
 #include "types.hpp"
 #include "workspace.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Immutable plan for real grids: forward real-to-complex and inverse complex-to-real.
@@ -149,4 +149,4 @@ extern template class RealFFTPlanND<double, 1>;
 extern template class RealFFTPlanND<double, 2>;
 extern template class RealFFTPlanND<double, 3>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

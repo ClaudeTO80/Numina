@@ -7,7 +7,7 @@
 #include <limits>
 #include <cmath>
 
-namespace approxima {
+namespace numina::approxima {
 /**
  * @brief Structured N-dimensional grid of values.
  *

@@ -71,8 +71,8 @@ void test_inplace_1d() {
         for (std::size_t k = 0; k < n; ++k)
             x[k] = {r[k], i[k]};
 
-        for (const auto dir : {Spectrum::Direction::Forward, Spectrum::Direction::Inverse}) {
-            Spectrum::FFTPlan<double> plan(n);
+        for (const auto dir : {numina::spectrum::Direction::Forward, numina::spectrum::Direction::Inverse}) {
+            numina::spectrum::FFTPlan<double> plan(n);
             std::vector<std::complex<double>> out(n);
             plan.execute(dir, x.data(), out.data());
 
@@ -81,7 +81,7 @@ void test_inplace_1d() {
             EXT_CHECK(max_abs_diff(out, inplace) == 0.0);
 
             std::vector<std::complex<double>> with_ws = x;
-            Spectrum::Workspace<double> ws;
+            numina::spectrum::Workspace<double> ws;
             plan.execute_inplace(dir, with_ws.data(), ws);
             EXT_CHECK(max_abs_diff(out, with_ws) == 0.0);
 
@@ -97,16 +97,16 @@ void test_inplace_1d() {
     for (std::size_t k = 0; k < x.size(); ++k)
         x[k] = {std::sin(0.3 * k), std::cos(0.7 * k)};
     const auto original = x;
-    Spectrum::FFTPlan<double> plan(96);
-    plan.execute_inplace(Spectrum::Direction::Forward, x.data());
-    plan.execute_inplace(Spectrum::Direction::Inverse, x.data());
+    numina::spectrum::FFTPlan<double> plan(96);
+    plan.execute_inplace(numina::spectrum::Direction::Forward, x.data());
+    plan.execute_inplace(numina::spectrum::Direction::Inverse, x.data());
     EXT_CHECK(max_abs_diff(x, original) < 1e-12);
 
     // Null buffers are rejected.
     bool caught = false;
     try {
-        plan.execute_inplace(Spectrum::Direction::Forward, nullptr);
-    } catch (const Spectrum::InvalidBufferException&) {
+        plan.execute_inplace(numina::spectrum::Direction::Forward, nullptr);
+    } catch (const numina::spectrum::InvalidBufferException&) {
         caught = true;
     }
     EXT_CHECK(caught);
@@ -126,13 +126,13 @@ std::vector<std::complex<double>> embed(const std::vector<double>& x) {
 
 /// Checks RealFFTPlanND against FFTPlanND for one grid shape.
 template<std::size_t Rank>
-void check_real_nd(const std::array<std::size_t, Rank>& dims, Spectrum::Normalization norm) {
-    Spectrum::Shape<Rank> shape(dims);
+void check_real_nd(const std::array<std::size_t, Rank>& dims, numina::spectrum::Normalization norm) {
+    numina::spectrum::Shape<Rank> shape(dims);
     const std::size_t total = shape.element_count();
     const auto x = real_input(total, static_cast<std::uint32_t>(total) + 17u);
 
-    Spectrum::RealFFTPlanND<double, Rank> real_plan(shape, norm);
-    Spectrum::FFTPlanND<double, Rank> complex_plan(shape, norm);
+    numina::spectrum::RealFFTPlanND<double, Rank> real_plan(shape, norm);
+    numina::spectrum::FFTPlanND<double, Rank> complex_plan(shape, norm);
 
     // Spectrum shape: last extent halved, rounded down, plus one.
     const auto sdims = real_plan.spectrum_shape().dimensions();
@@ -146,7 +146,7 @@ void check_real_nd(const std::array<std::size_t, Rank>& dims, Spectrum::Normaliz
     real_plan.execute_forward(x.data(), half.data());
 
     std::vector<std::complex<double>> full(total);
-    complex_plan.execute(Spectrum::Direction::Forward, embed(x).data(), full.data());
+    complex_plan.execute(numina::spectrum::Direction::Forward, embed(x).data(), full.data());
 
     // Map each half-spectrum index to the full-spectrum index with the same multi-index.
     const std::size_t last = dims[Rank - 1];
@@ -170,7 +170,7 @@ void check_real_nd(const std::array<std::size_t, Rank>& dims, Spectrum::Normaliz
     // Inverse: returns the input. With Normalization::None neither direction is scaled,
     // so the round trip returns total * input.
     const double round_trip_scale =
-        (norm == Spectrum::Normalization::None) ? static_cast<double>(total) : 1.0;
+        (norm == numina::spectrum::Normalization::None) ? static_cast<double>(total) : 1.0;
     std::vector<double> expected(x);
     for (auto& v : expected)
         v *= round_trip_scale;
@@ -180,7 +180,7 @@ void check_real_nd(const std::array<std::size_t, Rank>& dims, Spectrum::Normaliz
     EXT_CHECK(max_abs_diff(back, expected) < 1e-12 * round_trip_scale);
 
     // The workspace overloads give the same result, and a reused workspace works.
-    Spectrum::Workspace<double> ws;
+    numina::spectrum::Workspace<double> ws;
     std::vector<std::complex<double>> half_ws(real_plan.spectrum_size());
     real_plan.execute_forward(x.data(), half_ws.data(), ws);
     EXT_CHECK(max_abs_diff(half, half_ws) == 0.0);
@@ -193,8 +193,8 @@ void test_real_nd() {
     // Rank 1: the N-D plan must agree with RealFFTPlan.
     for (const std::size_t n : {8u, 9u, 16u, 31u}) {
         const auto x = real_input(n, static_cast<std::uint32_t>(n));
-        Spectrum::RealFFTPlan<double> rp(n);
-        Spectrum::RealFFTPlanND<double, 1> np(Spectrum::Shape<1>({n}));
+        numina::spectrum::RealFFTPlan<double> rp(n);
+        numina::spectrum::RealFFTPlanND<double, 1> np(numina::spectrum::Shape<1>({n}));
         std::vector<std::complex<double>> a(rp.spectrum_size()), b(np.spectrum_size());
         rp.execute_forward(x.data(), a.data());
         np.execute_forward(x.data(), b.data());
@@ -202,25 +202,25 @@ void test_real_nd() {
     }
 
     // Rank 2 and 3, including odd last extents, prime extents and a unit extent.
-    check_real_nd<2>({4, 6}, Spectrum::Normalization::Inverse);
-    check_real_nd<2>({5, 7}, Spectrum::Normalization::Inverse);
-    check_real_nd<2>({1, 8}, Spectrum::Normalization::Inverse);
-    check_real_nd<2>({6, 1}, Spectrum::Normalization::Inverse);
-    check_real_nd<2>({12, 20}, Spectrum::Normalization::Ortho);
-    check_real_nd<2>({9, 16}, Spectrum::Normalization::Forward);
-    check_real_nd<2>({7, 9}, Spectrum::Normalization::None);
-    check_real_nd<3>({2, 3, 4}, Spectrum::Normalization::Inverse);
-    check_real_nd<3>({3, 5, 6}, Spectrum::Normalization::Inverse);
-    check_real_nd<3>({4, 4, 5}, Spectrum::Normalization::Ortho);
+    check_real_nd<2>({4, 6}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<2>({5, 7}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<2>({1, 8}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<2>({6, 1}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<2>({12, 20}, numina::spectrum::Normalization::Ortho);
+    check_real_nd<2>({9, 16}, numina::spectrum::Normalization::Forward);
+    check_real_nd<2>({7, 9}, numina::spectrum::Normalization::None);
+    check_real_nd<3>({2, 3, 4}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<3>({3, 5, 6}, numina::spectrum::Normalization::Inverse);
+    check_real_nd<3>({4, 4, 5}, numina::spectrum::Normalization::Ortho);
 
     // Errors: null buffers, overlapping buffers, moved-from plan.
-    Spectrum::RealFFTPlanND<double, 2> plan(Spectrum::Shape<2>({4, 6}));
+    numina::spectrum::RealFFTPlanND<double, 2> plan(numina::spectrum::Shape<2>({4, 6}));
     std::vector<double> x(24, 1.0);
     std::vector<std::complex<double>> out(plan.spectrum_size());
 
     bool caught = false;
     try { plan.execute_forward(nullptr, out.data()); }
-    catch (const Spectrum::InvalidBufferException&) { caught = true; }
+    catch (const numina::spectrum::InvalidBufferException&) { caught = true; }
     EXT_CHECK(caught);
 
     // The input and output of the forward transform may not share memory.
@@ -228,13 +228,13 @@ void test_real_nd() {
     try {
         auto* as_complex = reinterpret_cast<std::complex<double>*>(x.data());
         plan.execute_forward(x.data(), as_complex);
-    } catch (const Spectrum::InvalidBufferException&) { caught = true; }
+    } catch (const numina::spectrum::InvalidBufferException&) { caught = true; }
     EXT_CHECK(caught);
 
-    Spectrum::RealFFTPlanND<double, 2> moved(std::move(plan));
+    numina::spectrum::RealFFTPlanND<double, 2> moved(std::move(plan));
     caught = false;
     try { plan.execute_forward(x.data(), out.data()); }
-    catch (const Spectrum::FFTException&) { caught = true; }
+    catch (const numina::spectrum::FFTException&) { caught = true; }
     EXT_CHECK(caught);
     EXT_CHECK(plan.size() == 0);
     EXT_CHECK(moved.size() == 24);
@@ -248,26 +248,26 @@ void test_simple_real_2d() {
     const std::size_t rows = 6, cols = 9;
     const auto x = real_input(rows * cols, 99u);
 
-    const auto half = Spectrum::forward_real_2d(std::span<const double>(x), rows, cols);
+    const auto half = numina::spectrum::forward_real_2d(std::span<const double>(x), rows, cols);
     EXT_CHECK(half.size() == rows * (cols / 2 + 1));
 
     // Agrees with the complex 2D transform on the same data.
     std::vector<std::complex<double>> c(x.begin(), x.end());
-    const auto full = Spectrum::forward_2d(std::span<const std::complex<double>>(c), rows, cols);
+    const auto full = numina::spectrum::forward_2d(std::span<const std::complex<double>>(c), rows, cols);
     double worst = 0.0;
     for (std::size_t ky = 0; ky < rows; ++ky)
         for (std::size_t kx = 0; kx < cols / 2 + 1; ++kx)
             worst = std::max(worst, std::abs(half[ky * (cols / 2 + 1) + kx] - full[ky * cols + kx]));
     EXT_CHECK(worst < 1e-10);
 
-    const auto back = Spectrum::inverse_real_2d(std::span<const std::complex<double>>(half), rows, cols);
+    const auto back = numina::spectrum::inverse_real_2d(std::span<const std::complex<double>>(half), rows, cols);
     EXT_CHECK(back.size() == x.size());
     EXT_CHECK(max_abs_diff(back, x) < 1e-12);
 
     bool caught = false;
     try {
-        (void)Spectrum::inverse_real_2d(std::span<const std::complex<double>>(full), rows, cols);
-    } catch (const Spectrum::InvalidSizeException&) {
+        (void)numina::spectrum::inverse_real_2d(std::span<const std::complex<double>>(full), rows, cols);
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     EXT_CHECK(caught);
@@ -286,7 +286,7 @@ void test_transition_filters() {
     std::vector<double> tone(n);
     for (std::size_t i = 0; i < n; ++i)
         tone[i] = std::cos(2.0 * std::numbers::pi * 100.0 * static_cast<double>(i) / fs);
-    const auto lp = Spectrum::filter_real(tone, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
+    const auto lp = numina::spectrum::filter_real(tone, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
     double amp = 0.0;
     for (const double v : lp)
         amp = std::max(amp, std::abs(v));
@@ -296,28 +296,28 @@ void test_transition_filters() {
     std::vector<double> far_tone(n);
     for (std::size_t i = 0; i < n; ++i)
         far_tone[i] = std::cos(2.0 * std::numbers::pi * 10.0 * static_cast<double>(i) / fs);
-    const auto pass = Spectrum::filter_real(far_tone, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
+    const auto pass = numina::spectrum::filter_real(far_tone, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0);
     EXT_CHECK(max_abs_diff(pass, far_tone) < 1e-9);
 
     // Low-pass and high-pass with a transition are complements: they sum to the input.
     const auto x = real_input(n, 7u);
-    const auto low = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 60.0);
-    const auto high = Spectrum::filter_real(x, fs, Spectrum::FilterType::HighPass, 120.0, 0.0, 60.0);
+    const auto low = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 60.0);
+    const auto high = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::HighPass, 120.0, 0.0, 60.0);
     std::vector<double> sum(n);
     for (std::size_t i = 0; i < n; ++i)
         sum[i] = low[i] + high[i];
     EXT_CHECK(max_abs_diff(sum, x) < 1e-9);
 
     // Band-pass and band-stop with a transition are complements as well.
-    const auto bp = Spectrum::filter_real(x, fs, Spectrum::FilterType::BandPass, 100.0, 200.0, 30.0);
-    const auto bs = Spectrum::filter_real(x, fs, Spectrum::FilterType::BandStop, 100.0, 200.0, 30.0);
+    const auto bp = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::BandPass, 100.0, 200.0, 30.0);
+    const auto bs = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::BandStop, 100.0, 200.0, 30.0);
     for (std::size_t i = 0; i < n; ++i)
         sum[i] = bp[i] + bs[i];
     EXT_CHECK(max_abs_diff(sum, x) < 1e-9);
 
     // transition = 0 is the brick-wall mask: identical to the default overload.
-    const auto brick = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 120.0);
-    const auto brick0 = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 0.0);
+    const auto brick = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 120.0);
+    const auto brick0 = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 0.0);
     EXT_CHECK(max_abs_diff(brick, brick0) == 0.0);
 
     // Ringing: a rectangular pulse filtered by a low-pass. The transition band reduces
@@ -325,8 +325,8 @@ void test_transition_filters() {
     std::vector<double> pulse(n, 0.0);
     for (std::size_t i = 300; i < 700; ++i)
         pulse[i] = 1.0;
-    const auto sharp = Spectrum::filter_real(pulse, fs, Spectrum::FilterType::LowPass, 100.0);
-    const auto soft = Spectrum::filter_real(pulse, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 60.0);
+    const auto sharp = numina::spectrum::filter_real(pulse, fs, numina::spectrum::FilterType::LowPass, 100.0);
+    const auto soft = numina::spectrum::filter_real(pulse, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 60.0);
     double peak_sharp = 0.0;
     for (const double v : sharp)
         peak_sharp = std::max(peak_sharp, v);
@@ -342,8 +342,8 @@ void test_transition_filters() {
                              std::numeric_limits<double>::infinity()}) {
         bool caught = false;
         try {
-            (void)Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, bad);
-        } catch (const Spectrum::InvalidSizeException&) {
+            (void)numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, bad);
+        } catch (const numina::spectrum::InvalidSizeException&) {
             caught = true;
         }
         EXT_CHECK(caught);
@@ -352,9 +352,9 @@ void test_transition_filters() {
     // 2D: complement property and the transition band on a radial mask.
     const std::size_t rows = 24, cols = 32;
     const auto plane = real_input(rows * cols, 3u);
-    const auto lp2 = Spectrum::filter_real_2d(plane, rows, cols, Spectrum::FilterType::LowPass,
+    const auto lp2 = numina::spectrum::filter_real_2d(plane, rows, cols, numina::spectrum::FilterType::LowPass,
                                               0.15, 0.0, 0.1);
-    const auto hp2 = Spectrum::filter_real_2d(plane, rows, cols, Spectrum::FilterType::HighPass,
+    const auto hp2 = numina::spectrum::filter_real_2d(plane, rows, cols, numina::spectrum::FilterType::HighPass,
                                               0.15, 0.0, 0.1);
     double worst = 0.0;
     for (std::size_t i = 0; i < plane.size(); ++i)
@@ -363,9 +363,9 @@ void test_transition_filters() {
 
     bool caught = false;
     try {
-        (void)Spectrum::filter_real_2d(plane, rows, cols, Spectrum::FilterType::LowPass, 0.15,
+        (void)numina::spectrum::filter_real_2d(plane, rows, cols, numina::spectrum::FilterType::LowPass, 0.15,
                                        0.0, -0.1);
-    } catch (const Spectrum::InvalidSizeException&) {
+    } catch (const numina::spectrum::InvalidSizeException&) {
         caught = true;
     }
     EXT_CHECK(caught);
@@ -398,17 +398,17 @@ void test_edge_modes_and_plans() {
 
     // The default (Periodic) output is unchanged, and a FilterPlan reproduces it exactly.
     const auto x = real_input(n, 11u);
-    const auto ref = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
-    Spectrum::FilterPlan<double> plan(n, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
+    const auto ref = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
+    numina::spectrum::FilterPlan<double> plan(n, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
     EXT_CHECK(max_abs_diff(plan.execute(x), ref) == 0.0);
 
     // Reuse: one plan and one workspace over several records, each equal to the one-shot call.
-    Spectrum::Workspace<double> ws(plan.workspace_size());
+    numina::spectrum::Workspace<double> ws(plan.workspace_size());
     std::vector<double> out(n);
     for (const std::uint32_t seed : {1u, 2u, 3u}) {
         const auto r = real_input(n, seed);
         plan.execute(r, std::span<double>(out), ws);
-        const auto one_shot = Spectrum::filter_real(r, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
+        const auto one_shot = numina::spectrum::filter_real(r, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 30.0);
         EXT_CHECK(max_abs_diff(out, one_shot) < 1e-12);
     }
 
@@ -416,11 +416,11 @@ void test_edge_modes_and_plans() {
     std::vector<double> tone(n);
     for (std::size_t i = 0; i < n; ++i)
         tone[i] = std::sin(2.0 * std::numbers::pi * 47.3 * static_cast<double>(i) / fs);
-    const auto periodic = Spectrum::filter_real(tone, fs, Spectrum::FilterType::LowPass, 100.0);
-    const auto reflect = Spectrum::filter_real(tone, fs, Spectrum::FilterType::LowPass, 100.0,
-                                               0.0, 0.0, Spectrum::EdgeMode::Reflect);
-    const auto zero = Spectrum::filter_real(tone, fs, Spectrum::FilterType::LowPass, 100.0,
-                                            0.0, 0.0, Spectrum::EdgeMode::Zero);
+    const auto periodic = numina::spectrum::filter_real(tone, fs, numina::spectrum::FilterType::LowPass, 100.0);
+    const auto reflect = numina::spectrum::filter_real(tone, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                               0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
+    const auto zero = numina::spectrum::filter_real(tone, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                            0.0, 0.0, numina::spectrum::EdgeMode::Zero);
     const double e_periodic = edge_error(abs_diff(periodic, tone), 50);
     const double e_reflect = edge_error(abs_diff(reflect, tone), 50);
     std::cout << "edge error (50 samples), tone: periodic " << e_periodic
@@ -433,9 +433,9 @@ void test_edge_modes_and_plans() {
     std::vector<double> ramp(n);
     for (std::size_t i = 0; i < n; ++i)
         ramp[i] = static_cast<double>(i) / static_cast<double>(n);
-    const auto ramp_p = Spectrum::filter_real(ramp, fs, Spectrum::FilterType::LowPass, 100.0);
-    const auto ramp_r = Spectrum::filter_real(ramp, fs, Spectrum::FilterType::LowPass, 100.0,
-                                              0.0, 0.0, Spectrum::EdgeMode::Reflect);
+    const auto ramp_p = numina::spectrum::filter_real(ramp, fs, numina::spectrum::FilterType::LowPass, 100.0);
+    const auto ramp_r = numina::spectrum::filter_real(ramp, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                              0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
     const double ramp_ep = edge_error(abs_diff(ramp_p, ramp), 50);
     const double ramp_er = edge_error(abs_diff(ramp_r, ramp), 50);
     std::cout << "edge error (50 samples), ramp: periodic " << ramp_ep << ", reflect " << ramp_er << '\n';
@@ -443,21 +443,21 @@ void test_edge_modes_and_plans() {
 
     // Low-pass and high-pass with padding are still complements (padding is linear and
     // cropping removes the same samples from both outputs).
-    const auto low = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, 120.0, 0.0, 60.0,
-                                           Spectrum::EdgeMode::Reflect);
-    const auto high = Spectrum::filter_real(x, fs, Spectrum::FilterType::HighPass, 120.0, 0.0, 60.0,
-                                            Spectrum::EdgeMode::Reflect);
+    const auto low = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, 120.0, 0.0, 60.0,
+                                           numina::spectrum::EdgeMode::Reflect);
+    const auto high = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::HighPass, 120.0, 0.0, 60.0,
+                                            numina::spectrum::EdgeMode::Reflect);
     std::vector<double> sum(n);
     for (std::size_t i = 0; i < n; ++i)
         sum[i] = low[i] + high[i];
     EXT_CHECK(max_abs_diff(sum, x) < 1e-9);
 
     // Odd and tiny lengths work with every edge mode.
-    for (const auto edge : {Spectrum::EdgeMode::Periodic, Spectrum::EdgeMode::Zero,
-                            Spectrum::EdgeMode::Reflect}) {
+    for (const auto edge : {numina::spectrum::EdgeMode::Periodic, numina::spectrum::EdgeMode::Zero,
+                            numina::spectrum::EdgeMode::Reflect}) {
         for (const std::size_t len : {std::size_t{1}, std::size_t{2}, std::size_t{7}}) {
             const auto v = real_input(len, 5u);
-            const auto y = Spectrum::filter_real(v, fs, Spectrum::FilterType::LowPass, 500.0, 0.0,
+            const auto y = numina::spectrum::filter_real(v, fs, numina::spectrum::FilterType::LowPass, 500.0, 0.0,
                                                  0.0, edge);
             EXT_CHECK(y.size() == len);
             EXT_CHECK(max_abs_diff(y, v) < 1e-9); // the whole band is kept
@@ -468,25 +468,25 @@ void test_edge_modes_and_plans() {
     auto rejects = [](auto&& make) {
         try {
             make();
-        } catch (const Spectrum::InvalidSizeException&) {
+        } catch (const numina::spectrum::InvalidSizeException&) {
             return true;
         }
         return false;
     };
-    EXT_CHECK(rejects([&] { Spectrum::FilterPlan<double> p(0, fs, Spectrum::FilterType::LowPass, 10.0); }));
-    EXT_CHECK(rejects([&] { Spectrum::FilterPlan<double> p(n, 0.0, Spectrum::FilterType::LowPass, 10.0); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::FilterPlan<double> p(0, fs, numina::spectrum::FilterType::LowPass, 10.0); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::FilterPlan<double> p(n, 0.0, numina::spectrum::FilterType::LowPass, 10.0); }));
     EXT_CHECK(rejects([&] { std::vector<double> o(n - 1); plan.execute(x, std::span<double>(o), ws); }));
 
     // 2D: plan reuse equals the one-shot call, and the complement property holds with padding.
     const std::size_t rows = 24, cols = 32;
     const auto plane = real_input(rows * cols, 3u);
-    Spectrum::FilterPlan2D<double> plan2(rows, cols, Spectrum::FilterType::LowPass, 0.15, 0.0, 0.1,
-                                         Spectrum::EdgeMode::Reflect);
-    const auto one2 = Spectrum::filter_real_2d(plane, rows, cols, Spectrum::FilterType::LowPass,
-                                               0.15, 0.0, 0.1, Spectrum::EdgeMode::Reflect);
+    numina::spectrum::FilterPlan2D<double> plan2(rows, cols, numina::spectrum::FilterType::LowPass, 0.15, 0.0, 0.1,
+                                         numina::spectrum::EdgeMode::Reflect);
+    const auto one2 = numina::spectrum::filter_real_2d(plane, rows, cols, numina::spectrum::FilterType::LowPass,
+                                               0.15, 0.0, 0.1, numina::spectrum::EdgeMode::Reflect);
     EXT_CHECK(max_abs_diff(plan2.execute(plane), one2) == 0.0);
-    const auto hp2 = Spectrum::filter_real_2d(plane, rows, cols, Spectrum::FilterType::HighPass,
-                                              0.15, 0.0, 0.1, Spectrum::EdgeMode::Reflect);
+    const auto hp2 = numina::spectrum::filter_real_2d(plane, rows, cols, numina::spectrum::FilterType::HighPass,
+                                              0.15, 0.0, 0.1, numina::spectrum::EdgeMode::Reflect);
     double worst2 = 0.0;
     for (std::size_t i = 0; i < plane.size(); ++i)
         worst2 = std::max(worst2, std::abs(one2[i] + hp2[i] - plane[i]));
@@ -499,9 +499,9 @@ void test_edge_modes_and_plans() {
     for (std::size_t r = 0; r < r2; ++r)
         for (std::size_t c = 0; c < c2; ++c)
             wave[r * c2 + c] = std::sin(2.0 * std::numbers::pi * 0.07 * static_cast<double>(r));
-    const auto wp = Spectrum::filter_real_2d(wave, r2, c2, Spectrum::FilterType::LowPass, 0.2);
-    const auto wr = Spectrum::filter_real_2d(wave, r2, c2, Spectrum::FilterType::LowPass, 0.2,
-                                             0.0, 0.0, Spectrum::EdgeMode::Reflect);
+    const auto wp = numina::spectrum::filter_real_2d(wave, r2, c2, numina::spectrum::FilterType::LowPass, 0.2);
+    const auto wr = numina::spectrum::filter_real_2d(wave, r2, c2, numina::spectrum::FilterType::LowPass, 0.2,
+                                             0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
     double ep = 0.0, er = 0.0;
     for (std::size_t c = 0; c < c2; ++c) {
         for (const std::size_t r : {std::size_t{0}, std::size_t{1}, r2 - 2, r2 - 1}) {
@@ -527,8 +527,8 @@ void test_cutoff_on_bin_frequency() {
             std::vector<double> x(c.n);
             for (std::size_t i = 0; i < c.n; ++i)
                 x[i] = std::cos(2.0 * std::numbers::pi * static_cast<double>(k * i) / static_cast<double>(c.n));
-            const auto lp = Spectrum::filter_real(x, c.fs, Spectrum::FilterType::LowPass, f);
-            const auto hp = Spectrum::filter_real(x, c.fs, Spectrum::FilterType::HighPass, f);
+            const auto lp = numina::spectrum::filter_real(x, c.fs, numina::spectrum::FilterType::LowPass, f);
+            const auto hp = numina::spectrum::filter_real(x, c.fs, numina::spectrum::FilterType::HighPass, f);
             EXT_CHECK(max_abs_diff(lp, x) < 1e-6);
             double hp_peak = 0.0;
             for (const double v : hp)
@@ -544,7 +544,7 @@ void test_cutoff_on_bin_frequency() {
         std::vector<float> x(n);
         for (std::size_t i = 0; i < n; ++i)
             x[i] = std::cos(2.0f * std::numbers::pi_v<float> * static_cast<float>(k * i) / static_cast<float>(n));
-        const auto lp = Spectrum::filter_real(x, fs, Spectrum::FilterType::LowPass, f);
+        const auto lp = numina::spectrum::filter_real(x, fs, numina::spectrum::FilterType::LowPass, f);
         double worst = 0.0;
         for (std::size_t i = 0; i < n; ++i)
             worst = std::max(worst, static_cast<double>(std::abs(lp[i] - x[i])));
@@ -568,7 +568,7 @@ void test_stream_filter() {
     };
     for (const std::size_t taps : {std::size_t{3}, std::size_t{31}, std::size_t{255}}) {
         for (const std::size_t block : {std::size_t{0}, std::size_t{17}, std::size_t{64}}) {
-            Spectrum::StreamFilter<double> sf(1000.0, Spectrum::FilterType::LowPass, 100.0, 0.0,
+            numina::spectrum::StreamFilter<double> sf(1000.0, numina::spectrum::FilterType::LowPass, 100.0, 0.0,
                                               0.0, taps, block);
             const auto& h = sf.impulse_response();
             std::vector<double> direct(n + taps - 1, 0.0);
@@ -596,7 +596,7 @@ void test_stream_filter() {
     constexpr double fs = 1000.0;
     constexpr std::size_t taps = 255, m = 4000;
     for (const double f : {30.0, 90.0}) { // pass band
-        Spectrum::StreamFilter<double> sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
+        numina::spectrum::StreamFilter<double> sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
         std::vector<double> in(m);
         for (std::size_t i = 0; i < m; ++i)
             in[i] = std::cos(2.0 * std::numbers::pi * f * static_cast<double>(i) / fs);
@@ -611,7 +611,7 @@ void test_stream_filter() {
         EXT_CHECK(err < 1e-2);
     }
     {
-        Spectrum::StreamFilter<double> sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
+        numina::spectrum::StreamFilter<double> sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
         std::vector<double> in(m);
         for (std::size_t i = 0; i < m; ++i)
             in[i] = std::cos(2.0 * std::numbers::pi * 300.0 * static_cast<double>(i) / fs);
@@ -622,21 +622,21 @@ void test_stream_filter() {
         std::cout << "stream stop band 300 Hz: peak " << peak << '\n';
         EXT_CHECK(peak < 1e-4);
     }
-    EXT_CHECK(Spectrum::StreamFilter<double>(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 255).delay() == 127);
+    EXT_CHECK(numina::spectrum::StreamFilter<double>(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 255).delay() == 127);
 
     // Invalid arguments.
     auto rejects = [](auto&& make) {
         try {
             make();
-        } catch (const Spectrum::InvalidSizeException&) {
+        } catch (const numina::spectrum::InvalidSizeException&) {
             return true;
         }
         return false;
     };
-    EXT_CHECK(rejects([&] { Spectrum::StreamFilter<double>(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 4); }));
-    EXT_CHECK(rejects([&] { Spectrum::StreamFilter<double>(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 1); }));
-    EXT_CHECK(rejects([&] { Spectrum::StreamFilter<double>(0.0, Spectrum::FilterType::LowPass, 10.0, 0.0, 0.0, 31); }));
-    EXT_CHECK(rejects([&] { Spectrum::StreamFilter<double>(fs, Spectrum::FilterType::LowPass, 600.0, 0.0, 0.0, 31); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::StreamFilter<double>(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 4); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::StreamFilter<double>(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 1); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::StreamFilter<double>(0.0, numina::spectrum::FilterType::LowPass, 10.0, 0.0, 0.0, 31); }));
+    EXT_CHECK(rejects([&] { numina::spectrum::StreamFilter<double>(fs, numina::spectrum::FilterType::LowPass, 600.0, 0.0, 0.0, 31); }));
 }
 
 // 8. Workspace buffers: a caller-owned workspace gives the same result as the one-shot path
@@ -649,9 +649,9 @@ void test_workspace_buffers() {
     for (std::size_t i = 0; i < n; ++i)
         x[i] = std::sin(0.05 * static_cast<double>(i)) + 0.3 * std::cos(1.3 * static_cast<double>(i));
 
-    for (Spectrum::EdgeMode e : {Spectrum::EdgeMode::Periodic, Spectrum::EdgeMode::Zero,
-                                 Spectrum::EdgeMode::Reflect}) {
-        Spectrum::FilterPlan<double> plan(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0, e);
+    for (numina::spectrum::EdgeMode e : {numina::spectrum::EdgeMode::Periodic, numina::spectrum::EdgeMode::Zero,
+                                 numina::spectrum::EdgeMode::Reflect}) {
+        numina::spectrum::FilterPlan<double> plan(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0, e);
         const std::vector<double> ref = plan.execute(x);
 
         auto ws = plan.make_workspace();
@@ -661,18 +661,18 @@ void test_workspace_buffers() {
         plan.execute(x, out, ws);                     // reuse of the same workspace
         EXT_CHECK(out == ref);
 
-        Spectrum::Workspace<double> empty;            // too small: must be grown
+        numina::spectrum::Workspace<double> empty;            // too small: must be grown
         plan.execute(x, out, empty);
         EXT_CHECK(out == ref);
         EXT_CHECK(empty.spectrum_capacity() >= plan.padded_size() / 2 + 1);
     }
 
     // One workspace shared by two plans of different sizes.
-    Spectrum::FilterPlan<double> small(64, fs, Spectrum::FilterType::HighPass, 50.0, 0.0, 0.0,
-                                       Spectrum::EdgeMode::Reflect);
-    Spectrum::FilterPlan<double> large(n, fs, Spectrum::FilterType::HighPass, 50.0, 0.0, 0.0,
-                                       Spectrum::EdgeMode::Reflect);
-    Spectrum::Workspace<double> shared;
+    numina::spectrum::FilterPlan<double> small(64, fs, numina::spectrum::FilterType::HighPass, 50.0, 0.0, 0.0,
+                                       numina::spectrum::EdgeMode::Reflect);
+    numina::spectrum::FilterPlan<double> large(n, fs, numina::spectrum::FilterType::HighPass, 50.0, 0.0, 0.0,
+                                       numina::spectrum::EdgeMode::Reflect);
+    numina::spectrum::Workspace<double> shared;
     std::vector<double> small_in(x.begin(), x.begin() + 64), small_out(64);
     small.execute(small_in, small_out, shared);
     EXT_CHECK(small_out == small.execute(small_in));
@@ -685,8 +685,8 @@ void test_workspace_buffers() {
     std::vector<double> img(R * C);
     for (std::size_t i = 0; i < img.size(); ++i)
         img[i] = std::sin(0.1 * static_cast<double>(i));
-    Spectrum::FilterPlan2D<double> plane(R, C, Spectrum::FilterType::LowPass, 0.2, 0.0, 0.05,
-                                         Spectrum::EdgeMode::Reflect);
+    numina::spectrum::FilterPlan2D<double> plane(R, C, numina::spectrum::FilterType::LowPass, 0.2, 0.0, 0.05,
+                                         numina::spectrum::EdgeMode::Reflect);
     const std::vector<double> ref2 = plane.execute(img);
     auto ws2 = plane.make_workspace();
     std::vector<double> out2(R * C);
@@ -697,10 +697,10 @@ void test_workspace_buffers() {
 // 9. Frequency axes from the number of samples and the sampling rate or the window duration
 
 void test_frequency_axes() {
-    using Spectrum::fft_frequencies_from_sample_rate;
-    using Spectrum::rfft_frequencies_from_sample_rate;
-    using Spectrum::fft_frequencies_from_duration;
-    using Spectrum::rfft_frequencies_from_duration;
+    using numina::spectrum::fft_frequencies_from_sample_rate;
+    using numina::spectrum::rfft_frequencies_from_sample_rate;
+    using numina::spectrum::fft_frequencies_from_duration;
+    using numina::spectrum::rfft_frequencies_from_duration;
 
     // Hand-computed values, even and odd lengths.
     const auto f8 = fft_frequencies_from_sample_rate<double>(8, 8.0);
@@ -732,7 +732,7 @@ void test_frequency_axes() {
     std::vector<double> x(n);
     for (std::size_t k = 0; k < n; ++k)
         x[k] = std::cos(2.0 * std::numbers::pi * f0 * static_cast<double>(k) * T / static_cast<double>(n));
-    const auto spec = Spectrum::forward_real(x);
+    const auto spec = numina::spectrum::forward_real(x);
     const auto axis = rfft_frequencies_from_duration<double>(n, T);
     std::size_t peak = 0;
     for (std::size_t k = 1; k < spec.size(); ++k)
@@ -749,7 +749,7 @@ void test_frequency_axes() {
     auto rejects = [](auto make) {
         try {
             make();
-        } catch (const Spectrum::InvalidSizeException&) {
+        } catch (const numina::spectrum::InvalidSizeException&) {
             return true;
         }
         return false;
@@ -792,9 +792,9 @@ void test_transition_width_guide() {
         return e;
     };
 
-    Spectrum::FilterPlan<double> brick(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0);
-    Spectrum::FilterPlan<double> soft8(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 8.0);
-    Spectrum::FilterPlan<double> soft16(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 16.0);
+    numina::spectrum::FilterPlan<double> brick(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0);
+    numina::spectrum::FilterPlan<double> soft8(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 8.0);
+    numina::spectrum::FilterPlan<double> soft16(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 16.0);
 
     const double e0 = interior_error(brick.execute(x47), x47);
     const double e8 = interior_error(soft8.execute(x47), x47);
@@ -813,7 +813,7 @@ void test_transition_width_guide() {
 void test_stream_filter_record() {
     const double fs = 1000.0;
     const std::size_t taps = 129;
-    Spectrum::StreamFilter<double> sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0, taps, 37);
+    numina::spectrum::StreamFilter<double> sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0, taps, 37);
     const std::size_t d = sf.delay();
     const auto& h = sf.impulse_response();
 
@@ -822,7 +822,7 @@ void test_stream_filter_record() {
     std::vector<double> x(n);
     for (std::size_t i = 0; i < n; ++i)
         x[i] = std::sin(0.31 * static_cast<double>(i)) + 0.2 * std::cos(2.7 * static_cast<double>(i));
-    const auto out = sf.filter_record(x, Spectrum::EdgeMode::Zero);
+    const auto out = sf.filter_record(x, numina::spectrum::EdgeMode::Zero);
     EXT_CHECK(out.size() == n);
     double worst = 0.0;
     for (std::size_t i = 0; i < n; ++i) {
@@ -839,7 +839,7 @@ void test_stream_filter_record() {
     // 2. Alignment: an impulse at p gives its peak at p, with no delay left to compensate.
     std::vector<double> imp(n, 0.0);
     imp[250] = 1.0;
-    const auto r = sf.filter_record(imp, Spectrum::EdgeMode::Zero);
+    const auto r = sf.filter_record(imp, numina::spectrum::EdgeMode::Zero);
     std::size_t peak = 0;
     for (std::size_t i = 1; i < r.size(); ++i)
         if (std::abs(r[i]) > std::abs(r[peak]))
@@ -847,13 +847,13 @@ void test_stream_filter_record() {
     EXT_CHECK(peak == 250);
 
     // 3. Every edge mode returns in.size() samples, including records shorter than the kernel.
-    for (Spectrum::EdgeMode e : {Spectrum::EdgeMode::Periodic, Spectrum::EdgeMode::Zero,
-                                 Spectrum::EdgeMode::Reflect}) {
+    for (numina::spectrum::EdgeMode e : {numina::spectrum::EdgeMode::Periodic, numina::spectrum::EdgeMode::Zero,
+                                 numina::spectrum::EdgeMode::Reflect}) {
         const std::vector<double> short_in(10, 1.0);
         EXT_CHECK(sf.filter_record(short_in, e).size() == 10);
         EXT_CHECK(sf.filter_record(x, e).size() == n);
     }
-    EXT_CHECK(sf.filter_record(std::span<const double>{}, Spectrum::EdgeMode::Reflect).empty());
+    EXT_CHECK(sf.filter_record(std::span<const double>{}, numina::spectrum::EdgeMode::Reflect).empty());
 }
 
 // 12. Aligned streaming output: same samples as filter_record, delay removed, any chunking
@@ -866,15 +866,15 @@ void test_stream_aligned_output() {
     for (std::size_t i = 0; i < n; ++i)
         x[i] = std::sin(0.23 * static_cast<double>(i)) + 0.4 * std::cos(2.1 * static_cast<double>(i));
 
-    Spectrum::StreamFilter<double> aligned(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0,
+    numina::spectrum::StreamFilter<double> aligned(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0,
                                            taps, 50, true);
-    Spectrum::StreamFilter<double> raw(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 20.0,
+    numina::spectrum::StreamFilter<double> raw(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 20.0,
                                        taps, 50, false);
     EXT_CHECK(aligned.aligned() && !raw.aligned());
     const std::size_t d = aligned.delay();
 
     // Reference: the whole record with zero extension, aligned by construction.
-    const auto ref = aligned.filter_record(x, Spectrum::EdgeMode::Zero);
+    const auto ref = aligned.filter_record(x, numina::spectrum::EdgeMode::Zero);
 
     // Stream the same record in irregular chunks, including chunks of one sample.
     const std::size_t chunks[] = {1, 7, 50, 3, 128, 1, 200, 64};
@@ -905,7 +905,7 @@ void test_stream_aligned_output() {
     EXT_CHECK(raw_all.size() == n + taps - 1);
 
     // filter_record must not be affected by the aligned flag of the object.
-    const auto again = aligned.filter_record(x, Spectrum::EdgeMode::Zero);
+    const auto again = aligned.filter_record(x, numina::spectrum::EdgeMode::Zero);
     double drift = 0.0;
     for (std::size_t i = 0; i < n; ++i)
         drift = std::max(drift, std::abs(again[i] - ref[i]));
@@ -947,7 +947,7 @@ double ref_i0(double x) {
 
 void test_kaiser_and_batch() {
     constexpr double fs = 1000.0;
-    using SF = Spectrum::StreamFilter<double>;
+    using SF = numina::spectrum::StreamFilter<double>;
 
     // Kaiser's empirical formula for beta, against values computed from it.
     EXT_CHECK(std::abs(SF::kaiser_beta(40.0) - 3.3953) < 1e-3);
@@ -967,8 +967,8 @@ void test_kaiser_and_batch() {
     {
         constexpr std::size_t taps = 91;
         const double beta = 5.653;
-        SF sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps, 0, false,
-              Spectrum::FirWindow::Kaiser, beta);
+        SF sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps, 0, false,
+              numina::spectrum::FirWindow::Kaiser, beta);
         const auto& h = sf.impulse_response();
         const double fc = 100.0 / fs;
         const double centre = static_cast<double>(taps - 1) / 2.0;
@@ -989,10 +989,10 @@ void test_kaiser_and_batch() {
 
     // The default window is Hann: naming it explicitly gives the same coefficients.
     {
-        SF a(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, 255);
-        SF b(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, 255, 0, false,
-             Spectrum::FirWindow::Hann, 0.0);
-        EXT_CHECK(a.window() == Spectrum::FirWindow::Hann);
+        SF a(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, 255);
+        SF b(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, 255, 0, false,
+             numina::spectrum::FirWindow::Hann, 0.0);
+        EXT_CHECK(a.window() == numina::spectrum::FirWindow::Hann);
         EXT_CHECK(max_abs_diff(a.impulse_response(), b.impulse_response()) == 0.0);
     }
 
@@ -1001,8 +1001,8 @@ void test_kaiser_and_batch() {
     // is conservative for this mask; the check is one-sided on purpose.
     for (const double a_db : {40.0, 60.0, 80.0}) {
         const std::size_t taps = SF::kaiser_taps(a_db, 40.0, fs);
-        SF sf(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, taps, 0, false,
-              Spectrum::FirWindow::Kaiser, SF::kaiser_beta(a_db));
+        SF sf(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 40.0, taps, 0, false,
+              numina::spectrum::FirWindow::Kaiser, SF::kaiser_beta(a_db));
         double worst = -1e9;
         for (double f = 140.0; f <= 500.0; f += 0.5)
             worst = std::max(worst, gain_db(sf.impulse_response(), f, fs));
@@ -1013,15 +1013,15 @@ void test_kaiser_and_batch() {
     const auto rejects = [](auto make) {
         try {
             make();
-        } catch (const Spectrum::InvalidSizeException&) {
+        } catch (const numina::spectrum::InvalidSizeException&) {
             return true;
         }
         return false;
     };
-    EXT_CHECK(rejects([&] { SF s(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 91, 0, false,
-                                 Spectrum::FirWindow::Kaiser, -1.0); }));
-    EXT_CHECK(rejects([&] { SF s(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 91, 0, false,
-                                 Spectrum::FirWindow::Kaiser, 60.0); }));
+    EXT_CHECK(rejects([&] { SF s(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 91, 0, false,
+                                 numina::spectrum::FirWindow::Kaiser, -1.0); }));
+    EXT_CHECK(rejects([&] { SF s(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, 91, 0, false,
+                                 numina::spectrum::FirWindow::Kaiser, 60.0); }));
     EXT_CHECK(rejects([&] { static_cast<void>(SF::kaiser_beta(0.0)); }));
     EXT_CHECK(rejects([&] { static_cast<void>(SF::kaiser_beta(121.0)); }));
     EXT_CHECK(rejects([&] { static_cast<void>(SF::kaiser_taps(60.0, 0.0, fs)); }));
@@ -1030,8 +1030,8 @@ void test_kaiser_and_batch() {
     {
         constexpr std::size_t n = 500;
         constexpr std::size_t count = 5;
-        Spectrum::FilterPlan<double> plan(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 40.0,
-                                          Spectrum::EdgeMode::Reflect);
+        numina::spectrum::FilterPlan<double> plan(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 40.0,
+                                          numina::spectrum::EdgeMode::Reflect);
         const auto x = real_input(n * count, 3u);
         auto ws = plan.make_workspace();
         std::vector<double> out(n * count);
@@ -1058,8 +1058,8 @@ void test_kaiser_and_batch() {
     // counts that do not divide evenly and thread counts above the number of records.
     {
         constexpr std::size_t n = 333;
-        Spectrum::FilterPlan<double> plan(n, fs, Spectrum::FilterType::BandPass, 40.0, 55.0, 40.0,
-                                          Spectrum::EdgeMode::Reflect);
+        numina::spectrum::FilterPlan<double> plan(n, fs, numina::spectrum::FilterType::BandPass, 40.0, 55.0, 40.0,
+                                          numina::spectrum::EdgeMode::Reflect);
         for (const std::size_t count : {std::size_t{1}, std::size_t{7}, std::size_t{64}}) {
             const auto x = real_input(n * count, 11u);
             auto ws = plan.make_workspace();
@@ -1090,8 +1090,8 @@ void test_batch_2d() {
     constexpr std::size_t cols = 23;
     constexpr std::size_t plane = rows * cols;
     constexpr std::size_t count = 9;
-    Spectrum::FilterPlan2D<double> plan(rows, cols, Spectrum::FilterType::LowPass, 0.15, 0.0, 0.1,
-                                        Spectrum::EdgeMode::Reflect);
+    numina::spectrum::FilterPlan2D<double> plan(rows, cols, numina::spectrum::FilterType::LowPass, 0.15, 0.0, 0.1,
+                                        numina::spectrum::EdgeMode::Reflect);
     const auto x = real_input(plane * count, 21u);
 
     // Sequential batch equals the plane-by-plane calls, bit for bit.

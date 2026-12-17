@@ -15,7 +15,7 @@
 #include <new>
 #include <type_traits>
 
-namespace numina {
+namespace numina::matrix {
 
 /// Alignment, in bytes, of every buffer owned by Numina (cache line and AVX-512 width).
 inline constexpr std::size_t kAlignment = 64;
@@ -80,6 +80,6 @@ public:
     }
 };
 
-} // namespace numina
+} // namespace numina::matrix
 
 #endif // NUMINA_ALIGNED_ALLOCATOR_HPP

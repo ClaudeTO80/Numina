@@ -25,10 +25,10 @@
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
 /// Compressed sparse column matrix with the index and value types UMFPACK uses (int32, double).
-using UmfpackMatrix = SparseMatrixCSC<double, std::int32_t>;
+using UmfpackMatrix = matrix::SparseMatrixCSC<double, std::int32_t>;
 
 /**
  * @brief LU factorization PA = LU of a square sparse matrix, reusable for new values.
@@ -110,7 +110,7 @@ private:
     }
 
     /// Runs the numeric factorization for the given values.
-    [[nodiscard]] std::expected<void, Error> numeric(const CompressedView<double, std::int32_t, Major::col>& v) {
+    [[nodiscard]] std::expected<void, Error> numeric(const matrix::CompressedView<double, std::int32_t, matrix::Major::col>& v) {
         umfpack_di_free_numeric(&numeric_);
         // Keep the refinement copy in step with the factorized values.
         std::copy(v.values, v.values + v.nnz, val_.begin());
@@ -155,6 +155,6 @@ private:
     mutable double info_[UMFPACK_INFO];  // written by umfpack_di_solve from a const method
 };
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_UMFPACK_HPP

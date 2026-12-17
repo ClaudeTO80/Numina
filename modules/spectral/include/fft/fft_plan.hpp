@@ -10,7 +10,7 @@
 #include "types.hpp"
 #include "workspace.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Immutable 1D complex FFT plan for a given precision.
@@ -273,4 +273,4 @@ private:
 extern template class FFTPlan<float>;
 extern template class FFTPlan<double>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

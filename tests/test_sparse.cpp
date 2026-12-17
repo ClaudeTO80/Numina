@@ -34,7 +34,7 @@ int g_checks = 0;
     } while (0)
 
 using T = double;
-using Tr = numina::Triplet<T>;
+using Tr = numina::matrix::Triplet<T>;
 
 // 3x4 matrix:
 //   [ 1 0 2 0 ]
@@ -52,12 +52,12 @@ template <typename M>
 std::vector<T> to_dense(const M& m) {
     const auto v = m.view();
     std::vector<T> d(v.rows * v.cols, 0.0);
-    const std::size_t md = (M::major == numina::Major::row) ? v.rows : v.cols;
+    const std::size_t md = (M::major == numina::matrix::Major::row) ? v.rows : v.cols;
     for (std::size_t i = 0; i < md; ++i)
         for (auto k = v.major_ptr[i]; k < v.major_ptr[i + 1]; ++k) {
             const std::size_t j = static_cast<std::size_t>(v.minor_idx[k]);
-            const std::size_t r = (M::major == numina::Major::row) ? i : j;
-            const std::size_t c = (M::major == numina::Major::row) ? j : i;
+            const std::size_t r = (M::major == numina::matrix::Major::row) ? i : j;
+            const std::size_t c = (M::major == numina::matrix::Major::row) ? j : i;
             d[r * v.cols + c] = v.values[k];
         }
     return d;
@@ -70,7 +70,7 @@ const std::vector<T> kExpectedDense = {
 };
 
 void test_from_triplets_csr() {
-    auto r = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets());
+    auto r = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets());
     CHECK(r.has_value());
     auto& A = *r;
     CHECK(A.rows() == 3 && A.cols() == 4);
@@ -85,19 +85,19 @@ void test_from_triplets_csr() {
 
 void test_from_triplets_rejects_out_of_range() {
     std::vector<Tr> bad = {{3, 0, 1.0}};  // row 3 in a 3-row matrix
-    auto r = numina::SparseMatrixCSR<T>::from_triplets(3, 4, bad);
+    auto r = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, bad);
     CHECK(!r.has_value());
     CHECK(r.error() == numina::Error::index_out_of_range);
 }
 
 void test_convert_csr_to_csc_and_back() {
-    auto csr = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    auto csc = csr.convert<numina::Major::col>();
+    auto csr = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto csc = csr.convert<numina::matrix::Major::col>();
     CHECK(csc.validate().has_value());
     CHECK(csc.nnz() == csr.nnz());
     CHECK(to_dense(csc) == kExpectedDense);
 
-    auto back = csc.convert<numina::Major::row>();
+    auto back = csc.convert<numina::matrix::Major::row>();
     CHECK(back.validate().has_value());
     CHECK(to_dense(back) == kExpectedDense);
 }
@@ -108,14 +108,14 @@ void test_convert_keeps_minor_indices_sorted() {
     for (std::size_t i = 0; i < 20; ++i)
         for (std::size_t j = 0; j < 20; ++j)
             if ((i * 7 + j * 3) % 5 == 0) t.push_back({i, j, static_cast<T>(i * 100 + j)});
-    auto csr = numina::SparseMatrixCSR<T>::from_triplets(20, 20, t).value();
-    auto csc = csr.convert<numina::Major::col>();
+    auto csr = numina::matrix::SparseMatrixCSR<T>::from_triplets(20, 20, t).value();
+    auto csc = csr.convert<numina::matrix::Major::col>();
     CHECK(csc.validate().has_value());  // validate() enforces strictly increasing minors
     CHECK(to_dense(csc) == to_dense(csr));
 }
 
 void test_update_values_in_place() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     const T* before = A.values();
     std::vector<T> nv(A.nnz(), 2.0);
     CHECK(A.update_values(nv).has_value());
@@ -129,26 +129,26 @@ void test_update_values_in_place() {
 }
 
 void test_buffers_are_aligned() {
-    auto A = numina::SparseMatrixCSC<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSC<T>::from_triplets(3, 4, sample_triplets()).value();
     CHECK(reinterpret_cast<std::uintptr_t>(A.values()) % 64 == 0);
     CHECK(reinterpret_cast<std::uintptr_t>(A.minor_idx()) % 64 == 0);
     CHECK(reinterpret_cast<std::uintptr_t>(A.major_ptr()) % 64 == 0);
 }
 
 void test_move_leaves_source_empty() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    numina::SparseMatrixCSR<T> B(std::move(A));
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::matrix::SparseMatrixCSR<T> B(std::move(A));
     CHECK(B.nnz() == 5);
     CHECK(A.rows() == 0 && A.cols() == 0);
     CHECK(A.values() == nullptr);
 }
 
 void test_empty_matrix() {
-    auto r = numina::SparseMatrixCSR<T>::from_triplets(4, 4, {});
+    auto r = numina::matrix::SparseMatrixCSR<T>::from_triplets(4, 4, {});
     CHECK(r.has_value());
     CHECK(r->nnz() == 0);
     CHECK(r->validate().has_value());
-    auto csc = r->convert<numina::Major::col>();
+    auto csc = r->convert<numina::matrix::Major::col>();
     CHECK(csc.validate().has_value());
 }
 
@@ -161,9 +161,9 @@ std::vector<T> pattern_with_value(T v) {
 }
 
 void test_topology_is_shared_not_copied() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     const std::vector<T> nv(A.nnz(), 7.0);
-    auto B = numina::SparseMatrixCSR<T>::from_topology(A.topology(), nv);
+    auto B = numina::matrix::SparseMatrixCSR<T>::from_topology(A.topology(), nv);
     CHECK(B.has_value());
     CHECK(B->shares_topology_with(A));
     CHECK(B->major_ptr() == A.major_ptr());  // same pattern storage, no copy
@@ -175,28 +175,28 @@ void test_topology_is_shared_not_copied() {
 }
 
 void test_from_topology_rejects_bad_input() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     const std::vector<T> wrong(A.nnz() + 1, 0.0);
-    auto r = numina::SparseMatrixCSR<T>::from_topology(A.topology(), wrong);
+    auto r = numina::matrix::SparseMatrixCSR<T>::from_topology(A.topology(), wrong);
     CHECK(!r.has_value());
     CHECK(r.error() == numina::Error::invalid_structure);
 
     const std::vector<T> any(5, 0.0);
-    auto n = numina::SparseMatrixCSR<T>::from_topology(nullptr, any);
+    auto n = numina::matrix::SparseMatrixCSR<T>::from_topology(nullptr, any);
     CHECK(!n.has_value());
     CHECK(n.error() == numina::Error::invalid_structure);
 }
 
 void test_pattern_outlives_its_first_owner() {
-    numina::TopologyHandle<std::int32_t, numina::Major::row> topo;
+    numina::matrix::TopologyHandle<std::int32_t, numina::matrix::Major::row> topo;
     {
-        auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+        auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
         topo = A.topology();
         CHECK(topo.use_count() == 2);  // A and our local handle
     }
     CHECK(topo.use_count() == 1);       // A is gone, the pattern is still alive
     const std::vector<T> nv(topo->nnz(), 2.0);
-    auto B = numina::SparseMatrixCSR<T>::from_topology(topo, nv).value();
+    auto B = numina::matrix::SparseMatrixCSR<T>::from_topology(topo, nv).value();
     CHECK(topo.use_count() == 2);
     CHECK(B.validate().has_value());
     CHECK(to_dense(B) == pattern_with_value(2.0));
@@ -204,11 +204,11 @@ void test_pattern_outlives_its_first_owner() {
 
 void test_one_pattern_many_value_sets() {
     // Time-stepping pattern: one topology, several matrices with their own values.
-    auto base = numina::SparseMatrixCSC<T>::from_triplets(3, 4, sample_triplets()).value();
-    std::vector<numina::SparseMatrixCSC<T>> steps;
+    auto base = numina::matrix::SparseMatrixCSC<T>::from_triplets(3, 4, sample_triplets()).value();
+    std::vector<numina::matrix::SparseMatrixCSC<T>> steps;
     for (int s = 1; s <= 3; ++s) {
         const std::vector<T> nv(base.nnz(), static_cast<T>(s));
-        steps.push_back(numina::SparseMatrixCSC<T>::from_topology(base.topology(), nv).value());
+        steps.push_back(numina::matrix::SparseMatrixCSC<T>::from_topology(base.topology(), nv).value());
     }
     for (std::size_t s = 0; s < steps.size(); ++s) {
         CHECK(steps[s].shares_topology_with(base));
@@ -220,8 +220,8 @@ void test_one_pattern_many_value_sets() {
 }
 
 void test_update_values_does_not_affect_sharers() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    auto B = numina::SparseMatrixCSR<T>::from_topology(
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto B = numina::matrix::SparseMatrixCSR<T>::from_topology(
                  A.topology(), std::vector<T>(A.nnz(), 1.0))
                  .value();
     const auto topo_before = B.topology();
@@ -235,15 +235,15 @@ void test_update_values_does_not_affect_sharers() {
 }
 
 void test_move_transfers_pattern() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     const auto topo = A.topology();
-    numina::SparseMatrixCSR<T> B(std::move(A));
+    numina::matrix::SparseMatrixCSR<T> B(std::move(A));
     CHECK(B.topology() == topo);
     CHECK(A.topology() == nullptr);
     CHECK(A.nnz() == 0 && A.values() == nullptr);
     CHECK(A.view().major_ptr == nullptr);
 
-    numina::SparseMatrixCSR<T> C;
+    numina::matrix::SparseMatrixCSR<T> C;
     C = std::move(B);
     CHECK(C.topology() == topo);
     CHECK(B.topology() == nullptr);
@@ -251,7 +251,7 @@ void test_move_transfers_pattern() {
 }
 
 void test_clone_shares_pattern_copies_values() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     auto C = A.clone();
     CHECK(C.shares_topology_with(A));
     CHECK(C.values() != A.values());
@@ -262,8 +262,8 @@ void test_clone_shares_pattern_copies_values() {
 }
 
 void test_convert_builds_its_own_pattern() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    auto csc = A.convert<numina::Major::col>();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto csc = A.convert<numina::matrix::Major::col>();
     const auto csc_topo = csc.topology();    // named: a temporary would add one to use_count
     const auto a_topo = A.topology();
     CHECK(csc_topo != nullptr);
@@ -274,8 +274,8 @@ void test_convert_builds_its_own_pattern() {
 }
 
 void test_convert_into_matches_convert() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    numina::SparseMatrixCSC<T> out;
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::matrix::SparseMatrixCSC<T> out;
     A.convert_into(out);
     CHECK(out.validate().has_value());
     CHECK(out.nnz() == A.nnz());
@@ -283,8 +283,8 @@ void test_convert_into_matches_convert() {
 }
 
 void test_convert_into_reuses_buffers() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    numina::SparseMatrixCSC<T> out;
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::matrix::SparseMatrixCSC<T> out;
     A.convert_into(out);
     // Raw pointers, not handles: a live handle would raise use_count and,
     // correctly, stop convert_into from reusing the pattern.
@@ -303,8 +303,8 @@ void test_convert_into_reuses_buffers() {
 }
 
 void test_convert_into_keeps_shared_pattern_intact() {
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
-    numina::SparseMatrixCSC<T> out = A.convert<numina::Major::col>();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    numina::matrix::SparseMatrixCSC<T> out = A.convert<numina::matrix::Major::col>();
     const auto held = out.topology();  // another owner of the current pattern
     const std::vector<std::int32_t> before(held->minor_idx(), held->minor_idx() + held->nnz());
 
@@ -320,9 +320,9 @@ void test_convert_into_keeps_shared_pattern_intact() {
 void test_convert_into_resizes_destination() {
     // The destination starts with a different shape and size.
     const std::vector<Tr> two = {{0, 0, 1.0}, {1, 1, 2.0}};
-    auto small = numina::SparseMatrixCSR<T>::from_triplets(2, 2, two).value();
-    numina::SparseMatrixCSC<T> out = small.convert<numina::Major::col>();
-    auto A = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
+    auto small = numina::matrix::SparseMatrixCSR<T>::from_triplets(2, 2, two).value();
+    numina::matrix::SparseMatrixCSC<T> out = small.convert<numina::matrix::Major::col>();
+    auto A = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets()).value();
     A.convert_into(out);
     CHECK(out.rows() == 3 && out.cols() == 4);
     CHECK(out.nnz() == A.nnz());
@@ -335,12 +335,12 @@ void test_convert_into_round_trip() {
     for (std::size_t i = 0; i < 20; ++i)
         for (std::size_t j = 0; j < 20; ++j)
             if ((i * 7 + j * 3) % 5 == 0) t.push_back({i, j, static_cast<T>(i * 100 + j)});
-    auto csr = numina::SparseMatrixCSR<T>::from_triplets(20, 20, t).value();
+    auto csr = numina::matrix::SparseMatrixCSR<T>::from_triplets(20, 20, t).value();
     const auto want = to_dense(csr);
 
-    numina::SparseMatrixCSC<T> csc;
+    numina::matrix::SparseMatrixCSC<T> csc;
     csr.convert_into(csc);
-    numina::SparseMatrixCSR<T> back;
+    numina::matrix::SparseMatrixCSR<T> back;
     csc.convert_into(back);
     CHECK(csc.validate().has_value());
     CHECK(back.validate().has_value());
@@ -349,22 +349,22 @@ void test_convert_into_round_trip() {
 }
 
 void test_convert_into_empty_source() {
-    numina::SparseMatrixCSR<T> E;
-    numina::SparseMatrixCSC<T> out = numina::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets())
+    numina::matrix::SparseMatrixCSR<T> E;
+    numina::matrix::SparseMatrixCSC<T> out = numina::matrix::SparseMatrixCSR<T>::from_triplets(3, 4, sample_triplets())
                                          .value()
-                                         .convert<numina::Major::col>();
+                                         .convert<numina::matrix::Major::col>();
     E.convert_into(out);
     CHECK(out.topology() == nullptr);
     CHECK(out.nnz() == 0);
 }
 
 void test_default_constructed_is_empty() {
-    numina::SparseMatrixCSR<T> E;
+    numina::matrix::SparseMatrixCSR<T> E;
     CHECK(E.topology() == nullptr);
     CHECK(E.rows() == 0 && E.cols() == 0 && E.nnz() == 0);
     CHECK(E.view().major_ptr == nullptr);
     CHECK(!E.validate().has_value());
-    auto c = E.convert<numina::Major::col>();
+    auto c = E.convert<numina::matrix::Major::col>();
     CHECK(c.topology() == nullptr && c.nnz() == 0);
 }
 
@@ -400,7 +400,7 @@ void test_from_triplets_allocation_failure_is_an_error() {
             _exit(2);
         }
         const std::vector<Tr> one{{0, 0, 1.0}};
-        const auto r = numina::SparseMatrixCSR<T>::from_triplets(
+        const auto r = numina::matrix::SparseMatrixCSR<T>::from_triplets(
             static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max()), 1, one);
         _exit(!r && r.error() == numina::Error::allocation_failed ? 0 : 1);
     }

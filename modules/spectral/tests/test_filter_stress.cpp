@@ -170,7 +170,7 @@ double kept_fraction_2d(std::size_t rows, std::size_t cols, double cutoff) {
  * removes. The cutoff is n/10 Hz.
  */
 void check_1d(std::size_t n, const char* label, std::uint32_t seed) {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     const double nd = static_cast<double>(n);
     const double fs = nd;
     const double cutoff = fs / 10.0;
@@ -191,12 +191,12 @@ void check_1d(std::size_t n, const char* label, std::uint32_t seed) {
         noisy[i] = clean[i] + noise[i];
 
     // Quality on the clean signal: the ideal output is the reference, exactly.
-    const auto out_clean = Spectrum::filter_real(clean, fs, FT::LowPass, cutoff);
+    const auto out_clean = numina::spectrum::filter_real(clean, fs, FT::LowPass, cutoff);
     const double err_clean = max_abs_diff(out_clean, reference);
     FILTER_STRESS_CHECK(err_clean < kCleanErrorTolerance);
 
     // Quality on the noisy signal: the filtered error is the filtered noise.
-    const auto out_noisy = Spectrum::filter_real(noisy, fs, FT::LowPass, cutoff);
+    const auto out_noisy = numina::spectrum::filter_real(noisy, fs, FT::LowPass, cutoff);
     const double error_in = rms(difference(noisy, reference));
     const double error_out = rms(difference(out_noisy, reference));
 
@@ -208,13 +208,13 @@ void check_1d(std::size_t n, const char* label, std::uint32_t seed) {
 
     // Timing: the filter as a whole, and a bare round trip with a reused plan.
     const double ms_filter = best_of(3, [&] {
-        const auto out = Spectrum::filter_real(noisy, fs, FT::LowPass, cutoff);
+        const auto out = numina::spectrum::filter_real(noisy, fs, FT::LowPass, cutoff);
         return out[n / 2];
     });
     const double ns_per_sample = ms_filter * 1e6 / nd;
     FILTER_STRESS_CHECK(ns_per_sample < kMaxNsPerSample);
 
-    Spectrum::RealFFTPlan<double> plan(n, Spectrum::Normalization::Inverse);
+    numina::spectrum::RealFFTPlan<double> plan(n, numina::spectrum::Normalization::Inverse);
     std::vector<std::complex<double>> spectrum(plan.spectrum_size());
     std::vector<double> back(n);
     const double ms_roundtrip = best_of(3, [&] {
@@ -238,7 +238,7 @@ void check_1d(std::size_t n, const char* label, std::uint32_t seed) {
  */
 void check_2d(std::size_t rows, std::size_t cols, double x_cycles, const char* label,
               std::uint32_t seed) {
-    using FT = Spectrum::FilterType;
+    using FT = numina::spectrum::FilterType;
     const double cutoff = 0.05; // cycles per pixel
     const double two_pi = 2.0 * std::numbers::pi;
     const std::size_t pixels = rows * cols;
@@ -258,11 +258,11 @@ void check_2d(std::size_t rows, std::size_t cols, double x_cycles, const char* l
     for (std::size_t i = 0; i < pixels; ++i)
         noisy[i] = clean[i] + noise[i];
 
-    const auto out_clean = Spectrum::filter_real_2d(clean, rows, cols, FT::LowPass, cutoff);
+    const auto out_clean = numina::spectrum::filter_real_2d(clean, rows, cols, FT::LowPass, cutoff);
     const double err_clean = max_abs_diff(out_clean, reference);
     FILTER_STRESS_CHECK(err_clean < kCleanErrorTolerance);
 
-    const auto out_noisy = Spectrum::filter_real_2d(noisy, rows, cols, FT::LowPass, cutoff);
+    const auto out_noisy = numina::spectrum::filter_real_2d(noisy, rows, cols, FT::LowPass, cutoff);
     const double error_in = rms(difference(noisy, reference));
     const double error_out = rms(difference(out_noisy, reference));
 
@@ -273,7 +273,7 @@ void check_2d(std::size_t rows, std::size_t cols, double x_cycles, const char* l
     FILTER_STRESS_CHECK(deviation < kAttenuationTolerance);
 
     const double ms_filter = best_of(2, [&] {
-        const auto out = Spectrum::filter_real_2d(noisy, rows, cols, FT::LowPass, cutoff);
+        const auto out = numina::spectrum::filter_real_2d(noisy, rows, cols, FT::LowPass, cutoff);
         return out[pixels / 2];
     });
     const double ns_per_pixel = ms_filter * 1e6 / static_cast<double>(pixels);

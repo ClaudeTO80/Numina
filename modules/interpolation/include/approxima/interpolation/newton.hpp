@@ -6,7 +6,7 @@
 #include <cmath>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
@@ -105,4 +105,4 @@ private:
     std::vector<Y> coefficients_;
 };
 
-} // namespace approxima
+} // namespace numina::approxima

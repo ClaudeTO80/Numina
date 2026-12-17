@@ -4,7 +4,7 @@
 #include "../core/concepts.hpp"
 #include <concepts>
 
-namespace approxima {
+namespace numina::approxima {
 
 // Compile-time common interface. Interpolators remain value types and do not
 // pay for virtual dispatch; optional capabilities are expressed separately.
@@ -58,4 +58,4 @@ requires TwiceDifferentiableInterpolator<T, X>
     return interpolator.second_derivative(x);
 }
 
-} // namespace approxima
+} // namespace numina::approxima

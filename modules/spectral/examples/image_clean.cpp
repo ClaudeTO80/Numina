@@ -46,11 +46,11 @@ void print_usage(const char* program) {
                  program);
 }
 
-Spectrum::FilterType parse_type(const std::string& name) {
-    if (name == "lowpass") return Spectrum::FilterType::LowPass;
-    if (name == "highpass") return Spectrum::FilterType::HighPass;
-    if (name == "bandpass") return Spectrum::FilterType::BandPass;
-    if (name == "bandstop") return Spectrum::FilterType::BandStop;
+numina::spectrum::FilterType parse_type(const std::string& name) {
+    if (name == "lowpass") return numina::spectrum::FilterType::LowPass;
+    if (name == "highpass") return numina::spectrum::FilterType::HighPass;
+    if (name == "bandpass") return numina::spectrum::FilterType::BandPass;
+    if (name == "bandstop") return numina::spectrum::FilterType::BandStop;
     throw std::invalid_argument("unknown filter type: " + name);
 }
 
@@ -204,7 +204,7 @@ int main(int argc, char** argv) {
     const std::string& output = positional[1];
 
     try {
-        const Spectrum::FilterType type = parse_type(positional[2]);
+        const numina::spectrum::FilterType type = parse_type(positional[2]);
         const float cutoff_low = std::stof(positional[3]);
         const float cutoff_high = (positional.size() == 5) ? std::stof(positional[4]) : 0.0f;
 
@@ -223,7 +223,7 @@ int main(int argc, char** argv) {
             for (std::size_t i = 0; i < plane.size(); ++i)
                 plane[i] = img.pixels[i * stride + ch];
 
-            const auto filtered = Spectrum::filter_real_2d(plane, rows, cols, type,
+            const auto filtered = numina::spectrum::filter_real_2d(plane, rows, cols, type,
                                                            cutoff_low, cutoff_high, transition);
 
             for (std::size_t i = 0; i < filtered.size(); ++i)

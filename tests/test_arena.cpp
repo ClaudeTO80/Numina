@@ -26,7 +26,7 @@ int g_checks = 0;
     } while (0)
 
 void test_alignment_and_bounds() {
-    auto arena = numina::Arena::create(4096);
+    auto arena = numina::matrix::Arena::create(4096);
     CHECK(arena.has_value());
     if (!arena) return;
     // Every block starts on a 64-byte boundary, whatever the previous size was.
@@ -34,17 +34,17 @@ void test_alignment_and_bounds() {
         auto s = arena->allocate<std::uint8_t>(n);
         CHECK(s.has_value());
         if (s) {
-            CHECK(reinterpret_cast<std::uintptr_t>(s->data()) % numina::kArenaAlignment == 0);
+            CHECK(reinterpret_cast<std::uintptr_t>(s->data()) % numina::matrix::kArenaAlignment == 0);
             CHECK(s->size() == n);
         }
     }
     auto d = arena->allocate<double>(10);
     CHECK(d.has_value());
-    if (d) CHECK(reinterpret_cast<std::uintptr_t>(d->data()) % numina::kArenaAlignment == 0);
+    if (d) CHECK(reinterpret_cast<std::uintptr_t>(d->data()) % numina::matrix::kArenaAlignment == 0);
 }
 
 void test_exhaustion_does_not_invalidate_earlier_spans() {
-    auto arena = numina::Arena::create(256);
+    auto arena = numina::matrix::Arena::create(256);
     CHECK(arena.has_value());
     if (!arena) return;
     auto first = arena->allocate<double>(16); // 128 bytes
@@ -63,7 +63,7 @@ void test_exhaustion_does_not_invalidate_earlier_spans() {
 }
 
 void test_checkpoint_rollback_reuses_memory() {
-    auto arena = numina::Arena::create(1024);
+    auto arena = numina::matrix::Arena::create(1024);
     CHECK(arena.has_value());
     if (!arena) return;
     auto keep = arena->allocate<int>(8);
@@ -85,7 +85,7 @@ void test_checkpoint_rollback_reuses_memory() {
 }
 
 void test_zero_and_empty() {
-    auto empty = numina::Arena::create(0);
+    auto empty = numina::matrix::Arena::create(0);
     CHECK(empty.has_value());
     if (empty) {
         auto zero = empty->allocate<int>(0);
@@ -96,14 +96,14 @@ void test_zero_and_empty() {
 }
 
 void test_move_keeps_contents() {
-    auto made = numina::Arena::create(512);
+    auto made = numina::matrix::Arena::create(512);
     CHECK(made.has_value());
     if (!made) return;
     auto s = made->allocate<int>(4);
     CHECK(s.has_value());
     if (!s) return;
     (*s)[2] = 7;
-    numina::Arena moved = std::move(*made);
+    numina::matrix::Arena moved = std::move(*made);
     CHECK(moved.capacity() == 512);
     CHECK((*s)[2] == 7);
     CHECK(made->capacity() == 0); // moved-from arena holds nothing
@@ -111,17 +111,17 @@ void test_move_keeps_contents() {
 
 /// Builds the same matrix via the arena and via the wrapper, and compares them.
 void test_from_triplets_arena_matches_wrapper() {
-    using Trip = numina::Triplet<double>;
+    using Trip = numina::matrix::Triplet<double>;
     const std::vector<Trip> entries = {
         {0, 3, 1.0}, {0, 3, 2.0}, {2, 0, 5.0}, {4, 1, -1.0}, {2, 0, 0.5}, {1, 1, 9.0},
     };
-    auto plain = numina::SparseMatrixCSR<double>::from_triplets(5, 4, entries);
+    auto plain = numina::matrix::SparseMatrixCSR<double>::from_triplets(5, 4, entries);
     CHECK(plain.has_value());
 
-    auto arena = numina::Arena::create(entries.size() * sizeof(Trip) + numina::kArenaAlignment);
+    auto arena = numina::matrix::Arena::create(entries.size() * sizeof(Trip) + numina::matrix::kArenaAlignment);
     CHECK(arena.has_value());
     if (!plain || !arena) return;
-    auto staged = numina::SparseMatrixCSR<double>::from_triplets(5, 4, entries, *arena);
+    auto staged = numina::matrix::SparseMatrixCSR<double>::from_triplets(5, 4, entries, *arena);
     CHECK(staged.has_value());
     if (!staged) return;
 
@@ -139,25 +139,25 @@ void test_from_triplets_arena_matches_wrapper() {
 }
 
 void test_from_triplets_arena_too_small() {
-    using Trip = numina::Triplet<double>;
+    using Trip = numina::matrix::Triplet<double>;
     const std::vector<Trip> entries = {{0, 0, 1.0}, {1, 1, 2.0}, {2, 2, 3.0}};
-    auto arena = numina::Arena::create(sizeof(Trip)); // room for one entry only
+    auto arena = numina::matrix::Arena::create(sizeof(Trip)); // room for one entry only
     CHECK(arena.has_value());
     if (!arena) return;
-    auto r = numina::SparseMatrixCSR<double>::from_triplets(3, 3, entries, *arena);
+    auto r = numina::matrix::SparseMatrixCSR<double>::from_triplets(3, 3, entries, *arena);
     CHECK(!r.has_value() && r.error() == numina::Error::arena_exhausted);
 }
 
 void test_arena_reused_across_assemblies() {
-    using Trip = numina::Triplet<double>;
+    using Trip = numina::matrix::Triplet<double>;
     const std::vector<Trip> entries = {{0, 0, 1.0}, {1, 1, 2.0}, {1, 1, 3.0}};
     // 50 runs need 50 * 72 bytes; a 256-byte arena only survives them if each run is rolled back.
-    auto arena = numina::Arena::create(256);
+    auto arena = numina::matrix::Arena::create(256);
     CHECK(arena.has_value());
     if (!arena) return;
     for (int pass = 0; pass < 50; ++pass) {
         const auto cp = arena->checkpoint();
-        auto m = numina::SparseMatrixCSR<double>::from_triplets(2, 2, entries, *arena);
+        auto m = numina::matrix::SparseMatrixCSR<double>::from_triplets(2, 2, entries, *arena);
         CHECK(m.has_value());
         if (m) CHECK(m->nnz() == 2);
         arena->rollback(cp);

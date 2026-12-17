@@ -28,7 +28,7 @@
 #include "numina/aligned_allocator.hpp"
 #include "numina/error.hpp"
 
-namespace numina {
+namespace numina::matrix {
 
 /**
  * @brief Integer type used by the BLAS/LAPACK ABI.
@@ -309,6 +309,6 @@ private:
     }
 };
 
-} // namespace numina
+} // namespace numina::matrix
 
 #endif // NUMINA_DENSE_MATRIX_HPP

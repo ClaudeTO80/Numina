@@ -10,7 +10,7 @@
 #include <approxima/approxima_export.hpp>
 #include <cstddef>
 
-namespace approxima::kernels {
+namespace numina::approxima::kernels {
 
 /**
  * @brief Computes barycentric weights w_k = 1 / prod_{j != k} (x_k - x_j).
@@ -41,4 +41,4 @@ APPROXIMA_EXPORT void barycentric_weights(const double* x, std::size_t n, double
 APPROXIMA_EXPORT double barycentric_rounding_estimate(const double* x, const double* w,
                                                       std::size_t n, double q) noexcept;
 
-} // namespace approxima::kernels
+} // namespace numina::approxima::kernels

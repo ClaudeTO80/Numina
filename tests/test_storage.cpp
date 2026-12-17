@@ -32,7 +32,7 @@ int g_checks = 0;
     } while (0)
 
 void test_aligned_allocator() {
-    numina::AlignedAllocator<double, 64> alloc;
+    numina::matrix::AlignedAllocator<double, 64> alloc;
     for (std::size_t n : {std::size_t{1}, std::size_t{7}, std::size_t{64}, std::size_t{4097}}) {
         double* p = alloc.allocate(n);
         CHECK(reinterpret_cast<std::uintptr_t>(p) % 64 == 0);
@@ -41,7 +41,7 @@ void test_aligned_allocator() {
 }
 
 void test_padded_lda() {
-    using numina::padded_lda;
+    using numina::matrix::padded_lda;
     // double: 8 elements per cache line.
     CHECK(padded_lda<double>(0).value() == 8);
     CHECK(padded_lda<double>(1).value() == 8);
@@ -53,7 +53,7 @@ void test_padded_lda() {
 }
 
 void test_resize_and_alignment() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(5, 3).has_value());
     CHECK(a.rows() == 5);
     CHECK(a.cols() == 3);
@@ -63,7 +63,7 @@ void test_resize_and_alignment() {
 }
 
 void test_element_access_and_view_agree() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(5, 3).has_value());
     for (std::size_t j = 0; j < a.cols(); ++j)
         for (std::size_t i = 0; i < a.rows(); ++i)
@@ -84,7 +84,7 @@ void test_element_access_and_view_agree() {
 }
 
 void test_reuse_capacity_without_reallocation() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(5, 3).has_value());
     const double* p0 = a.data();
 
@@ -95,7 +95,7 @@ void test_reuse_capacity_without_reallocation() {
 }
 
 void test_growth_beyond_capacity_reallocates() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(2, 2).has_value());
     CHECK(a.resize(100, 100).has_value());
     CHECK(a.rows() == 100);
@@ -106,7 +106,7 @@ void test_growth_beyond_capacity_reallocates() {
 }
 
 void test_trim_releases_capacity() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(200, 200).has_value());
     CHECK(a.trim_to(2, 2).has_value());
     CHECK(a.lda() == 8);
@@ -114,11 +114,11 @@ void test_trim_releases_capacity() {
 }
 
 void test_move_leaves_source_empty() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(5, 3).has_value());
     a(3, 2) = 7.5;
 
-    numina::DenseMatrix<double> b(std::move(a));
+    numina::matrix::DenseMatrix<double> b(std::move(a));
     CHECK(b.rows() == 5);
     CHECK(b.cols() == 3);
     CHECK(b(3, 2) == 7.5);
@@ -127,18 +127,18 @@ void test_move_leaves_source_empty() {
     CHECK(a.lda() == 0);
     CHECK(a.data() == nullptr);
 
-    numina::DenseMatrix<double> c;
+    numina::matrix::DenseMatrix<double> c;
     c = std::move(b);
     CHECK(c.rows() == 5);
     CHECK(b.rows() == 0);
 }
 
 void test_clone_is_deep() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(3, 3).has_value());
     a(1, 1) = 2.0;
 
-    numina::DenseMatrix<double> b = a.clone();
+    numina::matrix::DenseMatrix<double> b = a.clone();
     CHECK(b.data() != a.data());
     CHECK(b(1, 1) == 2.0);
     b(1, 1) = 9.0;
@@ -146,7 +146,7 @@ void test_clone_is_deep() {
 }
 
 void test_to_blas_matches_shape() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(5, 3).has_value());
     auto blas = a.to_blas();
     CHECK(blas.has_value());
@@ -155,15 +155,15 @@ void test_to_blas_matches_shape() {
     CHECK(blas->lda == 8);
     CHECK(blas->data == a.data());
 
-    auto from_view = numina::DenseMatrix<double>::blas_from_view(a.view());
+    auto from_view = numina::matrix::DenseMatrix<double>::blas_from_view(a.view());
     CHECK(from_view.has_value());
     CHECK(from_view->lda == 8);
 }
 
 void test_blas_int_overflow_is_rejected_before_allocation() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     const std::size_t too_big =
-        static_cast<std::size_t>(std::numeric_limits<numina::blas_int>::max()) + 1;
+        static_cast<std::size_t>(std::numeric_limits<numina::matrix::blas_int>::max()) + 1;
     auto r = a.resize(too_big, 1);
     CHECK(!r.has_value());
     CHECK(r.error() == numina::Error::blas_int_overflow);
@@ -173,7 +173,7 @@ void test_blas_int_overflow_is_rejected_before_allocation() {
 }
 
 void test_rows_zero_is_valid() {
-    numina::DenseMatrix<double> a;
+    numina::matrix::DenseMatrix<double> a;
     CHECK(a.resize(0, 4).has_value());
     CHECK(a.lda() == 8);
     auto blas = a.to_blas();

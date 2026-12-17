@@ -27,11 +27,11 @@ int g_checks = 0;
         }                                                                        \
     } while (0)
 
-using numina::backend::DirectMatrix;
-using numina::backend::SparseDirectMethod;
-using numina::backend::SparseDirectOptions;
-using numina::backend::factorize_sparse;
-using Triplet = numina::Triplet<double>;
+using numina::linalg::DirectMatrix;
+using numina::linalg::SparseDirectMethod;
+using numina::linalg::SparseDirectOptions;
+using numina::linalg::factorize_sparse;
+using Triplet = numina::matrix::Triplet<double>;
 
 constexpr std::size_t kN = 100;
 
@@ -45,7 +45,7 @@ std::vector<double> matvec(const DirectMatrix& A, const std::vector<double>& x) 
     return y;
 }
 
-double solve_error(const DirectMatrix& A, numina::backend::SparseDirectFactorization& f) {
+double solve_error(const DirectMatrix& A, numina::linalg::SparseDirectFactorization& f) {
     std::vector<double> x_true(kN);
     for (std::size_t i = 0; i < kN; ++i) x_true[i] = std::sin(0.3 * static_cast<double>(i)) + 1.0;
     const auto b = matvec(A, x_true);

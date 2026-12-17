@@ -32,11 +32,11 @@ int main() {
     for (std::size_t i = 0; i < n; ++i)
         ramp[i] = static_cast<double>(i) / static_cast<double>(n);
 
-    const auto periodic = Spectrum::filter_real(ramp, fs, Spectrum::FilterType::LowPass, 100.0);
-    const auto zero = Spectrum::filter_real(ramp, fs, Spectrum::FilterType::LowPass, 100.0,
-                                            0.0, 0.0, Spectrum::EdgeMode::Zero);
-    const auto reflect = Spectrum::filter_real(ramp, fs, Spectrum::FilterType::LowPass, 100.0,
-                                               0.0, 0.0, Spectrum::EdgeMode::Reflect);
+    const auto periodic = numina::spectrum::filter_real(ramp, fs, numina::spectrum::FilterType::LowPass, 100.0);
+    const auto zero = numina::spectrum::filter_real(ramp, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                            0.0, 0.0, numina::spectrum::EdgeMode::Zero);
+    const auto reflect = numina::spectrum::filter_real(ramp, fs, numina::spectrum::FilterType::LowPass, 100.0,
+                                               0.0, 0.0, numina::spectrum::EdgeMode::Reflect);
 
     std::printf("ramp, low-pass 100 Hz, edge error over the first and last 50 samples:\n");
     std::printf("  Periodic: %.3e\n", edge_error(periodic, ramp, 50));
@@ -44,8 +44,8 @@ int main() {
     std::printf("  Reflect:  %.3e\n", edge_error(reflect, ramp, 50));
 
     // Plan reuse: the same mask for many records of the same length.
-    Spectrum::FilterPlan<double> plan(n, fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0,
-                                      Spectrum::EdgeMode::Reflect);
+    numina::spectrum::FilterPlan<double> plan(n, fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0,
+                                      numina::spectrum::EdgeMode::Reflect);
     const auto again = plan.execute(ramp);
     std::printf("plan output equals filter_real: %s\n",
                 edge_error(again, reflect, n) == 0.0 ? "yes" : "no");

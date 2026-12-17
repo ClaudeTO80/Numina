@@ -12,7 +12,7 @@
 
 #include "exceptions.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Extents of a transform of rank Rank.
@@ -75,4 +75,4 @@ private:
     dimensions_type dimensions_;
 };
 
-} // namespace Spectrum
+} // namespace numina::spectrum

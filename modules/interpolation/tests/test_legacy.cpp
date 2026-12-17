@@ -18,7 +18,7 @@ int main() {
     const auto value = pchip.evaluate(1.5);
     if (!value) return 2;
     // The legacy alias must refer to the same types as the new namespace.
-    static_assert(std::is_same_v<numinterp::Result<double>, approxima::Result<double>>);
+    static_assert(std::is_same_v<numinterp::Result<double>, numina::approxima::Result<double>>);
     std::printf("legacy evaluate(1.5) = %g\n", value.value());
     return std::abs(value.value() - 2.5) < 0.5 ? 0 : 3;
 }

@@ -282,7 +282,7 @@ void check_complex(const std::array<std::size_t, R>& dims, std::uint32_t seed, c
     for (const auto d : dims)
         total *= d;
 
-    const Spectrum::FFTPlanND<T, R> plan{Spectrum::Shape<R>(dims)};
+    const numina::spectrum::FFTPlanND<T, R> plan{numina::spectrum::Shape<R>(dims)};
     const auto x = real_input ? [&] {
         const auto r = make_real_as_complex(total, seed);
         std::vector<std::complex<T>> c(total);
@@ -293,10 +293,10 @@ void check_complex(const std::array<std::size_t, R>& dims, std::uint32_t seed, c
 
     std::vector<std::complex<T>> X(total), y(total);
     auto t0 = Clock::now();
-    plan.execute(Spectrum::Direction::Forward, x.data(), X.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
     const double fwd_ms = elapsed_ms(t0);
     t0 = Clock::now();
-    plan.execute(Spectrum::Direction::Inverse, X.data(), y.data());
+    plan.execute(numina::spectrum::Direction::Inverse, X.data(), y.data());
     const double inv_ms = elapsed_ms(t0);
 
     const double rt = relative_max_error<T>(y, x);
@@ -315,9 +315,9 @@ void check_complex(const std::array<std::size_t, R>& dims, std::uint32_t seed, c
  * @brief Runs a one-dimensional complex transform and checks the selected algorithm.
  */
 template <class T>
-void check_1d_complex(std::size_t n, Spectrum::Algorithm expected, std::uint32_t seed,
+void check_1d_complex(std::size_t n, numina::spectrum::Algorithm expected, std::uint32_t seed,
                       const Tolerances& tol, const char* label) {
-    const Spectrum::FFTPlan<T> plan(n);
+    const numina::spectrum::FFTPlan<T> plan(n);
     FFT_STRESS_REQUIRE(plan.algorithm() == expected);
 
     const auto x = make_complex<T>(n, seed);
@@ -325,10 +325,10 @@ void check_1d_complex(std::size_t n, Spectrum::Algorithm expected, std::uint32_t
     const std::array<std::size_t, 1> dims{n};
 
     auto t0 = Clock::now();
-    plan.execute(Spectrum::Direction::Forward, x.data(), X.data());
+    plan.execute(numina::spectrum::Direction::Forward, x.data(), X.data());
     const double fwd_ms = elapsed_ms(t0);
     t0 = Clock::now();
-    plan.execute(Spectrum::Direction::Inverse, X.data(), y.data());
+    plan.execute(numina::spectrum::Direction::Inverse, X.data(), y.data());
     const double inv_ms = elapsed_ms(t0);
 
     const double rt = relative_max_error<T>(y, x);
@@ -358,10 +358,10 @@ void check_1d_real(std::size_t n, std::uint32_t seed, const Tolerances& tol, con
     }
 
     auto t0 = Clock::now();
-    const auto half = Spectrum::forward_real(x);
+    const auto half = numina::spectrum::forward_real(x);
     const double fwd_ms = elapsed_ms(t0);
     t0 = Clock::now();
-    const auto back = Spectrum::inverse_real(half, n);
+    const auto back = numina::spectrum::inverse_real(half, n);
     const double inv_ms = elapsed_ms(t0);
 
     FFT_STRESS_REQUIRE(half.size() == n / 2 + 1);
@@ -395,20 +395,20 @@ int main() {
 
     // 1D complex, double precision: radix-4, mixed-radix, Bluestein, Rader.
     const Tolerances tol_1d_double{1e-12, 1e-12, 1e-9};
-    check_1d_complex<double>(std::size_t{1} << 20, Spectrum::Algorithm::Radix4, 11u, tol_1d_double,
+    check_1d_complex<double>(std::size_t{1} << 20, numina::spectrum::Algorithm::Radix4, 11u, tol_1d_double,
                              "1d complex double radix-4");
-    check_1d_complex<double>(1000000, Spectrum::Algorithm::MixedRadix, 12u, tol_1d_double,
+    check_1d_complex<double>(1000000, numina::spectrum::Algorithm::MixedRadix, 12u, tol_1d_double,
                              "1d complex double mixed-radix");
-    check_1d_complex<double>(999983, Spectrum::Algorithm::Bluestein, 13u, tol_1d_double,
+    check_1d_complex<double>(999983, numina::spectrum::Algorithm::Bluestein, 13u, tol_1d_double,
                              "1d complex double Bluestein");
-    check_1d_complex<double>(65537, Spectrum::Algorithm::Rader, 14u, tol_1d_double,
+    check_1d_complex<double>(65537, numina::spectrum::Algorithm::Rader, 14u, tol_1d_double,
                              "1d complex double Rader");
 
     // 1D complex, single precision.
     const Tolerances tol_1d_float{1e-5, 1e-5, 1e-3};
-    check_1d_complex<float>(std::size_t{1} << 20, Spectrum::Algorithm::Radix4, 21u, tol_1d_float,
+    check_1d_complex<float>(std::size_t{1} << 20, numina::spectrum::Algorithm::Radix4, 21u, tol_1d_float,
                             "1d complex float radix-4");
-    check_1d_complex<float>(999983, Spectrum::Algorithm::Bluestein, 22u, tol_1d_float,
+    check_1d_complex<float>(999983, numina::spectrum::Algorithm::Bluestein, 22u, tol_1d_float,
                             "1d complex float Bluestein");
 
     // 1D real-input transforms: even and odd lengths, both precisions.

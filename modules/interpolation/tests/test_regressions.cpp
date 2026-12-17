@@ -32,14 +32,14 @@ void check(bool condition, const char* description) {
  * template yields `false` rather than a hard error.
  */
 template<class Y>
-concept CanInstantiateLinear = requires(approxima::SampleSet<double, Y> samples) {
-    approxima::LinearInterpolator<double, Y>(std::move(samples));
+concept CanInstantiateLinear = requires(numina::approxima::SampleSet<double, Y> samples) {
+    numina::approxima::LinearInterpolator<double, Y>(std::move(samples));
 };
 
 } // namespace
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
 
     // ---------------------------------------------------------------- item 1
     // Integer ordinates must be rejected at compile time, not silently truncated.

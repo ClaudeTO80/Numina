@@ -6,7 +6,7 @@
 #include <vector>
 #include <cmath>
 
-namespace approxima {
+namespace numina::approxima {
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
 class LinearInterpolator {

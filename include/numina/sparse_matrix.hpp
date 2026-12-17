@@ -37,7 +37,7 @@
 #include "numina/arena.hpp"
 #include "numina/error.hpp"
 
-namespace numina {
+namespace numina::matrix {
 
 /// Direction of compression: row-major (CSR) or column-major (CSC).
 enum class Major : std::uint8_t { row, col };
@@ -179,7 +179,7 @@ public:
     using topology_type = Topology<I, M>;
 
     /// Assembly entry type (same for CSR and CSC).
-    using Triplet = numina::Triplet<T>;
+    using Triplet = numina::matrix::Triplet<T>;
 
     /// Default-constructed objects are empty and invalid until assigned.
     CompressedMatrix() noexcept = default;
@@ -517,6 +517,6 @@ using SparseMatrixCSR = CompressedMatrix<T, I, Major::row>;
 template <typename T, typename I = std::int32_t>
 using SparseMatrixCSC = CompressedMatrix<T, I, Major::col>;
 
-} // namespace numina
+} // namespace numina::matrix
 
 #endif // NUMINA_SPARSE_MATRIX_HPP

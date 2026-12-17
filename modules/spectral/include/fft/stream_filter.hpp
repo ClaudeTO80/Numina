@@ -42,7 +42,7 @@
 #include "types.hpp"
 #include "workspace.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Window applied to the truncated impulse response of StreamFilter.
@@ -413,4 +413,4 @@ private:
     std::size_t skip_ = 0;   ///< Raw outputs still to be discarded (aligned mode only).
 };
 
-} // namespace Spectrum
+} // namespace numina::spectrum

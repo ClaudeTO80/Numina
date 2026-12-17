@@ -3,7 +3,7 @@
  * @brief Dense BLAS level-3, level-2 and level-1 operations on Numina storage, executed by CBLAS (BLIS).
  *
  * Every operation hands the Numina buffers straight to CBLAS through
- * DenseMatrix::to_blas(), so no data is copied: the pointers CBLAS receives
+ * matrix::DenseMatrix::to_blas(), so no data is copied: the pointers CBLAS receives
  * are the ones returned by data(). The padded leading dimension is passed as
  * is. Dimensions and aliasing are checked before the call, so an inconsistent
  * request fails with an Error and never reaches the library.
@@ -11,7 +11,7 @@
  * Supported element types: float and double. Only the LP64 interface is
  * supported, which is the one BLIS is built with in the Numina toolchain.
  *
- * Output operands are never aliased with the inputs. Two DenseMatrix objects
+ * Output operands are never aliased with the inputs. Two matrix::DenseMatrix objects
  * own separate buffers, so the only possible alias is the same object passed
  * twice, and that is rejected with Error::aliased_operands.
  */
@@ -30,10 +30,10 @@
 #include "numina/dense_matrix.hpp"
 #include "numina/error.hpp"
 
-namespace numina::backend {
+namespace numina::linalg {
 
-static_assert(sizeof(blas_int) == sizeof(int),
-              "numina::backend BLAS wrappers require the LP64 interface");
+static_assert(sizeof(matrix::blas_int) == sizeof(int),
+              "numina::linalg BLAS wrappers require the LP64 interface");
 
 /// Whether a matrix operand is used as stored or transposed.
 enum class Op : std::uint8_t {
@@ -81,11 +81,11 @@ inline void cblas_axpy_impl(int n, float alpha, const float* x, float* y) {
 }
 
 /// Rejects extents that do not fit the BLAS integer type.
-[[nodiscard]] constexpr std::expected<blas_int, Error> checked_extent(std::size_t v) noexcept {
-    if (v > static_cast<std::size_t>(std::numeric_limits<blas_int>::max())) {
+[[nodiscard]] constexpr std::expected<matrix::blas_int, Error> checked_extent(std::size_t v) noexcept {
+    if (v > static_cast<std::size_t>(std::numeric_limits<matrix::blas_int>::max())) {
         return std::unexpected(Error::blas_int_overflow);
     }
-    return static_cast<blas_int>(v);
+    return static_cast<matrix::blas_int>(v);
 }
 
 } // namespace detail
@@ -108,8 +108,8 @@ inline void cblas_axpy_impl(int n, float alpha, const float* x, float* y) {
  */
 template <typename T>
 [[nodiscard]] std::expected<void, Error>
-gemm(Op opA, Op opB, T alpha, const DenseMatrix<T>& A, const DenseMatrix<T>& B,
-     T beta, DenseMatrix<T>& C) {
+gemm(Op opA, Op opB, T alpha, const matrix::DenseMatrix<T>& A, const matrix::DenseMatrix<T>& B,
+     T beta, matrix::DenseMatrix<T>& C) {
     if (&C == &A || &C == &B) {
         return std::unexpected(Error::aliased_operands);
     }
@@ -159,7 +159,7 @@ gemm(Op opA, Op opB, T alpha, const DenseMatrix<T>& A, const DenseMatrix<T>& B,
  */
 template <typename T>
 [[nodiscard]] std::expected<void, Error>
-gemv(Op op, T alpha, const DenseMatrix<T>& A, std::span<const T> x, T beta, std::span<T> y) {
+gemv(Op op, T alpha, const matrix::DenseMatrix<T>& A, std::span<const T> x, T beta, std::span<T> y) {
     const std::size_t m = (op == Op::none) ? A.rows() : A.cols();
     const std::size_t n = (op == Op::none) ? A.cols() : A.rows();
     if (x.size() != n || y.size() != m) {
@@ -212,6 +212,6 @@ axpy(T alpha, std::span<const T> x, std::span<T> y) {
     return {};
 }
 
-} // namespace numina::backend
+} // namespace numina::linalg
 
 #endif // NUMINA_BACKEND_BLAS_HPP

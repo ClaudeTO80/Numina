@@ -19,7 +19,7 @@
 #include "../core/result.hpp"
 #include "../data/sample_set.hpp"
 
-namespace approxima {
+namespace numina::approxima {
 
 /**
  * @brief Polynomial of fixed degree fitted to a sample set by least squares.
@@ -130,4 +130,4 @@ private:
     double rms_residual_{0.0};           ///< Root-mean-square residual.
 };
 
-} // namespace approxima
+} // namespace numina::approxima

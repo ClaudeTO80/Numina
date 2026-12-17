@@ -20,7 +20,7 @@ int main() {
     for (std::size_t i = 0; i < n; ++i)
         in[i] = std::cos(2.0 * std::numbers::pi * 30.0 * static_cast<double>(i) / fs);
 
-    Spectrum::StreamFilter<double> filter(fs, Spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
+    numina::spectrum::StreamFilter<double> filter(fs, numina::spectrum::FilterType::LowPass, 100.0, 0.0, 0.0, taps);
 
     // Feed the signal in chunks of 300 samples, as a live source would.
     std::vector<double> out;

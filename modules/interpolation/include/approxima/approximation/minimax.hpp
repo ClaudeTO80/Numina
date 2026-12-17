@@ -27,7 +27,7 @@
 #include "../core/result.hpp"
 #include "../data/sample_set.hpp"
 
-namespace approxima {
+namespace numina::approxima {
 
 /** @brief Iteration control for the Remez exchange. */
 struct MinimaxControl {
@@ -227,4 +227,4 @@ private:
     double rms_error_{0.0};              ///< RMS error on the samples.
 };
 
-} // namespace approxima
+} // namespace numina::approxima

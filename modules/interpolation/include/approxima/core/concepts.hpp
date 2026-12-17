@@ -9,7 +9,7 @@
 #include <complex>
 #include <ranges>
 
-namespace approxima {
+namespace numina::approxima {
 namespace detail {
 
 /**
@@ -71,4 +71,4 @@ concept SupportedOrdinate = !std::is_arithmetic_v<Y> || std::is_floating_point_v
 template<class Y>
 concept InterpolationOrdinate = SupportedOrdinate<Y> && InterpolatableValue<Y, double>;
 
-} // namespace approxima
+} // namespace numina::approxima

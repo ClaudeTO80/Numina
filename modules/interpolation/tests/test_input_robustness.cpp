@@ -7,7 +7,7 @@
 #define CHECK(...) assert((__VA_ARGS__))
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
 

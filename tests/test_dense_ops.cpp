@@ -38,9 +38,9 @@ int g_checks = 0;
         }                                                                        \
     } while (0)
 
-using numina::DenseMatrix;
+using numina::matrix::DenseMatrix;
 using numina::Error;
-using numina::backend::Op;
+using numina::linalg::Op;
 
 // Builds an r x c matrix with entries uniform in [-1, 1].
 template <typename T>
@@ -120,7 +120,7 @@ void test_gemm(std::mt19937& rng) {
                                                    static_cast<double>(beta) * C(i, j));
                     }
 
-                auto r = numina::backend::gemm(opA, opB, alpha, A, B, beta, C);
+                auto r = numina::linalg::gemm(opA, opB, alpha, A, B, beta, C);
                 CHECK(r.has_value());
                 if (s.m > 0 && s.n > 0) {
                     CHECK(max_abs_diff(C, ref) <= tol<T>(s.k) * (1.0 + max_abs(ref)));
@@ -141,17 +141,17 @@ void test_gemm_errors(std::mt19937& rng) {
     DenseMatrix<T> C = random_matrix<T>(6, 6, rng);
 
     // Output shares storage with an input: same object, rejected before the call.
-    auto alias = numina::backend::gemm(Op::none, Op::none, T(1), A, B, T(0), A);
+    auto alias = numina::linalg::gemm(Op::none, Op::none, T(1), A, B, T(0), A);
     CHECK(!alias.has_value() && alias.error() == Error::aliased_operands);
 
     // Output of the wrong shape.
     DenseMatrix<T> Cbad = random_matrix<T>(6, 5, rng);
-    auto shape = numina::backend::gemm(Op::none, Op::none, T(1), A, B, T(0), Cbad);
+    auto shape = numina::linalg::gemm(Op::none, Op::none, T(1), A, B, T(0), Cbad);
     CHECK(!shape.has_value() && shape.error() == Error::dimension_mismatch);
 
     // Inner dimensions disagree: A is 6x6, B is 4x6.
     DenseMatrix<T> B4 = random_matrix<T>(4, 6, rng);
-    auto inner = numina::backend::gemm(Op::none, Op::none, T(1), A, B4, T(0), C);
+    auto inner = numina::linalg::gemm(Op::none, Op::none, T(1), A, B4, T(0), C);
     CHECK(!inner.has_value() && inner.error() == Error::dimension_mismatch);
 }
 
@@ -177,7 +177,7 @@ void test_gemv(std::mt19937& rng) {
             ref[i] = static_cast<T>(0.5 * acc + 0.25 * static_cast<double>(y[i]));
         }
 
-        auto r = numina::backend::gemv(op, T(0.5), A, std::span<const T>(x), T(0.25),
+        auto r = numina::linalg::gemv(op, T(0.5), A, std::span<const T>(x), T(0.25),
                                        std::span<T>(y));
         CHECK(r.has_value());
         double worst = 0.0;
@@ -189,14 +189,14 @@ void test_gemv(std::mt19937& rng) {
 
     // Wrong vector length.
     std::vector<T> short_x(n - 1, T(1)), y(m, T(0));
-    auto bad = numina::backend::gemv(Op::none, T(1), A, std::span<const T>(short_x), T(0),
+    auto bad = numina::linalg::gemv(Op::none, T(1), A, std::span<const T>(short_x), T(0),
                                      std::span<T>(y));
     CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
 
     // x and y in the same storage: square matrix, one vector used as both.
     DenseMatrix<T> S = random_matrix<T>(5, 5, rng);
     std::vector<T> v(5, T(1));
-    auto alias = numina::backend::gemv(Op::none, T(1), S, std::span<const T>(v), T(0),
+    auto alias = numina::linalg::gemv(Op::none, T(1), S, std::span<const T>(v), T(0),
                                        std::span<T>(v));
     CHECK(!alias.has_value() && alias.error() == Error::aliased_operands);
 }
@@ -211,7 +211,7 @@ void test_axpy(std::mt19937& rng) {
     for (std::size_t i = 0; i < y.size(); ++i)
         ref[i] = static_cast<T>(0.9 * static_cast<double>(x[i]) + static_cast<double>(y[i]));
 
-    auto r = numina::backend::axpy(T(0.9), std::span<const T>(x), std::span<T>(y));
+    auto r = numina::linalg::axpy(T(0.9), std::span<const T>(x), std::span<T>(y));
     CHECK(r.has_value());
     double worst = 0.0;
     for (std::size_t i = 0; i < y.size(); ++i)
@@ -219,7 +219,7 @@ void test_axpy(std::mt19937& rng) {
     CHECK(worst <= tol<T>(1));
 
     std::vector<T> longer(38, T(1));
-    auto bad = numina::backend::axpy(T(1), std::span<const T>(x), std::span<T>(longer));
+    auto bad = numina::linalg::axpy(T(1), std::span<const T>(x), std::span<T>(longer));
     CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
 }
 
@@ -251,7 +251,7 @@ void test_lu(std::mt19937& rng) {
     DenseMatrix<T> A0 = A.clone();
     DenseMatrix<T> B = random_matrix<T>(n, nrhs, rng);
 
-    auto lu = numina::backend::LUFactorization<T>::factorize(std::move(A));
+    auto lu = numina::linalg::LUFactorization<T>::factorize(std::move(A));
     CHECK(lu.has_value());
     if (!lu) return;
     CHECK(lu->size() == n);
@@ -268,12 +268,12 @@ void test_lu(std::mt19937& rng) {
     // A zero matrix is singular: the first pivot is exactly zero.
     DenseMatrix<T> Z;
     CHECK(Z.resize(4, 4).has_value());
-    auto sing = numina::backend::LUFactorization<T>::factorize(std::move(Z));
+    auto sing = numina::linalg::LUFactorization<T>::factorize(std::move(Z));
     CHECK(!sing.has_value() && sing.error() == Error::singular_matrix);
 
     // Non-square input.
     DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
-    auto rect = numina::backend::LUFactorization<T>::factorize(std::move(R));
+    auto rect = numina::linalg::LUFactorization<T>::factorize(std::move(R));
     CHECK(!rect.has_value() && rect.error() == Error::dimension_mismatch);
 }
 
@@ -299,7 +299,7 @@ void test_cholesky(std::mt19937& rng) {
             M(i, j) = static_cast<T>(12345.0);
 
     DenseMatrix<T> B = random_matrix<T>(n, nrhs, rng);
-    auto ch = numina::backend::CholeskyFactorization<T>::factorize(std::move(M));
+    auto ch = numina::linalg::CholeskyFactorization<T>::factorize(std::move(M));
     CHECK(ch.has_value());
     if (!ch) return;
 
@@ -312,7 +312,7 @@ void test_cholesky(std::mt19937& rng) {
     CHECK(ind.resize(2, 2).has_value());
     ind(0, 0) = T(1);
     ind(1, 1) = T(-1);
-    auto bad = numina::backend::CholeskyFactorization<T>::factorize(std::move(ind));
+    auto bad = numina::linalg::CholeskyFactorization<T>::factorize(std::move(ind));
     CHECK(!bad.has_value() && bad.error() == Error::backend_failure);
 }
 
@@ -328,7 +328,7 @@ void test_eigen(std::mt19937& rng) {
                                             static_cast<double>(G(j, i))));
     DenseMatrix<T> S0 = S.clone();
 
-    auto eig = numina::backend::symmetric_eigen<T>(std::move(S));
+    auto eig = numina::linalg::symmetric_eigen<T>(std::move(S));
     CHECK(eig.has_value());
     if (!eig) return;
 
@@ -366,7 +366,7 @@ void test_eigen(std::mt19937& rng) {
     DenseMatrix<T> D;
     CHECK(D.resize(3, 3).has_value());
     D(0, 0) = T(3); D(1, 1) = T(1); D(2, 2) = T(2);
-    auto dd = numina::backend::symmetric_eigen<T>(std::move(D));
+    auto dd = numina::linalg::symmetric_eigen<T>(std::move(D));
     CHECK(dd.has_value());
     if (dd) {
         CHECK(std::abs(dd->values[0] - T(1)) < T(1e-6));
@@ -375,7 +375,7 @@ void test_eigen(std::mt19937& rng) {
     }
 
     DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
-    auto rect = numina::backend::symmetric_eigen<T>(std::move(R));
+    auto rect = numina::linalg::symmetric_eigen<T>(std::move(R));
     CHECK(!rect.has_value() && rect.error() == Error::dimension_mismatch);
 }
 
@@ -393,17 +393,17 @@ void test_eigen_drivers(std::mt19937& rng) {
                                             static_cast<double>(G(j, i))));
     const double tol = std::is_same_v<T, double> ? 1e-10 : 1e-3;
     const double scale = 1.0 + max_abs(S);
-    using numina::backend::EigenDriver;
+    using numina::linalg::EigenDriver;
 
     // Values only, with each driver. Both call dsterf, so the values agree to rounding.
     DenseMatrix<T> S1 = S.clone();
-    auto w = numina::backend::symmetric_eigenvalues<T>(std::move(S1));
+    auto w = numina::linalg::symmetric_eigenvalues<T>(std::move(S1));
     CHECK(w.has_value());
     if (!w) return;
     CHECK(w->size() == n);
     CHECK(std::is_sorted(w->begin(), w->end()));
     DenseMatrix<T> S1q = S.clone();
-    auto wq = numina::backend::symmetric_eigenvalues<T>(std::move(S1q), EigenDriver::qr_iteration);
+    auto wq = numina::linalg::symmetric_eigenvalues<T>(std::move(S1q), EigenDriver::qr_iteration);
     CHECK(wq.has_value());
     if (!wq) return;
     double worst_values_drivers = 0.0;
@@ -415,9 +415,9 @@ void test_eigen_drivers(std::mt19937& rng) {
 
     // Both drivers with vectors: the values-only path matches each of them.
     DenseMatrix<T> S2 = S.clone();
-    auto dc = numina::backend::symmetric_eigen<T>(std::move(S2));
+    auto dc = numina::linalg::symmetric_eigen<T>(std::move(S2));
     DenseMatrix<T> S3 = S.clone();
-    auto qr = numina::backend::symmetric_eigen<T>(std::move(S3), EigenDriver::qr_iteration);
+    auto qr = numina::linalg::symmetric_eigen<T>(std::move(S3), EigenDriver::qr_iteration);
     CHECK(dc.has_value() && qr.has_value());
     if (!dc || !qr) return;
 
@@ -454,10 +454,10 @@ void test_eigen_drivers(std::mt19937& rng) {
 
     // Errors and the empty case of the values-only path.
     DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
-    auto bad = numina::backend::symmetric_eigenvalues<T>(std::move(R));
+    auto bad = numina::linalg::symmetric_eigenvalues<T>(std::move(R));
     CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
     DenseMatrix<T> E;
-    auto empty = numina::backend::symmetric_eigenvalues<T>(std::move(E));
+    auto empty = numina::linalg::symmetric_eigenvalues<T>(std::move(E));
     CHECK(empty.has_value() && empty->empty());
 }
 
@@ -473,7 +473,7 @@ void test_general_eigen(std::mt19937& rng) {
     DenseMatrix<T> M = random_matrix<T>(n, n, rng);
     DenseMatrix<T> M0 = M.clone();
     const double scale = 1.0 + max_abs(M0);
-    auto eig = numina::backend::general_eigen<T>(std::move(M));
+    auto eig = numina::linalg::general_eigen<T>(std::move(M));
     CHECK(eig.has_value());
     if (!eig) return;
     CHECK(eig->values.size() == n);
@@ -503,7 +503,7 @@ void test_general_eigen(std::mt19937& rng) {
     CHECK(worst_norm <= tol * static_cast<double>(n));
 
     // The values-only path returns the same spectrum (compared as sorted multisets).
-    auto vals = numina::backend::general_eigenvalues<T>(M0.clone());
+    auto vals = numina::linalg::general_eigenvalues<T>(M0.clone());
     CHECK(vals.has_value());
     if (vals) {
         auto key = [](const std::complex<T>& a, const std::complex<T>& b) {
@@ -525,7 +525,7 @@ void test_general_eigen(std::mt19937& rng) {
     DenseMatrix<T> R;
     CHECK(R.resize(2, 2).has_value());
     R(0, 0) = T(0); R(0, 1) = T(-1); R(1, 0) = T(1); R(1, 1) = T(0);
-    auto rot = numina::backend::general_eigen<T>(std::move(R));
+    auto rot = numina::linalg::general_eigen<T>(std::move(R));
     CHECK(rot.has_value());
     if (rot) {
         CHECK(std::abs(rot->values[0].real()) < tol && std::abs(std::abs(rot->values[0].imag()) - 1.0) < tol);
@@ -539,7 +539,7 @@ void test_general_eigen(std::mt19937& rng) {
     for (std::size_t i = 0; i < 3; ++i)
         for (std::size_t j = 0; j < 3; ++j)
             U(i, j) = (i == j) ? T(i + 1) : (j > i ? T(0.5) : T(0));
-    auto tri = numina::backend::general_eigen<T>(U.clone());
+    auto tri = numina::linalg::general_eigen<T>(U.clone());
     CHECK(tri.has_value());
     if (tri) {
         std::vector<double> re;
@@ -553,16 +553,16 @@ void test_general_eigen(std::mt19937& rng) {
 
     // Errors: non-square input, and the empty matrix.
     DenseMatrix<T> W = random_matrix<T>(3, 4, rng);
-    auto bad = numina::backend::general_eigen<T>(std::move(W));
+    auto bad = numina::linalg::general_eigen<T>(std::move(W));
     CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
     DenseMatrix<T> E;
-    auto empty = numina::backend::general_eigen<T>(std::move(E));
+    auto empty = numina::linalg::general_eigen<T>(std::move(E));
     CHECK(empty.has_value() && empty->values.empty());
 }
 
 // Residual helpers for the nonsymmetric decomposition, in double complex arithmetic.
 template <typename T>
-double right_residual(const DenseMatrix<T>& M0, const numina::backend::GeneralEigen<T>& e) {
+double right_residual(const DenseMatrix<T>& M0, const numina::linalg::GeneralEigen<T>& e) {
     using C = std::complex<double>;
     const std::size_t n = M0.rows();
     double worst = 0.0;
@@ -580,7 +580,7 @@ double right_residual(const DenseMatrix<T>& M0, const numina::backend::GeneralEi
 }
 
 template <typename T>
-double left_residual(const DenseMatrix<T>& M0, const numina::backend::GeneralEigen<T>& e) {
+double left_residual(const DenseMatrix<T>& M0, const numina::linalg::GeneralEigen<T>& e) {
     using C = std::complex<double>;
     const std::size_t n = M0.rows();
     double worst = 0.0;
@@ -615,9 +615,9 @@ double column_norm_error(const DenseMatrix<C>& Q) {
 // Options of general_eigen: which vectors, and the order of the output.
 template <typename T>
 void test_general_options(std::mt19937& rng) {
-    using numina::backend::EigenOrder;
-    using numina::backend::GeneralEigenOptions;
-    using numina::backend::Vectors;
+    using numina::linalg::EigenOrder;
+    using numina::linalg::GeneralEigenOptions;
+    using numina::linalg::Vectors;
     const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
     const std::size_t n = 20;
     DenseMatrix<T> M = random_matrix<T>(n, n, rng);
@@ -626,13 +626,13 @@ void test_general_options(std::mt19937& rng) {
 
     GeneralEigenOptions none_opts;
     none_opts.vectors = Vectors::none;
-    auto none = numina::backend::general_eigen<T>(M.clone(), none_opts);
+    auto none = numina::linalg::general_eigen<T>(M.clone(), none_opts);
     CHECK(none.has_value() && none->values.size() == n);
     if (none) CHECK(none->right.rows() == 0 && none->left.rows() == 0);
 
     GeneralEigenOptions both_opts;
     both_opts.vectors = Vectors::both;
-    auto both = numina::backend::general_eigen<T>(M.clone(), both_opts);
+    auto both = numina::linalg::general_eigen<T>(M.clone(), both_opts);
     CHECK(both.has_value());
     if (!both) return;
     CHECK(both->right.rows() == n && both->right.cols() == n);
@@ -645,7 +645,7 @@ void test_general_options(std::mt19937& rng) {
     GeneralEigenOptions asc_opts;
     asc_opts.vectors = Vectors::right;
     asc_opts.order = EigenOrder::real_ascending;
-    auto asc = numina::backend::general_eigen<T>(M.clone(), asc_opts);
+    auto asc = numina::linalg::general_eigen<T>(M.clone(), asc_opts);
     CHECK(asc.has_value());
     if (asc) {
         bool sorted = true;
@@ -662,7 +662,7 @@ void test_general_options(std::mt19937& rng) {
     GeneralEigenOptions mod_opts;
     mod_opts.vectors = Vectors::left;
     mod_opts.order = EigenOrder::modulus_descending;
-    auto mod = numina::backend::general_eigen<T>(M.clone(), mod_opts);
+    auto mod = numina::linalg::general_eigen<T>(M.clone(), mod_opts);
     CHECK(mod.has_value());
     if (mod) {
         bool sorted = true;
@@ -675,7 +675,7 @@ void test_general_options(std::mt19937& rng) {
     }
 
     // Eigenvalues only, with the order option.
-    auto vals = numina::backend::general_eigenvalues<T>(M0.clone(), EigenOrder::real_descending);
+    auto vals = numina::linalg::general_eigenvalues<T>(M0.clone(), EigenOrder::real_descending);
     CHECK(vals.has_value());
     if (vals) {
         bool sorted = true;
@@ -688,7 +688,7 @@ void test_general_options(std::mt19937& rng) {
 // Singular value decomposition, for each job and for several shapes.
 template <typename T>
 void test_svd(std::mt19937& rng) {
-    using numina::backend::SvdJob;
+    using numina::linalg::SvdJob;
     const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
     const std::pair<std::size_t, std::size_t> shapes[] = {{7, 4}, {4, 7}, {9, 9}};
     for (const auto& [m, n] : shapes) {
@@ -697,9 +697,9 @@ void test_svd(std::mt19937& rng) {
         DenseMatrix<T> A0 = A.clone();
         const double scale = (1.0 + max_abs(A0)) * static_cast<double>(k);
 
-        auto vals = numina::backend::svd<T>(A.clone(), SvdJob::values_only);
-        auto eco = numina::backend::svd<T>(A.clone(), SvdJob::economy);
-        auto ful = numina::backend::svd<T>(std::move(A), SvdJob::full);
+        auto vals = numina::linalg::svd<T>(A.clone(), SvdJob::values_only);
+        auto eco = numina::linalg::svd<T>(A.clone(), SvdJob::economy);
+        auto ful = numina::linalg::svd<T>(std::move(A), SvdJob::full);
         CHECK(vals.has_value() && eco.has_value() && ful.has_value());
         if (!vals || !eco || !ful) continue;
 
@@ -764,14 +764,14 @@ void test_svd(std::mt19937& rng) {
 // eigenvalues, and the selection order.
 template <typename T>
 void test_real_schur(std::mt19937& rng) {
-    using numina::backend::SchurOrder;
+    using numina::linalg::SchurOrder;
     const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
     const std::size_t n = 16;
     DenseMatrix<T> A = random_matrix<T>(n, n, rng);
     DenseMatrix<T> A0 = A.clone();
     const double scale = (1.0 + max_abs(A0)) * static_cast<double>(n);
 
-    auto F = numina::backend::real_schur<T>(std::move(A));
+    auto F = numina::linalg::real_schur<T>(std::move(A));
     CHECK(F.has_value());
     if (!F) return;
     const auto& Z = F->vectors;
@@ -816,7 +816,7 @@ void test_real_schur(std::mt19937& rng) {
     CHECK(quasi);
 
     // The diagonal blocks give the spectrum of A.
-    auto ref = numina::backend::general_eigenvalues<T>(A0.clone());
+    auto ref = numina::linalg::general_eigenvalues<T>(A0.clone());
     CHECK(ref.has_value());
     if (ref) {
         auto key = [](const std::complex<T>& a, const std::complex<T>& b) {
@@ -835,7 +835,7 @@ void test_real_schur(std::mt19937& rng) {
     // Ordering: the selected eigenvalues come first, the others after.
     for (SchurOrder order : {SchurOrder::lhp_first, SchurOrder::rhp_first}) {
         const bool lhp = order == SchurOrder::lhp_first;
-        auto sorted = numina::backend::real_schur<T>(A0.clone(), false, order);
+        auto sorted = numina::linalg::real_schur<T>(A0.clone(), false, order);
         CHECK(sorted.has_value());
         if (!sorted) continue;
         bool split = true;
@@ -857,7 +857,7 @@ void test_zero_copy() {
     auto bm = A.to_blas();
     CHECK(bm.has_value());
     CHECK(bm->data == A.data());
-    CHECK(bm->lda == static_cast<numina::blas_int>(A.lda()));
+    CHECK(bm->lda == static_cast<numina::matrix::blas_int>(A.lda()));
 
     const DenseMatrix<double>& cA = A;
     auto cbm = cA.to_blas();
@@ -871,7 +871,7 @@ void test_zero_copy() {
 
 template <typename T>
 void test_qr(std::mt19937& rng) {
-    using numina::backend::QRFactorization;
+    using numina::linalg::QRFactorization;
     const double tol = std::is_same_v<T, double> ? 1e-12 : 1e-4;
 
     // Tall matrix; 61 rows is not a multiple of the 64-byte line, so lda is padded.
@@ -1009,8 +1009,8 @@ void test_qr(std::mt19937& rng) {
 // Calling forms: qr_factorize and the two least_squares overloads.
 template <typename T>
 void test_qr_calls(std::mt19937& rng) {
-    using numina::backend::least_squares;
-    using numina::backend::qr_factorize;
+    using numina::linalg::least_squares;
+    using numina::linalg::qr_factorize;
     const std::size_t m = 33, n = 7;
     DenseMatrix<T> A0 = random_matrix<T>(m, n, rng);
     std::uniform_real_distribution<T> dist(T(-1), T(1));
@@ -1050,8 +1050,8 @@ void test_qr_calls(std::mt19937& rng) {
 // Explicit Q (q()), and the pivoted minimum-norm solver (least_squares_pivoted).
 template <typename T>
 void test_qr_complete(std::mt19937& rng) {
-    using numina::backend::least_squares_pivoted;
-    using numina::backend::QRFactorization;
+    using numina::linalg::least_squares_pivoted;
+    using numina::linalg::QRFactorization;
     const double tol = std::is_same_v<T, double> ? 1e-12 : 1e-4;
 
     // q(): thin Q has orthonormal columns, and Q R reproduces A.
@@ -1138,7 +1138,7 @@ void test_qr_complete(std::mt19937& rng) {
                     acc += static_cast<double>(W(i, q)) * static_cast<double>(W(j, q));
                 AAt(i, j) = static_cast<T>(acc);
             }
-        auto lu = numina::backend::LUFactorization<T>::factorize(std::move(AAt));
+        auto lu = numina::linalg::LUFactorization<T>::factorize(std::move(AAt));
         CHECK(lu.has_value());
         if (lu) {
             DenseMatrix<T> y = bw.clone();

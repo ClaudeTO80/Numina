@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace approxima {
+namespace numina::approxima {
 
 // Akima's local piecewise-cubic interpolant. Scalar ordinates are used because
 // the slope weighting is based on absolute differences between scalar secants.
@@ -218,4 +218,4 @@ private:
     std::vector<double> h_, secants_, slopes_;
 };
 
-} // namespace approxima
+} // namespace numina::approxima

@@ -10,13 +10,13 @@
 #include <utility>
 #include <vector>
 
-using approxima::EvaluationOptions;
-using approxima::Extrapolation;
-using approxima::LeastSquaresPolynomial;
-using approxima::MinimaxPolynomial;
-using approxima::OrthogonalPolynomialApproximation;
-using approxima::RationalApproximation;
-using approxima::SampleSet;
+using numina::approxima::EvaluationOptions;
+using numina::approxima::Extrapolation;
+using numina::approxima::LeastSquaresPolynomial;
+using numina::approxima::MinimaxPolynomial;
+using numina::approxima::OrthogonalPolynomialApproximation;
+using numina::approxima::RationalApproximation;
+using numina::approxima::SampleSet;
 
 namespace {
 int failures = 0;
@@ -88,7 +88,7 @@ int main() {
     {
         auto set = make_samples({0, 1, 2}, {0, 1, 4});
         auto fit = MinimaxPolynomial<double, double>::fit(set, 2);
-        check(!fit.has_value() && fit.error().code == approxima::ErrorCode::invalid_input,
+        check(!fit.has_value() && fit.error().code == numina::approxima::ErrorCode::invalid_input,
               "minimax needs degree + 2 samples");
     }
 
@@ -219,7 +219,7 @@ int main() {
         }
         auto set = make_samples(x, y);
         auto fit = RationalApproximation<double, double>::fit(set, 3, 3);
-        check(!fit.has_value() && fit.error().code == approxima::ErrorCode::singular_system,
+        check(!fit.has_value() && fit.error().code == numina::approxima::ErrorCode::singular_system,
               "rational fit of a lower-degree rational function reports singular_system");
     }
 

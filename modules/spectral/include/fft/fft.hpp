@@ -1,6 +1,6 @@
 #pragma once
 
-// Basic API: Spectrum::forward, Spectrum::inverse.
+// Basic API: numina::spectrum::forward, numina::spectrum::inverse.
 #include "simple.hpp"
 
 // Filtering: low-pass, high-pass, band-pass and band-stop of real signals.

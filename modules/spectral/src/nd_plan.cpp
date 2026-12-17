@@ -23,7 +23,7 @@
 #include "fft_internal.hpp"
 #include "nd_internal.hpp"
 
-namespace Spectrum {
+namespace numina::spectrum {
 
 /**
  * @brief Internal state of FFTPlanND. Member order matches the constructor.
@@ -158,4 +158,4 @@ template class FFTPlanND<double, 1>;
 template class FFTPlanND<double, 2>;
 template class FFTPlanND<double, 3>;
 
-} // namespace Spectrum
+} // namespace numina::spectrum

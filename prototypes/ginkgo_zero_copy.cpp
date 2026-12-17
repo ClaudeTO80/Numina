@@ -34,8 +34,8 @@ int g_checks = 0;
 
 using value_type = double;
 using index_type = std::int32_t;
-using numina_vec = std::vector<value_type, numina::AlignedAllocator<value_type>>;
-using numina_idx = std::vector<index_type, numina::AlignedAllocator<index_type>>;
+using numina_vec = std::vector<value_type, numina::matrix::AlignedAllocator<value_type>>;
+using numina_idx = std::vector<index_type, numina::matrix::AlignedAllocator<index_type>>;
 
 // Tridiagonal 1D Laplacian: 2 on the diagonal, -1 off-diagonal, sorted columns.
 void build_laplacian(index_type n, numina_vec& values, numina_idx& cols, numina_idx& ptrs) {

@@ -21,7 +21,7 @@
 #include "fft/exceptions.hpp"
 #include "fft/fft_plan.hpp"
 
-namespace Spectrum::detail {
+namespace numina::spectrum::detail {
 
 /// Number of adjacent lines transformed together along a strided axis.
 /// Eight complex values fill one 128-byte run, two cache lines on common hardware.
@@ -114,4 +114,4 @@ private:
     std::size_t max_plan_scratch_ = 0;  ///< Largest workspace_size() over the plans.
 };
 
-} // namespace Spectrum::detail
+} // namespace numina::spectrum::detail

@@ -11,10 +11,10 @@
 #include <utility>
 #include <vector>
 
-using approxima::EvaluationOptions;
-using approxima::Extrapolation;
-using approxima::LeastSquaresPolynomial;
-using approxima::SampleSet;
+using numina::approxima::EvaluationOptions;
+using numina::approxima::Extrapolation;
+using numina::approxima::LeastSquaresPolynomial;
+using numina::approxima::SampleSet;
 
 namespace {
 
@@ -165,7 +165,7 @@ int main() {
         auto set = make_samples({0, 1, 2}, {0, 1, 4});
         auto fit = LeastSquaresPolynomial<double, double>::fit(set, 3);
         check(!fit.has_value(), "degree >= sample count is rejected");
-        check(!fit.has_value() && fit.error().code == approxima::ErrorCode::invalid_input,
+        check(!fit.has_value() && fit.error().code == numina::approxima::ErrorCode::invalid_input,
               "rejection uses invalid_input");
         auto exact = LeastSquaresPolynomial<double, double>::fit(set, 2);
         check(exact.has_value(), "degree = sample count - 1 is accepted");
@@ -176,7 +176,7 @@ int main() {
         auto set = make_samples({0, 1, 2, 3}, {1, 2, 2, 3});
         auto reject = LeastSquaresPolynomial<double, double>::fit(set, 1);
         check(!reject->evaluate(4.0).has_value(), "reject policy refuses outside queries");
-        check(reject->evaluate(4.0).error().code == approxima::ErrorCode::out_of_range,
+        check(reject->evaluate(4.0).error().code == numina::approxima::ErrorCode::out_of_range,
               "reject policy uses out_of_range");
 
         auto clamp = LeastSquaresPolynomial<double, double>::fit(
@@ -188,7 +188,7 @@ int main() {
         auto linear = LeastSquaresPolynomial<double, double>::fit(
             set, 1, EvaluationOptions{Extrapolation::linear});
         check(!linear->evaluate(4.0).has_value(), "linear policy is not implemented");
-        check(linear->evaluate(4.0).error().code == approxima::ErrorCode::unsupported_operation,
+        check(linear->evaluate(4.0).error().code == numina::approxima::ErrorCode::unsupported_operation,
               "linear policy uses unsupported_operation");
     }
 

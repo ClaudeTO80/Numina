@@ -9,7 +9,7 @@
 #include <vector>
 
 int main() {
-    using namespace approxima;
+    using namespace numina::approxima;
     std::vector<double> x, y;
     for (int i = 0; i <= 200; ++i) {
         x.push_back(static_cast<double>(i) / 20.0);
