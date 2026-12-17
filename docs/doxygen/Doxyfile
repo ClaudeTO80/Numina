@@ -1,0 +1,95 @@
+# Doxyfile for Numina 0.1.0.
+#
+# Run from the repository root, because Doxygen resolves relative paths
+# against the current working directory:
+#
+#     doxygen docs/doxygen/Doxyfile
+#
+# The HTML site is written to docs/doxygen/html/. The publication to GitHub
+# Pages copies that directory to the gh-pages branch.
+
+# --- Project ----------------------------------------------------------------
+PROJECT_NAME           = "Numina"
+PROJECT_NUMBER         = 0.1.0
+PROJECT_BRIEF          = "C++23 storage layer for dense and sparse matrices"
+PROJECT_LOGO           =
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = English
+INPUT_ENCODING         = UTF-8
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = include/
+
+# --- Input ------------------------------------------------------------------
+# The mainpage and the storage/backend headers. The two numerical modules are
+# documented by their own Doxyfile (modules/spectral/docs/doxygen/Doxyfile) and
+# are not part of this site.
+INPUT                  = docs/doxygen/mainpage.md \
+                         include/numina
+FILE_PATTERNS          = *.hpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = docs/doxygen/mainpage.md
+MARKDOWN_SUPPORT       = YES
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+HIDE_UNDOC_MEMBERS     = NO
+# Implementation helpers of the backends live in nested 'detail' namespaces.
+# They are not part of the public API, so they are kept out of the site.
+EXCLUDE_SYMBOLS        = *::detail
+EXCLUDE_SYMBOLS        += *::detail::*
+HIDE_UNDOC_CLASSES     = NO
+
+# --- Warnings: undocumented public entities are reported, not hidden ---------
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC      = NO
+WARN_LOGFILE           = docs/doxygen/doxygen-warnings.log
+
+# --- Source browsing: the code is reachable from every entity ----------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+VERBATIM_HEADERS       = NO
+
+# --- Preprocessing ----------------------------------------------------------
+# NUMINA_BLAS_ILP64 selects the BLAS integer type in dense_matrix.hpp. Doxygen
+# runs with no predefined macro, so the LP64 branch is the one documented; the
+# ILP64 branch is described in the comment above the #if.
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = NO
+SEARCH_INCLUDES        = YES
+
+# --- Formulas and diagrams --------------------------------------------------
+# \f$...\f$ and \f[...\f] are rendered by MathJax in the browser.
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = NO
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+DOT_TRANSPARENT        = YES
+
+# --- HTML output ------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+SEARCHENGINE           = YES
+HTML_DYNAMIC_MENUS     = YES
+HTML_TIMESTAMP         = NO
+
+# --- Other outputs are not produced -----------------------------------------
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO

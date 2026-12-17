@@ -63,11 +63,14 @@ public:
         return Arena{data, rounded};
     }
 
+    /// Moves the block. The source is left without a block and with zero capacity, so
+    /// destroying it is safe.
     Arena(Arena&& other) noexcept
         : data_{std::exchange(other.data_, nullptr)},
           capacity_{std::exchange(other.capacity_, 0)},
           offset_{std::exchange(other.offset_, 0)} {}
 
+    /// Move assignment: releases the current block, then takes over the other one.
     Arena& operator=(Arena&& other) noexcept {
         if (this != &other) {
             release();

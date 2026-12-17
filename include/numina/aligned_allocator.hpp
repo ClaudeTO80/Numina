@@ -5,7 +5,7 @@
  * std::allocator only guarantees alignof(T) (8 bytes for double). Buffers
  * handed to BLIS/LAPACK/Ginkgo benefit from 64-byte alignment (cache line
  * and AVX-512 register width), so this allocator forwards to the aligned
- * form of ::operator new / ::operator delete.
+ * form of `operator new` and `operator delete`.
  */
 #ifndef NUMINA_ALIGNED_ALLOCATOR_HPP
 #define NUMINA_ALIGNED_ALLOCATOR_HPP
@@ -31,18 +31,23 @@ class AlignedAllocator {
     static_assert(Alignment >= alignof(T), "Alignment must be at least alignof(T)");
 
 public:
+    /// Element type of the allocator.
     using value_type = T;
+    /// Instances are interchangeable: any two allocators of this type compare equal.
     using is_always_equal = std::true_type;
 
     /// Required for rebinding in std containers.
     template <typename U>
     struct rebind {
+        /// Allocator for elements of type U, with the same alignment.
         using other = AlignedAllocator<U, Alignment>;
     };
 
     constexpr AlignedAllocator() noexcept = default;
 
     template <typename U>
+    /// Converting constructor from the allocator of another element type with the same
+    /// alignment. The allocator holds no state, so there is nothing to copy.
     constexpr AlignedAllocator(const AlignedAllocator<U, Alignment>&) noexcept {}
 
     /**
@@ -69,11 +74,15 @@ public:
         ::operator delete(p, n * sizeof(T), std::align_val_t{Alignment});
     }
 
+    /// Largest element count for which allocate() does not overflow the byte count:
+    /// (SIZE_MAX - Alignment) / sizeof(T).
     [[nodiscard]] static constexpr std::size_t max_size() noexcept {
         return (static_cast<std::size_t>(-1) - Alignment) / sizeof(T);
     }
 
     template <typename U>
+    /// Always true: allocators of this type are stateless, so memory from one can be
+    /// released through another.
     friend constexpr bool operator==(const AlignedAllocator&,
                                      const AlignedAllocator<U, Alignment>&) noexcept {
         return true;

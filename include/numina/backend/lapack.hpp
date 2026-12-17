@@ -493,7 +493,9 @@ enum class EigenOrder {
 
 /// Options of general_eigen. The defaults give the right eigenvectors in LAPACK order.
 struct GeneralEigenOptions {
+    /// Which eigenvectors to compute. The default is the right eigenvectors.
     Vectors vectors = Vectors::right;
+    /// Order of the returned eigenvalues. The default is the order LAPACK produces.
     EigenOrder order = EigenOrder::lapack;
 };
 

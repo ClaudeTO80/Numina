@@ -54,6 +54,7 @@ enum class SparseDirectMethod : std::uint8_t {
 
 /// Options of the generic entry point.
 struct SparseDirectOptions {
+    /// Backend to use. SparseDirectMethod::automatic routes as described in the header.
     SparseDirectMethod method = SparseDirectMethod::automatic;
 };
 
