@@ -10,3 +10,7 @@ build*/
 # Editor / OS noise
 *.swp
 .DS_Store
+
+# Doxygen output: the HTML site is published on the gh-pages branch, not kept here
+docs/doxygen/html/
+docs/doxygen/doxygen-warnings.log

@@ -13,8 +13,17 @@
  *     degree on the elimination graph, not the approximate minimum degree (AMD)
  *     of SuiteSparse: it is slower on large graphs, but it has no dependency.
  *
+ * Quality measures used in this module:
+ *   - bandwidth  \f$\beta(A)=\max_{a_{ij}\neq 0}|i-j|\f$, the largest distance of a
+ *     nonzero from the diagonal; RCM aims at a small \f$\beta\f$;
+ *   - profile    \f$\sum_i \bigl(i-\min\{j:\,a_{ij}\neq 0\}\bigr)\f$ over rows with a
+ *     nonzero left of the diagonal, the storage of a skyline (envelope) factor;
+ *   - fill-in    the new nonzeros of the Cholesky or QR factor, see elimination_fill()
+ *     and column_fill().
+ *
  * A Permutation perm is read as "position k holds original index perm[k]"
- * (new -> old). permute_symmetric() returns P A Pᵀ in that convention.
+ * (new -> old). permute_symmetric() returns \f$P A P^{\mathsf T}\f$ in that
+ * convention, where \f$P\f$ has entries \f$P_{k,\,\mathrm{perm}[k]}=1\f$.
  *
  * UMFPACK and CHOLMOD already reorder internally, so these are needed only for
  * explicit control of the ordering or for other consumers of the matrix.
@@ -136,6 +145,24 @@ inline std::size_t pseudo_peripheral(const std::vector<std::vector<std::size_t>>
  * is the pivot is eliminated at once (mass elimination). Degrees are the AMD
  * upper bounds, not exact values; the output is a valid permutation whatever the
  * degrees are.
+ *
+ * Degree update. Let \f$L_p\f$ be the variables of the new element \f$p\f$,
+ * \f$w_i\f$ the weight of supervariable \f$i\f$, \f$\bar d_i\f$ its old degree,
+ * \f$n_{\text{rem}}\f$ the weight of the live variables, and \f$\mathcal{E}_i\f$
+ * the elements adjacent to \f$i\f$. The approximate external degree of each
+ * variable \f$i\in L_p\f$ is the minimum of three bounds:
+ * \f[
+ *   d_i = \min\Bigl\{\, \bar d_i + |L_p|_w - w_i,\;\;
+ *        |A_i|_w + |L_p|_w - w_i + \sum_{e\in\mathcal{E}_i\setminus\{p\}} |L_e\setminus L_p|_w,\;\;
+ *        n_{\text{rem}} - w_i \,\Bigr\},
+ * \f]
+ * where \f$|X|_w=\sum_{v\in X}w_v\f$ and \f$A_i\f$ are the variable edges of \f$i\f$
+ * that are still live. The three terms are the old degree plus the new
+ * element; the external degree built from the variable and element neighbours
+ * of \f$i\f$, where the overlaps \f$|L_e\setminus L_p|_w\f$ are counted once per
+ * element; and the trivial bound on the number of remaining nodes. Since each term is an upper bound,
+ * \f$d_i\f$ is an upper bound on the true external degree, which is why the
+ * ordering approximates AMD.
  *
  * Not included: aggressive absorption of elements covered by others, and the
  * special handling of dense rows, which SuiteSparse AMD has.
@@ -591,10 +618,26 @@ approximate_minimum_degree_order(const CompressedMatrix<T, I, M>& A) {
 /**
  * @brief Number of off-diagonal nonzeros of the Cholesky factor for a given order.
  *
- * Simulates the elimination of the symmetrized pattern in the order given by
- * \p perm and counts the entries that fill in below the diagonal. Use it to
- * compare orderings; it does not factorize anything.
+ * @details Simulates the symbolic elimination of the symmetrized pattern of
+ * \f$A\f$ in the order \p perm and returns
+ * \f[
+ *   \#\{(i,j):\; i>j,\; L_{ij}\neq 0\} ,
+ * \f]
+ * where \f$L\f$ is the Cholesky factor of \f$P A P^{\mathsf T}\f$. This count
+ * includes the original nonzeros below the diagonal, not only the new ones.
+ * The fill-in, that is the new nonzeros, is
+ * \f[
+ *   \mathrm{fill}(\pi) = \#\{(i,j):\, i>j,\; L_{ij}\neq 0\} - \#\{(i,j):\, i>j,\; a_{ij}\neq 0\},
+ * \f]
+ * with \f$a_{ij}\f$ the entries of the symmetrized pattern. Example: a
+ * tridiagonal matrix of order \f$n\f$ eliminated in natural order gives
+ * \f$n-1\f$, which is exactly its lower part, so its fill-in is zero.
  *
+ * Use it to compare orderings. Nothing is factorized. The simulation costs
+ * about \f$\sum_k d_k^2\f$, where \f$d_k\f$ is the degree of the \f$k\f$-th pivot in
+ * the current elimination graph, so it is cheap when fill is low.
+ *
+ * @see minimum_degree_order(), approximate_minimum_degree_order(), column_fill()
  * @return The count, or dimension_mismatch / invalid_structure on bad input.
  */
 template <typename T, typename I, Major M>

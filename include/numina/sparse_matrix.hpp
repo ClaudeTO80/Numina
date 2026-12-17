@@ -51,8 +51,11 @@ enum class Major : std::uint8_t { row, col };
  */
 template <typename T, typename I, Major M>
 struct CompressedView {
+    /// Number of rows.
     std::size_t rows = 0;
+    /// Number of columns.
     std::size_t cols = 0;
+    /// Number of stored entries.
     std::size_t nnz = 0;
     const I* major_ptr = nullptr; ///< length: major dimension + 1
     const I* minor_idx = nullptr; ///< length: nnz, strictly increasing per major slice
@@ -66,8 +69,11 @@ struct CompressedView {
  */
 template <typename T>
 struct Triplet {
+    /// Row index, in [0, rows).
     std::size_t row;
+    /// Column index, in [0, cols).
     std::size_t col;
+    /// Value of the entry. Triplets with the same position are summed during assembly.
     T value;
 };
 
@@ -97,18 +103,28 @@ class Topology {
     };
 
 public:
+    /// Growable array of indices, aligned to kAlignment bytes.
     using index_buffer = std::vector<I, AlignedAllocator<I, kAlignment>>;
 
+    /// Builds the pattern. Only CompressedMatrix holds the PrivateKey, so only it can
+    /// create a Topology.
     Topology(PrivateKey, std::size_t rows, std::size_t cols, index_buffer ptr,
              index_buffer idx) noexcept
         : rows_(rows), cols_(cols), ptr_(std::move(ptr)), idx_(std::move(idx)) {}
 
+    /// Number of rows of the pattern.
     [[nodiscard]] std::size_t rows() const noexcept { return rows_; }
+    /// Number of columns of the pattern.
     [[nodiscard]] std::size_t cols() const noexcept { return cols_; }
+    /// Number of stored entries: the length of the minor index array.
     [[nodiscard]] std::size_t nnz() const noexcept { return idx_.size(); }
+    /// Length of the major dimension: rows for CSR, columns for CSC.
     [[nodiscard]] std::size_t major_dim() const noexcept { return M == Major::row ? rows_ : cols_; }
+    /// Length of the minor dimension: columns for CSR, rows for CSC.
     [[nodiscard]] std::size_t minor_dim() const noexcept { return M == Major::row ? cols_ : rows_; }
+    /// Major pointer array, of length major_dim() + 1.
     [[nodiscard]] const I* major_ptr() const noexcept { return ptr_.data(); }
+    /// Minor index array, of length nnz().
     [[nodiscard]] const I* minor_idx() const noexcept { return idx_.data(); }
 
     /**
@@ -160,6 +176,25 @@ using TopologyHandle = std::shared_ptr<const Topology<I, M>>;
 
 /**
  * @brief Owning compressed sparse matrix: a shared pattern plus its own values.
+ *
+ * @details For a matrix \f$A\in\mathbb{R}^{m\times n}\f$ with \f$\mathrm{nnz}\f$ stored
+ * entries, the compressed form in row direction (CSR, Major::row) is
+ * \f[
+ *   \mathrm{row\_ptr}\in\mathbb{Z}^{m+1},\quad
+ *   \mathrm{col\_idx}\in\mathbb{Z}^{\mathrm{nnz}},\quad
+ *   \mathrm{values}\in\mathbb{R}^{\mathrm{nnz}},
+ * \f]
+ * with \f$\mathrm{row\_ptr}[0]=0\f$, \f$\mathrm{row\_ptr}[m]=\mathrm{nnz}\f$, and
+ * the entries of row \f$i\f$ stored at positions
+ * \f$\mathrm{row\_ptr}[i]\le k<\mathrm{row\_ptr}[i+1]\f$ with
+ * \f$a_{i,\mathrm{col\_idx}[k]}=\mathrm{values}[k]\f$. Column indices are
+ * strictly increasing within each row, so duplicates are impossible in a valid
+ * matrix. CSC (Major::col) is the same with rows and columns exchanged.
+ *
+ * The matrix-vector product is then the usual row loop
+ * \f$y_i=\sum_{k=\mathrm{row\_ptr}[i]}^{\mathrm{row\_ptr}[i+1]-1}\mathrm{values}[k]\,x_{\mathrm{col\_idx}[k]}\f$.
+ *
+ * @see Topology, TopologyHandle, from_triplets(), convert(), CompressedView
  * @tparam T Element type.
  * @tparam I Index type (signed integer; std::int32_t or std::int64_t).
  * @tparam M Compression direction.
@@ -173,9 +208,13 @@ class CompressedMatrix {
     friend class CompressedMatrix;
 
 public:
+    /// Element type.
     using value_type = T;
+    /// Index type.
     using index_type = I;
+    /// Compression direction of this type: Major::row for CSR, Major::col for CSC.
     static constexpr Major major = M;
+    /// Type of the sparsity pattern shared between matrices.
     using topology_type = Topology<I, M>;
 
     /// Assembly entry type (same for CSR and CSC).
@@ -187,9 +226,11 @@ public:
     CompressedMatrix(const CompressedMatrix&) = delete;
     CompressedMatrix& operator=(const CompressedMatrix&) = delete;
 
+    /// Moves the pattern handle and the values. The source becomes an empty matrix.
     CompressedMatrix(CompressedMatrix&& other) noexcept
         : topo_(std::exchange(other.topo_, nullptr)), val_(std::move(other.val_)) {}
 
+    /// Move assignment: takes the pattern handle and the values of the other matrix.
     CompressedMatrix& operator=(CompressedMatrix&& other) noexcept {
         if (this != &other) {
             topo_ = std::exchange(other.topo_, nullptr);
@@ -201,20 +242,35 @@ public:
     ~CompressedMatrix() = default;
 
     /**
-     * @brief Builds a matrix from triplets. Duplicates are summed.
+     * @brief Builds a matrix from triplets \f$(r_k,\,c_k,\,v_k)\f$. Duplicates are summed.
      *
-     * Entries are sorted by (major, minor), duplicates are merged, and the
-     * result is written in a single sequential pass. The input order does not
-     * matter. The pattern of the result is new; use from_topology() to reuse one.
+     * @details The assembly rule is
+     * \f[
+     *   a_{ij} = \sum_{k:\; r_k=i,\; c_k=j} v_k ,
+     * \f]
+     * so repeated entries of a finite-element stiffness matrix add up, as
+     * usual. Entries are sorted by (major, minor) in an arena-allocated copy,
+     * duplicates are merged in place, and the result is written in one pass.
+     * The input order does not matter.
      *
+     * The compressed pointer array has \f$\text{major\_dim}+1\f$ entries whatever
+     * the number of nonzeros. For CSR that is \f$\text{rows}+1\f$, so one entry in
+     * a matrix with \f$2^{28}\f$ rows needs about 1 GB for the pointers alone.
+     * For very rectangular shapes, prefer the direction with the smaller
+     * major dimension. The pattern of the result is new; use from_topology()
+     * to reuse one.
+     *
+     * @see from_topology(), update_values(), Topology, Triplet
      * @param rows Number of rows.
      * @param cols Number of columns.
      * @param entries Nonzero entries; duplicates are allowed.
-     * Memory cost: the compressed pointer array has one entry per row (CSR) or
-     * per column (CSC) plus one, whatever the number of nonzeros. A single entry
-     * in a matrix with 2^28 rows therefore needs about 1 GB for the CSR pointers.
-     * For very rectangular shapes, choose the major dimension that is smaller.
-     *
+     * @param arena Arena that receives the sorted staging copy of the entries. The
+     *        copy occupies about entries.size() * sizeof(Triplet) bytes plus alignment
+     *        padding and is NOT released when the call returns: the arena's offset is
+     *        not rolled back. Take a checkpoint() before the call and rollback() it
+     *        afterwards, or call reset(), before reusing the arena for another
+     *        assembly. Checked by running it: a second call on the same arena with no
+     *        rollback fails with Error::arena_exhausted.
      * @return The matrix, or an Error if an index is out of range or does not
      *         fit the index type, or allocation_failed if the system cannot
      *         provide the memory for the result.
@@ -516,16 +572,21 @@ public:
     [[nodiscard]] CompressedMatrix clone() const {
         return CompressedMatrix(topo_, value_buffer(val_.begin(), val_.end()));
     }
-
+    /// Number of rows; 0 for an empty matrix.
     [[nodiscard]] std::size_t rows() const noexcept { return topo_ ? topo_->rows() : 0; }
+    /// Number of columns; 0 for an empty matrix.
     [[nodiscard]] std::size_t cols() const noexcept { return topo_ ? topo_->cols() : 0; }
+    /// Number of stored entries.
     [[nodiscard]] std::size_t nnz() const noexcept { return val_.size(); }
+    /// Major pointer array of the pattern, or nullptr for an empty matrix.
     [[nodiscard]] const I* major_ptr() const noexcept {
         return topo_ ? topo_->major_ptr() : nullptr;
     }
+    /// Minor index array of the pattern, or nullptr for an empty matrix.
     [[nodiscard]] const I* minor_idx() const noexcept {
         return topo_ ? topo_->minor_idx() : nullptr;
     }
+    /// Value array, one entry per stored nonzero, in pattern order.
     [[nodiscard]] const T* values() const noexcept { return val_.data(); }
 
 private:

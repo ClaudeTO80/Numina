@@ -56,6 +56,7 @@ using dense_view = std::mdspan<T, dims2, std::layout_stride>;
  */
 template <typename T>
 struct BlasMatrix {
+    /// Pointer to the first element of the active area. The pointer is not owned.
     T* data;
     blas_int m;   ///< number of rows
     blas_int n;   ///< number of columns
@@ -76,9 +77,21 @@ template <typename T>
 /**
  * @brief Leading dimension padded to a whole number of cache lines.
  *
- * Implements lda = ceil(rows / line_elems) * line_elems, with rows clamped to
- * at least 1 because BLAS requires lda >= max(1, m).
+ * @details The padded leading dimension is
+ * \f[
+ *   \operatorname{lda} = \left\lceil \frac{\max(m,\,1)}{L} \right\rceil \cdot L,
+ *   \qquad L = \frac{\texttt{kAlignment}}{\texttt{sizeof}(T)},
+ * \f]
+ * where \f$m\f$ is the number of rows and \f$L\f$ the number of elements per
+ * cache line (\f$L = 8\f$ for `double`, \f$L = 16\f$ for `float`). The clamp
+ * \f$\max(m,1)\f$ is needed because BLAS requires \f$\operatorname{lda}\ge\max(1,m)\f$.
+ * Every column therefore starts on a 64-byte boundary, provided the buffer does.
  *
+ * Worked values for `double` (\f$L = 8\f$): \f$m=0 \Rightarrow 8\f$,
+ * \f$m=8 \Rightarrow 8\f$, \f$m=9 \Rightarrow 16\f$. For `float` (\f$L = 16\f$),
+ * \f$m=17 \Rightarrow 32\f$. These values were checked by running the code.
+ *
+ * @see DenseMatrix::lda(), DenseMatrix::to_blas(), kAlignment
  * @tparam T Element type.
  * @param rows Number of rows of the matrix.
  * @return The padded lda, or Error::size_overflow if rounding overflows.
@@ -96,6 +109,28 @@ padded_lda(std::size_t rows) noexcept {
 
 /**
  * @brief Owning dense matrix, column-major, with padded leading dimension.
+ *
+ * @details Element \f$(i,j)\f$ with \f$0\le i<m\f$ and \f$0\le j<n\f$ is stored at
+ * offset
+ * \f[
+ *   \operatorname{off}(i,j) = i + j\cdot\operatorname{lda},
+ * \f]
+ * so the active area of a column is contiguous, and the \f$\operatorname{lda}-m\f$
+ * elements after it are padding that is never read through the public API.
+ * Memory is \f$\operatorname{lda}\cdot n\f$ elements, with \f$\operatorname{lda}\f$ from
+ * padded_lda(). Move-only: copies must be explicit through clone().
+ *
+ * Typical use, showing the zero-copy path to BLAS:
+ * @code
+ * numina::matrix::DenseMatrix<double> A;
+ * if (auto r = A.resize(9, 4); !r) {
+ *     // handle r.error(): see Error
+ * }
+ * A(8, 3) = 1.0;                       // offset 8 + 3*16 = 56 (lda = 16)
+ * auto blas = A.to_blas();             // {data, m=9, n=4, lda=16}, no copy
+ * @endcode
+ *
+ * @see padded_lda(), to_blas(), blas_from_view(), dense_view
  * @tparam T Trivially copyable element type (for example float or double).
  */
 template <typename T>
@@ -104,6 +139,7 @@ class DenseMatrix {
                   "DenseMatrix requires a trivially copyable element type");
 
 public:
+    /// Element type.
     using value_type = T;
 
     DenseMatrix() noexcept = default;
@@ -247,10 +283,15 @@ public:
         return make_blas(v.data_handle(), v.extent(0), v.extent(1), v.stride(1));
     }
 
+    /// Number of rows of the active area, as set by the last resize() or trim_to().
     [[nodiscard]] std::size_t rows() const noexcept { return rows_; }
+    /// Number of columns of the active area.
     [[nodiscard]] std::size_t cols() const noexcept { return cols_; }
+    /// Padded leading dimension, that is padded_lda<T>(rows()) for the current shape.
     [[nodiscard]] std::size_t lda() const noexcept { return lda_; }
+    /// Mutable pointer to the buffer, padding included. The pointer is not owned.
     [[nodiscard]] T* data() noexcept { return buf_.data(); }
+    /// Const pointer to the buffer, padding included.
     [[nodiscard]] const T* data() const noexcept { return buf_.data(); }
     /// Number of elements the buffer can hold without reallocating.
     [[nodiscard]] std::size_t capacity() const noexcept { return buf_.capacity(); }
