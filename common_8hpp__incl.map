@@ -1,0 +1,25 @@
+<map id="/home/claude/numina/modules/interpolation/include/approxima/approximation/common.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/approximation/common.hpp">
+<area shape="rect" id="Node000001" title="Shared numerics for the polynomial and rational approximants." alt="" coords="254,5,501,75"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,91,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,77,102,121,101,116,258,72"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="115,123,178,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="295,77,189,120,187,115,293,72"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="202,123,273,148"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="328,77,268,117,265,113,325,73"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="315,196,397,221"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="358,76,347,99,339,123,338,154,347,183,342,184,333,155,333,122,342,97,353,74"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="348,123,407,148"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="380,75,380,109,375,109,375,75"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="687,196,747,221"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="501,44,597,52,695,66,778,89,810,103,831,121,838,133,838,146,822,166,794,183,761,197,759,192,791,179,818,162,833,144,833,135,827,124,807,108,776,94,694,71,596,57,501,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="586,123,649,148"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="465,72,576,115,574,120,463,77"/>
+<area shape="rect" id="Node000009" href="$approxima_2core_2policies_8hpp_source.html" title=" " alt="" coords="673,123,817,148"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="502,70,688,117,686,122,500,75"/>
+<area shape="rect" id="Node000010" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="431,123,561,148"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="422,73,472,112,469,116,419,77"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="475,150,392,192,390,187,472,146"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="532,145,675,191,674,196,531,151"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="467,196,525,221"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="499,148,499,182,493,182,493,148"/>
+</map>

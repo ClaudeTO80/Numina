@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['index_5fbuffer_0',['index_buffer',['../classnumina_1_1matrix_1_1Topology.html#ae4f7bce3bb8cd00285f29d81901d1e5e',1,'numina::matrix::Topology']]],
-  ['index_5ftype_1',['index_type',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a38f30820b1e9ef071e21e8f0bb58aad9',1,'numina::matrix::CompressedMatrix']]],
-  ['is_5falways_5fequal_2',['is_always_equal',['../classnumina_1_1matrix_1_1AlignedAllocator.html#abfa578cbc14f85b8ba6bd5b4128ff200',1,'numina::matrix::AlignedAllocator']]]
+  ['dense_5fview_0',['dense_view',['../dense__matrix_8hpp.html#a00c5c8dff9bbc2e8df548cf6a956e149',1,'numina::matrix']]],
+  ['dimensions_5ftype_1',['dimensions_type',['../classnumina_1_1spectrum_1_1Shape.html#a70ada64675df19401db2e71b9e267c05',1,'numina::spectrum::Shape']]],
+  ['dims2_2',['dims2',['../dense__matrix_8hpp.html#ad62cd989addfd30ec4d69773576c6295',1,'numina::matrix']]],
+  ['directmatrix_3',['DirectMatrix',['../sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447',1,'numina::linalg']]]
 ];

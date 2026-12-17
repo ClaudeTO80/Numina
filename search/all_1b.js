@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['taps_0',['taps',['../classnumina_1_1spectrum_1_1StreamFilter.html#abb713d35cf7419608830aca5c9032be2',1,'numina::spectrum::StreamFilter']]],
+  ['technical_1',['Technical',['../index.html#autotoc_md10',1,'']]],
+  ['test_2',['Build and test',['../index.html#autotoc_md13',1,'']]],
+  ['testing_3',['Building and testing',['../spectrum_module.html#autotoc_md23',1,'']]],
+  ['the_20definition_4',['1. The definition',['../algorithms.html#autotoc_md26',1,'']]],
+  ['the_20frequency_20domain_5',['8. Filtering in the frequency domain',['../algorithms.html#autotoc_md33',1,'']]],
+  ['the_20library_20computes_6',['What the library computes',['../spectrum_module.html#autotoc_md21',1,'']]],
+  ['the_20library_20provides_7',['What the library provides',['../index.html#autotoc_md2',1,'']]],
+  ['the_20seam_20edge_20modes_8',['9. The seam (edge modes)',['../algorithms.html#autotoc_md34',1,'']]],
+  ['their_20cost_9',['Algorithms and Their Cost',['../algorithms.html',1,'spectrum_module']]],
+  ['to_20start_10',['Where to start',['../spectrum_module.html#autotoc_md20',1,'']]],
+  ['to_5fblas_11',['to_blas',['../classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c',1,'numina::matrix::DenseMatrix::to_blas() noexcept'],['../classnumina_1_1matrix_1_1DenseMatrix.html#a871dcb4205406754a4fd820702c0c15a',1,'numina::matrix::DenseMatrix::to_blas() const noexcept']]],
+  ['to_5fstring_12',['to_string',['../error_8hpp.html#a2bee5af2274bcb5617a7de904ca02d65',1,'numina']]],
+  ['topology_13',['topology',['../classnumina_1_1matrix_1_1CompressedMatrix.html#ab53de942afe9ce8861f702d46c291534',1,'numina::matrix::CompressedMatrix::topology()'],['../classnumina_1_1matrix_1_1Topology.html#a945767cce78153d576cb02c40ad8587a',1,'numina::matrix::Topology::Topology()'],['../classnumina_1_1matrix_1_1Topology.html',1,'numina::matrix::Topology&lt; I, M &gt;']]],
+  ['topology_20sharing_14',['Topology sharing',['../index.html#autotoc_md12',1,'']]],
+  ['topology_5ftype_15',['topology_type',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a1af5e1b33f3391519b1ac17920f21731',1,'numina::matrix::CompressedMatrix']]],
+  ['topologyhandle_16',['TopologyHandle',['../sparse__matrix_8hpp.html#a7dce1c03af39bdee85ca9d301c71cff5',1,'numina::matrix']]],
+  ['transpose_17',['transpose',['../blas_8hpp.html#a74c6cec17014412768132d94175f4d5ea382eb179a7d78f25d89c085988b37e95',1,'numina::linalg']]],
+  ['trim_5fto_18',['trim_to',['../classnumina_1_1matrix_1_1DenseMatrix.html#ac78660a5db3a07281f3c2f4e9c93eb7e',1,'numina::matrix::DenseMatrix']]],
+  ['trip_19',['7. Normalization and round trip',['../algorithms.html#autotoc_md32',1,'']]],
+  ['triplet_20',['triplet',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a32bd0a00e9dc1729c7cccac73ebd1283',1,'numina::matrix::CompressedMatrix::Triplet'],['../structnumina_1_1matrix_1_1Triplet.html',1,'numina::matrix::Triplet&lt; T &gt;']]],
+  ['triplets_21',['Assembly from triplets',['../index.html#autotoc_md6',1,'']]],
+  ['tukey_20radix2_20radix4_20mixedradix_22',['3. Cooley-Tukey (Radix2, Radix4, MixedRadix)',['../algorithms.html#autotoc_md28',1,'']]],
+  ['types_2ehpp_23',['types.hpp',['../types_8hpp.html',1,'']]]
+];

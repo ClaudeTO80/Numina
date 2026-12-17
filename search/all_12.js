@@ -1,11 +1,11 @@
 var searchData=
 [
-  ['u_0',['U',['../structnumina_1_1linalg_1_1Svd.html#ac92740dbd2c254ba8e12bd626acbc096',1,'numina::linalg::Svd']]],
-  ['umfpack_2ehpp_1',['umfpack.hpp',['../umfpack_8hpp.html',1,'']]],
-  ['umfpack_5flu_2',['umfpack_lu',['../sparse__direct_8hpp.html#af0322b5df1c8f0a77597643387ff76c5a04f868eecdcb7675ef29114c424263fe',1,'numina::linalg']]],
-  ['umfpacklu_3',['UmfpackLU',['../classnumina_1_1linalg_1_1UmfpackLU.html',1,'numina::linalg']]],
-  ['umfpackmatrix_4',['UmfpackMatrix',['../umfpack_8hpp.html#aeab7183d8a16e9d754159c1591474ed8',1,'numina::linalg']]],
-  ['unsupported_5foperation_5',['unsupported_operation',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acc640652ae07f015b97e295c1d10a537',1,'numina']]],
-  ['update_5fvalues_6',['update_values',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2a150f3cc7438bc4a3f87fa4b85e7106',1,'numina::matrix::CompressedMatrix']]],
-  ['used_7',['used',['../structnumina_1_1linalg_1_1SparseDirectReport.html#a5e90f620037b92a3c862a2374be5423e',1,'numina::linalg::SparseDirectReport::used'],['../classnumina_1_1matrix_1_1Arena.html#a8ef208777f682ec005400be4b6a1f2fb',1,'numina::matrix::Arena::used()']]]
+  ['kaiser_0',['Kaiser',['../stream__filter_8hpp.html#a126f790dc3f152b18f6e4fbd4e06b1f4aec0971fb900874b1c59179d9cd336878',1,'numina::spectrum']]],
+  ['kaiser_5fbeta_1',['kaiser_beta',['../classnumina_1_1spectrum_1_1StreamFilter.html#a14640f1c2e2c395428d0c18bc3f5a742',1,'numina::spectrum::StreamFilter']]],
+  ['kaiser_5ftaps_2',['kaiser_taps',['../classnumina_1_1spectrum_1_1StreamFilter.html#a4935d3434e8628dcd992d408a37792c0',1,'numina::spectrum::StreamFilter']]],
+  ['kalignment_3',['kAlignment',['../aligned__allocator_8hpp.html#a28f957a13c77fa03b4e6650877966774',1,'numina::matrix']]],
+  ['karenaalignment_4',['kArenaAlignment',['../arena_8hpp.html#a194a4e6ff5f79fc7cca0833fcf0fb62f',1,'numina::matrix']]],
+  ['krylovmethod_5',['KrylovMethod',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487',1,'numina::linalg']]],
+  ['krylovoptions_6',['KrylovOptions',['../structnumina_1_1linalg_1_1KrylovOptions.html',1,'numina::linalg']]],
+  ['krylovreport_7',['KrylovReport',['../structnumina_1_1linalg_1_1KrylovReport.html',1,'numina::linalg']]]
 ];

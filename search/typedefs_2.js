@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['dense_5fview_0',['dense_view',['../dense__matrix_8hpp.html#a00c5c8dff9bbc2e8df548cf6a956e149',1,'numina::matrix']]],
-  ['dims2_1',['dims2',['../dense__matrix_8hpp.html#ad62cd989addfd30ec4d69773576c6295',1,'numina::matrix']]],
-  ['directmatrix_2',['DirectMatrix',['../sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447',1,'numina::linalg']]]
+  ['checkpoint_0',['Checkpoint',['../classnumina_1_1matrix_1_1Arena.html#a1b9cc636e7f31fdfe63db8fa840d1d99',1,'numina::matrix::Arena']]],
+  ['cholmodmatrix_1',['CholmodMatrix',['../suitesparse_8hpp.html#af7712300d4c4cad06a2972d8def2b483',1,'numina::linalg']]]
 ];

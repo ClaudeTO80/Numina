@@ -1,0 +1,14 @@
+<map id="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp" name="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp">
+<area shape="rect" id="Node000001" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="5,5,195,60"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="16,416,205,471"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,73,63,109,55,151,54,195,63,282,83,359,102,415,97,417,78,360,58,283,48,196,50,151,57,107,73,71"/>
+<area shape="rect" id="Node000003" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="72,108,261,163"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,70,151,106,147,109,123,73"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="134,175,113,212,101,267,99,323,102,375,108,415,103,416,97,376,94,323,96,266,108,210,129,172"/>
+<area shape="rect" id="Node000004" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="123,211,312,265"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="188,174,206,209,202,212,184,176"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="189,278,164,315,139,368,121,417,116,415,134,366,159,312,184,275"/>
+<area shape="rect" id="Node000005" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="173,313,363,368"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="239,276,257,312,252,314,234,279"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="217,378,153,418,151,414,214,373"/>
+</map>

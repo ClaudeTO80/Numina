@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['schurorder_0',['SchurOrder',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55',1,'numina::linalg']]],
-  ['sparsedirectmethod_1',['SparseDirectMethod',['../sparse__direct_8hpp.html#af0322b5df1c8f0a77597643387ff76c5',1,'numina::linalg']]],
-  ['svdjob_2',['SvdJob',['../lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2',1,'numina::linalg']]]
+  ['krylovmethod_0',['KrylovMethod',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487',1,'numina::linalg']]]
 ];

@@ -1,4 +1,29 @@
 var searchData=
 [
-  ['x_0',['x',['../structnumina_1_1linalg_1_1PivotedLeastSquares.html#af1a03bc18a95dafc62ad49627c3b197e',1,'numina::linalg::PivotedLeastSquares']]]
+  ['n_0',['n',['../structnumina_1_1matrix_1_1BlasMatrix.html#a283f2c1379161808e22296006bae3cf4',1,'numina::matrix::BlasMatrix']]],
+  ['namespaces_1',['Namespaces',['../index.html#autotoc_md0',1,'']]],
+  ['nd_5fplan_2ehpp_2',['nd_plan.hpp',['../nd__plan_8hpp.html',1,'']]],
+  ['newtoninterpolator_3',['newtoninterpolator',['../classnumina_1_1approxima_1_1NewtonInterpolator.html',1,'numina::approxima::NewtonInterpolator&lt; X, Y &gt;'],['../classnumina_1_1approxima_1_1NewtonInterpolator.html#ab2b71d20789844292457221a60bda1e4',1,'numina::approxima::NewtonInterpolator::NewtonInterpolator()']]],
+  ['nnz_4',['nnz',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2cce55823350392f407778bcc74a477a',1,'numina::matrix::CompressedMatrix::nnz()'],['../classnumina_1_1matrix_1_1Topology.html#ad33cb6877b11a83a40d6139a4e912e6b',1,'numina::matrix::Topology::nnz()'],['../structnumina_1_1matrix_1_1CompressedView.html#a0a4be542b45f28e6e7c89b665840fda8',1,'numina::matrix::CompressedView::nnz']]],
+  ['nodal_5fslopes_5',['nodal_slopes',['../classnumina_1_1approxima_1_1AkimaInterpolator.html#a7e92ff0a2c4d50cca3351611c70986cc',1,'numina::approxima::AkimaInterpolator::nodal_slopes()'],['../classnumina_1_1approxima_1_1PchipInterpolator.html#a38ce4c713d3f3db275c6811b3d6ea930',1,'numina::approxima::PchipInterpolator::nodal_slopes()']]],
+  ['non_5funit_5frow_5fstride_6',['non_unit_row_stride',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef3912fb931646b7741a8adeae2d65cf',1,'numina']]],
+  ['none_7',['none',['../types_8hpp.html#aea86363de99a4eada7cc06093f123e08a6adf97f83acf6453d4a6a4b1070f3754',1,'Nonenumina::spectrum'],['../blas_8hpp.html#a74c6cec17014412768132d94175f4d5ea334c4a4c42fdb79d7ebc3e73b517e6f8',1,'nonenumina::linalg']]],
+  ['normalization_8',['normalization',['../classnumina_1_1spectrum_1_1FFTPlan.html#a9ccc8947e46ade02a14918abd895a938',1,'numina::spectrum::FFTPlan::normalization()'],['../classnumina_1_1spectrum_1_1FFTPlanND.html#a27c3c664688fbc3108ffa668423b0838',1,'numina::spectrum::FFTPlanND::normalization()'],['../classnumina_1_1spectrum_1_1RealFFTPlanND.html#aa1e9b60c9b23ef0b36ffb06ca6ef65a0',1,'numina::spectrum::RealFFTPlanND::normalization()'],['../classnumina_1_1spectrum_1_1RealFFTPlan.html#a2626510b5fb40b6f07f2ce96fc963123',1,'numina::spectrum::RealFFTPlan::normalization()'],['../types_8hpp.html#aea86363de99a4eada7cc06093f123e08',1,'numina::spectrum::Normalization']]],
+  ['normalization_20and_20round_20trip_9',['7. Normalization and round trip',['../algorithms.html#autotoc_md32',1,'']]],
+  ['notation_10',['Problem and notation',['../approxima_module.html#autotoc_md15',1,'']]],
+  ['numerator_11',['numerator',['../classnumina_1_1approxima_1_1RationalApproximation.html#abb157f0822ebb5b365dc9f24b971ec1f',1,'numina::approxima::RationalApproximation']]],
+  ['numerator_5fdegree_12',['numerator_degree',['../classnumina_1_1approxima_1_1RationalApproximation.html#a1a1c682adc4754a7d5e42790cee47940',1,'numina::approxima::RationalApproximation']]],
+  ['numerical_5finstability_13',['numerical_instability',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3a99a9853b4aed388fd8e570b6e89d7dc2',1,'numina::approxima']]],
+  ['numina_14',['Numina',['../index.html',1,'']]],
+  ['numina_3a_3aapproxima_3a_3acoordinate_15',['Coordinate',['../conceptnumina_1_1approxima_1_1Coordinate.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3adatabackedinterpolator_16',['DataBackedInterpolator',['../conceptnumina_1_1approxima_1_1DataBackedInterpolator.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3adifferentiableinterpolator_17',['DifferentiableInterpolator',['../conceptnumina_1_1approxima_1_1DifferentiableInterpolator.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3aintegrableinterpolator_18',['IntegrableInterpolator',['../conceptnumina_1_1approxima_1_1IntegrableInterpolator.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3ainterpolatablevalue_19',['InterpolatableValue',['../conceptnumina_1_1approxima_1_1InterpolatableValue.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3ainterpolationordinate_20',['InterpolationOrdinate',['../conceptnumina_1_1approxima_1_1InterpolationOrdinate.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3ainterpolator_21',['Interpolator',['../conceptnumina_1_1approxima_1_1Interpolator.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3ascalablevalue_22',['ScalableValue',['../conceptnumina_1_1approxima_1_1ScalableValue.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3asupportedordinate_23',['SupportedOrdinate',['../conceptnumina_1_1approxima_1_1SupportedOrdinate.html',1,'numina::approxima']]],
+  ['numina_3a_3aapproxima_3a_3atwicedifferentiableinterpolator_24',['TwiceDifferentiableInterpolator',['../conceptnumina_1_1approxima_1_1TwiceDifferentiableInterpolator.html',1,'numina::approxima']]],
+  ['numinterp_2ehpp_25',['numinterp.hpp',['../numinterp_8hpp.html',1,'']]]
 ];

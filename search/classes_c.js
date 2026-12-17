@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['umfpacklu_0',['UmfpackLU',['../classnumina_1_1linalg_1_1UmfpackLU.html',1,'numina::linalg']]]
+  ['orthogonalpolynomialapproximation_0',['OrthogonalPolynomialApproximation',['../classnumina_1_1approxima_1_1OrthogonalPolynomialApproximation.html',1,'numina::approxima']]]
 ];

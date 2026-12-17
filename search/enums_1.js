@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['krylovmethod_0',['KrylovMethod',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487',1,'numina::linalg']]]
+  ['direction_0',['Direction',['../types_8hpp.html#aae83efa412d70a6d7c4c195b3c2bb181',1,'numina::spectrum']]]
 ];

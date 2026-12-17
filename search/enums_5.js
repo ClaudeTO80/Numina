@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['vectors_0',['Vectors',['../lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16',1,'numina::linalg']]]
+  ['major_0',['Major',['../sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd',1,'numina::matrix']]]
 ];

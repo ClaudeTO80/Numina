@@ -43,13 +43,42 @@ var NAVTREE =
       [ "Build and test", "index.html#autotoc_md13", null ],
       [ "Documentation conventions", "index.html#autotoc_md14", null ]
     ] ],
+    [ "Approxima: Interpolation and Approximation", "approxima_module.html", [
+      [ "Problem and notation", "approxima_module.html#autotoc_md15", null ],
+      [ "Methods", "approxima_module.html#autotoc_md16", null ],
+      [ "Out-of-domain policy", "approxima_module.html#autotoc_md17", null ],
+      [ "Validated input and errors", "approxima_module.html#autotoc_md18", null ],
+      [ "Example", "approxima_module.html#autotoc_md19", null ]
+    ] ],
+    [ "Spectrum++ Module (FFT and Filters)", "spectrum_module.html", [
+      [ "Where to start", "spectrum_module.html#autotoc_md20", null ],
+      [ "What the library computes", "spectrum_module.html#autotoc_md21", null ],
+      [ "How a filter works", "spectrum_module.html#autotoc_md22", null ],
+      [ "Building and testing", "spectrum_module.html#autotoc_md23", null ],
+      [ "Repository layout", "spectrum_module.html#autotoc_md24", null ],
+      [ "External references", "spectrum_module.html#autotoc_md25", null ],
+      [ "Algorithms and Their Cost", "algorithms.html", [
+        [ "1. The definition", "algorithms.html#autotoc_md26", null ],
+        [ "2. Algorithm selection", "algorithms.html#autotoc_md27", null ],
+        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md28", null ],
+        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md29", null ],
+        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md30", null ],
+        [ "6. Real input", "algorithms.html#autotoc_md31", null ],
+        [ "7. Normalization and round trip", "algorithms.html#autotoc_md32", null ],
+        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md33", null ],
+        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md34", null ],
+        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md35", null ],
+        [ "11. Costs and reuse", "algorithms.html#autotoc_md36", null ]
+      ] ]
+    ] ],
+    [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
-        [ "Functions", "functions_func.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
+        [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", null ],
         [ "Typedefs", "functions_type.html", null ],
         [ "Related Symbols", "functions_rela.html", null ]
@@ -63,8 +92,10 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"aligned__allocator_8hpp.html",
-"sparse__direct_8hpp_source.html"
+"algorithms.html",
+"classnumina_1_1matrix_1_1DenseMatrix.html#a782f9f967d56f548fb37036b2ecec833",
+"functions_func_c.html",
+"structnumina_1_1linalg_1_1SymmetricEigen.html#a396f1f669d6a9e9bf65b904ac4147ca9"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['validate_0',['validate',['../classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea',1,'numina::matrix::Topology::validate()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a84bf87a1abea5a202e178d6163758382',1,'numina::matrix::CompressedMatrix::validate() const']]],
-  ['values_1',['values',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e',1,'numina::matrix::CompressedMatrix']]],
-  ['view_2',['view',['../classnumina_1_1matrix_1_1DenseMatrix.html#a6418b8efad5d88e4db4ef84dd10c1bd5',1,'numina::matrix::DenseMatrix::view()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#acd04c124c9b2acbf881bfe99fb5a73dd',1,'numina::matrix::CompressedMatrix::view()']]]
+  ['update_5fvalues_0',['update_values',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2a150f3cc7438bc4a3f87fa4b85e7106',1,'numina::matrix::CompressedMatrix']]],
+  ['used_1',['used',['../classnumina_1_1matrix_1_1Arena.html#a8ef208777f682ec005400be4b6a1f2fb',1,'numina::matrix::Arena']]]
 ];

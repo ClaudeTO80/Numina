@@ -1,11 +1,24 @@
 var searchData=
 [
-  ['validate_0',['validate',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a84bf87a1abea5a202e178d6163758382',1,'numina::matrix::CompressedMatrix::validate()'],['../classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea',1,'numina::matrix::Topology::validate()']]],
-  ['value_1',['value',['../structnumina_1_1matrix_1_1Triplet.html#a485cefa8713ccc811fd0ed18e3ac1a1e',1,'numina::matrix::Triplet']]],
-  ['value_5ftype_2',['value_type',['../classnumina_1_1matrix_1_1AlignedAllocator.html#afc8a6781151fb2f2018f8da3f118a9a1',1,'numina::matrix::AlignedAllocator::value_type'],['../classnumina_1_1matrix_1_1DenseMatrix.html#adda6c4c0960a2c2e59ee80f7c984501f',1,'numina::matrix::DenseMatrix::value_type'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a25d8a319219d3bbe7a77457792b960f7',1,'numina::matrix::CompressedMatrix::value_type']]],
-  ['values_3',['values',['../structnumina_1_1matrix_1_1CompressedView.html#a7155adf680b5cc3d4ad0126956b6130a',1,'numina::matrix::CompressedView::values'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e',1,'numina::matrix::CompressedMatrix::values()'],['../structnumina_1_1linalg_1_1RealSchur.html#a87401d5f2240044d0c26d1128cb0770d',1,'numina::linalg::RealSchur::values'],['../structnumina_1_1linalg_1_1GeneralEigen.html#ad2ad4fe6c634ae2b4263809a65195694',1,'numina::linalg::GeneralEigen::values'],['../structnumina_1_1linalg_1_1SymmetricEigen.html#a396f1f669d6a9e9bf65b904ac4147ca9',1,'numina::linalg::SymmetricEigen::values']]],
-  ['values_5fonly_4',['values_only',['../lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a4af156fc4744eb540857c06444d48bac',1,'numina::linalg']]],
-  ['vectors_5',['vectors',['../structnumina_1_1linalg_1_1SymmetricEigen.html#a7cb57821fcde971bdb082253d3b0051c',1,'numina::linalg::SymmetricEigen::vectors'],['../structnumina_1_1linalg_1_1GeneralEigenOptions.html#a8d1487c23e819694a7e2eb154fda9fe4',1,'numina::linalg::GeneralEigenOptions::vectors'],['../structnumina_1_1linalg_1_1RealSchur.html#a22d91c4878a95925c72df42f3b72ab3d',1,'numina::linalg::RealSchur::vectors'],['../lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16',1,'numina::linalg::Vectors']]],
-  ['view_6',['view',['../classnumina_1_1matrix_1_1DenseMatrix.html#a6418b8efad5d88e4db4ef84dd10c1bd5',1,'numina::matrix::DenseMatrix::view()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#acd04c124c9b2acbf881bfe99fb5a73dd',1,'numina::matrix::CompressedMatrix::view()']]],
-  ['vt_7',['Vt',['../structnumina_1_1linalg_1_1Svd.html#afc97e70f3cb1410a64d238ccc89c4ad5',1,'numina::linalg::Svd']]]
+  ['lagrange_2ehpp_0',['lagrange.hpp',['../approxima_2interpolation_2lagrange_8hpp.html',1,'']]],
+  ['lapack_1',['lapack',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05',1,'lapacknumina::linalg'],['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ac3091542f1b34b7d1bc7199562f56d05',1,'lapacknumina::linalg']]],
+  ['lapack_2ehpp_2',['lapack.hpp',['../lapack_8hpp.html',1,'']]],
+  ['last_5flevel_5fmin_5fdegree_3',['last_level_min_degree',['../ordering_8hpp.html#aaa670f237bb447434195aaf7462fb97e',1,'numina::matrix::ordering']]],
+  ['layout_4',['Repository layout',['../spectrum_module.html#autotoc_md24',1,'']]],
+  ['lda_5',['lda',['../structnumina_1_1matrix_1_1BlasMatrix.html#aec9733fa79cbcf27f0e97155b56dab14',1,'numina::matrix::BlasMatrix::lda'],['../classnumina_1_1matrix_1_1DenseMatrix.html#a38e208ae9464b70ef4f9059356e943a6',1,'numina::matrix::DenseMatrix::lda()']]],
+  ['leading_20dimension_6',['Dense padded leading dimension',['../index.html#autotoc_md4',1,'']]],
+  ['least_5fsquares_7',['least_squares',['../classnumina_1_1linalg_1_1QRFactorization.html#a2849d15be920fa01ea037b67aae7e32b',1,'numina::linalg::QRFactorization::least_squares()'],['../lapack_8hpp.html#a9991a4abbdef98f9b388dfdca1974724',1,'numina::linalg::least_squares(matrix::DenseMatrix&lt; T &gt; A, std::span&lt; const T &gt; b)'],['../lapack_8hpp.html#ae58cda8abe15f9b02edd35180c9ddfe3',1,'numina::linalg::least_squares(matrix::DenseMatrix&lt; T &gt; A, matrix::DenseMatrix&lt; T &gt; B)']]],
+  ['least_5fsquares_2ehpp_8',['least_squares.hpp',['../least__squares_8hpp.html',1,'']]],
+  ['least_5fsquares_5fpivoted_9',['least_squares_pivoted',['../lapack_8hpp.html#a813250e5e73a9b5825e51298aa15778a',1,'numina::linalg']]],
+  ['leastsquarespolynomial_10',['LeastSquaresPolynomial',['../classnumina_1_1approxima_1_1LeastSquaresPolynomial.html',1,'numina::approxima']]],
+  ['left_11',['left',['../structnumina_1_1linalg_1_1GeneralEigen.html#af2ea9ab51b938c1b0cf234b9f8c90f33',1,'numina::linalg::GeneralEigen']]],
+  ['length_12',['4. Rader&apos;s algorithm (prime length)',['../algorithms.html#autotoc_md29',1,'']]],
+  ['level_13',['level',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html#a6d88b75ca3b73d2e21caf631dac8e141',1,'numina::approxima::MinimaxPolynomial']]],
+  ['lhp_5ffirst_14',['lhp_first',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a96a4d6af9c68a869d87fc8268fc8b92d',1,'numina::linalg']]],
+  ['library_20computes_15',['What the library computes',['../spectrum_module.html#autotoc_md21',1,'']]],
+  ['library_20provides_16',['What the library provides',['../index.html#autotoc_md2',1,'']]],
+  ['line_5felems_17',['line_elems',['../dense__matrix_8hpp.html#a5838957c05632b8837442950df373374',1,'numina::matrix']]],
+  ['linearinterpolator_18',['linearinterpolator',['../classnumina_1_1approxima_1_1LinearInterpolator.html#ae8581e798b962e3aceafecc4ad484d7b',1,'numina::approxima::LinearInterpolator::LinearInterpolator()'],['../classnumina_1_1approxima_1_1LinearInterpolator.html',1,'numina::approxima::LinearInterpolator&lt; X, Y &gt;']]],
+  ['lowpass_19',['LowPass',['../filter_8hpp.html#a9b7aced6b46832a9ecb0063cb212f990a835f2dc4fd545ddcd275198d9fbadf63',1,'numina::spectrum']]],
+  ['lufactorization_20',['LUFactorization',['../classnumina_1_1linalg_1_1LUFactorization.html',1,'numina::linalg']]]
 ];

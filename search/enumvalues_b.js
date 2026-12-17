@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['rank_5fdeficient_0',['rank_deficient',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ad0bd7fac8dfed66d51b53a0dbee5f408',1,'numina']]],
-  ['real_5fascending_1',['real_ascending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a8e0f998ed39d97ac8150785b7e0b7f64',1,'numina::linalg']]],
-  ['real_5fdescending_2',['real_descending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a99c4d50ac1a25fc790d928c8f43302a9',1,'numina::linalg']]],
-  ['rhp_5ffirst_3',['rhp_first',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a2f246e7fc9c49c89fa47c28a95679a08',1,'numina::linalg']]]
+  ['mixedradix_0',['MixedRadix',['../types_8hpp.html#aeaf254fa2fda6942ff116c6a0d754656ad5b1e5085dd5cd72c04dfb17e53b45ed',1,'numina::spectrum']]],
+  ['modulus_5fascending_1',['modulus_ascending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ace358cbd08b48127d8228da5e4c97ae5',1,'numina::linalg']]],
+  ['modulus_5fdescending_2',['modulus_descending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a62cefce8ca23fe48858e88b776c2d39b',1,'numina::linalg']]]
 ];

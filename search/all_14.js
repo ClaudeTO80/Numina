@@ -1,4 +1,30 @@
 var searchData=
 [
-  ['what_20the_20library_20provides_0',['What the library provides',['../index.html#autotoc_md2',1,'']]]
+  ['m_0',['m',['../structnumina_1_1matrix_1_1BlasMatrix.html#aeff600cd8608ac316d6a1c132c6336b8',1,'numina::matrix::BlasMatrix']]],
+  ['major_1',['major',['../sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd',1,'numina::matrix::Major'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#ade85c78537d21687c6947c225b20d51b',1,'numina::matrix::CompressedMatrix::major']]],
+  ['major_5fdim_2',['major_dim',['../classnumina_1_1matrix_1_1Topology.html#a0b93988b4458dfb0b15aaad8d31e5eaf',1,'numina::matrix::Topology']]],
+  ['major_5fptr_3',['major_ptr',['../structnumina_1_1matrix_1_1CompressedView.html#a3913bd27b8667667d4539190b529a7c2',1,'numina::matrix::CompressedView::major_ptr'],['../classnumina_1_1matrix_1_1Topology.html#a3e505b1d449643af65a74d51b2f5a29b',1,'numina::matrix::Topology::major_ptr()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#aacd42c0a8a90b9bc4c199acbce98d32c',1,'numina::matrix::CompressedMatrix::major_ptr()']]],
+  ['make_5fworkspace_4',['make_workspace',['../classnumina_1_1spectrum_1_1FilterPlan2D.html#a24f038c9e6cc500104ae3f4648519c1f',1,'numina::spectrum::FilterPlan2D::make_workspace()'],['../classnumina_1_1spectrum_1_1FilterPlan.html#a3989ade1713d99e1d953be38ded9121e',1,'numina::spectrum::FilterPlan::make_workspace()']]],
+  ['max_5ferror_5',['max_error',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html#ab99be4a4c6d67bf64ed41e552156babd',1,'numina::approxima::MinimaxPolynomial::max_error()'],['../classnumina_1_1approxima_1_1RationalApproximation.html#a3a618e06915451595fd998474dc24118',1,'numina::approxima::RationalApproximation::max_error()']]],
+  ['max_5fiterations_6',['max_iterations',['../structnumina_1_1approxima_1_1MinimaxControl.html#ae5f7bb23aa47ca89f3bb49f472bfb42c',1,'numina::approxima::MinimaxControl::max_iterations'],['../structnumina_1_1approxima_1_1RationalControl.html#a3ac9ba1be37cb18d5bd26df8b53e1ff4',1,'numina::approxima::RationalControl::max_iterations']]],
+  ['max_5fiters_7',['max_iters',['../structnumina_1_1linalg_1_1KrylovOptions.html#ad0f5f9fc1fd60735425094c5ed833c8f',1,'numina::linalg::KrylovOptions']]],
+  ['max_5fresidual_8',['max_residual',['../classnumina_1_1approxima_1_1LeastSquaresPolynomial.html#a597c6713ac25a484738bfce6b4f63b21',1,'numina::approxima::LeastSquaresPolynomial::max_residual()'],['../classnumina_1_1approxima_1_1OrthogonalPolynomialApproximation.html#a431881c02e6a14e846e38b0fb3192d1a',1,'numina::approxima::OrthogonalPolynomialApproximation::max_residual()']]],
+  ['max_5frounding_5festimate_9',['max_rounding_estimate',['../classnumina_1_1approxima_1_1BarycentricLagrange.html#a26929a2e808d4751ef5d9b6383a8e4fd',1,'numina::approxima::BarycentricLagrange']]],
+  ['max_5fsize_10',['max_size',['../classnumina_1_1matrix_1_1AlignedAllocator.html#a530eea4f53c8a185a7783c16af77c57f',1,'numina::matrix::AlignedAllocator']]],
+  ['message_11',['message',['../structnumina_1_1approxima_1_1Error.html#aa0793c45ccd8d8efd19b93249d41f86f',1,'numina::approxima::Error']]],
+  ['method_12',['method',['../structnumina_1_1linalg_1_1SparseDirectOptions.html#a9937c87cecde8d4df0935b17cdc26c3e',1,'numina::linalg::SparseDirectOptions']]],
+  ['methods_13',['Methods',['../approxima_module.html#autotoc_md16',1,'']]],
+  ['minimax_2ehpp_14',['minimax.hpp',['../minimax_8hpp.html',1,'']]],
+  ['minimaxcontrol_15',['MinimaxControl',['../structnumina_1_1approxima_1_1MinimaxControl.html',1,'numina::approxima']]],
+  ['minimaxpolynomial_16',['MinimaxPolynomial',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html',1,'numina::approxima']]],
+  ['minimum_5fdegree_5forder_17',['minimum_degree_order',['../ordering_8hpp.html#ac76b632beb4047725df0bc72860ad6a0',1,'numina::matrix']]],
+  ['minor_5fdim_18',['minor_dim',['../classnumina_1_1matrix_1_1Topology.html#a4945361389d0d6e80e8bf67acb66324e',1,'numina::matrix::Topology']]],
+  ['minor_5fidx_19',['minor_idx',['../structnumina_1_1matrix_1_1CompressedView.html#af9d070949960f8a1773e3dc30cabdb99',1,'numina::matrix::CompressedView::minor_idx'],['../classnumina_1_1matrix_1_1Topology.html#ab7a2e2b8d9c9e3cbf99d5b12d54fa88a',1,'numina::matrix::Topology::minor_idx()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a4762607dcdf70dabfdfde065a983b9bd',1,'numina::matrix::CompressedMatrix::minor_idx()']]],
+  ['mixedradix_20',['mixedradix',['../algorithms.html#autotoc_md28',1,'3. Cooley-Tukey (Radix2, Radix4, MixedRadix)'],['../types_8hpp.html#aeaf254fa2fda6942ff116c6a0d754656ad5b1e5085dd5cd72c04dfb17e53b45ed',1,'MixedRadixnumina::spectrum']]],
+  ['model_21',['Error model',['../index.html#autotoc_md9',1,'']]],
+  ['modes_22',['9. The seam (edge modes)',['../algorithms.html#autotoc_md34',1,'']]],
+  ['module_20fft_20and_20filters_23',['Spectrum++ Module (FFT and Filters)',['../spectrum_module.html',1,'']]],
+  ['modulus_5fascending_24',['modulus_ascending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ace358cbd08b48127d8228da5e4c97ae5',1,'numina::linalg']]],
+  ['modulus_5fdescending_25',['modulus_descending',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675a62cefce8ca23fe48858e88b776c2d39b',1,'numina::linalg']]],
+  ['multilinearinterpolator_26',['multilinearinterpolator',['../classnumina_1_1approxima_1_1MultilinearInterpolator.html#a5e55f7f2bd78fe7568f6dd681e914472',1,'numina::approxima::MultilinearInterpolator::MultilinearInterpolator()'],['../classnumina_1_1approxima_1_1MultilinearInterpolator.html',1,'numina::approxima::MultilinearInterpolator&lt; X, N, Y &gt;']]]
 ];

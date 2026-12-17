@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['padded_5flda_0',['padded_lda',['../dense__matrix_8hpp.html#ac5c3c63c397ed985d6ffbae30f1d00ef',1,'numina::matrix']]],
-  ['permute_5fcolumns_1',['permute_columns',['../ordering_8hpp.html#a806bc3a6b76da82064340513e4cfa8f3',1,'numina::matrix']]],
-  ['permute_5fsymmetric_2',['permute_symmetric',['../ordering_8hpp.html#af26ac18718dc89a8178369114890f9c0',1,'numina::matrix']]],
-  ['pseudo_5fperipheral_3',['pseudo_peripheral',['../ordering_8hpp.html#a1d38cfe2a63b01e7ba1c3512e7dcdf2d',1,'numina::matrix::ordering']]]
+  ['operator_28_29_0',['operator()',['../classnumina_1_1matrix_1_1DenseMatrix.html#a93a2b5f55ff684f8b4c84cde94dcb300',1,'numina::matrix::DenseMatrix::operator()(std::size_t i, std::size_t j) noexcept'],['../classnumina_1_1matrix_1_1DenseMatrix.html#ad4b3a3f9eabb18d8f39c5df64ffef1a0',1,'numina::matrix::DenseMatrix::operator()(std::size_t i, std::size_t j) const noexcept']]],
+  ['operator_3d_1',['operator=',['../classnumina_1_1matrix_1_1Arena.html#a792013e42e36ce7a16ab2a102dea17e1',1,'numina::matrix::Arena::operator=()'],['../classnumina_1_1matrix_1_1DenseMatrix.html#a45ffffd413fea7db8a069747f7619198',1,'numina::matrix::DenseMatrix::operator=()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a41c621c697ee27dd0f5d3f4697bf1878',1,'numina::matrix::CompressedMatrix::operator=()'],['../classnumina_1_1spectrum_1_1FFTPlan.html#a26c0541d0a644d424e26370904e07d7c',1,'numina::spectrum::FFTPlan::operator=()'],['../classnumina_1_1spectrum_1_1FFTPlanND.html#a073be35422a3b6bd804c6cee1236bd52',1,'numina::spectrum::FFTPlanND::operator=()'],['../classnumina_1_1spectrum_1_1RealFFTPlanND.html#a45827b7e098b0595594e9d27d294d7d7',1,'numina::spectrum::RealFFTPlanND::operator=()'],['../classnumina_1_1spectrum_1_1RealFFTPlan.html#ac93c44f648d5711f6f6ba3f0dc65dbe4',1,'numina::spectrum::RealFFTPlan::operator=()']]],
+  ['operator_5b_5d_2',['operator[]',['../classnumina_1_1approxima_1_1SampleSet.html#af0d1213705695030a37ac44fa6b34036',1,'numina::approxima::SampleSet']]]
 ];

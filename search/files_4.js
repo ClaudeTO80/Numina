@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['ginkgo_2ehpp_0',['ginkgo.hpp',['../ginkgo_8hpp.html',1,'']]],
-  ['ginkgo_5fsolvers_2ehpp_1',['ginkgo_solvers.hpp',['../ginkgo__solvers_8hpp.html',1,'']]]
+  ['error_2ehpp_0',['error.hpp',['../error_8hpp.html',1,'']]],
+  ['exceptions_2ehpp_1',['exceptions.hpp',['../exceptions_8hpp.html',1,'']]]
 ];

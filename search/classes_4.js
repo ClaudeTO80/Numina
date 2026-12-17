@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['generaleigen_0',['GeneralEigen',['../structnumina_1_1linalg_1_1GeneralEigen.html',1,'numina::linalg']]],
-  ['generaleigenoptions_1',['GeneralEigenOptions',['../structnumina_1_1linalg_1_1GeneralEigenOptions.html',1,'numina::linalg']]]
+  ['error_0',['Error',['../structnumina_1_1approxima_1_1Error.html',1,'numina::approxima']]],
+  ['evaluationoptions_1',['EvaluationOptions',['../structnumina_1_1approxima_1_1EvaluationOptions.html',1,'numina::approxima']]]
 ];

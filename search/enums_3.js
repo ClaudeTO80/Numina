@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['op_0',['Op',['../blas_8hpp.html#a74c6cec17014412768132d94175f4d5e',1,'numina::linalg']]]
+  ['filtertype_0',['FilterType',['../filter_8hpp.html#a9b7aced6b46832a9ecb0063cb212f990',1,'numina::spectrum']]],
+  ['firwindow_1',['FirWindow',['../stream__filter_8hpp.html#a126f790dc3f152b18f6e4fbd4e06b1f4',1,'numina::spectrum']]]
 ];

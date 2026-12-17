@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['value_5ftype_0',['value_type',['../classnumina_1_1matrix_1_1AlignedAllocator.html#afc8a6781151fb2f2018f8da3f118a9a1',1,'numina::matrix::AlignedAllocator::value_type'],['../classnumina_1_1matrix_1_1DenseMatrix.html#adda6c4c0960a2c2e59ee80f7c984501f',1,'numina::matrix::DenseMatrix::value_type'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a25d8a319219d3bbe7a77457792b960f7',1,'numina::matrix::CompressedMatrix::value_type']]]
+  ['topology_5ftype_0',['topology_type',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a1af5e1b33f3391519b1ac17920f21731',1,'numina::matrix::CompressedMatrix']]],
+  ['topologyhandle_1',['TopologyHandle',['../sparse__matrix_8hpp.html#a7dce1c03af39bdee85ca9d301c71cff5',1,'numina::matrix']]],
+  ['triplet_2',['Triplet',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a32bd0a00e9dc1729c7cccac73ebd1283',1,'numina::matrix::CompressedMatrix']]]
 ];

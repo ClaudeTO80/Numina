@@ -1,0 +1,13 @@
+<map id="/home/claude/numina/modules/interpolation/include/approxima/kernels/barycentric.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/kernels/barycentric.hpp">
+<area shape="rect" id="Node000001" title="Compiled double&#45;precision kernels for barycentric Lagrange interpolation." alt="" coords="281,5,480,75"/>
+<area shape="rect" id="Node000002" href="$approxima_2interpolation_2lagrange_8hpp.html" title="Barycentric Lagrange polynomial interpolation." alt="" coords="145,123,379,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="338,86,299,124,295,121,334,83"/>
+<area shape="rect" id="Node000006" href="$numinterp_2kernels_2barycentric_8hpp_source.html" title=" " alt="" coords="403,123,598,192"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="428,83,467,121,464,124,424,86"/>
+<area shape="rect" id="Node000003" href="$approxima_8hpp.html" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="5,247,255,302"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,203,162,249,158,245,211,199"/>
+<area shape="rect" id="Node000005" href="$numinterp_2interpolation_2lagrange_8hpp_source.html" title=" " alt="" coords="279,240,509,309"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="313,199,357,238,353,242,309,203"/>
+<area shape="rect" id="Node000004" href="$numinterp_8hpp.html" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="9,357,251,412"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="133,316,133,357,127,357,127,316"/>
+</map>

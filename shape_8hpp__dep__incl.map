@@ -1,0 +1,27 @@
+<map id="/home/claude/numina/modules/spectral/include/fft/shape.hpp" name="/home/claude/numina/modules/spectral/include/fft/shape.hpp">
+<area shape="rect" id="Node000001" title="Dimension descriptor for transforms of any rank." alt="" coords="260,5,449,60"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="170,519,360,573"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,49,184,59,122,73,70,90,36,110,16,139,9,166,12,237,12,342,16,374,28,402,47,428,70,451,126,489,185,516,183,521,124,494,67,455,43,432,24,405,11,375,6,342,6,237,4,166,11,136,33,106,67,85,120,68,183,54,246,44"/>
+<area shape="rect" id="Node000003" href="$fft__plan_8hpp_source.html" title=" " alt="" coords="46,108,236,163"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,68,198,110,196,106,286,63"/>
+<area shape="rect" id="Node000005" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="353,313,542,368"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="463,42,527,52,590,65,643,83,663,94,676,106,687,122,692,138,690,169,675,199,650,227,617,254,581,277,509,316,507,311,579,273,614,249,646,223,671,196,685,168,687,139,682,124,672,110,660,98,641,88,589,71,526,57,462,47"/>
+<area shape="rect" id="Node000007" href="$nd__plan_8hpp.html" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="260,108,449,163"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="357,74,357,108,352,108,352,74"/>
+<area shape="rect" id="Node000008" href="$real__nd__plan_8hpp.html" title="Plan for real&#45;to&#45;complex and complex&#45;to&#45;real transforms of grids of rank Rank." alt="" coords="473,108,662,163"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="423,63,513,106,511,110,421,68"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="150,176,176,308,197,390,225,470,250,517,245,520,220,472,192,391,171,310,144,177"/>
+<area shape="rect" id="Node000004" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="260,211,449,265"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="210,166,300,208,298,213,208,171"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="344,279,300,417,274,519,269,518,295,415,338,277"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="390,274,425,311,421,315,386,278"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="392,378,343,418,305,470,279,520,274,517,301,467,339,414,388,374"/>
+<area shape="rect" id="Node000006" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="353,416,542,471"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="450,382,450,416,445,416,445,382"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="390,480,314,521,312,516,387,475"/>
+<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="287,172,266,190,250,212,234,252,226,294,224,338,226,381,241,459,258,518,253,519,235,461,221,381,218,338,221,294,229,250,245,209,262,186,284,168"/>
+<area shape="poly" id="edge13_Node000007_Node000004" title=" " alt="" coords="357,176,357,211,352,211,352,176"/>
+<area shape="poly" id="edge15_Node000008_Node000002" title=" " alt="" coords="582,175,596,238,602,317,600,358,593,399,578,437,556,472,544,484,525,494,477,511,419,525,360,535,359,530,418,520,475,506,523,489,541,479,552,469,574,435,587,398,595,358,597,317,590,239,577,176"/>
+<area shape="poly" id="edge17_Node000008_Node000004" title=" " alt="" coords="501,171,411,213,409,208,499,166"/>
+<area shape="poly" id="edge16_Node000008_Node000005" title=" " alt="" coords="548,176,466,314,461,311,543,173"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="/home/claude/numina/modules/spectral/include/fft/stream_filter.hpp" name="/home/claude/numina/modules/spectral/include/fft/stream_filter.hpp">
+<area shape="rect" id="Node000001" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="5,5,195,60"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="5,108,195,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,74,103,108,97,108,97,74"/>
+</map>

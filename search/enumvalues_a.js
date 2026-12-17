@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['non_5funit_5frow_5fstride_0',['non_unit_row_stride',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef3912fb931646b7741a8adeae2d65cf',1,'numina']]],
-  ['none_1',['none',['../blas_8hpp.html#a74c6cec17014412768132d94175f4d5ea334c4a4c42fdb79d7ebc3e73b517e6f8',1,'numina::linalg']]]
+  ['lapack_0',['lapack',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ac3091542f1b34b7d1bc7199562f56d05',1,'lapacknumina::linalg'],['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05',1,'lapacknumina::linalg']]],
+  ['lhp_5ffirst_1',['lhp_first',['../lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a96a4d6af9c68a869d87fc8268fc8b92d',1,'numina::linalg']]],
+  ['lowpass_2',['LowPass',['../filter_8hpp.html#a9b7aced6b46832a9ecb0063cb212f990a835f2dc4fd545ddcd275198d9fbadf63',1,'numina::spectrum']]]
 ];
