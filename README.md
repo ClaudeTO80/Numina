@@ -339,6 +339,13 @@ image build, so the exact OS image can change over time.
 The backend integration tests and the dense operations tests are not in the
 workflow. They need the dependencies built in `3rdParty/`.
 
+The workflow configures the whole repository, so the numerical modules are built
+and tested in every job as well: the interpolation module (`NUMINA_BUILD_INTERPOLATION`)
+and the spectral module (`NUMINA_BUILD_SPECTRAL`), both ON by default. Two effects to
+watch: the spectral stress tests run in each job, including the sanitizer job, where
+they are slower than the rest; and the top-level CMake minimum is now 3.25. Neither
+has been observed on GitHub Actions yet, so the first run after the merge is the check.
+
 ## Dense operations (BLIS and LAPACKE)
 
 `numina/backend/blas.hpp` and `numina/backend/lapack.hpp` operate on `DenseMatrix`

@@ -53,9 +53,9 @@ Ordered by importance. Measurements are in `docs/roadmap.md`, item 10.
 - [ ] Butterfly for large odd factors and fusion of the twiddle pass into the butterfly pass.
       Open and deliberately not started: the estimated gain for the fusion is about 10%, so it
       needs a measurement cycle of its own, not a fast change.
-- [ ] Repository description and topics: not set. The proxy refuses repository settings
-      writes (`PATCH repos/...` and `PUT .../topics` return 403). To set them by hand, use the
-      description and topics suggested in the commit message of this branch.
+- [ ] Repository description and topics: obsolete after the merge into Numina. The module no
+      longer has its own repository; the standalone repository is to be deleted, and its
+      description and topics with it. Nothing to set here.
 - [x] Kaiser design by attenuation: the formula is conservative for the raised-cosine masks.
       Checked by a one-sided test in `test_kaiser_and_batch` (`tests/test_extensions.cpp`).
 - [x] Ringing on steps: the lever is the transition width of the mask, not the window (8.2%

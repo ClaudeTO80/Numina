@@ -2,6 +2,8 @@
 
 ## Unreleased
 ### Changed
+- Moved into the Numina repository as `modules/interpolation/`. The public API, the namespace and the
+  headers are unchanged. The CI workflow stayed with the standalone repository.
 - CI workflow redefined: jobs `gcc-linux`, `clang-linux` (libc++), `mingw64` (tests run only if Wine is installed), kept `windows-msvc`, `macos-clang` and `aarch64`. Permissions are read-only and concurrent runs on the same ref are cancelled.
 - README and TODO updated to C++23 and to the approximation methods.
 

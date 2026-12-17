@@ -130,8 +130,9 @@ Status as of 1.0.0.
     - CI: the `coverage` job of `main` runs and its "Upload to Codecov" step succeeds
       (run 47071965717 and the runs before it). The badge therefore points to real uploads.
       I cannot see the Codecov dashboard, so the percentage shown there is not verified here.
-    - Not done: repository description and topics. The session's proxy refuses repository
-      settings writes (HTTP 403). Suggested description and topics are in the note below.
+    - Not done: repository description and topics. Obsolete since 2026-12-17: the module is
+      now part of the Numina repository, and the standalone repository is being retired. The
+      suggested description and topics are kept in the note below for reference.
       Suggested description: "Spectrum++: C++20 Fourier transforms (1D, 2D, 3D; real;
       Bluestein, Rader, mixed-radix) with frequency filters, edge modes, transition bands
       and streaming FIR." Suggested topics: fft, fourier-transform, signal-processing, cpp20,

@@ -1,5 +1,9 @@
 # Approxima
 
+> **Module of Numina.** This library is part of the Numina repository, in `modules/interpolation/`.
+> It was previously published as a standalone repository. Build it from this directory, or from the
+> top level of Numina with `NUMINA_BUILD_INTERPOLATION=ON`.
+
 C++23 library for one-dimensional and N-dimensional numerical interpolation and approximation.
 
 Approxima (formerly **NumInterp**) provides validated sample sets, several interpolation methods with derivatives and integrals where applicable, explicit out-of-domain policies, and a compile-time common interface. The interpolators are templates in headers. The library also contains compiled double-precision kernels and explicit instantiations, so it is built and installed as a static or shared library.
@@ -34,7 +38,9 @@ Approxima (formerly **NumInterp**) provides validated sample sets, several inter
 - OpenMP is optional. When found, it parallelizes some kernels and `evaluate_all`. Apple Clang has no OpenMP, so the build runs serially there.
 - No other external dependencies.
 
-Verified in this repository:
+Verified in the standalone repository before the merge into Numina. After the merge, the
+combined Numina tree was rebuilt and the nine CTest targets of this module passed (see the root
+README, *Verified status*).
 
 | Platform | Compiler | Build | Tests |
 |---|---|---|---|
@@ -45,7 +51,7 @@ Verified in this repository:
 | Windows | MSVC | CI job `windows-msvc` | not verified locally |
 | macOS | Apple Clang | CI job `macos-clang` | not verified locally |
 
-The CI workflow (`.github/workflows/ci.yml`) defines these jobs: `gcc-linux`, `clang-linux` (libc++), `mingw64` (cross build; tests run only if Wine is installed on the runner), `windows-msvc`, `macos-clang` and `aarch64` (qemu). The workflow was checked as valid YAML and its gcc, clang and MinGW configurations were run locally; it has not yet been run by GitHub Actions.
+The CI jobs of the standalone repository (`gcc-linux`, `clang-linux` with libc++, `mingw64`, `windows-msvc`, `macos-clang` and `aarch64` under qemu) are not part of this module; the workflow file stayed with the standalone repository. The MSVC and macOS jobs were never run by GitHub Actions, so those platforms remain unverified.
 
 ## Build, install and test
 
@@ -204,15 +210,12 @@ The `numinterp` namespace, the `numinterp/` include paths, `find_package(NumInte
 ## Repository layout
 
 ```
-include/approxima/        Umbrella header
-include/numinterp/        Templates (core, data, search, interpolation, multidimensional)
-include/numinterp/kernels Compiled double-precision kernels (declarations)
+include/approxima/        Umbrella header, approximation and interpolation headers
+include/numinterp/        Deprecated forwarding headers to approxima/
 src/                      Compiled kernels and explicit instantiations
-tests/                    Five CTest targets
+tests/                    CTest targets
 examples/                 Minimal usage example
 cmake/                    Package configuration templates and toolchain files
-consumer/                 Installed-package consumer check
-.github/workflows/        CI: native, MSVC, macOS, cross builds
 ```
 
 ## Status
@@ -221,4 +224,4 @@ Version 0.11.0 is pre-1.0. The public API may change between minor versions.
 
 ## License
 
-See the license file of the repository.
+See [LICENSE](LICENSE).

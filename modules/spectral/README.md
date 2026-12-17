@@ -11,11 +11,11 @@
   <a href="https://en.cppreference.com/w/cpp/20"><img src="https://img.shields.io/badge/C%2B%2B-20-blue?logo=cplusplus" alt="C++20"></a>
   <a href="#status"><img src="https://img.shields.io/badge/status-early%20development-orange" alt="Status: early development"></a>
   <a href="CMakeLists.txt"><img src="https://img.shields.io/badge/version-1.0.0-blue" alt="Version 1.0.0"></a>
-  <a href="https://github.com/ClaudeTO80/Spectrum-/actions/workflows/ci.yml"><img src="https://github.com/ClaudeTO80/Spectrum-/actions/workflows/ci.yml/badge.svg" alt="CI: tests passing"></a>
-  <a href="https://codecov.io/gh/ClaudeTO80/Spectrum-"><img src="https://codecov.io/gh/ClaudeTO80/Spectrum-/graph/badge.svg" alt="Test coverage"></a>
 </p>
 
-**Documentation:** https://claudeto80.github.io/Spectrum-/
+**Module of Numina:** this library is part of the Numina repository, in `modules/spectral/`.
+It was previously published as a standalone repository. Build it from this directory or from the
+top level of Numina with `NUMINA_BUILD_SPECTRAL=ON`.
 
 A standalone C++20 Fourier transform library, published under the `Spectrum` namespace. The current release implements
 complex one-dimensional transforms in single and double precision, with an
@@ -596,14 +596,10 @@ The stress tests take about 15 seconds in a Release build on the development mac
 
 ### Continuous integration
 
-The workflow in `.github/workflows/ci.yml` runs on every push and pull request:
-
-- `build`: GCC and Clang on Linux, MSVC on Windows.
-- `mingw`: MinGW-w64 GCC under MSYS2, on Windows.
-- `sanitizers`: GCC and Clang with AddressSanitizer and UBSan, static library only.
-- `static-analysis`: clang-tidy. The bugprone and performance checks block the job; the
-  clang-analyzer and misc checks are advisory.
-- `coverage`: gcovr report, uploaded to Codecov.
+The CI workflows of the standalone Spectrum repository (`build`, `mingw`, `sanitizers`,
+`static-analysis` with clang-tidy, and `coverage` with gcovr and Codecov) are not part of this
+module. The Numina workflow in `.github/workflows/ci.yml` at the top level is the one that now
+builds it. The workflows of the old repository are retired together with it.
 
 To run the sanitizer build locally:
 
@@ -635,14 +631,14 @@ The exported target names are `FFT::FFTStatic` and `FFT::FFTShared`.
 
 ## Documentation
 
-- [Developer manual (Doxygen, published on GitHub Pages)](https://claudeto80.github.io/Spectrum-/)
+- [Developer manual (Doxygen sources in `docs/doxygen/`)](docs/doxygen/mainpage.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [Open tasks](todo.md)
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ClaudeTO80/Spectrum-/blob/main/LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 <p align="center">
 

@@ -87,7 +87,7 @@ Legenda: **[alta]** risultati errati senza segnalazione · **[media]** comportam
 ## Verifiche non eseguite (0.12.0)
 
 - [ ] **Windows: esecuzione dei test.** La cross-compilazione MinGW compila e collega, ma Wine non si avvia in questo ambiente (anche un programma Hello World termina con `free(): invalid pointer`). Eseguire `ctest` su un Windows reale o su un runner con Wine funzionante.
-- [ ] **MSVC e macOS.** Non compilati in locale. Verificati solo dai job CI in `.github/workflows/ci.yml`. OpenMP su MSVC è limitato a OpenMP 2.0 (indice con segno, un solo `parallel for`, niente `collapse` né `omp simd`); il codice rispetta questo vincolo ma non è stato compilato con MSVC.
+- [ ] **MSVC e macOS.** Non compilati in locale. Verificati solo dai job CI del repository standalone (`.github/workflows/ci.yml`), non inclusi in Numina. OpenMP su MSVC è limitato a OpenMP 2.0 (indice con segno, un solo `parallel for`, niente `collapse` né `omp simd`); il codice rispetta questo vincolo ma non è stato compilato con MSVC.
 - [ ] **Clang con libstdc++.** Clang 18 con libstdc++ 13 non fornisce `<expected>`: la configurazione si ferma con un messaggio. Richiede libc++ o una libstdc++ più recente.
 - [ ] **Stima dell'errore di approssimazione.** La guardia di Lagrange copre solo l'arrotondamento. Una stima dell'errore di troncamento del polinomio resta aperta.
 - [ ] **Workflow CI su GitHub.** `ci.yml` è valido come YAML e le configurazioni gcc, clang e MinGW sono state eseguite localmente, ma non ancora da GitHub Actions. Controllare la tab Actions dopo il push.
