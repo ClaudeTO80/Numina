@@ -41,7 +41,10 @@ class OrthogonalPolynomialApproximation {
 public:
     /**
      * @brief Fits a polynomial of degree @p degree with optional sample weights.
+     * @param data Validated samples to fit.
+     * @param degree Degree of the fitted polynomial; it must be less than the number of samples.
      * @param weights One positive weight per sample, in coordinate order. Empty means unit weights.
+     * @param options Out-of-domain policy kept by the approximation and applied to every later query.
      * @return The fit, or invalid_input for too few samples or bad weights, or
      *         singular_system when a basis norm vanishes.
      */

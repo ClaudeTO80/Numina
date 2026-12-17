@@ -16,10 +16,29 @@ namespace numina::approxima {
 // Piecewise cubic spline. Supports natural and clamped endpoint conditions.
 // The tridiagonal system is solved using the Thomas algorithm; its matrix
 // coefficients are scalar while the right-hand side may be vector/tensor-like.
+/// Cubic spline interpolant of class \f$C^2\f$, with four boundary conditions.
+/// @details On each cell the spline is cubic. With \f$h_i=x_{i+1}-x_i\f$ and the second
+/// derivatives \f$M_i = S''(x_i)\f$, the cell formula is
+/// \f[ S(x)= y_i + b_i\,dx + \tfrac{M_i}{2}dx^2 + \frac{M_{i+1}-M_i}{6h_i}dx^3,\qquad dx=x-x_i. \f]
+/// The \f$M_i\f$ solve a tridiagonal system, with \f$\delta_i=(y_{i+1}-y_i)/h_i\f$:
+/// \f[ h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}=6(\delta_i-\delta_{i-1}). \f]
+/// The boundary condition closes the system: natural (\f$M_0=M_{n-1}=0\f$), clamped (prescribed
+/// end slopes), not-a-knot (third derivative continuous at the second and penultimate nodes),
+/// or periodic. The periodic case needs at least four samples, scalar ordinates and
+/// \f$y_0=y_{n-1}\f$; it makes \f$S'\f$ and \f$S''\f$ agree at the two ends. The natural and clamped
+/// systems are solved by the Thomas algorithm; the others by Gaussian elimination with partial pivoting.
+/// @see SplineBoundary, SampleSet, EvaluationOptions
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
 class CubicSpline {
 public:
+    /// Builds the spline: assembles and solves the system for the second derivatives.
+    /// @param data Validated samples, at least three for the chosen boundary.
+    /// @param boundary Boundary condition; default natural.
+    /// @param left_slope Required end slope for SplineBoundary::clamped, at the left end.
+    /// @param right_slope Required end slope for SplineBoundary::clamped, at the right end.
+    /// @param options Out-of-domain policy stored with the spline.
+    /// @return The spline, or an Error (singular_system if the system is singular).
     static Result<CubicSpline> create(
         SampleSet<X, Y> data,
         SplineBoundary boundary = SplineBoundary::natural,
@@ -153,6 +172,7 @@ public:
         return spline;
     }
 
+    /// Value of the spline at q.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -176,6 +196,7 @@ public:
         return result;
     }
 
+    /// First derivative \f$S'(q)\f$.
     [[nodiscard]] Result<Y> derivative(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -194,6 +215,7 @@ public:
         return result;
     }
 
+    /// Second derivative \f$S''(q)\f$, linear on each cell and continuous across the nodes.
     [[nodiscard]] Result<Y> second_derivative(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -209,6 +231,8 @@ public:
 
     // Exact integral of the piecewise-cubic representation, including the
     // selected clamp/linear extrapolation policy outside the data domain.
+    /// Exact integral of the cubic pieces over [a, b].
+    /// @return The integral, oriented as integral(b, a) == -integral(a, b).
     [[nodiscard]] Result<Y> integral(X a, X b) const {
         if (!std::isfinite(static_cast<double>(a)) || !std::isfinite(static_cast<double>(b)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Integration limits must be finite"});
@@ -248,7 +272,9 @@ public:
         return total;
     }
 
+    /// The samples the spline was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// Boundary condition the spline was built with.
     [[nodiscard]] SplineBoundary boundary() const noexcept { return boundary_; }
 
 private:

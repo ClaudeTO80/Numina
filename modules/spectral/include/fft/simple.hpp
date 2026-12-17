@@ -175,6 +175,8 @@ template<std::floating_point T>
 /**
  * @brief Inverse of forward_real_2d, scaled by 1/(rows*cols).
  * @param spectrum Row-major rows x (cols/2 + 1) bins, as produced by forward_real_2d.
+ * @param rows Number of rows of the output plane.
+ * @param cols Number of columns of the output plane.
  * @throws InvalidSizeException if a dimension is zero or spectrum.size() is not
  *         rows*(cols/2 + 1).
  */

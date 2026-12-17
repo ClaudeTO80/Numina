@@ -58,7 +58,9 @@ public:
 
     ~RealFFTPlan();
 
+    /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlan(RealFFTPlan&&) noexcept;
+    /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlan& operator=(RealFFTPlan&&) noexcept;
 
     RealFFTPlan(const RealFFTPlan&) = delete;
@@ -107,6 +109,8 @@ public:
     /**
      * @brief Forward transform with scratch memory given as a raw buffer.
      *
+     * @param in           Real input of N samples.
+     * @param out          Complex output of N/2 + 1 bins (spectrum_size()).
      * @param scratch      At least @p scratch_size elements, and at least
      *                     workspace_size(). Must not overlap @p in or @p out.
      * @param scratch_size Number of elements in @p scratch.

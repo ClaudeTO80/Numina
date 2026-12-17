@@ -98,7 +98,7 @@ split recursively to every factor gives \f$O(N \log N)\f$ for powers of two.
   (the recursion is intended; see the note in `todo.md`). Its workspace is \f$N\f$ elements,
   see \ref numina::spectrum::FFTPlan::workspace_size.
 
-Reference: Cooley and Tukey (1965), see the \ref mainpage "main page" references.
+Reference: Cooley and Tukey (1965), see the \ref spectrum_module "module page" references.
 
 ## 4. Rader's algorithm (prime length)
 
@@ -133,7 +133,7 @@ The convolution is computed with a power-of-two transform of length \f$M \ge 2N-
 cost is \f$O(M \log M)\f$ for any \f$N\f$. The workspace holds two buffers of length \f$M\f$,
 which is what \ref numina::spectrum::FFTPlan::workspace_size reports.
 
-Reference: Bluestein (1970), see the \ref mainpage "main page" references.
+Reference: Bluestein (1970), see the \ref spectrum_module "module page" references.
 
 ## 6. Real input
 
@@ -174,7 +174,7 @@ G(f) = 1 - \tfrac{1}{2}\left[1 - \cos\!\left(\pi\, \mathrm{clamp}\!\left(\tfrac{
 which falls from 1 to 0 across \f$[f_c - \Delta f/2,\; f_c + \Delta f/2]\f$, with \f$G = 0.5\f$ at
 \f$f_c\f$. With \f$\Delta f = 0\f$ the gain is the indicator of the kept band. High-pass,
 band-pass and band-stop are built from the same raised-cosine edges, as implemented in
-\ref numina::spectrum::detail::mask_gain.
+`numina::spectrum::detail::mask_gain`, an internal helper.
 
 Two effects limit a brick-wall mask:
 
@@ -184,7 +184,7 @@ Two effects limit a brick-wall mask:
 - **Ringing.** A step in the mask produces an overshoot in the time (or space) domain.
   The overshoot measured in the test suite is about 8% for a transition of 40 Hz and about
   0.4% for 200 Hz, for both Hann and Kaiser windows at equal taps. The width of the
-  transition controls it; the window matters less. See \subpage md_docs_2roadmap, item 10.
+  transition controls it; the window matters less. See [roadmap](https://github.com/ClaudeTO80/Numina/blob/main/modules/spectral/docs/roadmap.md), item 10.
 
 ## 9. The seam (edge modes)
 

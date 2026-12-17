@@ -63,7 +63,9 @@ public:
 
     ~RealFFTPlanND();
 
+    /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlanND(RealFFTPlanND&&) noexcept;
+    /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlanND& operator=(RealFFTPlanND&&) noexcept;
 
     RealFFTPlanND(const RealFFTPlanND&) = delete;
