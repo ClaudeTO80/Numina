@@ -1181,6 +1181,589 @@ void test_qr_complete(std::mt19937& rng) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Complex input: general eigenproblem (zgeev) and complex Schur form (zgees).
+// ---------------------------------------------------------------------------
+
+// Builds an n x n complex matrix with real and imaginary parts uniform in [-1, 1].
+template <typename T>
+DenseMatrix<std::complex<T>> random_complex_matrix(std::size_t n, std::mt19937& rng) {
+    DenseMatrix<std::complex<T>> M;
+    if (!M.resize(n, n)) {
+        std::fprintf(stderr, "resize failed\n");
+        std::exit(EXIT_FAILURE);
+    }
+    std::uniform_real_distribution<T> dist(T(-1), T(1));
+    for (std::size_t j = 0; j < n; ++j)
+        for (std::size_t i = 0; i < n; ++i)
+            M(i, j) = std::complex<T>(dist(rng), dist(rng));
+    return M;
+}
+
+// Widens a complex element to double, for the checks.
+template <typename T>
+std::complex<double> to_cd(const std::complex<T>& z) {
+    return {static_cast<double>(z.real()), static_cast<double>(z.imag())};
+}
+
+template <typename T>
+double max_modulus(const DenseMatrix<std::complex<T>>& M) {
+    double m = 0.0;
+    for (std::size_t j = 0; j < M.cols(); ++j)
+        for (std::size_t i = 0; i < M.rows(); ++i)
+            m = std::max(m, std::abs(to_cd(M(i, j))));
+    return m;
+}
+
+// Largest |A v - λ v| over all the computed right eigenpairs, in double.
+template <typename T>
+double complex_eigen_residual(const DenseMatrix<std::complex<T>>& A,
+                              const numina::linalg::GeneralEigen<T>& g) {
+    const std::size_t n = A.rows();
+    double worst = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const std::complex<double> lam = to_cd(g.values[c]);
+        for (std::size_t i = 0; i < n; ++i) {
+            std::complex<double> acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += to_cd(A(i, p)) * to_cd(g.right(p, c));
+            worst = std::max(worst, std::abs(acc - lam * to_cd(g.right(i, c))));
+        }
+    }
+    return worst;
+}
+
+template <typename T>
+void test_complex_general_eigen(std::mt19937& rng) {
+    using numina::linalg::EigenOrder;
+    using numina::linalg::GeneralEigenOptions;
+    using numina::linalg::Vectors;
+    using C = std::complex<double>;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+
+    // Random complex matrix: every eigenvalue is genuinely complex, no pairing.
+    const std::size_t n = 20;
+    DenseMatrix<std::complex<T>> M = random_complex_matrix<T>(n, rng);
+    DenseMatrix<std::complex<T>> M0 = M.clone();
+    const double scale = (1.0 + max_modulus(M0)) * static_cast<double>(n);
+
+    GeneralEigenOptions both;
+    both.vectors = Vectors::both;
+    auto eig = numina::linalg::general_eigen<T>(std::move(M), both);
+    CHECK(eig.has_value());
+    if (!eig) return;
+    CHECK(eig->values.size() == n);
+    CHECK(eig->right.rows() == n && eig->right.cols() == n);
+    CHECK(eig->left.rows() == n && eig->left.cols() == n);
+
+    // A v = λ v, and every right eigenvector has unit norm.
+    CHECK(complex_eigen_residual(M0, *eig) <= tol * scale);
+    double worst_norm = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        double norm2 = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+            norm2 += std::norm(to_cd(eig->right(i, c)));
+        worst_norm = std::max(worst_norm, std::abs(std::sqrt(norm2) - 1.0));
+    }
+    CHECK(worst_norm <= tol * static_cast<double>(n));
+
+    // uᴴ A = λ uᴴ for the left eigenvectors.
+    double worst_left = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const C lam = to_cd(eig->values[c]);
+        for (std::size_t j = 0; j < n; ++j) {
+            C acc = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+                acc += std::conj(to_cd(eig->left(i, c))) * to_cd(M0(i, j));
+            worst_left = std::max(worst_left,
+                                  std::abs(acc - lam * std::conj(to_cd(eig->left(j, c)))));
+        }
+    }
+    CHECK(worst_left <= tol * scale);
+
+    // The eigenvalues sum to the trace.
+    C trace = 0.0, esum = 0.0;
+    for (std::size_t i = 0; i < n; ++i) trace += to_cd(M0(i, i));
+    for (std::size_t c = 0; c < n; ++c) esum += to_cd(eig->values[c]);
+    CHECK(std::abs(trace - esum) <= tol * scale);
+
+    // The values-only path returns the same spectrum (compared as sorted multisets).
+    auto vals = numina::linalg::general_eigenvalues<T>(M0.clone());
+    CHECK(vals.has_value());
+    if (vals) {
+        auto key = [](const C& a, const C& b) {
+            return a.real() != b.real() ? a.real() < b.real() : a.imag() < b.imag();
+        };
+        std::vector<C> a, b;
+        for (std::size_t k = 0; k < n; ++k) {
+            a.push_back(to_cd(eig->values[k]));
+            b.push_back(to_cd((*vals)[k]));
+        }
+        std::sort(a.begin(), a.end(), key);
+        std::sort(b.begin(), b.end(), key);
+        double worst_spec = 0.0;
+        for (std::size_t k = 0; k < n; ++k)
+            worst_spec = std::max(worst_spec, std::abs(a[k] - b[k]));
+        CHECK(worst_spec <= tol * scale);
+    }
+
+    // Ordering: the values are sorted, and each vector still belongs to its value.
+    for (EigenOrder order : {EigenOrder::real_ascending, EigenOrder::modulus_descending}) {
+        GeneralEigenOptions opts;
+        opts.vectors = Vectors::right;
+        opts.order = order;
+        auto s = numina::linalg::general_eigen<T>(M0.clone(), opts);
+        CHECK(s.has_value());
+        if (!s) continue;
+        const bool asc = order == EigenOrder::real_ascending;
+        auto key_of = [&](const std::complex<T>& z) {
+            return asc ? to_cd(z).real() : std::abs(to_cd(z));
+        };
+        bool sorted = true;
+        for (std::size_t k = 1; k < n; ++k) {
+            const double prev = key_of(s->values[k - 1]);
+            const double cur = key_of(s->values[k]);
+            sorted = sorted && (asc ? prev <= cur : prev >= cur);
+        }
+        CHECK(sorted);
+        CHECK(complex_eigen_residual(M0, *s) <= tol * scale);
+    }
+
+    // Upper triangular: the eigenvalues are the diagonal, complex on purpose.
+    DenseMatrix<std::complex<T>> U;
+    CHECK(U.resize(3, 3).has_value());
+    const std::complex<T> d[3] = {{T(1), T(2)}, {T(-1), T(0.5)}, {T(3), T(-1)}};
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 3; ++j)
+            U(i, j) = (i == j) ? d[i] : (j > i ? std::complex<T>(T(0.5), T(-0.25))
+                                               : std::complex<T>(T(0), T(0)));
+    auto tri = numina::linalg::general_eigenvalues<T>(U.clone(), EigenOrder::real_ascending);
+    CHECK(tri.has_value());
+    if (tri) {
+        const C want[3] = {{-1.0, 0.5}, {1.0, 2.0}, {3.0, -1.0}};
+        for (std::size_t k = 0; k < 3; ++k)
+            CHECK(std::abs(to_cd((*tri)[k]) - want[k]) <= tol * 4.0);
+    }
+
+    // Errors: non-square input, and the empty matrix.
+    DenseMatrix<std::complex<T>> W;
+    CHECK(W.resize(3, 4).has_value());
+    auto bad = numina::linalg::general_eigen<T>(std::move(W));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+    DenseMatrix<std::complex<T>> E;
+    auto empty = numina::linalg::general_eigen<T>(std::move(E));
+    CHECK(empty.has_value() && empty->values.empty());
+}
+
+template <typename T>
+void test_complex_schur(std::mt19937& rng) {
+    using numina::linalg::SchurOrder;
+    using C = std::complex<double>;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 16;
+    DenseMatrix<std::complex<T>> A = random_complex_matrix<T>(n, rng);
+    DenseMatrix<std::complex<T>> A0 = A.clone();
+    const double scale = (1.0 + max_modulus(A0)) * static_cast<double>(n);
+
+    auto F = numina::linalg::complex_schur<T>(std::move(A));
+    CHECK(F.has_value());
+    if (!F) return;
+    const auto& Z = F->vectors;
+    const auto& Tm = F->form;
+
+    // Z unitary: Zᴴ Z = I.
+    double worst_unit = 0.0;
+    for (std::size_t a = 0; a < n; ++a)
+        for (std::size_t b = 0; b < n; ++b) {
+            C acc = 0.0;
+            for (std::size_t p = 0; p < n; ++p)
+                acc += std::conj(to_cd(Z(p, a))) * to_cd(Z(p, b));
+            worst_unit = std::max(worst_unit, std::abs(acc - (a == b ? 1.0 : 0.0)));
+        }
+    CHECK(worst_unit <= tol);
+
+    // A Z = Z T.
+    double worst_az = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j) {
+            C lhs = 0.0, rhs = 0.0;
+            for (std::size_t p = 0; p < n; ++p) {
+                lhs += to_cd(A0(i, p)) * to_cd(Z(p, j));
+                rhs += to_cd(Z(i, p)) * to_cd(Tm(p, j));
+            }
+            worst_az = std::max(worst_az, std::abs(lhs - rhs));
+        }
+    CHECK(worst_az <= tol * scale);
+
+    // Upper triangular: zero strictly below the diagonal.
+    double below = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < i; ++j)
+            below = std::max(below, std::abs(to_cd(Tm(i, j))));
+    CHECK(below <= tol * scale);
+
+    // The diagonal of T is the list of eigenvalues.
+    double worst_diag = 0.0;
+    for (std::size_t k = 0; k < n; ++k)
+        worst_diag = std::max(worst_diag, std::abs(to_cd(F->values[k]) - to_cd(Tm(k, k))));
+    CHECK(worst_diag <= tol * scale);
+
+    // The spectrum agrees with the general eigenproblem (as multisets).
+    auto ref = numina::linalg::general_eigenvalues<T>(A0.clone());
+    CHECK(ref.has_value());
+    if (ref) {
+        auto key = [](const C& a, const C& b) {
+            return a.real() != b.real() ? a.real() < b.real() : a.imag() < b.imag();
+        };
+        std::vector<C> a, b;
+        for (std::size_t k = 0; k < n; ++k) {
+            a.push_back(to_cd(F->values[k]));
+            b.push_back(to_cd((*ref)[k]));
+        }
+        std::sort(a.begin(), a.end(), key);
+        std::sort(b.begin(), b.end(), key);
+        double worst = 0.0;
+        for (std::size_t k = 0; k < n; ++k)
+            worst = std::max(worst, std::abs(a[k] - b[k]));
+        CHECK(worst <= tol * scale);
+    }
+
+    // Ordering: the selected eigenvalues come first, the others after.
+    for (SchurOrder order : {SchurOrder::lhp_first, SchurOrder::rhp_first}) {
+        const bool lhp = order == SchurOrder::lhp_first;
+        auto sorted = numina::linalg::complex_schur<T>(A0.clone(), false, order);
+        CHECK(sorted.has_value());
+        if (!sorted) continue;
+        bool split = true;
+        for (std::size_t k = 0; k < n; ++k) {
+            const double re = to_cd(sorted->values[k]).real();
+            const bool selected_here = lhp ? re < 0.0 : re > 0.0;
+            split = split && (k < sorted->selected ? selected_here : !selected_here);
+        }
+        CHECK(split);
+    }
+
+    // Errors: non-square input.
+    DenseMatrix<std::complex<T>> W;
+    CHECK(W.resize(3, 4).has_value());
+    auto bad = numina::linalg::complex_schur<T>(std::move(W));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+}
+
+// ---------------------------------------------------------------------------
+// Generalized eigenproblem (ggev, zggev), SVD by gesvd, ordering by predicate.
+// ---------------------------------------------------------------------------
+
+template <typename T>
+DenseMatrix<std::complex<T>> as_complex(const DenseMatrix<T>& M) {
+    DenseMatrix<std::complex<T>> out;
+    if (!out.resize(M.rows(), M.cols())) {
+        std::fprintf(stderr, "resize failed\n");
+        std::exit(EXIT_FAILURE);
+    }
+    for (std::size_t j = 0; j < M.cols(); ++j)
+        for (std::size_t i = 0; i < M.rows(); ++i)
+            out(i, j) = std::complex<T>(M(i, j), T(0));
+    return out;
+}
+
+// Largest residual of beta A x = alpha B x over the right eigenpairs, relative to the
+// size of each pair and of the pencil.
+template <typename T>
+double generalized_right_residual(const DenseMatrix<std::complex<T>>& A,
+                                  const DenseMatrix<std::complex<T>>& B,
+                                  const numina::linalg::GeneralizedEigen<T>& g) {
+    const std::size_t n = A.rows();
+    const double pencil = 1.0 + max_modulus(A) + max_modulus(B);
+    double worst = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const std::complex<double> al = to_cd(g.alpha[c]), be = to_cd(g.beta[c]);
+        const double size = (std::abs(al) + std::abs(be)) * pencil;
+        for (std::size_t i = 0; i < n; ++i) {
+            std::complex<double> ax = 0.0, bx = 0.0;
+            for (std::size_t p = 0; p < n; ++p) {
+                ax += to_cd(A(i, p)) * to_cd(g.right(p, c));
+                bx += to_cd(B(i, p)) * to_cd(g.right(p, c));
+            }
+            worst = std::max(worst, std::abs(be * ax - al * bx) / size);
+        }
+    }
+    return worst;
+}
+
+// Largest residual of uᴴ (beta A - alpha B) = 0 over the left eigenpairs.
+template <typename T>
+double generalized_left_residual(const DenseMatrix<std::complex<T>>& A,
+                                 const DenseMatrix<std::complex<T>>& B,
+                                 const numina::linalg::GeneralizedEigen<T>& g) {
+    const std::size_t n = A.rows();
+    const double pencil = 1.0 + max_modulus(A) + max_modulus(B);
+    double worst = 0.0;
+    for (std::size_t c = 0; c < n; ++c) {
+        const std::complex<double> al = to_cd(g.alpha[c]), be = to_cd(g.beta[c]);
+        const double size = (std::abs(al) + std::abs(be)) * pencil;
+        for (std::size_t j = 0; j < n; ++j) {
+            std::complex<double> acc = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+                acc += std::conj(to_cd(g.left(i, c))) * (be * to_cd(A(i, j)) - al * to_cd(B(i, j)));
+            worst = std::max(worst, std::abs(acc) / size);
+        }
+    }
+    return worst;
+}
+
+template <typename T>
+void test_generalized(std::mt19937& rng) {
+    using numina::linalg::Vectors;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 12;
+
+    // Random real pencil. B is shifted to be well conditioned, so every eigenvalue is finite.
+    DenseMatrix<T> A = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> B = random_matrix<T>(n, n, rng);
+    for (std::size_t i = 0; i < n; ++i) B(i, i) += T(4);
+    const DenseMatrix<std::complex<T>> Ac = as_complex(A), Bc = as_complex(B);
+    auto g = numina::linalg::generalized_eigen<T>(std::move(A), std::move(B), Vectors::both);
+    CHECK(g.has_value());
+    if (!g) return;
+    CHECK(g->alpha.size() == n && g->beta.size() == n && g->values.size() == n);
+    CHECK(g->right.rows() == n && g->right.cols() == n);
+    CHECK(g->left.rows() == n && g->left.cols() == n);
+    bool any_infinite = false;
+    for (bool inf : g->infinite) any_infinite = any_infinite || inf;
+    CHECK(!any_infinite);
+    CHECK(generalized_right_residual(Ac, Bc, *g) <= tol * static_cast<double>(n));
+    CHECK(generalized_left_residual(Ac, Bc, *g) <= tol * static_cast<double>(n));
+
+    // Diagonal pencil: the eigenvalues are the ratios of the diagonals. With a zero
+    // in B, one eigenvalue is infinite and the other three are finite.
+    DenseMatrix<T> D, E;
+    CHECK(D.resize(4, 4).has_value() && E.resize(4, 4).has_value());
+    const T dd[4] = {T(1), T(2), T(3), T(4)};
+    const T ee[4] = {T(1), T(1), T(0), T(1)};
+    for (std::size_t i = 0; i < 4; ++i) {
+        D(i, i) = dd[i];
+        E(i, i) = ee[i];
+    }
+    auto diag = numina::linalg::generalized_eigen<T>(std::move(D), std::move(E), Vectors::none);
+    CHECK(diag.has_value());
+    if (diag) {
+        CHECK(diag->right.cols() == 0 && diag->left.cols() == 0);
+        std::vector<double> finite;
+        std::size_t infinite_count = 0;
+        for (std::size_t k = 0; k < 4; ++k) {
+            if (diag->infinite[k]) {
+                ++infinite_count;
+                CHECK(std::isinf(static_cast<double>(diag->values[k].real())));
+            } else {
+                finite.push_back(static_cast<double>(diag->values[k].real()));
+            }
+        }
+        std::sort(finite.begin(), finite.end());
+        CHECK(infinite_count == 1);
+        CHECK(finite.size() == 3);
+        if (finite.size() == 3) {
+            CHECK(std::abs(finite[0] - 1.0) < tol && std::abs(finite[1] - 2.0) < tol &&
+                  std::abs(finite[2] - 4.0) < tol);
+        }
+    }
+
+    // Errors: shapes that do not match.
+    DenseMatrix<T> P, Q;
+    CHECK(P.resize(3, 3).has_value() && Q.resize(4, 4).has_value());
+    auto bad = numina::linalg::generalized_eigen<T>(std::move(P), std::move(Q));
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+}
+
+template <typename T>
+void test_generalized_complex(std::mt19937& rng) {
+    using numina::linalg::Vectors;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 10;
+    DenseMatrix<std::complex<T>> A = random_complex_matrix<T>(n, rng);
+    DenseMatrix<std::complex<T>> B = random_complex_matrix<T>(n, rng);
+    for (std::size_t i = 0; i < n; ++i) B(i, i) += std::complex<T>(T(4), T(0));
+    const DenseMatrix<std::complex<T>> Ac = A.clone(), Bc = B.clone();
+    auto g = numina::linalg::generalized_eigen<T>(std::move(A), std::move(B), Vectors::both);
+    CHECK(g.has_value());
+    if (!g) return;
+    CHECK(g->right.cols() == n && g->left.cols() == n);
+    CHECK(generalized_right_residual(Ac, Bc, *g) <= tol * static_cast<double>(n));
+    CHECK(generalized_left_residual(Ac, Bc, *g) <= tol * static_cast<double>(n));
+}
+
+template <typename T>
+void test_svd_drivers(std::mt19937& rng) {
+    using numina::linalg::SvdDriver;
+    using numina::linalg::SvdJob;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::pair<std::size_t, std::size_t> shapes[] = {{7, 4}, {4, 7}, {9, 9}};
+    for (const auto& [m, n] : shapes) {
+        const std::size_t k = std::min(m, n);
+        DenseMatrix<T> A = random_matrix<T>(m, n, rng);
+        const DenseMatrix<T> A0 = A.clone();
+        const double scale = (1.0 + max_abs(A0)) * static_cast<double>(k);
+
+        auto dc = numina::linalg::svd<T>(A.clone(), SvdJob::full, SvdDriver::divide_and_conquer);
+        auto qr = numina::linalg::svd<T>(A.clone(), SvdJob::full, SvdDriver::qr_iteration);
+        CHECK(dc.has_value() && qr.has_value());
+        if (!dc || !qr) continue;
+
+        // Both drivers give the same singular values.
+        double worst_s = 0.0;
+        for (std::size_t j = 0; j < k; ++j)
+            worst_s = std::max(worst_s, std::abs(static_cast<double>(dc->s[j] - qr->s[j])));
+        CHECK(worst_s <= tol * scale);
+
+        // gesvd: U and Vt are orthogonal, and A = U diag(s) Vt on the first k vectors.
+        double worst_orth = 0.0;
+        for (std::size_t a = 0; a < m; ++a)
+            for (std::size_t b = 0; b < m; ++b) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < m; ++p)
+                    acc += static_cast<double>(qr->U(p, a)) * static_cast<double>(qr->U(p, b));
+                worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+            }
+        for (std::size_t a = 0; a < n; ++a)
+            for (std::size_t b = 0; b < n; ++b) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < n; ++p)
+                    acc += static_cast<double>(qr->Vt(a, p)) * static_cast<double>(qr->Vt(b, p));
+                worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+            }
+        CHECK(worst_orth <= tol);
+
+        double worst_rec = 0.0;
+        for (std::size_t i = 0; i < m; ++i)
+            for (std::size_t j = 0; j < n; ++j) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < k; ++p)
+                    acc += static_cast<double>(qr->U(i, p)) * static_cast<double>(qr->s[p]) *
+                           static_cast<double>(qr->Vt(p, j));
+                worst_rec = std::max(worst_rec, std::abs(acc - static_cast<double>(A0(i, j))));
+            }
+        CHECK(worst_rec <= tol * scale);
+
+        // Economy and values-only through gesvd agree with gesdd.
+        auto eco = numina::linalg::svd<T>(A.clone(), SvdJob::economy, SvdDriver::qr_iteration);
+        auto vals = numina::linalg::svd<T>(A.clone(), SvdJob::values_only, SvdDriver::qr_iteration);
+        CHECK(eco.has_value() && vals.has_value());
+        if (eco && vals) {
+            CHECK(eco->U.rows() == m && eco->U.cols() == k && eco->Vt.rows() == k && eco->Vt.cols() == n);
+            CHECK(vals->U.rows() == 0 && vals->Vt.rows() == 0);
+            double worst_v = 0.0;
+            for (std::size_t j = 0; j < k; ++j)
+                worst_v = std::max(worst_v, std::abs(static_cast<double>(vals->s[j] - dc->s[j])));
+            CHECK(worst_v <= tol * scale);
+        }
+    }
+}
+
+template <typename T>
+void test_ordered_schur(std::mt19937& rng) {
+    using numina::linalg::SchurOrder;
+    const double tol = std::is_same_v<T, double> ? 1e-9 : 1e-3;
+    const std::size_t n = 14;
+
+    // Real: a criterion on the real part, and one on the modulus, which also selects
+    // whole complex pairs at once (both members have the same modulus).
+    DenseMatrix<T> A = random_matrix<T>(n, n, rng);
+    const DenseMatrix<T> A0 = A.clone();
+    const double scale = (1.0 + max_abs(A0)) * static_cast<double>(n);
+    auto ref = numina::linalg::general_eigenvalues<T>(A0.clone());
+    CHECK(ref.has_value());
+
+    auto by_real = [](const std::complex<T>& z) { return z.real() > T(0); };
+    auto by_modulus = [](const std::complex<T>& z) { return std::abs(z) < T(1); };
+
+    auto F = numina::linalg::real_schur_ordered<T>(A.clone(), by_real);
+    CHECK(F.has_value());
+    if (F) {
+        // Still a real Schur form: Z orthogonal and A Z = Z T.
+        const auto& Z = F->vectors;
+        const auto& Tm = F->form;
+        double worst_orth = 0.0, worst_az = 0.0;
+        for (std::size_t a = 0; a < n; ++a)
+            for (std::size_t b = 0; b < n; ++b) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < n; ++p)
+                    acc += static_cast<double>(Z(p, a)) * static_cast<double>(Z(p, b));
+                worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+            }
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = 0; j < n; ++j) {
+                double lhs = 0.0, rhs = 0.0;
+                for (std::size_t p = 0; p < n; ++p) {
+                    lhs += static_cast<double>(A0(i, p)) * static_cast<double>(Z(p, j));
+                    rhs += static_cast<double>(Z(i, p)) * static_cast<double>(Tm(p, j));
+                }
+                worst_az = std::max(worst_az, std::abs(lhs - rhs));
+            }
+        CHECK(worst_orth <= tol);
+        CHECK(worst_az <= tol * scale);
+
+        // Same spectrum as the matrix.
+        if (ref) {
+            auto key = [](const std::complex<T>& a, const std::complex<T>& b) {
+                return a.real() != b.real() ? a.real() < b.real() : a.imag() < b.imag();
+            };
+            std::vector<std::complex<T>> a = F->values, b = *ref;
+            std::sort(a.begin(), a.end(), key);
+            std::sort(b.begin(), b.end(), key);
+            double worst = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+                worst = std::max(worst, std::abs(static_cast<double>(a[i].real() - b[i].real())) +
+                                            std::abs(static_cast<double>(a[i].imag() - b[i].imag())));
+            CHECK(worst <= tol * scale);
+        }
+
+        // The selected eigenvalues come first, and their count is the number satisfying pred.
+        std::size_t count = 0;
+        bool split = true;
+        for (std::size_t k = 0; k < n; ++k) {
+            const bool sel_here = by_real(F->values[k]);
+            count += sel_here ? 1 : 0;
+            split = split && (k < F->selected ? sel_here : !sel_here);
+        }
+        CHECK(split);
+        CHECK(count == F->selected);
+    }
+
+    auto G = numina::linalg::real_schur_ordered<T>(A.clone(), by_modulus, false);
+    CHECK(G.has_value());
+    if (G) {
+        bool split = true;
+        for (std::size_t k = 0; k < n; ++k) {
+            const bool sel_here = by_modulus(G->values[k]);
+            split = split && (k < G->selected ? sel_here : !sel_here);
+        }
+        CHECK(split);
+    }
+
+    // Complex, with a criterion on the modulus.
+    DenseMatrix<std::complex<T>> C = random_complex_matrix<T>(n, rng);
+    auto H = numina::linalg::complex_schur_ordered<T>(std::move(C), by_modulus);
+    CHECK(H.has_value());
+    if (H) {
+        bool split = true;
+        for (std::size_t k = 0; k < n; ++k) {
+            const bool sel_here = by_modulus(H->values[k]);
+            split = split && (k < H->selected ? sel_here : !sel_here);
+        }
+        CHECK(split);
+    }
+
+    // The default LAPACK order is still reachable: its selected count is zero there.
+    auto plain = numina::linalg::real_schur<T>(A.clone(), false, SchurOrder::lapack);
+    CHECK(plain.has_value() && plain->selected == 0);
+
+    // Errors: non-square input.
+    DenseMatrix<T> W;
+    CHECK(W.resize(3, 4).has_value());
+    auto bad = numina::linalg::real_schur_ordered<T>(std::move(W), by_real);
+    CHECK(!bad.has_value() && bad.error() == Error::dimension_mismatch);
+}
+
 } // namespace
 
 int main() {
@@ -1213,6 +1796,18 @@ int main() {
     test_svd<float>(rng);
     test_real_schur<double>(rng);
     test_real_schur<float>(rng);
+    test_complex_general_eigen<double>(rng);
+    test_complex_general_eigen<float>(rng);
+    test_complex_schur<double>(rng);
+    test_complex_schur<float>(rng);
+    test_generalized<double>(rng);
+    test_generalized<float>(rng);
+    test_generalized_complex<double>(rng);
+    test_generalized_complex<float>(rng);
+    test_svd_drivers<double>(rng);
+    test_svd_drivers<float>(rng);
+    test_ordered_schur<double>(rng);
+    test_ordered_schur<float>(rng);
     test_qr<double>(rng);
     test_qr<float>(rng);
     test_qr_calls<double>(rng);
