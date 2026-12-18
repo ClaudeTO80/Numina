@@ -8,7 +8,9 @@
  * becomes the factor, so the factorization occupies the same memory as the
  * input, with the padded leading dimension unchanged.
  *
- * Elements are float or double. LP64 only, as for blas.hpp.
+ * Elements are float or double, or std::complex of either for the eigenproblems
+ * and the Schur form (general_eigen, general_eigenvalues and complex_schur).
+ * LP64 only, as for blas.hpp.
  *
  * Failure mapping:
  *   - non-square input                  -> dimension_mismatch
@@ -21,6 +23,19 @@
 #ifndef NUMINA_BACKEND_LAPACK_HPP
 #define NUMINA_BACKEND_LAPACK_HPP
 
+// LAPACKE's complex types. The reference lapack.h picks the C99 _Complex type when
+// compiled as C++, which -Wpedantic rejects. As the header documents, the C++ type
+// is chosen here instead: std::complex has the layout of the C type, and LAPACKE
+// then takes the element pointers of the matrices directly. Must come before lapacke.h.
+#include <complex>
+/// LAPACKE element type for single-precision complex data, std::complex<float> here.
+#ifndef lapack_complex_float
+#define lapack_complex_float std::complex<float>
+#endif
+/// LAPACKE element type for double-precision complex data, std::complex<double> here.
+#ifndef lapack_complex_double
+#define lapack_complex_double std::complex<double>
+#endif
 #include <lapacke.h>
 
 #include <algorithm>
@@ -133,6 +148,21 @@ inline lapack_int lapacke_gesdd(char jobz, lapack_int m, lapack_int n, float* a,
     return LAPACKE_sgesdd(LAPACK_COL_MAJOR, jobz, m, n, a, lda, s, u, ldu, vt, ldvt);
 }
 
+// SVD by bidiagonal QR iteration (gesvd). jobu and jobvt are 'N', 'S' or 'A', with the
+// same meaning as jobz for gesdd. superb is workspace of length min(m, n).
+inline lapack_int lapacke_gesvd(char jobu, char jobvt, lapack_int m, lapack_int n, double* a,
+                                lapack_int lda, double* s, double* u, lapack_int ldu,
+                                double* vt, lapack_int ldvt, double* superb) {
+    return LAPACKE_dgesvd(LAPACK_COL_MAJOR, jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt,
+                          superb);
+}
+inline lapack_int lapacke_gesvd(char jobu, char jobvt, lapack_int m, lapack_int n, float* a,
+                                lapack_int lda, float* s, float* u, lapack_int ldu, float* vt,
+                                lapack_int ldvt, float* superb) {
+    return LAPACKE_sgesvd(LAPACK_COL_MAJOR, jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt,
+                          superb);
+}
+
 // Real Schur decomposition A = Z T Zᵀ. sort is 'N' (no reordering) or 'S' (the
 // eigenvalues for which select returns true are moved to the top of T).
 inline lapack_int lapacke_gees(char jobvs, char sort, LAPACK_D_SELECT2 select,
@@ -146,6 +176,112 @@ inline lapack_int lapacke_gees(char jobvs, char sort, LAPACK_S_SELECT2 select,
                                float* wr, float* wi, float* vs, lapack_int ldvs) {
     return LAPACKE_sgees(LAPACK_COL_MAJOR, jobvs, sort, select, n, a, lda, sdim, wr, wi,
                          vs, ldvs);
+}
+
+// Complex counterparts. The complex routines return the eigenvalues in a single
+// array w, with no wr/wi split. The element type is lapack_complex_*, which is
+// std::complex here (see the top of this file), so no pointer conversion is needed.
+
+// Complex general eigensolver (zgeev, cgeev). Same job convention as the real one.
+inline lapack_int lapacke_geev(char jobvl, char jobvr, lapack_int n, std::complex<double>* a,
+                               lapack_int lda, std::complex<double>* w, std::complex<double>* vl,
+                               lapack_int ldvl, std::complex<double>* vr, lapack_int ldvr) {
+    return LAPACKE_zgeev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, w, vl, ldvl, vr, ldvr);
+}
+inline lapack_int lapacke_geev(char jobvl, char jobvr, lapack_int n, std::complex<float>* a,
+                               lapack_int lda, std::complex<float>* w, std::complex<float>* vl,
+                               lapack_int ldvl, std::complex<float>* vr, lapack_int ldvr) {
+    return LAPACKE_cgeev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, w, vl, ldvl, vr, ldvr);
+}
+
+// Complex Schur decomposition (zgees, cgees). The sort and select convention is that of
+// the real routine; select takes the complex eigenvalue, see select_lhp_z below.
+inline lapack_int lapacke_gees(char jobvs, char sort, LAPACK_Z_SELECT1 select, lapack_int n,
+                               std::complex<double>* a, lapack_int lda, lapack_int* sdim,
+                               std::complex<double>* w, std::complex<double>* vs,
+                               lapack_int ldvs) {
+    return LAPACKE_zgees(LAPACK_COL_MAJOR, jobvs, sort, select, n, a, lda, sdim, w, vs, ldvs);
+}
+inline lapack_int lapacke_gees(char jobvs, char sort, LAPACK_C_SELECT1 select, lapack_int n,
+                               std::complex<float>* a, lapack_int lda, lapack_int* sdim,
+                               std::complex<float>* w, std::complex<float>* vs,
+                               lapack_int ldvs) {
+    return LAPACKE_cgees(LAPACK_COL_MAJOR, jobvs, sort, select, n, a, lda, sdim, w, vs, ldvs);
+}
+
+// Generalized eigenproblem A x = λ B x (ggev, zggev). The real routine returns each
+// eigenvalue as (alphar + i alphai) / beta with real beta; the complex one returns
+// alpha and beta complex. A zero beta means an infinite eigenvalue.
+inline lapack_int lapacke_ggev(char jobvl, char jobvr, lapack_int n, double* a, lapack_int lda,
+                               double* b, lapack_int ldb, double* alphar, double* alphai,
+                               double* beta, double* vl, lapack_int ldvl, double* vr,
+                               lapack_int ldvr) {
+    return LAPACKE_dggev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, b, ldb, alphar, alphai,
+                         beta, vl, ldvl, vr, ldvr);
+}
+inline lapack_int lapacke_ggev(char jobvl, char jobvr, lapack_int n, float* a, lapack_int lda,
+                               float* b, lapack_int ldb, float* alphar, float* alphai,
+                               float* beta, float* vl, lapack_int ldvl, float* vr,
+                               lapack_int ldvr) {
+    return LAPACKE_sggev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, b, ldb, alphar, alphai,
+                         beta, vl, ldvl, vr, ldvr);
+}
+inline lapack_int lapacke_ggev(char jobvl, char jobvr, lapack_int n, std::complex<double>* a,
+                               lapack_int lda, std::complex<double>* b, lapack_int ldb,
+                               std::complex<double>* alpha, std::complex<double>* beta,
+                               std::complex<double>* vl, lapack_int ldvl,
+                               std::complex<double>* vr, lapack_int ldvr) {
+    return LAPACKE_zggev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl,
+                         ldvl, vr, ldvr);
+}
+inline lapack_int lapacke_ggev(char jobvl, char jobvr, lapack_int n, std::complex<float>* a,
+                               lapack_int lda, std::complex<float>* b, lapack_int ldb,
+                               std::complex<float>* alpha, std::complex<float>* beta,
+                               std::complex<float>* vl, lapack_int ldvl,
+                               std::complex<float>* vr, lapack_int ldvr) {
+    return LAPACKE_cggev(LAPACK_COL_MAJOR, jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl,
+                         ldvl, vr, ldvr);
+}
+
+// Reordering of a Schur form by a selection array (trsen, ztrsen). Unlike gees, the
+// criterion is not fixed by LAPACK: select[i] marks the eigenvalue at position i. For a
+// real 2x2 block both of its positions must be marked alike. No condition numbers.
+// The _work variants are used with a workspace of n elements, which is what the
+// reordering needs when no condition numbers are requested. The high-level LAPACKE
+// routine crashes in its workspace query in the LAPACKE 3.12 build tested here.
+inline lapack_int lapacke_trsen(char job, char compq, const lapack_logical* select, lapack_int n,
+                                double* t, lapack_int ldt, double* q, lapack_int ldq,
+                                double* wr, double* wi, lapack_int* m) {
+    std::vector<double> work(static_cast<std::size_t>(std::max<lapack_int>(n, 1)));
+    lapack_int iwork = 1;
+    return LAPACKE_dtrsen_work(LAPACK_COL_MAJOR, job, compq, select, n, t, ldt, q, ldq, wr,
+                               wi, m, nullptr, nullptr, work.data(),
+                               static_cast<lapack_int>(work.size()), &iwork, 1);
+}
+inline lapack_int lapacke_trsen(char job, char compq, const lapack_logical* select, lapack_int n,
+                                float* t, lapack_int ldt, float* q, lapack_int ldq, float* wr,
+                                float* wi, lapack_int* m) {
+    std::vector<float> work(static_cast<std::size_t>(std::max<lapack_int>(n, 1)));
+    lapack_int iwork = 1;
+    return LAPACKE_strsen_work(LAPACK_COL_MAJOR, job, compq, select, n, t, ldt, q, ldq, wr,
+                               wi, m, nullptr, nullptr, work.data(),
+                               static_cast<lapack_int>(work.size()), &iwork, 1);
+}
+inline lapack_int lapacke_trsen(char job, char compq, const lapack_logical* select, lapack_int n,
+                                std::complex<double>* t, lapack_int ldt, std::complex<double>* q,
+                                lapack_int ldq, std::complex<double>* w, lapack_int* m) {
+    std::vector<std::complex<double>> work(static_cast<std::size_t>(std::max<lapack_int>(n, 1)));
+    return LAPACKE_ztrsen_work(LAPACK_COL_MAJOR, job, compq, select, n, t, ldt, q, ldq, w, m,
+                               nullptr, nullptr, work.data(),
+                               static_cast<lapack_int>(work.size()));
+}
+inline lapack_int lapacke_trsen(char job, char compq, const lapack_logical* select, lapack_int n,
+                                std::complex<float>* t, lapack_int ldt, std::complex<float>* q,
+                                lapack_int ldq, std::complex<float>* w, lapack_int* m) {
+    std::vector<std::complex<float>> work(static_cast<std::size_t>(std::max<lapack_int>(n, 1)));
+    return LAPACKE_ctrsen_work(LAPACK_COL_MAJOR, job, compq, select, n, t, ldt, q, ldq, w, m,
+                               nullptr, nullptr, work.data(),
+                               static_cast<lapack_int>(work.size()));
 }
 
 // The _work variants take a caller-provided workspace, so that no allocation
@@ -491,22 +627,40 @@ enum class EigenOrder {
     modulus_descending ///< By modulus, largest first.
 };
 
-/// Options of general_eigen. The defaults give the right eigenvectors in LAPACK order.
+/**
+ * @brief Options of general_eigen.
+ *
+ * @details The defaults compute the right eigenvectors and return the eigenvalues
+ * in the order LAPACK produces. general_eigenvalues takes only the order and
+ * computes no vectors.
+ *
+ * @see Vectors, EigenOrder, general_eigen
+ */
 struct GeneralEigenOptions {
+    /// Which eigenvectors to compute. The default is the right eigenvectors.
     Vectors vectors = Vectors::right;
+    /// Order of the returned eigenvalues. The default is the order LAPACK produces.
     EigenOrder order = EigenOrder::lapack;
 };
 
 /**
- * @brief Eigen-decomposition of a general square matrix.
+ * @brief Eigen-decomposition of a general square matrix, real or complex.
  *
- * Complex eigenvalues come in conjugate pairs, and the eigenvectors are complex
- * even when the matrix is real. Each eigenvector has unit Euclidean norm; for a
- * complex pair, the entry of largest modulus is real (LAPACK convention).
- * The right eigenvectors satisfy A v = λ v. The left eigenvectors satisfy
- * uᴴ A = λ uᴴ, that is, u is a right eigenvector of Aᴴ.
+ * @details For each eigenvalue \f$\lambda\f$ the decomposition holds the right
+ * eigenvector \f$v\f$ and, on request, the left eigenvector \f$u\f$:
+ * \f[ A v = \lambda v, \qquad u^{H} A = \lambda u^{H}. \f]
+ * The left vector is therefore a right eigenvector of \f$A^{H}\f$. Each vector has
+ * unit Euclidean norm, \f$\lVert v \rVert_2 = 1\f$, and its entry of largest
+ * modulus is real, which fixes the arbitrary phase (LAPACK convention).
  *
- * @tparam T float or double.
+ * For a real matrix, complex eigenvalues come in conjugate pairs and their
+ * eigenvectors are complex even when \f$A\f$ is real. LAPACK stores each pair in
+ * packed real form, and the decomposition unpacks it into complex columns. For a
+ * complex matrix no pairing occurs.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @see general_eigen, general_eigenvalues, GeneralEigenOptions
+ * @see https://netlib.org/lapack/explore-html/topics.html
  */
 template <typename T>
 struct GeneralEigen {
@@ -604,6 +758,62 @@ lapack_int run_geev(const matrix::BlasMatrix<T>& bA, bool right, bool left, std:
                         right ? vr.data() : nullptr, right ? bA.n : 1);
 }
 
+/// Runs zgeev or cgeev on a complex BLAS view. The vector arrays are used only when requested.
+template <typename R>
+lapack_int run_geev_complex(const matrix::BlasMatrix<std::complex<R>>& bA, bool right, bool left,
+                            std::vector<std::complex<R>>& w, std::vector<std::complex<R>>& vl,
+                            std::vector<std::complex<R>>& vr) {
+    return lapacke_geev(left ? 'V' : 'N', right ? 'V' : 'N', bA.n, bA.data, bA.lda, w.data(),
+                        left ? vl.data() : nullptr, left ? bA.n : 1,
+                        right ? vr.data() : nullptr, right ? bA.n : 1);
+}
+
+/// Sorts a decomposition in place: the eigenvalues, and the columns of the vectors that were computed.
+/// The vectors are detected as computed by their size, which is 0x0 unless requested.
+template <typename T>
+std::expected<void, Error> sort_general_eigen(GeneralEigen<T>& out, EigenOrder order) {
+    if (order == EigenOrder::lapack) {
+        return {};
+    }
+    const auto perm = eigen_permutation(out.values, order);
+    std::vector<std::complex<T>> sorted(out.values.size());
+    for (std::size_t k = 0; k < perm.size(); ++k) {
+        sorted[k] = out.values[perm[k]];
+    }
+    out.values = std::move(sorted);
+    if (out.right.cols() != 0) {
+        auto p = permute_columns(out.right, perm);
+        if (!p) {
+            return std::unexpected(p.error());
+        }
+        out.right = std::move(*p);
+    }
+    if (out.left.cols() != 0) {
+        auto p = permute_columns(out.left, perm);
+        if (!p) {
+            return std::unexpected(p.error());
+        }
+        out.left = std::move(*p);
+    }
+    return {};
+}
+
+/// Wraps an n x n column-major buffer, as returned by LAPACK, in a DenseMatrix.
+template <typename C>
+std::expected<matrix::DenseMatrix<C>, Error> from_column_major(const std::vector<C>& packed,
+                                                               std::size_t n) {
+    matrix::DenseMatrix<C> out;
+    if (auto r = out.resize(n, n); !r) {
+        return std::unexpected(r.error());
+    }
+    for (std::size_t j = 0; j < n; ++j) {
+        for (std::size_t i = 0; i < n; ++i) {
+            out(i, j) = packed[i + j * n];
+        }
+    }
+    return out;
+}
+
 } // namespace detail
 
 /**
@@ -662,32 +872,12 @@ template <typename T>
         left = std::move(*u);
     }
 
-    if (opts.order != EigenOrder::lapack) {
-        const auto perm = detail::eigen_permutation(values, opts.order);
-        std::vector<std::complex<T>> sorted(n);
-        for (std::size_t k = 0; k < n; ++k) {
-            sorted[k] = values[perm[k]];
-        }
-        values = std::move(sorted);
-        if (want_right) {
-            auto p = detail::permute_columns(right, perm);
-            if (!p) {
-                return std::unexpected(p.error());
-            }
-            right = std::move(*p);
-        }
-        if (want_left) {
-            auto p = detail::permute_columns(left, perm);
-            if (!p) {
-                return std::unexpected(p.error());
-            }
-            left = std::move(*p);
-        }
-    }
-
     out.values = std::move(values);
     out.right = std::move(right);
     out.left = std::move(left);
+    if (auto s = detail::sort_general_eigen(out, opts.order); !s) {
+        return std::unexpected(s.error());
+    }
     return out;
 }
 
@@ -716,6 +906,310 @@ general_eigenvalues(matrix::DenseMatrix<T> A, EigenOrder order = EigenOrder::lap
     return std::move(r->values);
 }
 
+/**
+ * @brief Eigen-decomposition of a general complex square matrix (zgeev, cgeev).
+ *
+ * @details There are no conjugate pairs to unpack: the eigenvalues and eigenvectors
+ * come out complex from LAPACK, and column k of each vector matrix belongs to
+ * values[k]. The problem solved is
+ * \f[ A v = \lambda v, \qquad u^{H} A = \lambda u^{H}, \qquad \lVert v \rVert_2 = 1, \f]
+ * with the entry of largest modulus of each vector real.
+ *
+ * Applications: spectral analysis of non-Hermitian operators; stability of linear
+ * systems, read from the sign of \f$\operatorname{Re}\lambda\f$; diagonalization
+ * \f$A = V \Lambda V^{-1}\f$ when the right eigenvectors are independent, with
+ * \f$V\f$ the matrix of right vectors and \f$\Lambda = \operatorname{diag}(\lambda)\f$.
+ * Cost is of order \f$n^3\f$ flops. When the vectors are not needed, use
+ * general_eigenvalues.
+ *
+ * @par Usage
+ * The template argument is the real precision: write general_eigen<double>(A) for
+ * a DenseMatrix<std::complex<double>>. A is consumed.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @param A Square complex matrix. Pass std::move(A) to avoid a copy.
+ * @param opts Which eigenvectors to compute, and the order of the output.
+ * @return The decomposition, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver does not converge.
+ * @see GeneralEigen, general_eigenvalues (complex overload)
+ * @see https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html
+ */
+template <typename T>
+[[nodiscard]] std::expected<GeneralEigen<T>, Error> general_eigen(matrix::DenseMatrix<std::complex<T>> A,
+                                                                  GeneralEigenOptions opts = {}) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    GeneralEigen<T> out;
+    if (n == 0) {
+        return out;
+    }
+    const bool want_right = opts.vectors == Vectors::right || opts.vectors == Vectors::both;
+    const bool want_left = opts.vectors == Vectors::left || opts.vectors == Vectors::both;
+
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<std::complex<T>> w(n), vl(want_left ? n * n : 0), vr(want_right ? n * n : 0);
+    if (detail::run_geev_complex(*bA, want_right, want_left, w, vl, vr) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+
+    out.values = std::move(w);
+    if (want_right) {
+        auto m = detail::from_column_major(vr, n);
+        if (!m) {
+            return std::unexpected(m.error());
+        }
+        out.right = std::move(*m);
+    }
+    if (want_left) {
+        auto m = detail::from_column_major(vl, n);
+        if (!m) {
+            return std::unexpected(m.error());
+        }
+        out.left = std::move(*m);
+    }
+    if (auto s = detail::sort_general_eigen(out, opts.order); !s) {
+        return std::unexpected(s.error());
+    }
+    return out;
+}
+
+/**
+ * @brief Computes the eigenvalues of a general complex square matrix, without eigenvectors.
+ *
+ * @details Cheaper than general_eigen when the vectors are not needed. Typical uses:
+ * the spectral radius \f$\rho(A) = \max_k |\lambda_k|\f$, which by Gelfand's formula
+ * satisfies \f$\rho(A) = \lim_{k \to \infty} \lVert A^k \rVert^{1/k}\f$, so
+ * \f$\rho(A) < 1\f$ means the powers of A decay; and stability tests on the sign of
+ * \f$\operatorname{Re}\lambda_k\f$. As a check, the eigenvalues sum to the trace,
+ * \f$\sum_k \lambda_k = \operatorname{tr} A\f$.
+ *
+ * @par Usage
+ * Call with the real precision as the template argument, as for general_eigen.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @param A Square complex matrix. Pass std::move(A) to avoid a copy.
+ * @param order Order of the returned eigenvalues.
+ * @return The eigenvalues, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver does not converge.
+ * @see general_eigen
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<std::complex<T>>, Error>
+general_eigenvalues(matrix::DenseMatrix<std::complex<T>> A, EigenOrder order = EigenOrder::lapack) {
+    GeneralEigenOptions opts;
+    opts.vectors = Vectors::none;
+    opts.order = order;
+    auto r = general_eigen<T>(std::move(A), opts);
+    if (!r) {
+        return std::unexpected(r.error());
+    }
+    return std::move(r->values);
+}
+
+// ---------------------------------------------------------------------------
+// Generalized eigenproblem A x = λ B x.
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Eigenvalues and eigenvectors of a generalized eigenproblem \f$A x = \lambda B x\f$.
+ *
+ * @details LAPACK returns each eigenvalue as the pair (alpha, beta) with
+ * \f$\lambda_k = \alpha_k / \beta_k\f$. The decomposition stores the pair and the
+ * quotient. Where \f$\beta_k = 0\f$ the eigenvalue is infinite: it is flagged in
+ * `infinite`, and its `values` entry is set to \f$(\infty, 0)\f$. The vectors satisfy
+ * \f[ A v = \lambda B v, \qquad u^{H} A = \lambda u^{H} B, \f]
+ * and are scaled as LAPACK does: the largest component of each vector satisfies
+ * \f$|\operatorname{Re} v_i| + |\operatorname{Im} v_i| = 1\f$.
+ *
+ * Applications: the mass/stiffness problem \f$K x = \lambda M x\f$ of structural
+ * and finite-element analysis, where \f$M\f$ is the mass matrix. An infinite
+ * eigenvalue corresponds to a constrained degree of freedom, the usual reason for
+ * a singular \f$B\f$.
+ *
+ * The eigenvalues come in the order LAPACK returns; there is no ordering option.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @see generalized_eigen
+ * @see https://netlib.org/lapack/explore-html/topics.html
+ */
+template <typename T>
+struct GeneralizedEigen {
+    std::vector<std::complex<T>> alpha; ///< Numerators, one per eigenvalue.
+    std::vector<std::complex<T>> beta;  ///< Denominators. Zero for an infinite eigenvalue.
+    std::vector<std::complex<T>> values; ///< alpha / beta, or (infinity, 0) where beta is zero.
+    std::vector<bool> infinite;         ///< True where beta is zero.
+    matrix::DenseMatrix<std::complex<T>> right; ///< A v = λ B v, one per column. 0x0 unless requested.
+    matrix::DenseMatrix<std::complex<T>> left;  ///< uᴴ A = λ uᴴ B, one per column. 0x0 unless requested.
+};
+
+namespace detail {
+
+/// Fills values and infinite from alpha and beta.
+template <typename T>
+void finish_generalized(GeneralizedEigen<T>& out) {
+    const std::size_t n = out.alpha.size();
+    out.values.resize(n);
+    out.infinite.assign(n, false);
+    for (std::size_t k = 0; k < n; ++k) {
+        if (out.beta[k] == std::complex<T>(T(0), T(0))) {
+            out.infinite[k] = true;
+            out.values[k] = {std::numeric_limits<T>::infinity(), T(0)};
+        } else {
+            out.values[k] = out.alpha[k] / out.beta[k];
+        }
+    }
+}
+
+} // namespace detail
+
+/**
+ * @brief Generalized eigenproblem \f$A x = \lambda B x\f$ of real square matrices.
+ *
+ * @details Solved by the QZ algorithm (LAPACK ggev). \f$A\f$ and \f$B\f$ are reduced
+ * to Hessenberg-triangular form and the QZ iteration produces the generalized Schur
+ * form. Computing \f$\lambda\f$ as \f$\alpha / \beta\f$ avoids a division by \f$B\f$,
+ * so a singular \f$B\f$ gives infinite eigenvalues rather than an error. When
+ * \f$B = I\f$ the problem reduces to the standard eigenproblem of general_eigen.
+ *
+ * The pencil \f$A - \lambda B\f$ must be regular, that is \f$\det(A - \lambda B)\f$
+ * not identically zero. The wrapper does not test for singularity of the pencil,
+ * and the eigenpairs of a singular pencil have no defined meaning. Cost is of order
+ * \f$n^3\f$ flops.
+ *
+ * A and B are both consumed: their buffers are overwritten.
+ *
+ * @tparam T float or double.
+ * @param A Square matrix. Pass std::move(A) to avoid a copy.
+ * @param B Square matrix of the same size, the right-hand side of the pencil.
+ *          Pass std::move(B) to avoid a copy.
+ * @param vectors Which eigenvectors to compute.
+ * @return The decomposition, dimension_mismatch if the shapes differ, or
+ *         backend_failure if the QZ algorithm does not converge.
+ * @see GeneralizedEigen, generalized_eigen (complex overload)
+ * @see https://netlib.org/lapack/explore-html/topics.html
+ */
+template <typename T>
+[[nodiscard]] std::expected<GeneralizedEigen<T>, Error> generalized_eigen(matrix::DenseMatrix<T> A,
+                                                                          matrix::DenseMatrix<T> B,
+                                                                          Vectors vectors = Vectors::right) {
+    if (A.rows() != A.cols() || B.rows() != B.cols() || A.rows() != B.rows()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    GeneralizedEigen<T> out;
+    if (n == 0) {
+        return out;
+    }
+    const bool want_right = vectors == Vectors::right || vectors == Vectors::both;
+    const bool want_left = vectors == Vectors::left || vectors == Vectors::both;
+
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    auto bB = B.to_blas();
+    if (!bB) {
+        return std::unexpected(bB.error());
+    }
+    std::vector<T> ar(n), ai(n), be(n), vl(want_left ? n * n : 0), vr(want_right ? n * n : 0);
+    if (detail::lapacke_ggev(want_left ? 'V' : 'N', want_right ? 'V' : 'N', bA->n, bA->data,
+                             bA->lda, bB->data, bB->lda, ar.data(), ai.data(), be.data(),
+                             want_left ? vl.data() : nullptr, want_left ? n : 1,
+                             want_right ? vr.data() : nullptr, want_right ? n : 1) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+
+    out.alpha.resize(n);
+    out.beta.resize(n);
+    for (std::size_t k = 0; k < n; ++k) {
+        out.alpha[k] = {ar[k], ai[k]};
+        out.beta[k] = {be[k], T(0)};
+    }
+    if (want_right) {
+        auto u = detail::unpack_eigenvectors(vr, ai, n);
+        if (!u) {
+            return std::unexpected(u.error());
+        }
+        out.right = std::move(*u);
+    }
+    if (want_left) {
+        auto u = detail::unpack_eigenvectors(vl, ai, n);
+        if (!u) {
+            return std::unexpected(u.error());
+        }
+        out.left = std::move(*u);
+    }
+    detail::finish_generalized(out);
+    return out;
+}
+
+/**
+ * @brief Generalized eigenproblem \f$A x = \lambda B x\f$ of complex square matrices.
+ *
+ * @details Same contract and same QZ algorithm as the real overload, with the
+ * complex routine zggev (cggev in single precision). Call with the real precision as
+ * the template argument: generalized_eigen<double>(A, B) for
+ * DenseMatrix<std::complex<double>>. A and B are consumed.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @see GeneralizedEigen, generalized_eigen (real overload)
+ * @see https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html
+ */
+template <typename T>
+[[nodiscard]] std::expected<GeneralizedEigen<T>, Error>
+generalized_eigen(matrix::DenseMatrix<std::complex<T>> A, matrix::DenseMatrix<std::complex<T>> B,
+                  Vectors vectors = Vectors::right) {
+    if (A.rows() != A.cols() || B.rows() != B.cols() || A.rows() != B.rows()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    GeneralizedEigen<T> out;
+    if (n == 0) {
+        return out;
+    }
+    const bool want_right = vectors == Vectors::right || vectors == Vectors::both;
+    const bool want_left = vectors == Vectors::left || vectors == Vectors::both;
+
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    auto bB = B.to_blas();
+    if (!bB) {
+        return std::unexpected(bB.error());
+    }
+    std::vector<std::complex<T>> vl(want_left ? n * n : 0), vr(want_right ? n * n : 0);
+    out.alpha.resize(n);
+    out.beta.resize(n);
+    if (detail::lapacke_ggev(want_left ? 'V' : 'N', want_right ? 'V' : 'N', bA->n, bA->data,
+                             bA->lda, bB->data, bB->lda, out.alpha.data(), out.beta.data(),
+                             want_left ? vl.data() : nullptr, want_left ? n : 1,
+                             want_right ? vr.data() : nullptr, want_right ? n : 1) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    if (want_right) {
+        auto m = detail::from_column_major(vr, n);
+        if (!m) {
+            return std::unexpected(m.error());
+        }
+        out.right = std::move(*m);
+    }
+    if (want_left) {
+        auto m = detail::from_column_major(vl, n);
+        if (!m) {
+            return std::unexpected(m.error());
+        }
+        out.left = std::move(*m);
+    }
+    detail::finish_generalized(out);
+    return out;
+}
+
 // ---------------------------------------------------------------------------
 // Singular value decomposition.
 // ---------------------------------------------------------------------------
@@ -728,13 +1222,35 @@ enum class SvdJob {
 };
 
 /**
- * @brief Singular value decomposition A = U diag(s) Vt of a dense matrix of any shape.
+ * @brief LAPACK driver of the singular value decomposition.
  *
- * The singular values are nonnegative and in descending order. The columns of U
- * and the rows of Vt are orthonormal. Vt is the transpose of the right singular
- * vectors. LAPACK gesdd (divide-and-conquer) is used.
+ * @details divide_and_conquer (LAPACK gesdd) is the default and is usually the
+ * fastest for large matrices: it reduces A to bidiagonal form and solves the
+ * bidiagonal problem by divide and conquer. qr_iteration (LAPACK gesvd) uses the
+ * implicit bidiagonal QR iteration, the classic reference method, and is slower
+ * for large sizes. Both compute
+ * \f[ A = U \Sigma V^{T}, \qquad \Sigma = \operatorname{diag}(\sigma_1, \dots, \sigma_k), \qquad \sigma_1 \ge \dots \ge \sigma_k \ge 0, \f]
+ * with \f$k = \min(m, n)\f$, up to rounding. Running both and comparing the
+ * singular values checks one driver against the other.
+ *
+ * @see svd, Svd
+ * @see https://netlib.org/lapack/explore-html/topics.html
+ */
+enum class SvdDriver {
+    divide_and_conquer, ///< gesdd.
+    qr_iteration        ///< gesvd.
+};
+
+/**
+ * @brief Singular value decomposition \f$A = U \Sigma V^{T}\f$ of a real matrix.
+ *
+ * @details The singular values are nonnegative and in descending order. The columns
+ * of U and the rows of Vt are orthonormal, and \f$U\,\operatorname{diag}(s)\,V^{T}\f$
+ * recovers A up to rounding. Vt is the transpose \f$V^{T}\f$ of the right singular
+ * vectors. U and Vt are empty for SvdJob::values_only.
  *
  * @tparam T float or double.
+ * @see svd, SvdDriver
  */
 template <typename T>
 struct Svd {
@@ -744,18 +1260,37 @@ struct Svd {
 };
 
 /**
- * @brief Computes the singular value decomposition of a dense matrix of any shape.
+ * @brief Computes the singular value decomposition of a real matrix of any shape.
+ *
+ * @details For \f$A \in \mathbb{R}^{m \times n}\f$ and \f$k = \min(m, n)\f$,
+ * \f[ A = U \,\Sigma\, V^{T}, \qquad \Sigma = \operatorname{diag}(s_1, \dots, s_k), \qquad s_1 \ge \dots \ge s_k \ge 0. \f]
+ * The factors computed depend on job:
+ * - values_only: only \f$s\f$;
+ * - economy: \f$U \in \mathbb{R}^{m \times k}\f$ and \f$V^{T} \in \mathbb{R}^{k \times n}\f$;
+ * - full: \f$U \in \mathbb{R}^{m \times m}\f$ and \f$V^{T} \in \mathbb{R}^{n \times n}\f$,
+ *   whose leading k columns (rows) are the economy factors up to sign and rounding.
+ *
+ * Applications: the numerical rank, taken as the number of \f$s_i\f$ above a
+ * tolerance such as \f$\max(m, n)\, \varepsilon\, s_1\f$; the 2-norm condition
+ * number \f$\kappa_2(A) = s_1 / s_k\f$ for square full-rank A; the pseudo-inverse
+ * \f$A^{+} = V \Sigma^{+} U^{T}\f$, with \f$\Sigma^{+}\f$ inverting the nonzero
+ * singular values; and the best rank-r approximation \f$\sum_{i \le r} s_i u_i v_i^{T}\f$
+ * (Eckart-Young theorem).
  *
  * A is consumed: its buffer is overwritten by the solver. An empty matrix (zero
- * rows or zero columns) gives empty results.
+ * rows or zero columns) gives empty results. Cost is of order \f$m n \min(m, n)\f$ flops.
  *
  * @tparam T float or double.
  * @param A Matrix of any shape. Pass std::move(A) to avoid a copy.
  * @param job Which singular vectors to compute.
+ * @param driver LAPACK driver: gesdd by default, or gesvd. See SvdDriver.
  * @return The decomposition, or backend_failure if the solver does not converge.
+ * @see Svd, SvdJob, SvdDriver
+ * @see https://netlib.org/lapack/explore-html/topics.html
  */
 template <typename T>
-[[nodiscard]] std::expected<Svd<T>, Error> svd(matrix::DenseMatrix<T> A, SvdJob job = SvdJob::economy) {
+[[nodiscard]] std::expected<Svd<T>, Error> svd(matrix::DenseMatrix<T> A, SvdJob job = SvdJob::economy,
+                                              SvdDriver driver = SvdDriver::divide_and_conquer) {
     const std::size_t m = A.rows();
     const std::size_t n = A.cols();
     const std::size_t k = std::min(m, n);
@@ -776,9 +1311,17 @@ template <typename T>
     std::vector<T> s(k);
     std::vector<T> u(values_only ? 0 : m * ucols);
     std::vector<T> vt(values_only ? 0 : vtrows * n);
-    const lapack_int info = detail::lapacke_gesdd(
-        jobz, bA->m, bA->n, bA->data, bA->lda, s.data(), values_only ? nullptr : u.data(),
-        values_only ? 1 : bA->m, values_only ? nullptr : vt.data(), values_only ? 1 : vtrows);
+    // gesdd and gesvd take the same job letters. gesvd also needs superb, of length k.
+    const bool qr = driver == SvdDriver::qr_iteration;
+    std::vector<T> superb(qr ? k : 0);
+    const lapack_int info =
+        qr ? detail::lapacke_gesvd(jobz, jobz, bA->m, bA->n, bA->data, bA->lda, s.data(),
+                                   values_only ? nullptr : u.data(), values_only ? 1 : bA->m,
+                                   values_only ? nullptr : vt.data(), values_only ? 1 : vtrows,
+                                   superb.data())
+           : detail::lapacke_gesdd(jobz, bA->m, bA->n, bA->data, bA->lda, s.data(),
+                                   values_only ? nullptr : u.data(), values_only ? 1 : bA->m,
+                                   values_only ? nullptr : vt.data(), values_only ? 1 : vtrows);
     if (info != 0) {
         return std::unexpected(Error::backend_failure);
     }
@@ -918,6 +1461,308 @@ template <typename T>
         for (std::size_t j = 0; j < n; ++j)
             for (std::size_t i = 0; i < n; ++i)
                 out.vectors(i, j) = vs[i + j * n];
+    }
+    out.form = std::move(A);
+    return out;
+}
+
+/**
+ * @brief Complex Schur decomposition \f$A = Z T Z^{H}\f$ of a complex square matrix.
+ *
+ * @details \f$T\f$ is upper triangular, so its diagonal holds the eigenvalues, with
+ * no 2x2 blocks as in the real case. \f$Z\f$ is unitary, \f$Z^{H} Z = I\f$. For each
+ * k, the first k columns of Z span an invariant subspace for the first k diagonal
+ * eigenvalues of T.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @see complex_schur, complex_schur_ordered
+ */
+template <typename T>
+struct ComplexSchur {
+    matrix::DenseMatrix<std::complex<T>> form;    ///< Upper triangular T.
+    matrix::DenseMatrix<std::complex<T>> vectors; ///< Unitary Z. Empty unless requested.
+    std::vector<std::complex<T>> values;          ///< Eigenvalues, the diagonal of form in order.
+    std::size_t selected = 0;                     ///< Eigenvalues that satisfy the order criterion. 0 for SchurOrder::lapack.
+};
+
+namespace detail {
+
+/// LAPACK selection callbacks for complex eigenvalues: true for a real part < 0 or > 0.
+inline lapack_logical select_lhp_z(const std::complex<double>* z) {
+    return z->real() < 0.0 ? 1 : 0;
+}
+inline lapack_logical select_rhp_z(const std::complex<double>* z) {
+    return z->real() > 0.0 ? 1 : 0;
+}
+inline lapack_logical select_lhp_c(const std::complex<float>* z) {
+    return z->real() < 0.0f ? 1 : 0;
+}
+inline lapack_logical select_rhp_c(const std::complex<float>* z) {
+    return z->real() > 0.0f ? 1 : 0;
+}
+
+/// Runs zgees or cgees on a complex BLAS view, with the requested ordering.
+template <typename R>
+lapack_int run_gees_complex(const matrix::BlasMatrix<std::complex<R>>& bA, bool with_vectors,
+                            SchurOrder order, std::vector<std::complex<R>>& w,
+                            std::vector<std::complex<R>>& vs, lapack_int& sdim) {
+    const char jobvs = with_vectors ? 'V' : 'N';
+    const char sort = order == SchurOrder::lapack ? 'N' : 'S';
+    const lapack_int ldvs = with_vectors ? bA.n : 1;
+    std::complex<R>* vsp = with_vectors ? vs.data() : nullptr;
+    if constexpr (std::is_same_v<R, double>) {
+        LAPACK_Z_SELECT1 sel = nullptr;
+        if (order == SchurOrder::lhp_first) sel = &select_lhp_z;
+        if (order == SchurOrder::rhp_first) sel = &select_rhp_z;
+        return lapacke_gees(jobvs, sort, sel, bA.n, bA.data, bA.lda, &sdim, w.data(), vsp, ldvs);
+    } else {
+        LAPACK_C_SELECT1 sel = nullptr;
+        if (order == SchurOrder::lhp_first) sel = &select_lhp_c;
+        if (order == SchurOrder::rhp_first) sel = &select_rhp_c;
+        return lapacke_gees(jobvs, sort, sel, bA.n, bA.data, bA.lda, &sdim, w.data(), vsp, ldvs);
+    }
+}
+
+} // namespace detail
+
+/**
+ * @brief Complex Schur decomposition \f$A = Z T Z^{H}\f$ of a complex square matrix (zgees, cgees).
+ *
+ * @details Every square complex matrix has this factorization, with \f$Z\f$ unitary
+ * and \f$T\f$ upper triangular. It uses only unitary transformations, so it is a
+ * stable alternative to diagonalization when the eigenvectors are nearly dependent.
+ * Applications include matrix functions \f$f(A) = Z\, f(T)\, Z^{H}\f$.
+ *
+ * The order argument selects a fixed criterion on the sign of the real part, as
+ * LAPACK's gees allows: SchurOrder::lhp_first moves the eigenvalues with
+ * \f$\operatorname{Re}\lambda < 0\f$ to the top of T, SchurOrder::rhp_first those
+ * with \f$\operatorname{Re}\lambda > 0\f$, and `selected` counts them. For an
+ * arbitrary criterion use complex_schur_ordered.
+ *
+ * A is consumed: its buffer becomes T, so no copy is made.
+ *
+ * @par Usage
+ * The template argument is the real precision: write complex_schur<double>(A) for a
+ * DenseMatrix<std::complex<double>>.
+ *
+ * @tparam T float or double, the precision of the real and imaginary parts.
+ * @param A Square complex matrix. Pass std::move(A) to avoid a copy.
+ * @param with_vectors Whether to compute the unitary factor Z.
+ * @param order SchurOrder::lapack (no sorting), lhp_first or rhp_first.
+ * @return The decomposition, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver does not converge.
+ * @see ComplexSchur, complex_schur_ordered, real_schur
+ * @see https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html
+ */
+template <typename T>
+[[nodiscard]] std::expected<ComplexSchur<T>, Error> complex_schur(matrix::DenseMatrix<std::complex<T>> A,
+                                                                  bool with_vectors = true,
+                                                                  SchurOrder order = SchurOrder::lapack) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    ComplexSchur<T> out;
+    if (n == 0) {
+        return out;
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<std::complex<T>> w(n), vs(with_vectors ? n * n : 0);
+    lapack_int sdim = 0;
+    if (detail::run_gees_complex(*bA, with_vectors, order, w, vs, sdim) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    out.values = std::move(w);
+    out.selected = order == SchurOrder::lapack ? 0 : static_cast<std::size_t>(sdim);
+    if (with_vectors) {
+        auto z = detail::from_column_major(vs, n);
+        if (!z) {
+            return std::unexpected(z.error());
+        }
+        out.vectors = std::move(*z);
+    }
+    out.form = std::move(A);
+    return out;
+}
+
+namespace detail {
+
+/// Selection array for trsen from a predicate on the eigenvalues. A complex pair is
+/// selected or not as a whole, by the predicate on its eigenvalue with positive
+/// imaginary part: LAPACK stores the two members as adjacent entries.
+template <typename T, typename Pred>
+std::vector<lapack_logical> selection_from_predicate(const std::vector<T>& wr,
+                                                     const std::vector<T>& wi, Pred& pred) {
+    const std::size_t n = wr.size();
+    std::vector<lapack_logical> sel(n, 0);
+    std::size_t i = 0;
+    while (i < n) {
+        if (wi[i] == T(0)) {
+            sel[i] = pred(std::complex<T>(wr[i], T(0))) ? 1 : 0;
+            i += 1;
+        } else {
+            const lapack_logical v = pred(std::complex<T>(wr[i], std::abs(wi[i]))) ? 1 : 0;
+            sel[i] = v;
+            if (i + 1 < n) {
+                sel[i + 1] = v;
+            }
+            i += 2;
+        }
+    }
+    return sel;
+}
+
+/// Selection array for trsen of a complex form: one entry per eigenvalue.
+template <typename T, typename Pred>
+std::vector<lapack_logical> selection_from_predicate(const std::vector<std::complex<T>>& w,
+                                                     Pred& pred) {
+    std::vector<lapack_logical> sel(w.size(), 0);
+    for (std::size_t i = 0; i < w.size(); ++i) {
+        sel[i] = pred(w[i]) ? 1 : 0;
+    }
+    return sel;
+}
+
+} // namespace detail
+
+/**
+ * @brief Real Schur decomposition with an arbitrary ordering criterion.
+ *
+ * @details The factorization is \f$A = Z T Z^{T}\f$ as in real_schur, but the order
+ * of the eigenvalues on the diagonal of \f$T\f$ is set by pred instead of by the
+ * fixed criteria of LAPACK. The matrix is first decomposed with gees in its natural
+ * order, and then trsen swaps the diagonal blocks with orthogonal transformations
+ * until the selected eigenvalues come first. Each swap updates \f$Z\f$ and keeps
+ * \f$A Z = Z T\f$ and \f$Z^{T} Z = I\f$.
+ *
+ * Applications: the invariant subspace of the eigenvalues in a chosen region, spanned
+ * by the first `selected` columns of Z. For example \f$\operatorname{Re}\lambda < 0\f$
+ * gives the stable invariant subspace used by Lyapunov and Riccati solvers, and
+ * \f$|\lambda| < 1\f$ gives the stable part of a discrete-time system.
+ *
+ * @par Complex pairs
+ * A complex pair is 2x2 block and cannot be split. For each pair pred is called once,
+ * on the eigenvalue with positive imaginary part, and both members are selected or
+ * not together.
+ *
+ * @par Failure
+ * trsen reports failure when two eigenvalues are too close to be swapped stably;
+ * that is mapped to backend_failure.
+ *
+ * @tparam T float or double.
+ * @tparam Pred callable taking std::complex<T> and returning bool.
+ * @param A Square matrix. Pass std::move(A) to avoid a copy: it becomes T.
+ * @param pred The ordering criterion: true moves the eigenvalue to the top.
+ * @param with_vectors Whether to compute the orthogonal factor Z.
+ * @return The decomposition, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver or the reordering does not converge.
+ * @see RealSchur, real_schur, complex_schur_ordered
+ * @see https://netlib.org/lapack/explore-html/topics.html
+ */
+template <typename T, typename Pred>
+[[nodiscard]] std::expected<RealSchur<T>, Error> real_schur_ordered(matrix::DenseMatrix<T> A, Pred pred,
+                                                                    bool with_vectors = true) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    RealSchur<T> out;
+    if (n == 0) {
+        return out;
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<T> wr(n), wi(n), vs(with_vectors ? n * n : 0);
+    lapack_int sdim = 0;
+    if (detail::run_gees(*bA, with_vectors, SchurOrder::lapack, wr, wi, vs, sdim) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    const std::vector<lapack_logical> sel = detail::selection_from_predicate(wr, wi, pred);
+    lapack_int m = 0;
+    if (detail::lapacke_trsen('N', with_vectors ? 'V' : 'N', sel.data(), bA->n, bA->data,
+                              bA->lda, with_vectors ? vs.data() : nullptr,
+                              with_vectors ? bA->n : 1, wr.data(), wi.data(), &m) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    out.values.resize(n);
+    for (std::size_t j = 0; j < n; ++j) {
+        out.values[j] = {wr[j], wi[j]};
+    }
+    out.selected = static_cast<std::size_t>(m);
+    if (with_vectors) {
+        if (auto r = out.vectors.resize(n, n); !r) {
+            return std::unexpected(r.error());
+        }
+        for (std::size_t j = 0; j < n; ++j)
+            for (std::size_t i = 0; i < n; ++i)
+                out.vectors(i, j) = vs[i + j * n];
+    }
+    out.form = std::move(A);
+    return out;
+}
+
+/**
+ * @brief Complex Schur decomposition with an arbitrary ordering criterion.
+ *
+ * @details As real_schur_ordered, for complex matrices. The reordering uses ztrsen,
+ * which swaps single eigenvalues with unitary transformations. There are no 2x2
+ * blocks, so pred is called on each eigenvalue alone, and the result satisfies
+ * \f$A Z = Z T\f$ with \f$Z^{H} Z = I\f$ and \f$T\f$ upper triangular.
+ *
+ * Applications: invariant subspaces for any region of the complex plane, for example
+ * the unit disc for discrete-time stability.
+ *
+ * @tparam T float or double.
+ * @tparam Pred callable taking std::complex<T> and returning bool.
+ * @param A Square complex matrix. Pass std::move(A) to avoid a copy: it becomes T.
+ * @param pred The ordering criterion: true moves the eigenvalue to the top.
+ * @param with_vectors Whether to compute the unitary factor Z.
+ * @return The decomposition, dimension_mismatch if A is not square, or
+ *         backend_failure if the solver or the reordering does not converge.
+ * @see ComplexSchur, complex_schur, real_schur_ordered
+ * @see https://netlib.org/lapack/explore-html/topics.html
+ */
+template <typename T, typename Pred>
+[[nodiscard]] std::expected<ComplexSchur<T>, Error> complex_schur_ordered(matrix::DenseMatrix<std::complex<T>> A,
+                                                                          Pred pred,
+                                                                          bool with_vectors = true) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    ComplexSchur<T> out;
+    if (n == 0) {
+        return out;
+    }
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<std::complex<T>> w(n), vs(with_vectors ? n * n : 0);
+    lapack_int sdim = 0;
+    if (detail::run_gees_complex(*bA, with_vectors, SchurOrder::lapack, w, vs, sdim) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    const std::vector<lapack_logical> sel = detail::selection_from_predicate(w, pred);
+    lapack_int m = 0;
+    if (detail::lapacke_trsen('N', with_vectors ? 'V' : 'N', sel.data(), bA->n, bA->data,
+                              bA->lda, with_vectors ? vs.data() : nullptr,
+                              with_vectors ? bA->n : 1, w.data(), &m) != 0) {
+        return std::unexpected(Error::backend_failure);
+    }
+    out.values = std::move(w);
+    out.selected = static_cast<std::size_t>(m);
+    if (with_vectors) {
+        auto z = detail::from_column_major(vs, n);
+        if (!z) {
+            return std::unexpected(z.error());
+        }
+        out.vectors = std::move(*z);
     }
     out.form = std::move(A);
     return out;
