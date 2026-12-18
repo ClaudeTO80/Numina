@@ -106,7 +106,7 @@ $(document).ready(function(){initNavTree('structnumina_1_1linalg_1_1GeneralEigen
 </div><!--header-->
 <div class="contents">
 
-<p>Eigen-decomposition of a general square matrix.  
+<p>Eigen-decomposition of a general square matrix, real or complex.  
  <a href="structnumina_1_1linalg_1_1GeneralEigen.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>&gt;</code></p>
@@ -125,16 +125,23 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-struct numina::linalg::GeneralEigen&lt; T &gt;</div><p>Eigen-decomposition of a general square matrix. </p>
-<p>Complex eigenvalues come in conjugate pairs, and the eigenvectors are complex even when the matrix is real. Each eigenvector has unit Euclidean norm; for a complex pair, the entry of largest modulus is real (LAPACK convention). The right eigenvectors satisfy A v = λ v. The left eigenvectors satisfy uᴴ A = λ uᴴ, that is, u is a right eigenvector of Aᴴ.</p>
+struct numina::linalg::GeneralEigen&lt; T &gt;</div><p>Eigen-decomposition of a general square matrix, real or complex. </p>
+<p>For each eigenvalue \(\lambda\) the decomposition holds the right eigenvector \(v\) and, on request, the left eigenvector \(u\): </p><p class="formulaDsp">
+\[ A v = \lambda v, \qquad u^{H} A = \lambda u^{H}. \]
+</p>
+<p> The left vector is therefore a right eigenvector of \(A^{H}\). Each vector has unit Euclidean norm, \(\lVert v \rVert_2 = 1\), and its entry of largest modulus is real, which fixes the arbitrary phase (LAPACK convention).</p>
+<p>For a real matrix, complex eigenvalues come in conjugate pairs and their eigenvectors are complex even when \(A\) is real. LAPACK stores each pair in packed real form, and the decomposition unpacks it into complex columns. For a complex matrix no pairing occurs.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>float or double. </td></tr>
+    <tr><td class="paramname">T</td><td>float or double, the precision of the real and imaginary parts. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="lapack_8hpp.html#aa60782d12435558fe16b13a6b8fdb9e7" title="Eigenvalues and, on request, left and right eigenvectors of a general square matrix.">general_eigen</a>, <a class="el" href="lapack_8hpp.html#a9138368dadf2f17f2e3bb9003850d7d1" title="Computes the eigenvalues of a general square matrix, without eigenvectors.">general_eigenvalues</a>, <a class="el" href="structnumina_1_1linalg_1_1GeneralEigenOptions.html" title="Options of general_eigen.">GeneralEigenOptions</a> </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00514">514</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00666">666</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="af2ea9ab51b938c1b0cf234b9f8c90f33" name="af2ea9ab51b938c1b0cf234b9f8c90f33"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af2ea9ab51b938c1b0cf234b9f8c90f33">&#9670;&#160;</a></span>left</h2>
@@ -152,7 +159,7 @@ template&lt;typename T &gt; </div>
 
 <p>Left eigenvectors, one per column. 0x0 unless requested. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00517">517</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00669">669</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -172,7 +179,7 @@ template&lt;typename T &gt; </div>
 
 <p>Right eigenvectors, one per column. 0x0 unless requested. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00516">516</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00668">668</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -192,7 +199,7 @@ template&lt;typename T &gt; </div>
 
 <p>Eigenvalues, in the requested order. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00515">515</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00667">667</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>

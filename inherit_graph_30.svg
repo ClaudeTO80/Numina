@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structnumina_1_1linalg_1_1SparseDirectReport.html" target="_top" xlink:title="What the entry point actually did, for reproducibility and debugging.">
+<g id="a_Node000000"><a xlink:href="classnumina_1_1linalg_1_1SparseDirectFactorization.html" target="_top" xlink:title="Common handle to a sparse factorization, whatever the backend.">
 <polygon fill="white" stroke="#666666" points="155,-30 0,-30 0,0 155,0 155,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">numina::linalg::SparseDirect</text>
-<text text-anchor="middle" x="77.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">Report</text>
+<text text-anchor="middle" x="77.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">Factorization</text>
 </a>
 </g>
 </g>

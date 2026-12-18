@@ -85,7 +85,11 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Files", "files.html", [
-      [ "File List", "files.html", "files_dup" ]
+      [ "File List", "files.html", "files_dup" ],
+      [ "File Members", "globals.html", [
+        [ "All", "globals.html", null ],
+        [ "Macros", "globals_defs.html", null ]
+      ] ]
     ] ]
   ] ]
 ];
@@ -95,7 +99,7 @@ var NAVTREEINDEX =
 "algorithms.html",
 "classnumina_1_1matrix_1_1DenseMatrix.html#a782f9f967d56f548fb37036b2ecec833",
 "functions_func_c.html",
-"structnumina_1_1linalg_1_1SymmetricEigen.html#a396f1f669d6a9e9bf65b904ac4147ca9"
+"structnumina_1_1linalg_1_1GeneralizedEigen.html#ab50268ad881a6141d4b84d229670edaf"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

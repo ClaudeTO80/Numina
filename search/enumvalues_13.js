@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['values_5fonly_0',['values_only',['../lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a4af156fc4744eb540857c06444d48bac',1,'numina::linalg']]]
+  ['umfpack_5flu_0',['umfpack_lu',['../sparse__direct_8hpp.html#af0322b5df1c8f0a77597643387ff76c5a04f868eecdcb7675ef29114c424263fe',1,'numina::linalg']]],
+  ['unselected_1',['Unselected',['../types_8hpp.html#aeaf254fa2fda6942ff116c6a0d754656a810460332a38c9ade69a49b057494cad',1,'numina::spectrum']]],
+  ['unsupported_5foperation_2',['unsupported_operation',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acc640652ae07f015b97e295c1d10a537',1,'unsupported_operationnumina'],['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3acc640652ae07f015b97e295c1d10a537',1,'unsupported_operationnumina::approxima']]]
 ];

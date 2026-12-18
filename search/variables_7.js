@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['lda_0',['lda',['../structnumina_1_1matrix_1_1BlasMatrix.html#aec9733fa79cbcf27f0e97155b56dab14',1,'numina::matrix::BlasMatrix']]],
-  ['left_1',['left',['../structnumina_1_1linalg_1_1GeneralEigen.html#af2ea9ab51b938c1b0cf234b9f8c90f33',1,'numina::linalg::GeneralEigen']]]
+  ['infinite_0',['infinite',['../structnumina_1_1linalg_1_1GeneralizedEigen.html#aac088db8bc3e325a3e939039427a9a15',1,'numina::linalg::GeneralizedEigen']]],
+  ['iterations_1',['iterations',['../structnumina_1_1linalg_1_1KrylovReport.html#a73708c9e7efc5320e2d80836a7933373',1,'numina::linalg::KrylovReport']]]
 ];

@@ -240,14 +240,14 @@ var NAVTREEINDEX1 =
 "frequency_8hpp.html#a7bc66fe83da3b695e5c042c7008dc817":[7,0,0,1,0,0,5,1],
 "frequency_8hpp.html#a894735ab6414266e0d27661a67939707":[7,0,0,1,0,0,5,3],
 "frequency_8hpp_source.html":[7,0,0,1,0,0,5],
-"functions.html":[6,3,0,0],
 "functions.html":[6,3,0],
+"functions.html":[6,3,0,0],
 "functions_b.html":[6,3,0,1],
 "functions_c.html":[6,3,0,2],
 "functions_d.html":[6,3,0,3],
 "functions_e.html":[6,3,0,4],
 "functions_f.html":[6,3,0,5],
-"functions_func.html":[6,3,1,0],
 "functions_func.html":[6,3,1],
+"functions_func.html":[6,3,1,0],
 "functions_func_b.html":[6,3,1,1]
 };

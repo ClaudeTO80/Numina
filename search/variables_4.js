@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gmres_5fkrylov_5fdim_0',['gmres_krylov_dim',['../structnumina_1_1linalg_1_1KrylovOptions.html#aaff788b47d718731ae46030e174cbc85',1,'numina::linalg::KrylovOptions']]]
+  ['extrapolation_0',['extrapolation',['../structnumina_1_1approxima_1_1EvaluationOptions.html#a10cbba59ef11898881460dd7ece8da5a',1,'numina::approxima::EvaluationOptions']]]
 ];

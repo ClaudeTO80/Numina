@@ -1,8 +1,8 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/filter.hpp" name="/home/claude/numina/modules/spectral/include/fft/filter.hpp">
-<area shape="rect" id="Node000001" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="5,5,195,60"/>
-<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="5,211,195,265"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,73,63,109,58,135,63,162,72,187,84,209,79,212,67,189,57,163,53,135,57,107,73,71"/>
-<area shape="rect" id="Node000003" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="72,108,261,163"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,70,151,106,147,109,123,73"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="144,176,120,212,115,209,139,173"/>
+<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/filter.hpp" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/filter.hpp">
+<area shape="rect" id="Node000001" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="5,5,228,89"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="5,284,228,368"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,103,71,138,63,187,71,235,91,283,86,285,66,237,58,187,66,137,80,101"/>
+<area shape="rect" id="Node000003" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="80,137,303,236"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,100,167,136,163,138,143,103"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="161,249,141,285,137,282,156,247"/>
 </map>

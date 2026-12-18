@@ -1,31 +1,31 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/real_plan.hpp" name="/home/claude/numina/modules/spectral/include/fft/real_plan.hpp">
-<area shape="rect" id="Node000001" title="Plan for transforms of real&#45;valued sequences (real&#45;to&#45;complex and back)." alt="" coords="190,5,379,60"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,181,84,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,62,146,83,104,110,77,139,58,170,53,168,73,136,100,106,143,78,190,58"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="479,181,549,207"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="380,44,412,53,443,66,472,84,497,106,507,120,513,136,517,167,512,168,507,138,502,123,493,110,469,88,441,71,410,58,379,49"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="123,108,201,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="249,62,192,102,189,98,246,58"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="121,181,213,207"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="191,55,147,77,129,91,114,109,109,125,114,141,126,157,141,171,137,174,122,160,110,143,104,125,109,107,125,88,144,72,188,50"/>
-<area shape="rect" id="Node000006" href="$fft__export_8hpp_source.html" title=" " alt="" coords="369,108,483,133"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="329,58,396,98,394,103,326,62"/>
-<area shape="rect" id="Node000007" href="$types_8hpp.html" title="Enumerations shared by the public API." alt="" coords="559,108,645,133"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="380,57,547,102,546,107,379,62"/>
-<area shape="rect" id="Node000009" href="$workspace_8hpp.html" title="Caller&#45;owned scratch memory for plan execution." alt="" coords="225,108,345,133"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="287,60,287,94,282,94,282,60"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="590,135,541,175,537,170,586,131"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="574,181,641,207"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="606,133,608,168,603,168,600,134"/>
-<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="247,136,98,180,96,175,245,131"/>
-<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="322,131,466,175,464,180,321,136"/>
-<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="267,136,200,176,197,172,264,131"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="244,181,307,207"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="286,134,281,168,276,167,280,133"/>
-<area shape="rect" id="Node000011" href="$exceptions_8hpp.html" title="Exception hierarchy of the library." alt="" coords="331,181,452,207"/>
-<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="303,131,364,171,361,176,300,136"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="299,255,385,280"/>
-<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="385,209,360,245,356,242,381,205"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="410,255,469,280"/>
-<area shape="poly" id="edge16_Node000011_Node000013" title=" " alt="" coords="401,206,426,242,422,245,397,209"/>
+<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/real_plan.hpp" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/real_plan.hpp">
+<area shape="rect" id="Node000001" title="Plan for transforms of real&#45;valued sequences (real&#45;to&#45;complex and back)." alt="" coords="165,5,404,89"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,211,84,236"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,92,139,113,104,139,78,169,59,200,54,197,73,166,100,135,136,109,176,87"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="479,211,549,236"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="406,74,455,99,478,116,498,136,512,165,517,196,512,197,507,167,493,139,474,120,452,104,403,79"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="123,137,201,163"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,91,188,131,185,127,233,87"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="121,211,213,236"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="167,90,137,111,114,139,110,155,115,171,127,186,141,200,138,204,123,190,110,173,104,155,109,136,133,107,164,85"/>
+<area shape="rect" id="Node000006" href="$fft__export_8hpp_source.html" title=" " alt="" coords="369,137,483,163"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="344,87,400,127,397,131,341,92"/>
+<area shape="rect" id="Node000007" href="$types_8hpp.html" title="Enumerations shared by the public API." alt="" coords="559,137,645,163"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="405,84,554,131,552,136,403,89"/>
+<area shape="rect" id="Node000009" href="$workspace_8hpp.html" title="Caller&#45;owned scratch memory for plan execution." alt="" coords="225,137,345,163"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="287,89,287,124,282,124,282,89"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="590,165,541,204,537,200,586,161"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="574,211,641,236"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="606,163,608,197,603,197,600,163"/>
+<area shape="poly" id="edge10_Node000009_Node000002" title=" " alt="" coords="247,165,98,209,96,204,245,160"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="322,160,466,204,464,209,321,165"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="267,165,200,206,197,201,264,160"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="244,211,307,236"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="286,163,281,198,276,197,280,163"/>
+<area shape="rect" id="Node000011" href="$exceptions_8hpp.html" title="Exception hierarchy of the library." alt="" coords="331,211,452,236"/>
+<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="303,160,364,201,361,205,300,165"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="299,284,385,309"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="385,238,360,274,356,271,381,235"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="410,284,469,309"/>
+<area shape="poly" id="edge16_Node000011_Node000013" title=" " alt="" coords="401,235,426,271,422,274,397,238"/>
 </map>

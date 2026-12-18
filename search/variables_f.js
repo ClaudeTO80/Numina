@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['x_0',['x',['../structnumina_1_1linalg_1_1PivotedLeastSquares.html#af1a03bc18a95dafc62ad49627c3b197e',1,'numina::linalg::PivotedLeastSquares::x'],['../structnumina_1_1approxima_1_1Sample.html#aac15d9df2014c423ee11a0205ca55324',1,'numina::approxima::Sample::x']]]
+  ['u_0',['U',['../structnumina_1_1linalg_1_1Svd.html#ac92740dbd2c254ba8e12bd626acbc096',1,'numina::linalg::Svd']]],
+  ['used_1',['used',['../structnumina_1_1linalg_1_1SparseDirectReport.html#a5e90f620037b92a3c862a2374be5423e',1,'numina::linalg::SparseDirectReport']]]
 ];

@@ -101,6 +101,7 @@ $(document).ready(function(){initNavTree('lapack_8hpp.html',''); initResizable()
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">lapack.hpp File Reference</div></div>
@@ -109,10 +110,10 @@ $(document).ready(function(){initNavTree('lapack_8hpp.html',''); initResizable()
 
 <p>Dense factorizations, eigenproblems and singular value decomposition on Numina storage, executed by LAPACKE.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;lapacke.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;complex&gt;</code><br />
+<code>#include &lt;lapacke.h&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
-<code>#include &lt;complex&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;expected&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
@@ -143,16 +144,22 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eigen-decomposition of a symmetric matrix, A = V diag(values) Vᵀ.  <a href="structnumina_1_1linalg_1_1SymmetricEigen.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1GeneralEigenOptions.html">numina::linalg::GeneralEigenOptions</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options of general_eigen. The defaults give the right eigenvectors in LAPACK order.  <a href="structnumina_1_1linalg_1_1GeneralEigenOptions.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options of general_eigen.  <a href="structnumina_1_1linalg_1_1GeneralEigenOptions.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1GeneralEigen.html">numina::linalg::GeneralEigen&lt; T &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eigen-decomposition of a general square matrix.  <a href="structnumina_1_1linalg_1_1GeneralEigen.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eigen-decomposition of a general square matrix, real or complex.  <a href="structnumina_1_1linalg_1_1GeneralEigen.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1GeneralizedEigen.html">numina::linalg::GeneralizedEigen&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eigenvalues and eigenvectors of a generalized eigenproblem \(A x = \lambda B x\).  <a href="structnumina_1_1linalg_1_1GeneralizedEigen.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1Svd.html">numina::linalg::Svd&lt; T &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Singular value decomposition A = U diag(s) Vt of a dense matrix of any shape.  <a href="structnumina_1_1linalg_1_1Svd.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Singular value decomposition \(A = U \Sigma V^{T}\) of a real matrix.  <a href="structnumina_1_1linalg_1_1Svd.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1RealSchur.html">numina::linalg::RealSchur&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real Schur decomposition A = Z T Zᵀ of a real square matrix.  <a href="structnumina_1_1linalg_1_1RealSchur.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1ComplexSchur.html">numina::linalg::ComplexSchur&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complex Schur decomposition \(A = Z T Z^{H}\) of a complex square matrix.  <a href="structnumina_1_1linalg_1_1ComplexSchur.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1QRFactorization.html">numina::linalg::QRFactorization&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">QR factorization A = Q R of a dense matrix of any shape, by Householder reflections.  <a href="classnumina_1_1linalg_1_1QRFactorization.html#details">More...</a><br /></td></tr>
@@ -160,6 +167,15 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1linalg_1_1PivotedLeastSquares.html">numina::linalg::PivotedLeastSquares&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of least_squares_pivoted: the minimum-norm solution and the rank found.  <a href="structnumina_1_1linalg_1_1PivotedLeastSquares.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ae50371d798dfe647fd2db629ba774a8a" id="r_ae50371d798dfe647fd2db629ba774a8a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ae50371d798dfe647fd2db629ba774a8a">lapack_complex_float</a>&#160;&#160;&#160;std::complex&lt;float&gt;</td></tr>
+<tr class="memdesc:ae50371d798dfe647fd2db629ba774a8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">LAPACKE element type for single-precision complex data, std::complex&lt;float&gt; here.  <br /></td></tr>
+<tr class="separator:ae50371d798dfe647fd2db629ba774a8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3fccfa336e6375f856b0ea83fb28343" id="r_ad3fccfa336e6375f856b0ea83fb28343"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ad3fccfa336e6375f856b0ea83fb28343">lapack_complex_double</a>&#160;&#160;&#160;std::complex&lt;double&gt;</td></tr>
+<tr class="memdesc:ad3fccfa336e6375f856b0ea83fb28343"><td class="mdescLeft">&#160;</td><td class="mdescRight">LAPACKE element type for double-precision complex data, std::complex&lt;double&gt; here.  <br /></td></tr>
+<tr class="separator:ad3fccfa336e6375f856b0ea83fb28343"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -192,6 +208,11 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:a8b2eeb5c788558e910fc3a7b56101da2"><td class="mdescLeft">&#160;</td><td class="mdescRight">What svd computes. k = min(m, n) for an m x n matrix.  <a href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2">More...</a><br /></td></tr>
 <tr class="separator:a8b2eeb5c788558e910fc3a7b56101da2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2febf97e3aab6681c822896bc45d819" id="r_ab2febf97e3aab6681c822896bc45d819"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819">numina::linalg::SvdDriver</a> { <a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819a8a1ec2226e83a2ad8e25bef8b53e4666">divide_and_conquer</a>
+, <a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819acdaa3b8802aac54625b9e93d0bad1cdb">qr_iteration</a>
+ }</td></tr>
+<tr class="memdesc:ab2febf97e3aab6681c822896bc45d819"><td class="mdescLeft">&#160;</td><td class="mdescRight">LAPACK driver of the singular value decomposition.  <a href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819">More...</a><br /></td></tr>
+<tr class="separator:ab2febf97e3aab6681c822896bc45d819"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe7abc1eba2e3df209486a2c938a7d55" id="r_abe7abc1eba2e3df209486a2c938a7d55"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55">numina::linalg::SchurOrder</a> { <a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05">lapack</a>
 , <a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a96a4d6af9c68a869d87fc8268fc8b92d">lhp_first</a>
 , <a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55a2f246e7fc9c49c89fa47c28a95679a08">rhp_first</a>
@@ -217,14 +238,42 @@ Functions</h2></td></tr>
 <tr class="memitem:a9138368dadf2f17f2e3bb9003850d7d1"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::complex&lt; T &gt; &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a9138368dadf2f17f2e3bb9003850d7d1">numina::linalg::general_eigenvalues</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, <a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675">EigenOrder</a> order=<a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ac3091542f1b34b7d1bc7199562f56d05">EigenOrder::lapack</a>)</td></tr>
 <tr class="memdesc:a9138368dadf2f17f2e3bb9003850d7d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the eigenvalues of a general square matrix, without eigenvectors.  <br /></td></tr>
 <tr class="separator:a9138368dadf2f17f2e3bb9003850d7d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1292647387b93d02f161915e83e7cce5" id="r_a1292647387b93d02f161915e83e7cce5"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a1292647387b93d02f161915e83e7cce5"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Svd.html">Svd</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a1292647387b93d02f161915e83e7cce5">numina::linalg::svd</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2">SvdJob</a> job=<a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a0959a8b663be96468a1c5c1d456243a2">SvdJob::economy</a>)</td></tr>
-<tr class="memdesc:a1292647387b93d02f161915e83e7cce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the singular value decomposition of a dense matrix of any shape.  <br /></td></tr>
-<tr class="separator:a1292647387b93d02f161915e83e7cce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39ead420113dd1350376eefdcd3bba3a" id="r_a39ead420113dd1350376eefdcd3bba3a"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a39ead420113dd1350376eefdcd3bba3a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1GeneralEigen.html">GeneralEigen</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a39ead420113dd1350376eefdcd3bba3a">numina::linalg::general_eigen</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; A, <a class="el" href="structnumina_1_1linalg_1_1GeneralEigenOptions.html">GeneralEigenOptions</a> opts={})</td></tr>
+<tr class="memdesc:a39ead420113dd1350376eefdcd3bba3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eigen-decomposition of a general complex square matrix (zgeev, cgeev).  <br /></td></tr>
+<tr class="separator:a39ead420113dd1350376eefdcd3bba3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7e1caf884f5dd6232eb36649f0d52d7" id="r_aa7e1caf884f5dd6232eb36649f0d52d7"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:aa7e1caf884f5dd6232eb36649f0d52d7"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::complex&lt; T &gt; &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#aa7e1caf884f5dd6232eb36649f0d52d7">numina::linalg::general_eigenvalues</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; A, <a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675">EigenOrder</a> order=<a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ac3091542f1b34b7d1bc7199562f56d05">EigenOrder::lapack</a>)</td></tr>
+<tr class="memdesc:aa7e1caf884f5dd6232eb36649f0d52d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the eigenvalues of a general complex square matrix, without eigenvectors.  <br /></td></tr>
+<tr class="separator:aa7e1caf884f5dd6232eb36649f0d52d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c9118a8b3409c491fd4a85821c42260" id="r_a6c9118a8b3409c491fd4a85821c42260"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a6c9118a8b3409c491fd4a85821c42260"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1GeneralizedEigen.html">GeneralizedEigen</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a6c9118a8b3409c491fd4a85821c42260">numina::linalg::generalized_eigen</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; B, <a class="el" href="lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16">Vectors</a> vectors=Vectors::right)</td></tr>
+<tr class="memdesc:a6c9118a8b3409c491fd4a85821c42260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generalized eigenproblem \(A x = \lambda B x\) of real square matrices.  <br /></td></tr>
+<tr class="separator:a6c9118a8b3409c491fd4a85821c42260"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac92e244aaa93d3b4cd819e1edd87a5fb" id="r_ac92e244aaa93d3b4cd819e1edd87a5fb"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ac92e244aaa93d3b4cd819e1edd87a5fb"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1GeneralizedEigen.html">GeneralizedEigen</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ac92e244aaa93d3b4cd819e1edd87a5fb">numina::linalg::generalized_eigen</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; A, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; B, <a class="el" href="lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16">Vectors</a> vectors=Vectors::right)</td></tr>
+<tr class="memdesc:ac92e244aaa93d3b4cd819e1edd87a5fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generalized eigenproblem \(A x = \lambda B x\) of complex square matrices.  <br /></td></tr>
+<tr class="separator:ac92e244aaa93d3b4cd819e1edd87a5fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b53605dc6c09f951b932cfa104bd3b4" id="r_a2b53605dc6c09f951b932cfa104bd3b4"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a2b53605dc6c09f951b932cfa104bd3b4"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Svd.html">Svd</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a2b53605dc6c09f951b932cfa104bd3b4">numina::linalg::svd</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2">SvdJob</a> job=<a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a0959a8b663be96468a1c5c1d456243a2">SvdJob::economy</a>, <a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819">SvdDriver</a> driver=<a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819a8a1ec2226e83a2ad8e25bef8b53e4666">SvdDriver::divide_and_conquer</a>)</td></tr>
+<tr class="memdesc:a2b53605dc6c09f951b932cfa104bd3b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the singular value decomposition of a real matrix of any shape.  <br /></td></tr>
+<tr class="separator:a2b53605dc6c09f951b932cfa104bd3b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae95c78825929af5d4085329d02232a5b" id="r_ae95c78825929af5d4085329d02232a5b"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:ae95c78825929af5d4085329d02232a5b"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1RealSchur.html">RealSchur</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ae95c78825929af5d4085329d02232a5b">numina::linalg::real_schur</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, bool with_vectors=true, <a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55">SchurOrder</a> order=<a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05">SchurOrder::lapack</a>)</td></tr>
 <tr class="memdesc:ae95c78825929af5d4085329d02232a5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real Schur decomposition A = Z T Zᵀ.  <br /></td></tr>
 <tr class="separator:ae95c78825929af5d4085329d02232a5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59ae02e9b50ca3ff6bde0cbcc7f67c90" id="r_a59ae02e9b50ca3ff6bde0cbcc7f67c90"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a59ae02e9b50ca3ff6bde0cbcc7f67c90"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1ComplexSchur.html">ComplexSchur</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a59ae02e9b50ca3ff6bde0cbcc7f67c90">numina::linalg::complex_schur</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; A, bool with_vectors=true, <a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55">SchurOrder</a> order=<a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05">SchurOrder::lapack</a>)</td></tr>
+<tr class="memdesc:a59ae02e9b50ca3ff6bde0cbcc7f67c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complex Schur decomposition \(A = Z T Z^{H}\) of a complex square matrix (zgees, cgees).  <br /></td></tr>
+<tr class="separator:a59ae02e9b50ca3ff6bde0cbcc7f67c90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4f203305aced409aed465587a1dc37c" id="r_ad4f203305aced409aed465587a1dc37c"><td class="memTemplParams" colspan="2">template&lt;typename T , typename Pred &gt; </td></tr>
+<tr class="memitem:ad4f203305aced409aed465587a1dc37c"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1RealSchur.html">RealSchur</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#ad4f203305aced409aed465587a1dc37c">numina::linalg::real_schur_ordered</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, Pred pred, bool with_vectors=true)</td></tr>
+<tr class="memdesc:ad4f203305aced409aed465587a1dc37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real Schur decomposition with an arbitrary ordering criterion.  <br /></td></tr>
+<tr class="separator:ad4f203305aced409aed465587a1dc37c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea10e07226970762e24e92431cc852ff" id="r_aea10e07226970762e24e92431cc852ff"><td class="memTemplParams" colspan="2">template&lt;typename T , typename Pred &gt; </td></tr>
+<tr class="memitem:aea10e07226970762e24e92431cc852ff"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1ComplexSchur.html">ComplexSchur</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#aea10e07226970762e24e92431cc852ff">numina::linalg::complex_schur_ordered</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt; A, Pred pred, bool with_vectors=true)</td></tr>
+<tr class="memdesc:aea10e07226970762e24e92431cc852ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complex Schur decomposition with an arbitrary ordering criterion.  <br /></td></tr>
+<tr class="separator:aea10e07226970762e24e92431cc852ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a813250e5e73a9b5825e51298aa15778a" id="r_a813250e5e73a9b5825e51298aa15778a"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a813250e5e73a9b5825e51298aa15778a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1PivotedLeastSquares.html">PivotedLeastSquares</a>&lt; T &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="lapack_8hpp.html#a813250e5e73a9b5825e51298aa15778a">numina::linalg::least_squares_pivoted</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; A, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;B, T rcond=T(-1))</td></tr>
 <tr class="memdesc:a813250e5e73a9b5825e51298aa15778a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum-norm least squares by QR with column pivoting (LAPACK xGELSY).  <br /></td></tr>
@@ -245,7 +294,7 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Dense factorizations, eigenproblems and singular value decomposition on Numina storage, executed by LAPACKE. </p>
 <p>Factorizations overwrite their input, so they take the matrix by value and consume it: the caller passes std::move(A) to factor in place, or A.clone() to keep a copy. No hidden copy is made. The buffer of the consumed matrix becomes the factor, so the factorization occupies the same memory as the input, with the padded leading dimension unchanged.</p>
-<p>Elements are float or double. LP64 only, as for <a class="el" href="blas_8hpp.html" title="Dense BLAS level-3, level-2 and level-1 operations on Numina storage, executed by CBLAS (BLIS).">blas.hpp</a>.</p>
+<p>Elements are float or double, or std::complex of either for the eigenproblems and the Schur form (general_eigen, general_eigenvalues and complex_schur). LP64 only, as for <a class="el" href="blas_8hpp.html" title="Dense BLAS level-3, level-2 and level-1 operations on Numina storage, executed by CBLAS (BLIS).">blas.hpp</a>.</p>
 <p>Failure mapping:</p><ul>
 <li>non-square input -&gt; dimension_mismatch</li>
 <li>LU with an exactly zero pivot -&gt; singular_matrix</li>
@@ -256,7 +305,44 @@ Functions</h2></td></tr>
 </ul>
 
 <p class="definition">Definition in file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
-</div><h2 class="groupheader">Enumeration Type Documentation</h2>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ad3fccfa336e6375f856b0ea83fb28343" name="ad3fccfa336e6375f856b0ea83fb28343"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3fccfa336e6375f856b0ea83fb28343">&#9670;&#160;</a></span>lapack_complex_double</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define lapack_complex_double&#160;&#160;&#160;std::complex&lt;double&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>LAPACKE element type for double-precision complex data, std::complex&lt;double&gt; here. </p>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00037">37</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae50371d798dfe647fd2db629ba774a8a" name="ae50371d798dfe647fd2db629ba774a8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae50371d798dfe647fd2db629ba774a8a">&#9670;&#160;</a></span>lapack_complex_float</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define lapack_complex_float&#160;&#160;&#160;std::complex&lt;float&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>LAPACKE element type for single-precision complex data, std::complex&lt;float&gt; here. </p>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00033">33</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="a42f7479f1791eba04736ab4f5f44e518" name="a42f7479f1791eba04736ab4f5f44e518"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a42f7479f1791eba04736ab4f5f44e518">&#9670;&#160;</a></span>EigenDriver</h2>
 
@@ -283,7 +369,7 @@ Functions</h2></td></tr>
 <li>qr_iteration: LAPACK syev, implicit QL/QR iteration. Slower for large n; kept as a second, independent backend for cross-checking. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00381">381</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00517">517</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -322,7 +408,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00486">486</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00622">622</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -357,7 +443,46 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00816">816</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01357">1357</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab2febf97e3aab6681c822896bc45d819" name="ab2febf97e3aab6681c822896bc45d819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2febf97e3aab6681c822896bc45d819">&#9670;&#160;</a></span>SvdDriver</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819">numina::linalg::SvdDriver</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>LAPACK driver of the singular value decomposition. </p>
+<p>divide_and_conquer (LAPACK gesdd) is the default and is usually the fastest for large matrices: it reduces A to bidiagonal form and solves the bidiagonal problem by divide and conquer. qr_iteration (LAPACK gesvd) uses the implicit bidiagonal QR iteration, the classic reference method, and is slower for large sizes. Both compute </p><p class="formulaDsp">
+\[ A = U \Sigma V^{T}, \qquad \Sigma = \operatorname{diag}(\sigma_1, \dots, \sigma_k), \qquad \sigma_1 \ge \dots \ge \sigma_k \ge 0, \]
+</p>
+<p> with \(k = \min(m, n)\), up to rounding. Running both and comparing the singular values checks one driver against the other.</p>
+<dl class="section see"><dt>See also</dt><dd>svd, Svd </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab2febf97e3aab6681c822896bc45d819a8a1ec2226e83a2ad8e25bef8b53e4666" name="ab2febf97e3aab6681c822896bc45d819a8a1ec2226e83a2ad8e25bef8b53e4666"></a>divide_and_conquer&#160;</td><td class="fielddoc"><p>gesdd. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ab2febf97e3aab6681c822896bc45d819acdaa3b8802aac54625b9e93d0bad1cdb" name="ab2febf97e3aab6681c822896bc45d819acdaa3b8802aac54625b9e93d0bad1cdb"></a>qr_iteration&#160;</td><td class="fielddoc"><p>gesvd. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01239">1239</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -391,7 +516,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00726">726</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01218">1218</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -417,13 +542,203 @@ Functions</h2></td></tr>
 
 <p>Which eigenvectors general_eigen computes. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00478">478</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00614">614</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a59ae02e9b50ca3ff6bde0cbcc7f67c90" name="a59ae02e9b50ca3ff6bde0cbcc7f67c90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59ae02e9b50ca3ff6bde0cbcc7f67c90">&#9670;&#160;</a></span>complex_schur()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; ComplexSchur&lt; T &gt;, Error &gt; numina::linalg::complex_schur </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>with_vectors</em> = <code>true</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55">SchurOrder</a>&#160;</td>
+          <td class="paramname"><em>order</em> = <code><a class="el" href="lapack_8hpp.html#abe7abc1eba2e3df209486a2c938a7d55ac3091542f1b34b7d1bc7199562f56d05">SchurOrder::lapack</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Complex Schur decomposition \(A = Z T Z^{H}\) of a complex square matrix (zgees, cgees). </p>
+<p>Every square complex matrix has this factorization, with \(Z\) unitary and \(T\) upper triangular. It uses only unitary transformations, so it is a stable alternative to diagonalization when the eigenvectors are nearly dependent. Applications include matrix functions \(f(A) = Z\, f(T)\, Z^{H}\).</p>
+<p>The order argument selects a fixed criterion on the sign of the real part, as LAPACK's gees allows: SchurOrder::lhp_first moves the eigenvalues with \(\operatorname{Re}\lambda &lt; 0\) to the top of T, SchurOrder::rhp_first those with \(\operatorname{Re}\lambda &gt; 0\), and <code>selected</code> counts them. For an arbitrary criterion use complex_schur_ordered.</p>
+<p>A is consumed: its buffer becomes T, so no copy is made.</p>
+<dl class="section user"><dt>Usage</dt><dd>The template argument is the real precision: write complex_schur&lt;double&gt;(A) for a DenseMatrix&lt;std::complex&lt;double&gt;&gt;.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double, the precision of the real and imaginary parts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square complex matrix. Pass std::move(A) to avoid a copy. </td></tr>
+    <tr><td class="paramname">with_vectors</td><td>Whether to compute the unitary factor Z. </td></tr>
+    <tr><td class="paramname">order</td><td>SchurOrder::lapack (no sorting), lhp_first or rhp_first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>ComplexSchur, complex_schur_ordered, real_schur </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html">https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01558">1558</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01558">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01482">numina::linalg::ComplexSchur&lt; T &gt;::form</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l01485">numina::linalg::ComplexSchur&lt; T &gt;::selected</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l01484">numina::linalg::ComplexSchur&lt; T &gt;::values</a>, and <a class="el" href="lapack_8hpp_source.html#l01483">numina::linalg::ComplexSchur&lt; T &gt;::vectors</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01558">numina::linalg::complex_schur()</a>.</p>
+
+</div>
+</div>
+<a id="aea10e07226970762e24e92431cc852ff" name="aea10e07226970762e24e92431cc852ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea10e07226970762e24e92431cc852ff">&#9670;&#160;</a></span>complex_schur_ordered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename Pred &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; ComplexSchur&lt; T &gt;, Error &gt; numina::linalg::complex_schur_ordered </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Pred&#160;</td>
+          <td class="paramname"><em>pred</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>with_vectors</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Complex Schur decomposition with an arbitrary ordering criterion. </p>
+<p>As real_schur_ordered, for complex matrices. The reordering uses ztrsen, which swaps single eigenvalues with unitary transformations. There are no 2x2 blocks, so pred is called on each eigenvalue alone, and the result satisfies \(A Z = Z T\) with \(Z^{H} Z = I\) and \(T\) upper triangular.</p>
+<p>Applications: invariant subspaces for any region of the complex plane, for example the unit disc for discrete-time stability.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double. </td></tr>
+    <tr><td class="paramname">Pred</td><td>callable taking std::complex&lt;T&gt; and returning bool. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square complex matrix. Pass std::move(A) to avoid a copy: it becomes T. </td></tr>
+    <tr><td class="paramname">pred</td><td>The ordering criterion: true moves the eigenvalue to the top. </td></tr>
+    <tr><td class="paramname">with_vectors</td><td>Whether to compute the unitary factor Z. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver or the reordering does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>ComplexSchur, complex_schur, real_schur_ordered </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01731">1731</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01731">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l01482">numina::linalg::ComplexSchur&lt; T &gt;::form</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l01485">numina::linalg::ComplexSchur&lt; T &gt;::selected</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l01484">numina::linalg::ComplexSchur&lt; T &gt;::values</a>, and <a class="el" href="lapack_8hpp_source.html#l01483">numina::linalg::ComplexSchur&lt; T &gt;::vectors</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01731">numina::linalg::complex_schur_ordered()</a>.</p>
+
+</div>
+</div>
+<a id="a39ead420113dd1350376eefdcd3bba3a" name="a39ead420113dd1350376eefdcd3bba3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39ead420113dd1350376eefdcd3bba3a">&#9670;&#160;</a></span>general_eigen() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; GeneralEigen&lt; T &gt;, Error &gt; numina::linalg::general_eigen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1linalg_1_1GeneralEigenOptions.html">GeneralEigenOptions</a>&#160;</td>
+          <td class="paramname"><em>opts</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Eigen-decomposition of a general complex square matrix (zgeev, cgeev). </p>
+<p>There are no conjugate pairs to unpack: the eigenvalues and eigenvectors come out complex from LAPACK, and column k of each vector matrix belongs to values[k]. The problem solved is </p><p class="formulaDsp">
+\[ A v = \lambda v, \qquad u^{H} A = \lambda u^{H}, \qquad \lVert v \rVert_2 = 1, \]
+</p>
+<p> with the entry of largest modulus of each vector real.</p>
+<p>Applications: spectral analysis of non-Hermitian operators; stability of linear systems, read from the sign of \(\operatorname{Re}\lambda\); diagonalization \(A = V \Lambda V^{-1}\) when the right eigenvectors are independent, with \(V\) the matrix of right vectors and \(\Lambda = \operatorname{diag}(\lambda)\). Cost is of order \(n^3\) flops. When the vectors are not needed, use general_eigenvalues.</p>
+<dl class="section user"><dt>Usage</dt><dd>The template argument is the real precision: write general_eigen&lt;double&gt;(A) for a DenseMatrix&lt;std::complex&lt;double&gt;&gt;. A is consumed.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double, the precision of the real and imaginary parts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square complex matrix. Pass std::move(A) to avoid a copy. </td></tr>
+    <tr><td class="paramname">opts</td><td>Which eigenvectors to compute, and the order of the output. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>GeneralEigen, general_eigenvalues (complex overload) </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html">https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00938">938</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00833">numina::linalg::general_eigen()</a>.</p>
+
+</div>
+</div>
 <a id="aa60782d12435558fe16b13a6b8fdb9e7" name="aa60782d12435558fe16b13a6b8fdb9e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa60782d12435558fe16b13a6b8fdb9e7">&#9670;&#160;</a></span>general_eigen()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa60782d12435558fe16b13a6b8fdb9e7">&#9670;&#160;</a></span>general_eigen() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -467,16 +782,69 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00625">625</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00833">833</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::general_eigen()</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00833">numina::linalg::general_eigen()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::general_eigen()</a>, and <a class="el" href="lapack_8hpp_source.html#l00710">numina::linalg::general_eigenvalues()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00938">numina::linalg::general_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00833">numina::linalg::general_eigen()</a>, and <a class="el" href="lapack_8hpp_source.html#l00898">numina::linalg::general_eigenvalues()</a>.</p>
+
+</div>
+</div>
+<a id="aa7e1caf884f5dd6232eb36649f0d52d7" name="aa7e1caf884f5dd6232eb36649f0d52d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7e1caf884f5dd6232eb36649f0d52d7">&#9670;&#160;</a></span>general_eigenvalues() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::vector&lt; std::complex&lt; T &gt; &gt;, Error &gt; numina::linalg::general_eigenvalues </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675">EigenOrder</a>&#160;</td>
+          <td class="paramname"><em>order</em> = <code><a class="el" href="lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675ac3091542f1b34b7d1bc7199562f56d05">EigenOrder::lapack</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the eigenvalues of a general complex square matrix, without eigenvectors. </p>
+<p>Cheaper than general_eigen when the vectors are not needed. Typical uses: the spectral radius \(\rho(A) = \max_k |\lambda_k|\), which by Gelfand's formula satisfies \(\rho(A) = \lim_{k \to \infty} \lVert A^k \rVert^{1/k}\), so \(\rho(A) &lt; 1\) means the powers of A decay; and stability tests on the sign of \(\operatorname{Re}\lambda_k\). As a check, the eigenvalues sum to the trace, \(\sum_k \lambda_k = \operatorname{tr} A\).</p>
+<dl class="section user"><dt>Usage</dt><dd>Call with the real precision as the template argument, as for general_eigen.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double, the precision of the real and imaginary parts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square complex matrix. Pass std::move(A) to avoid a copy. </td></tr>
+    <tr><td class="paramname">order</td><td>Order of the returned eigenvalues. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The eigenvalues, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>general_eigen </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01003">1003</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00898">numina::linalg::general_eigenvalues()</a>, <a class="el" href="lapack_8hpp_source.html#l00643">numina::linalg::GeneralEigenOptions::order</a>, and <a class="el" href="lapack_8hpp_source.html#l00641">numina::linalg::GeneralEigenOptions::vectors</a>.</p>
 
 </div>
 </div>
 <a id="a9138368dadf2f17f2e3bb9003850d7d1" name="a9138368dadf2f17f2e3bb9003850d7d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9138368dadf2f17f2e3bb9003850d7d1">&#9670;&#160;</a></span>general_eigenvalues()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9138368dadf2f17f2e3bb9003850d7d1">&#9670;&#160;</a></span>general_eigenvalues() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -520,11 +888,128 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The eigenvalues, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00710">710</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00898">898</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::general_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00710">numina::linalg::general_eigenvalues()</a>, <a class="el" href="lapack_8hpp_source.html#l00499">numina::linalg::GeneralEigenOptions::order</a>, and <a class="el" href="lapack_8hpp_source.html#l00497">numina::linalg::GeneralEigenOptions::vectors</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00833">numina::linalg::general_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00898">numina::linalg::general_eigenvalues()</a>, <a class="el" href="lapack_8hpp_source.html#l00643">numina::linalg::GeneralEigenOptions::order</a>, and <a class="el" href="lapack_8hpp_source.html#l00641">numina::linalg::GeneralEigenOptions::vectors</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00710">numina::linalg::general_eigenvalues()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01003">numina::linalg::general_eigenvalues()</a>, and <a class="el" href="lapack_8hpp_source.html#l00898">numina::linalg::general_eigenvalues()</a>.</p>
+
+</div>
+</div>
+<a id="ac92e244aaa93d3b4cd819e1edd87a5fb" name="ac92e244aaa93d3b4cd819e1edd87a5fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac92e244aaa93d3b4cd819e1edd87a5fb">&#9670;&#160;</a></span>generalized_eigen() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; GeneralizedEigen&lt; T &gt;, Error &gt; numina::linalg::generalized_eigen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; std::complex&lt; T &gt; &gt;&#160;</td>
+          <td class="paramname"><em>B</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16">Vectors</a>&#160;</td>
+          <td class="paramname"><em>vectors</em> = <code>Vectors::right</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generalized eigenproblem \(A x = \lambda B x\) of complex square matrices. </p>
+<p>Same contract and same QZ algorithm as the real overload, with the complex routine zggev (cggev in single precision). Call with the real precision as the template argument: generalized_eigen&lt;double&gt;(A, B) for DenseMatrix&lt;std::complex&lt;double&gt;&gt;. A and B are consumed.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double, the precision of the real and imaginary parts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd>GeneralizedEigen, generalized_eigen (real overload) </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html">https://netlib.org/lapack/explore-html/dd/dba/zgeev_8f_source.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01165">1165</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01042">numina::linalg::GeneralizedEigen&lt; T &gt;::alpha</a>, <a class="el" href="lapack_8hpp_source.html#l01043">numina::linalg::GeneralizedEigen&lt; T &gt;::beta</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01047">numina::linalg::GeneralizedEigen&lt; T &gt;::left</a>, <a class="el" href="lapack_8hpp_source.html#l01046">numina::linalg::GeneralizedEigen&lt; T &gt;::right</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+
+</div>
+</div>
+<a id="a6c9118a8b3409c491fd4a85821c42260" name="a6c9118a8b3409c491fd4a85821c42260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c9118a8b3409c491fd4a85821c42260">&#9670;&#160;</a></span>generalized_eigen() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; GeneralizedEigen&lt; T &gt;, Error &gt; numina::linalg::generalized_eigen </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>B</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="lapack_8hpp.html#ad45c02c034340ffd2ced1bcf34ca5d16">Vectors</a>&#160;</td>
+          <td class="paramname"><em>vectors</em> = <code>Vectors::right</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generalized eigenproblem \(A x = \lambda B x\) of real square matrices. </p>
+<p>Solved by the QZ algorithm (LAPACK ggev). \(A\) and \(B\) are reduced to Hessenberg-triangular form and the QZ iteration produces the generalized Schur form. Computing \(\lambda\) as \(\alpha / \beta\) avoids a division by \(B\), so a singular \(B\) gives infinite eigenvalues rather than an error. When \(B = I\) the problem reduces to the standard eigenproblem of general_eigen.</p>
+<p>The pencil \(A - \lambda B\) must be regular, that is \(\det(A - \lambda B)\) not identically zero. The wrapper does not test for singularity of the pencil, and the eigenpairs of a singular pencil have no defined meaning. Cost is of order \(n^3\) flops.</p>
+<p>A and B are both consumed: their buffers are overwritten.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square matrix. Pass std::move(A) to avoid a copy. </td></tr>
+    <tr><td class="paramname">B</td><td>Square matrix of the same size, the right-hand side of the pencil. Pass std::move(B) to avoid a copy. </td></tr>
+    <tr><td class="paramname">vectors</td><td>Which eigenvectors to compute. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if the shapes differ, or backend_failure if the QZ algorithm does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>GeneralizedEigen, generalized_eigen (complex overload) </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01097">1097</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01042">numina::linalg::GeneralizedEigen&lt; T &gt;::alpha</a>, <a class="el" href="lapack_8hpp_source.html#l01043">numina::linalg::GeneralizedEigen&lt; T &gt;::beta</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01047">numina::linalg::GeneralizedEigen&lt; T &gt;::left</a>, <a class="el" href="lapack_8hpp_source.html#l01046">numina::linalg::GeneralizedEigen&lt; T &gt;::right</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01165">numina::linalg::generalized_eigen()</a>, and <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>.</p>
 
 </div>
 </div>
@@ -573,11 +1058,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution, n x k. See QRFactorization::least_squares for the errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01298">1298</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02141">2141</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00959">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, and <a class="el" href="lapack_8hpp_source.html#l01298">numina::linalg::least_squares()</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, and <a class="el" href="lapack_8hpp_source.html#l02141">numina::linalg::least_squares()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01298">numina::linalg::least_squares()</a>, and <a class="el" href="lapack_8hpp_source.html#l01316">numina::linalg::least_squares()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02141">numina::linalg::least_squares()</a>, and <a class="el" href="lapack_8hpp_source.html#l02159">numina::linalg::least_squares()</a>.</p>
 
 </div>
 </div>
@@ -625,9 +1110,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution vector of length n. dimension_mismatch if b.size() != m. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01316">1316</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02159">2159</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00959">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l01298">numina::linalg::least_squares()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l02141">numina::linalg::least_squares()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
 
 </div>
 </div>
@@ -684,11 +1169,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution and the rank, dimension_mismatch if B.rows() != m, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01209">1209</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02052">2052</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01209">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l01181">numina::linalg::PivotedLeastSquares&lt; T &gt;::rank</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, and <a class="el" href="lapack_8hpp_source.html#l01180">numina::linalg::PivotedLeastSquares&lt; T &gt;::x</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l02024">numina::linalg::PivotedLeastSquares&lt; T &gt;::rank</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, and <a class="el" href="lapack_8hpp_source.html#l02023">numina::linalg::PivotedLeastSquares&lt; T &gt;::x</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01209">numina::linalg::least_squares_pivoted()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>.</p>
 
 </div>
 </div>
@@ -725,11 +1210,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The factorization, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01282">1282</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02125">2125</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l00959">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, and <a class="el" href="lapack_8hpp_source.html#l01282">numina::linalg::qr_factorize()</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, and <a class="el" href="lapack_8hpp_source.html#l02125">numina::linalg::qr_factorize()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01282">numina::linalg::qr_factorize()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02125">numina::linalg::qr_factorize()</a>.</p>
 
 </div>
 </div>
@@ -785,16 +1270,83 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00891">891</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01432">1432</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l00833">numina::linalg::RealSchur&lt; T &gt;::form</a>, <a class="el" href="lapack_8hpp_source.html#l00891">numina::linalg::real_schur()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00836">numina::linalg::RealSchur&lt; T &gt;::selected</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l00835">numina::linalg::RealSchur&lt; T &gt;::values</a>, and <a class="el" href="lapack_8hpp_source.html#l00834">numina::linalg::RealSchur&lt; T &gt;::vectors</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01374">numina::linalg::RealSchur&lt; T &gt;::form</a>, <a class="el" href="lapack_8hpp_source.html#l01432">numina::linalg::real_schur()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l01377">numina::linalg::RealSchur&lt; T &gt;::selected</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l01376">numina::linalg::RealSchur&lt; T &gt;::values</a>, and <a class="el" href="lapack_8hpp_source.html#l01375">numina::linalg::RealSchur&lt; T &gt;::vectors</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00891">numina::linalg::real_schur()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01432">numina::linalg::real_schur()</a>.</p>
 
 </div>
 </div>
-<a id="a1292647387b93d02f161915e83e7cce5" name="a1292647387b93d02f161915e83e7cce5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1292647387b93d02f161915e83e7cce5">&#9670;&#160;</a></span>svd()</h2>
+<a id="ad4f203305aced409aed465587a1dc37c" name="ad4f203305aced409aed465587a1dc37c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4f203305aced409aed465587a1dc37c">&#9670;&#160;</a></span>real_schur_ordered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename Pred &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; RealSchur&lt; T &gt;, Error &gt; numina::linalg::real_schur_ordered </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>A</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Pred&#160;</td>
+          <td class="paramname"><em>pred</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>with_vectors</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Real Schur decomposition with an arbitrary ordering criterion. </p>
+<p>The factorization is \(A = Z T Z^{T}\) as in real_schur, but the order of the eigenvalues on the diagonal of \(T\) is set by pred instead of by the fixed criteria of LAPACK. The matrix is first decomposed with gees in its natural order, and then trsen swaps the diagonal blocks with orthogonal transformations until the selected eigenvalues come first. Each swap updates \(Z\) and keeps \(A Z = Z T\) and \(Z^{T} Z = I\).</p>
+<p>Applications: the invariant subspace of the eigenvalues in a chosen region, spanned by the first <code>selected</code> columns of Z. For example \(\operatorname{Re}\lambda &lt; 0\) gives the stable invariant subspace used by Lyapunov and Riccati solvers, and \(|\lambda| &lt; 1\) gives the stable part of a discrete-time system.</p>
+<dl class="section user"><dt>Complex pairs</dt><dd>A complex pair is 2x2 block and cannot be split. For each pair pred is called once, on the eigenvalue with positive imaginary part, and both members are selected or not together.</dd></dl>
+<dl class="section user"><dt>Failure</dt><dd>trsen reports failure when two eigenvalues are too close to be swapped stably; that is mapped to backend_failure.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>float or double. </td></tr>
+    <tr><td class="paramname">Pred</td><td>callable taking std::complex&lt;T&gt; and returning bool. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Square matrix. Pass std::move(A) to avoid a copy: it becomes T. </td></tr>
+    <tr><td class="paramname">pred</td><td>The ordering criterion: true moves the eigenvalue to the top. </td></tr>
+    <tr><td class="paramname">with_vectors</td><td>Whether to compute the orthogonal factor Z. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver or the reordering does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>RealSchur, real_schur, complex_schur_ordered </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01666">1666</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp_source.html#l01374">numina::linalg::RealSchur&lt; T &gt;::form</a>, <a class="el" href="lapack_8hpp_source.html#l01666">numina::linalg::real_schur_ordered()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l01377">numina::linalg::RealSchur&lt; T &gt;::selected</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l01376">numina::linalg::RealSchur&lt; T &gt;::values</a>, and <a class="el" href="lapack_8hpp_source.html#l01375">numina::linalg::RealSchur&lt; T &gt;::vectors</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01666">numina::linalg::real_schur_ordered()</a>.</p>
+
+</div>
+</div>
+<a id="a2b53605dc6c09f951b932cfa104bd3b4" name="a2b53605dc6c09f951b932cfa104bd3b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b53605dc6c09f951b932cfa104bd3b4">&#9670;&#160;</a></span>svd()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -811,7 +1363,13 @@ template&lt;typename T &gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2">SvdJob</a>&#160;</td>
-          <td class="paramname"><em>job</em> = <code><a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a0959a8b663be96468a1c5c1d456243a2">SvdJob::economy</a></code>&#160;</td>
+          <td class="paramname"><em>job</em> = <code><a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a0959a8b663be96468a1c5c1d456243a2">SvdJob::economy</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819">SvdDriver</a>&#160;</td>
+          <td class="paramname"><em>driver</em> = <code><a class="el" href="lapack_8hpp.html#ab2febf97e3aab6681c822896bc45d819a8a1ec2226e83a2ad8e25bef8b53e4666">SvdDriver::divide_and_conquer</a></code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -821,8 +1379,17 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Computes the singular value decomposition of a dense matrix of any shape. </p>
-<p>A is consumed: its buffer is overwritten by the solver. An empty matrix (zero rows or zero columns) gives empty results.</p>
+<p>Computes the singular value decomposition of a real matrix of any shape. </p>
+<p>For \(A \in \mathbb{R}^{m \times n}\) and \(k = \min(m, n)\), </p><p class="formulaDsp">
+\[ A = U \,\Sigma\, V^{T}, \qquad \Sigma = \operatorname{diag}(s_1, \dots, s_k), \qquad s_1 \ge \dots \ge s_k \ge 0. \]
+</p>
+<p> The factors computed depend on job:</p><ul>
+<li>values_only: only \(s\);</li>
+<li>economy: \(U \in \mathbb{R}^{m \times k}\) and \(V^{T} \in \mathbb{R}^{k \times n}\);</li>
+<li>full: \(U \in \mathbb{R}^{m \times m}\) and \(V^{T} \in \mathbb{R}^{n \times n}\), whose leading k columns (rows) are the economy factors up to sign and rounding.</li>
+</ul>
+<p>Applications: the numerical rank, taken as the number of \(s_i\) above a tolerance such as \(\max(m, n)\, \varepsilon\, s_1\); the 2-norm condition number \(\kappa_2(A) = s_1 / s_k\) for square full-rank A; the pseudo-inverse \(A^{+} = V \Sigma^{+} U^{T}\), with \(\Sigma^{+}\) inverting the nonzero singular values; and the best rank-r approximation \(\sum_{i \le r} s_i u_i v_i^{T}\) (Eckart-Young theorem).</p>
+<p>A is consumed: its buffer is overwritten by the solver. An empty matrix (zero rows or zero columns) gives empty results. Cost is of order \(m n \min(m, n)\) flops.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>float or double. </td></tr>
@@ -833,16 +1400,20 @@ template&lt;typename T &gt; </div>
   <table class="params">
     <tr><td class="paramname">A</td><td>Matrix of any shape. Pass std::move(A) to avoid a copy. </td></tr>
     <tr><td class="paramname">job</td><td>Which singular vectors to compute. </td></tr>
+    <tr><td class="paramname">driver</td><td>LAPACK driver: gesdd by default, or gesvd. See SvdDriver. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The decomposition, or backend_failure if the solver does not converge. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>Svd, SvdJob, SvdDriver </dd>
+<dd>
+<a href="https://netlib.org/lapack/explore-html/topics.html">https://netlib.org/lapack/explore-html/topics.html</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00760">760</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01292">1292</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2ae9dc924f238fa6cc29465942875fe8f0">full</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00743">numina::linalg::Svd&lt; T &gt;::s</a>, <a class="el" href="lapack_8hpp_source.html#l00760">numina::linalg::svd()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l00744">numina::linalg::Svd&lt; T &gt;::U</a>, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a4af156fc4744eb540857c06444d48bac">values_only</a>, and <a class="el" href="lapack_8hpp_source.html#l00745">numina::linalg::Svd&lt; T &gt;::Vt</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2ae9dc924f238fa6cc29465942875fe8f0">full</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l01257">numina::linalg::Svd&lt; T &gt;::s</a>, <a class="el" href="lapack_8hpp_source.html#l01292">numina::linalg::svd()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>, <a class="el" href="lapack_8hpp_source.html#l01258">numina::linalg::Svd&lt; T &gt;::U</a>, <a class="el" href="lapack_8hpp.html#a8b2eeb5c788558e910fc3a7b56101da2a4af156fc4744eb540857c06444d48bac">values_only</a>, and <a class="el" href="lapack_8hpp_source.html#l01259">numina::linalg::Svd&lt; T &gt;::Vt</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00760">numina::linalg::svd()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01292">numina::linalg::svd()</a>.</p>
 
 </div>
 </div>
@@ -891,11 +1462,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The decomposition, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00452">452</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00588">588</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00452">numina::linalg::symmetric_eigen()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00588">numina::linalg::symmetric_eigen()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00452">numina::linalg::symmetric_eigen()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00588">numina::linalg::symmetric_eigen()</a>.</p>
 
 </div>
 </div>
@@ -945,11 +1516,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The eigenvalues in ascending order, dimension_mismatch if A is not square, or backend_failure if the solver does not converge. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00417">417</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00553">553</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00417">numina::linalg::symmetric_eigenvalues()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, <a class="el" href="lapack_8hpp_source.html#l00553">numina::linalg::symmetric_eigenvalues()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00417">numina::linalg::symmetric_eigenvalues()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l00553">numina::linalg::symmetric_eigenvalues()</a>.</p>
 
 </div>
 </div>

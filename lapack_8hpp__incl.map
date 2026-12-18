@@ -1,13 +1,13 @@
 <map id="numina/backend/lapack.hpp" name="numina/backend/lapack.hpp">
 <area shape="rect" id="Node000001" title="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..." alt="" coords="512,5,716,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,89,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="512,31,326,51,104,81,103,76,326,46,511,26"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="114,79,199,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="527,33,213,81,213,76,527,28"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="224,79,287,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="546,33,301,81,300,76,545,28"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="311,79,389,104"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="572,33,404,78,402,73,571,28"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,84,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="512,30,323,50,98,81,97,76,323,45,511,25"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="108,79,192,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="525,33,380,54,206,81,205,76,379,48,524,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="217,79,302,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="557,33,316,81,315,81,314,76,315,76,556,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="327,79,389,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="574,33,403,80,402,75,572,28"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="727,225,797,251"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="536,33,494,51,476,64,462,80,447,106,442,129,447,152,461,176,477,188,502,199,569,216,645,226,713,232,713,237,645,231,568,221,501,204,475,193,457,179,442,154,437,129,442,104,457,77,473,60,491,46,534,28"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="515,152,598,177"/>

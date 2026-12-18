@@ -1,14 +1,14 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp" name="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp">
-<area shape="rect" id="Node000001" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="5,5,195,60"/>
-<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="16,416,205,471"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,73,63,109,55,151,54,195,63,282,83,359,102,415,97,417,78,360,58,283,48,196,50,151,57,107,73,71"/>
-<area shape="rect" id="Node000003" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="72,108,261,163"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,70,151,106,147,109,123,73"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="134,175,113,212,101,267,99,323,102,375,108,415,103,416,97,376,94,323,96,266,108,210,129,172"/>
-<area shape="rect" id="Node000004" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="123,211,312,265"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="188,174,206,209,202,212,184,176"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="189,278,164,315,139,368,121,417,116,415,134,366,159,312,184,275"/>
-<area shape="rect" id="Node000005" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="173,313,363,368"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="239,276,257,312,252,314,234,279"/>
-<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="217,378,153,418,151,414,214,373"/>
+<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/nd_plan.hpp" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/spectral/include/fft/nd_plan.hpp">
+<area shape="rect" id="Node000001" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="5,5,236,89"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp_source.html" title=" " alt="" coords="12,548,235,632"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,103,75,138,65,194,62,253,64,311,70,367,90,470,112,547,106,548,85,471,65,368,58,311,56,253,60,194,70,137,84,101"/>
+<area shape="rect" id="Node000003" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="84,137,307,221"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,100,174,136,169,138,149,103"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="146,233,126,270,115,307,109,345,105,421,109,491,118,548,112,548,104,492,100,421,104,344,110,305,121,268,142,231"/>
+<area shape="rect" id="Node000004" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="135,269,357,353"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="219,233,232,268,227,270,214,235"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="201,365,176,403,160,440,148,478,132,548,127,547,143,477,155,438,172,400,196,362"/>
+<area shape="rect" id="Node000005" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="185,401,408,500"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="268,365,281,400,276,402,263,367"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="226,511,177,550,174,546,223,507"/>
 </map>
