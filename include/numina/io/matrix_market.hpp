@@ -3,8 +3,9 @@
  * @brief Read and write sparse matrices in the NIST Matrix Market coordinate format.
  *
  * Supported: `matrix coordinate` with field `real`, `integer` or `pattern`, and
- * symmetry `general`, `symmetric` or `skew-symmetric`. The `complex`,
- * `hermitian` and `array` variants are rejected with IoError::unsupported_type.
+ * symmetry `general`, `symmetric` or `skew-symmetric`. The `complex` and
+ * `hermitian` variants are rejected with IoError::unsupported_type. The dense
+ * `array` format is handled by read_dense() in matrix_market_dense.hpp.
  *
  * Symmetric files store the lower triangle (row >= col). A stored entry in the
  * upper triangle is an error, because the mirror image would be ambiguous.
@@ -79,10 +80,12 @@ namespace detail {
 
 enum class Field : std::uint8_t { real, integer, pattern };
 enum class Symmetry : std::uint8_t { general, symmetric, skew };
+enum class Format : std::uint8_t { coordinate, array };
 
 struct Banner {
     Field field;
     Symmetry symmetry;
+    Format format;
 };
 
 [[nodiscard]] inline std::expected<Banner, ParseError> parse_banner(std::string_view line,
@@ -97,14 +100,12 @@ struct Banner {
                                           "banner must be '%%MatrixMarket matrix <format> <field> <symmetry>'"));
     }
     const std::string format = lower(tok[2]);
-    if (format == "array") {
-        return std::unexpected(make_error(IoError::unsupported_type, no, "array format"));
-    }
-    if (format != "coordinate") {
+    if (format != "coordinate" && format != "array") {
         return std::unexpected(make_error(IoError::bad_header, no, "unknown format '" + format + "'"));
     }
 
     Banner b{};
+    b.format = format == "array" ? Format::array : Format::coordinate;
     const std::string field = lower(tok[3]);
     if (field == "real") {
         b.field = Field::real;
@@ -171,6 +172,10 @@ read(std::istream& in, const ReadOptions& opts) {
     auto banner = detail::parse_banner(line, src.line_no());
     if (!banner) {
         return std::unexpected(banner.error());
+    }
+    if (banner->format == detail::Format::array) {
+        return std::unexpected(io::detail::make_error(IoError::unsupported_type, src.line_no(),
+                                                      "array format: use read_dense()"));
     }
     const bool pattern = banner->field == detail::Field::pattern;
     const bool is_general = banner->symmetry == detail::Symmetry::general;
