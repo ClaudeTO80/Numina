@@ -1,0 +1,367 @@
+/**
+ * @file test_quadrature.cpp
+ * @brief Unit tests for the 1D quadrature module. No external dependencies.
+ *
+ * The tests are split by layer so that a failure points at one piece:
+ *  1. Gauss-Legendre nodes and weights (no adaptivity involved);
+ *  2. Gauss-Kronrod 7-15 pair (constants and exactness);
+ *  3. adaptive driver (convergence, error reporting, validation).
+ * Reference values are closed-form integrals, not outputs of this code.
+ */
+#include <cmath>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <numbers>
+#include <vector>
+
+#include "numina/quadrature.hpp"
+
+namespace {
+
+int g_failures = 0;
+int g_checks = 0;
+
+#define CHECK(cond)                                                              \
+    do {                                                                         \
+        ++g_checks;                                                              \
+        if (!(cond)) {                                                           \
+            ++g_failures;                                                        \
+            std::fprintf(stderr, "%s:%d: CHECK failed: %s\n", __FILE__, __LINE__, \
+                         #cond);                                                 \
+        }                                                                        \
+    } while (0)
+
+// Exact integral of x^k over [-1, 1].
+double monomial_on_symmetric(int k) {
+    return (k % 2 == 0) ? 2.0 / (k + 1) : 0.0;
+}
+
+// ---------------------------------------------------------------------------
+// Layer 1: Gauss-Legendre nodes and weights.
+// ---------------------------------------------------------------------------
+
+template <std::size_t N>
+void check_gauss_legendre_order() {
+    const auto& rule = numina::quadrature::GaussLegendreRule<N>::get();
+
+    double wsum = 0.0;
+    for (std::size_t i = 0; i < N; ++i) {
+        wsum += rule.weights[i];
+        CHECK(rule.weights[i] > 0.0);
+        CHECK(rule.nodes[i] > -1.0 && rule.nodes[i] < 1.0);
+        // Symmetry: node i and node N-1-i are opposite.
+        CHECK(std::abs(rule.nodes[i] + rule.nodes[N - 1 - i]) < 1e-14);
+        CHECK(std::abs(rule.weights[i] - rule.weights[N - 1 - i]) < 1e-14);
+        if (i > 0) {
+            CHECK(rule.nodes[i - 1] < rule.nodes[i]);
+        }
+    }
+    CHECK(std::abs(wsum - 2.0) < 1e-13);
+
+    // Exactness up to degree 2N-1. Error is relative to the largest term.
+    for (int k = 0; k <= static_cast<int>(2 * N - 1); ++k) {
+        double approx = 0.0;
+        for (std::size_t i = 0; i < N; ++i) {
+            approx += rule.weights[i] * std::pow(rule.nodes[i], k);
+        }
+        const double exact = monomial_on_symmetric(k);
+        CHECK(std::abs(approx - exact) < 1e-13);
+    }
+}
+
+void test_gauss_legendre_small_orders() {
+    // N = 1: node 0, weight 2.
+    const auto& r1 = numina::quadrature::GaussLegendreRule<1>::get();
+    CHECK(std::abs(r1.nodes[0]) < 1e-15);
+    CHECK(std::abs(r1.weights[0] - 2.0) < 1e-15);
+
+    // N = 2: nodes +-1/sqrt(3), weights 1.
+    const auto& r2 = numina::quadrature::GaussLegendreRule<2>::get();
+    CHECK(std::abs(r2.nodes[0] + 1.0 / std::sqrt(3.0)) < 1e-15);
+    CHECK(std::abs(r2.nodes[1] - 1.0 / std::sqrt(3.0)) < 1e-15);
+    CHECK(std::abs(r2.weights[0] - 1.0) < 1e-15);
+    CHECK(std::abs(r2.weights[1] - 1.0) < 1e-15);
+
+    // N = 3: nodes 0, +-sqrt(3/5), weights 5/9, 8/9.
+    const auto& r3 = numina::quadrature::GaussLegendreRule<3>::get();
+    CHECK(std::abs(r3.nodes[1]) < 1e-15);
+    CHECK(std::abs(r3.nodes[2] - std::sqrt(0.6)) < 1e-15);
+    CHECK(std::abs(r3.weights[1] - 8.0 / 9.0) < 1e-15);
+    CHECK(std::abs(r3.weights[0] - 5.0 / 9.0) < 1e-15);
+}
+
+void test_gauss_legendre_orders() {
+    check_gauss_legendre_order<4>();
+    check_gauss_legendre_order<7>();
+    check_gauss_legendre_order<16>();
+    check_gauss_legendre_order<32>();
+}
+
+void test_gauss_legendre_integrate_on_interval() {
+    // Integral of x^3 over [0, 2] = 4, exact for N >= 2.
+    const double v = numina::quadrature::gauss_legendre<2>(
+        [](double x) { return x * x * x; }, 0.0, 2.0);
+    CHECK(std::abs(v - 4.0) < 1e-14);
+
+    // Integral of sin over [0, pi] = 2, to near machine precision for N = 16.
+    const double s = numina::quadrature::gauss_legendre<16>(
+        [](double x) { return std::sin(x); }, 0.0, std::numbers::pi);
+    CHECK(std::abs(s - 2.0) < 1e-14);
+}
+
+// ---------------------------------------------------------------------------
+// Layer 2: Gauss-Kronrod 7-15 constants and single-interval exactness.
+// ---------------------------------------------------------------------------
+
+void test_kronrod_constants() {
+    using namespace numina::quadrature::detail;
+
+    // Kronrod weights on [-1, 1]: the centre counted once, the others twice.
+    double ksum = kronrod_weights[7];
+    for (std::size_t j = 0; j < 7; ++j) {
+        ksum += 2.0 * kronrod_weights[j];
+    }
+    CHECK(std::abs(ksum - 2.0) < 1e-15);
+
+    // Gauss 7-point weights on [-1, 1]: three pairs and the centre.
+    const double gsum = gauss7_weights[3] + 2.0 * (gauss7_weights[0] +
+                                                   gauss7_weights[1] +
+                                                   gauss7_weights[2]);
+    CHECK(std::abs(gsum - 2.0) < 1e-15);
+
+    // Nodes strictly decreasing on (0, 1], centre exactly zero.
+    for (std::size_t j = 0; j + 1 < 7; ++j) {
+        CHECK(kronrod_nodes[j] > kronrod_nodes[j + 1]);
+    }
+    CHECK(kronrod_nodes[7] == 0.0);
+}
+
+void test_kronrod_exactness() {
+    // Kronrod: exact up to degree 22 on [-1, 1]. Test on x^k, k = 0..22.
+    for (int k = 0; k <= 22; ++k) {
+        auto f = [k](double x) { return std::pow(x, k); };
+        const auto est = numina::quadrature::detail::gauss_kronrod_15(f, -1.0, 1.0);
+        const double exact = monomial_on_symmetric(k);
+        CHECK(std::abs(est.value - exact) < 1e-13);
+    }
+}
+
+void test_kronrod_evaluation_count() {
+    int calls = 0;
+    auto f = [&calls](double x) { ++calls; return x; };
+    (void)numina::quadrature::detail::gauss_kronrod_15(f, 0.0, 1.0);
+    CHECK(calls == 15);
+}
+
+// ---------------------------------------------------------------------------
+// Layer 3: adaptive driver.
+// ---------------------------------------------------------------------------
+
+void report(const char* name, double computed, double exact, std::size_t evals,
+            std::size_t subs) {
+    std::printf("  %-28s evals=%5zu subintervals=%3zu |err|=%.3e\n", name, evals, subs,
+                std::abs(computed - exact));
+}
+
+void test_adaptive_smooth() {
+    const double e = std::exp(1.0) - 1.0;
+    auto r = numina::quadrature::integrate([](double x) { return std::exp(x); }, 0.0, 1.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - e) < 1e-12);
+        CHECK(r->error <= 1e-10);
+        CHECK(r->evaluations == 15);   // smooth: a single interval suffices
+        CHECK(r->subintervals == 1);
+        report("exp on [0,1]", r->value, e, r->evaluations, r->subintervals);
+    }
+
+    // Integral of 4/(1+x^2) over [0, 1] = pi.
+    auto pi_r = numina::quadrature::integrate(
+        [](double x) { return 4.0 / (1.0 + x * x); }, 0.0, 1.0);
+    CHECK(pi_r.has_value());
+    if (pi_r) {
+        CHECK(std::abs(pi_r->value - std::numbers::pi) < 1e-10);
+        report("4/(1+x^2) on [0,1]", pi_r->value, std::numbers::pi, pi_r->evaluations,
+               pi_r->subintervals);
+    }
+}
+
+void test_adaptive_oscillatory() {
+    // Integral of sin(20 x) over [0, 1] = (1 - cos 20) / 20. The interval is
+    // not symmetric about a zero of the integrand, so the symmetry of the
+    // nodes cannot make the result exact by accident.
+    const double exact = (1.0 - std::cos(20.0)) / 20.0;
+    auto r = numina::quadrature::integrate([](double x) { return std::sin(20.0 * x); },
+                                           0.0, 1.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - exact) < 1e-9);
+        report("sin(20x) on [0,1]", r->value, exact, r->evaluations, r->subintervals);
+    }
+}
+
+void test_adaptive_endpoint_singularity() {
+    // Integral of 1/sqrt(x) over [0, 1] = 2. Integrable but not smooth at 0,
+    // so the adaptive driver must refine near the endpoint.
+    numina::quadrature::Options opt;
+    opt.abs_tol = 1e-8;
+    opt.rel_tol = 1e-8;
+    opt.max_subdivisions = 2000;
+    auto r = numina::quadrature::integrate([](double x) { return 1.0 / std::sqrt(x); },
+                                           0.0, 1.0, opt);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - 2.0) < 1e-7);
+        report("1/sqrt(x) on [0,1]", r->value, 2.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_adaptive_reversed_interval() {
+    // Integral of x over [1, 0] = -1/2.
+    auto r = numina::quadrature::integrate([](double x) { return x; }, 1.0, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value + 0.5) < 1e-14);
+    }
+}
+
+void test_adaptive_empty_interval() {
+    int calls = 0;
+    auto r = numina::quadrature::integrate([&calls](double x) { ++calls; return x; },
+                                           2.0, 2.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(r->value == 0.0);
+        CHECK(r->evaluations == 0);
+    }
+    CHECK(calls == 0);
+}
+
+void test_adaptive_evaluation_count_matches() {
+    // The counter reported in the result must equal the real number of calls.
+    int calls = 0;
+    auto r = numina::quadrature::integrate(
+        [&calls](double x) { ++calls; return std::exp(-x * x); }, -5.0, 5.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(r->evaluations == static_cast<std::size_t>(calls));
+        CHECK(std::abs(r->value - std::sqrt(std::numbers::pi)) < 1e-9);
+    }
+}
+
+void test_adaptive_invalid_interval() {
+    auto f = [](double x) { return x; };
+    const double inf = HUGE_VAL;
+    const double nan = std::nan("");
+    CHECK(!numina::quadrature::integrate(f, nan, 1.0).has_value());
+    CHECK(!numina::quadrature::integrate(f, 0.0, inf).has_value());
+    CHECK(numina::quadrature::integrate(f, 0.0, inf).error() ==
+          numina::Error::invalid_interval);
+    CHECK(numina::quadrature::integrate(f, -inf, 0.0).error() ==
+          numina::Error::invalid_interval);
+}
+
+void test_adaptive_invalid_tolerance() {
+    auto f = [](double x) { return x; };
+    using numina::quadrature::Options;
+    const double nan = std::nan("");
+
+    Options zero;
+    zero.abs_tol = 0.0;
+    zero.rel_tol = 0.0;
+    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, zero).error() ==
+          numina::Error::invalid_tolerance);
+
+    Options negative;
+    negative.abs_tol = -1.0;
+    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, negative).error() ==
+          numina::Error::invalid_tolerance);
+
+    Options nan_tol;
+    nan_tol.rel_tol = nan;
+    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, nan_tol).error() ==
+          numina::Error::invalid_tolerance);
+
+    Options no_subdiv;
+    no_subdiv.max_subdivisions = 0;
+    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, no_subdiv).error() ==
+          numina::Error::invalid_option);
+}
+
+void test_adaptive_non_finite_integrand() {
+    // NaN at an interior point of the first panel.
+    auto nan_f = [](double x) { return x > 0.4 && x < 0.6 ? std::nan("") : x; };
+    auto r1 = numina::quadrature::integrate(nan_f, 0.0, 1.0);
+    CHECK(!r1.has_value());
+    if (!r1) {
+        CHECK(r1.error() == numina::Error::non_finite_integrand);
+    }
+
+    // Infinity at the centre of the interval.
+    auto inf_f = [](double x) { return std::abs(x - 0.5) < 1e-12 ? HUGE_VAL : 1.0; };
+    auto r2 = numina::quadrature::integrate(inf_f, 0.0, 1.0);
+    CHECK(!r2.has_value());
+    if (!r2) {
+        CHECK(r2.error() == numina::Error::non_finite_integrand);
+    }
+}
+
+void test_adaptive_subdivision_limit() {
+    // With a tiny limit a sharply peaked integrand cannot converge.
+    numina::quadrature::Options opt;
+    opt.abs_tol = 1e-14;
+    opt.rel_tol = 0.0;
+    opt.max_subdivisions = 2;
+    auto r = numina::quadrature::integrate(
+        [](double x) { return 1.0 / (1e-4 + (x - 0.3) * (x - 0.3)); }, 0.0, 1.0, opt);
+    CHECK(!r.has_value());
+    if (!r) {
+        CHECK(r.error() == numina::Error::max_subdivisions_reached);
+    }
+}
+
+void test_adaptive_rel_tolerance_respected() {
+    // Large integral: a relative tolerance must allow a larger absolute error.
+    numina::quadrature::Options opt;
+    opt.abs_tol = 0.0;
+    opt.rel_tol = 1e-6;
+    auto r = numina::quadrature::integrate(
+        [](double x) { return 1e6 * std::exp(x); }, 0.0, 1.0, opt);
+    CHECK(r.has_value());
+    if (r) {
+        const double exact = 1e6 * (std::exp(1.0) - 1.0);
+        CHECK(r->error <= 1e-6 * std::abs(r->value) * (1.0 + 1e-12));
+        CHECK(std::abs(r->value - exact) / exact < 1e-6);
+    }
+}
+
+} // namespace
+
+int main() {
+    std::printf("Gauss-Legendre\n");
+    test_gauss_legendre_small_orders();
+    test_gauss_legendre_orders();
+    test_gauss_legendre_integrate_on_interval();
+
+    std::printf("Gauss-Kronrod 7-15\n");
+    test_kronrod_constants();
+    test_kronrod_exactness();
+    test_kronrod_evaluation_count();
+
+    std::printf("Adaptive driver\n");
+    test_adaptive_smooth();
+    test_adaptive_oscillatory();
+    test_adaptive_endpoint_singularity();
+    test_adaptive_reversed_interval();
+    test_adaptive_empty_interval();
+    test_adaptive_evaluation_count_matches();
+    test_adaptive_invalid_interval();
+    test_adaptive_invalid_tolerance();
+    test_adaptive_non_finite_integrand();
+    test_adaptive_subdivision_limit();
+    test_adaptive_rel_tolerance_respected();
+
+    std::printf("%d/%d quadrature checks passed\n", g_checks - g_failures, g_checks);
+    return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
+}

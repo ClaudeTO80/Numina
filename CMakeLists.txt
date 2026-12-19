@@ -77,6 +77,13 @@ if(NUMINA_BUILD_TESTS)
         target_compile_options(numina_ordering_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
     add_test(NAME numina_ordering COMMAND numina_ordering_tests)
+
+    add_executable(numina_quadrature_tests tests/test_quadrature.cpp)
+    target_link_libraries(numina_quadrature_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_quadrature_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_quadrature COMMAND numina_quadrature_tests)
 endif()
 
 option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)
