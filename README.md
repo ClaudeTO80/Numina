@@ -167,7 +167,7 @@ Performance is not yet measured reliably. See [TODO.md](TODO.md).
 
 - Clang 20 + libc++ 20, Debug, whole tree: configure OK, build OK, **20/20 CTest** pass (95 s with `-j2`), including `numina_quadrature`.
 - `tests/test_quadrature.cpp`: **495/495** checks, also under ASan and UBSan (g++ 13) and with Clang 20 + libc++. Three isolated layers: Gauss-Legendre rules, Gauss-Kronrod constants and exactness, adaptive driver.
-- Against 30-digit mpmath references, 6 integrands at tolerances 1e-6 and 1e-10: the true error stays below the estimate in all 12 cases, and every run meets the requested absolute tolerance. Smooth integrands take 15 to 225 evaluations; the endpoint singularities take 435 to 1815 (`1/sqrt(x)` at 1e-10: 1815 evaluations, 61 subintervals).
+- Against 30-digit mpmath references, 6 integrands at tolerances 1e-6 and 1e-10: the true error stays below the estimate in all 12 cases. The estimate is not a guaranteed bound: see Known limitations. Smooth integrands take 15 to 225 evaluations; the endpoint singularities take 435 to 1815 (`1/sqrt(x)` at 1e-10: 1815 evaluations, 61 subintervals).
 
 ## Build
 
@@ -470,7 +470,7 @@ call still returns a value, with `converged == false`.
 
 - **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
 - **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
-- **The adaptive error estimate is `|Kronrod - Gauss|` with a rounding floor**, not QUADPACK's scaled estimate.
+- **The adaptive error estimate is not a bound.** It is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate. `x^-0.9` on [0, 1] misses the requested tolerance (true error 4.6e-5 at 1e-5, 3.7e-9 at 1e-9) and `x^-1.5` on [1, inf) misses it (2.2e-8 at 1e-10), and both runs report success.
 - **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
   nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
   provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as

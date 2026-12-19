@@ -21,6 +21,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Integrando che riceve anche la distanza dall'estremo (`f(x, d)`), per eliminare il limite su `1/sqrt(x(1-x))` a x = 1
 - [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
 - [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente
+- [ ] Stimatore d'errore del driver nativo: non è un limite. `x^(-0.9)` su [0,1] e `x^(-1.5)` su [1,inf) superano la tolleranza richiesta e restituiscono successo (vedi README, Known limitations)
 - [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy
 - [ ] Clenshaw-Curtis o Fejér per integrandi lisci
 - [ ] Breakpoint interni per integrandi con singolarità note
