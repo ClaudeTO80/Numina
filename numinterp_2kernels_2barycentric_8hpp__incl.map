@@ -1,0 +1,9 @@
+<map id="/home/claude/numina/modules/interpolation/include/numinterp/kernels/barycentric.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/kernels/barycentric.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima barycentric kernel." alt="" coords="62,5,257,75"/>
+<area shape="rect" id="Node000002" href="$approxima_2kernels_2barycentric_8hpp.html" title="Compiled double&#45;precision kernels for barycentric Lagrange interpolation." alt="" coords="35,123,283,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,75,162,109,157,109,157,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,196,172,236"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,150,117,188,113,184,147,146"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="196,203,267,229"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="172,146,213,191,209,195,168,150"/>
+</map>

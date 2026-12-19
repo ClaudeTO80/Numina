@@ -120,17 +120,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a03946e8edae59466c794d062df893f1f" id="r_a03946e8edae59466c794d062df893f1f"><td class="memItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; double &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f">solve</a> (std::span&lt; const double &gt; b) const</td></tr>
 <tr class="memdesc:a03946e8edae59466c794d062df893f1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A x = b with the current numeric factors.  <br /></td></tr>
 <tr class="separator:a03946e8edae59466c794d062df893f1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40743579732d8f87c93f06729896fbef" id="r_a40743579732d8f87c93f06729896fbef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#a40743579732d8f87c93f06729896fbef">~UmfpackLU</a> ()</td></tr>
+<tr class="memdesc:a40743579732d8f87c93f06729896fbef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Frees the symbolic and numeric factorizations.  <br /></td></tr>
+<tr class="separator:a40743579732d8f87c93f06729896fbef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91185bc9bd08ae8bea2296aefa4c45cb" id="r_a91185bc9bd08ae8bea2296aefa4c45cb"><td class="memItemLeft" align="right" valign="top"><a id="a91185bc9bd08ae8bea2296aefa4c45cb" name="a91185bc9bd08ae8bea2296aefa4c45cb"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>UmfpackLU</b> (const <a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a91185bc9bd08ae8bea2296aefa4c45cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor is disabled: the factorization owns UMFPACK handles. <br /></td></tr>
 <tr class="separator:a91185bc9bd08ae8bea2296aefa4c45cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85af5ca0410db67b0781b8f91adfa11b" id="r_a85af5ca0410db67b0781b8f91adfa11b"><td class="memItemLeft" align="right" valign="top"><a id="a85af5ca0410db67b0781b8f91adfa11b" name="a85af5ca0410db67b0781b8f91adfa11b"></a>
 <a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a85af5ca0410db67b0781b8f91adfa11b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled. <br /></td></tr>
 <tr class="separator:a85af5ca0410db67b0781b8f91adfa11b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa65e7cff64ded3176b66939137a2ea35" id="r_aa65e7cff64ded3176b66939137a2ea35"><td class="memItemLeft" align="right" valign="top"><a id="aa65e7cff64ded3176b66939137a2ea35" name="aa65e7cff64ded3176b66939137a2ea35"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>UmfpackLU</b> (<a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:aa65e7cff64ded3176b66939137a2ea35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor is disabled: handles are tied to this object. <br /></td></tr>
 <tr class="separator:aa65e7cff64ded3176b66939137a2ea35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaaa33a0d605c9e1ad92ec8872b424054" id="r_aaaa33a0d605c9e1ad92ec8872b424054"><td class="memItemLeft" align="right" valign="top"><a id="aaaa33a0d605c9e1ad92ec8872b424054" name="aaaa33a0d605c9e1ad92ec8872b424054"></a>
 <a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html">UmfpackLU</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:aaaa33a0d605c9e1ad92ec8872b424054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment is disabled. <br /></td></tr>
 <tr class="separator:aaaa33a0d605c9e1ad92ec8872b424054"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -167,7 +174,9 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00097">97</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p>Destructor. Frees the symbolic and numeric factorizations. </p>
+
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00098">98</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
 </div>
 </div>
@@ -207,7 +216,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00045">45</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00529">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00527">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00402">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
 
@@ -242,7 +251,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00071">71</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00402">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
 </div>
 </div>

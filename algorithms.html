@@ -132,7 +132,7 @@ X_k = \sum_{n=0}^{N-1} x_n W_N^{kn}.
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">DirectDFT   </td><td class="markdownTableBodyNone">\(O(N^2)\)   </td><td class="markdownTableBodyNone">small primes \(p \le 64\)   </td></tr>
 </table>
-<p>The threshold of 64 is the constant <code>kBluesteinThreshold</code> in <code>src/fft_plan.cpp</code>. Primes up to that size use the direct sum. For composite lengths, a largest prime factor above the same threshold selects Bluestein. The code comment records that Rader's convolution, with \(p-1\) a power of two, was measured 3 to 4 times faster than Bluestein on the primes tried, while a composite \(p-1\) was 4 to 5 times slower, because the mixed-radix kernel is generic. That is why Rader is restricted to \(p-1\) a power of two.</p>
+<p>The threshold of 64 is the constant <code>kBluesteinThreshold</code> in <code><a class="el" href="fft__plan_8cpp.html" title="Implementation of the complex one-dimensional FFT plan and its algorithms.">src/fft_plan.cpp</a></code>. Primes up to that size use the direct sum. For composite lengths, a largest prime factor above the same threshold selects Bluestein. The code comment records that Rader's convolution, with \(p-1\) a power of two, was measured 3 to 4 times faster than Bluestein on the primes tried, while a composite \(p-1\) was 4 to 5 times slower, because the mixed-radix kernel is generic. That is why Rader is restricted to \(p-1\) a power of two.</p>
 <h1><a class="anchor" id="autotoc_md28"></a>
 3. Cooley-Tukey (Radix2, Radix4, MixedRadix)</h1>
 <p>For \(N = N_1 N_2\), split the index as \(n = N_2 n_1 + n_2\) and \(k = k_1 + N_1 k_2\). The DFT becomes</p>

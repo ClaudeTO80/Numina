@@ -1,0 +1,25 @@
+<map id="/home/claude/numina/modules/spectral/include/fft/fft.hpp" name="/home/claude/numina/modules/spectral/include/fft/fft.hpp">
+<area shape="rect" id="Node000001" title="Umbrella header: includes the whole public API of the spectrum module." alt="" coords="1183,5,1373,60"/>
+<area shape="rect" id="Node000002" href="$bench__plan_8cpp.html" title="Times the forward transform of one plan length." alt="" coords="5,108,228,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1169,39,991,46,760,60,500,80,240,111,229,112,228,107,239,105,500,75,759,54,991,41,1169,34"/>
+<area shape="rect" id="Node000003" href="$advanced__example_8cpp.html" title="Advanced example: explicit FFT plan with orthonormal normalization." alt="" coords="252,108,459,163"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1169,42,855,65,663,85,470,111,459,112,459,107,470,105,662,79,854,60,1169,37"/>
+<area shape="rect" id="Node000004" href="$core__example_8cpp.html" title="Basic example: forward transform and inverse of a short complex sequence." alt="" coords="483,108,689,163"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1170,47,953,73,701,111,690,113,689,107,700,105,952,68,1169,42"/>
+<area shape="rect" id="Node000005" href="$filter__edges_8cpp.html" title="Example: measures the error that the edge handling introduces near the ends of a filtered signal." alt="" coords="713,108,920,163"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1170,59,932,111,921,113,920,108,931,105,1169,54"/>
+<area shape="rect" id="Node000006" href="$image__clean_8cpp.html" title="Example command&#45;line tool: low&#45;, high&#45;, band&#45;pass or band&#45;stop filtering of an image." alt="" coords="944,108,1151,163"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1207,68,1108,110,1106,105,1205,63"/>
+<area shape="rect" id="Node000007" href="$stream__filter_8cpp.html" title="Example: low&#45;pass FIR filtering of a long signal in streaming blocks." alt="" coords="1175,108,1381,163"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1281,74,1281,108,1275,108,1275,74"/>
+<area shape="rect" id="Node000008" href="$test__core_8cpp.html" title="Tests the core FFT API: transforms, normalization and plan behaviour." alt="" coords="1405,108,1580,163"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1347,63,1438,106,1436,110,1345,68"/>
+<area shape="rect" id="Node000009" href="$test__extensions_8cpp.html" title="Tests the extensions of the spectrum module: Kaiser windows and batch transforms." alt="" coords="1604,108,1779,163"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1387,56,1593,105,1604,108,1603,113,1592,111,1385,61"/>
+<area shape="rect" id="Node000010" href="$test__filter__stress_8cpp.html" title="Stress tests of the frequency&#45;domain filters on dense, large&#45;N signals." alt="" coords="1803,108,1977,163"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1387,43,1576,68,1792,105,1803,108,1802,113,1791,111,1576,74,1386,49"/>
+<area shape="rect" id="Node000011" href="$test__image_8cpp.html" title="Tests the image filtering path on synthetic images." alt="" coords="2001,108,2176,163"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1387,37,1662,60,1826,80,1990,105,2002,108,2001,113,1990,111,1826,85,1661,66,1387,43"/>
+<area shape="rect" id="Node000012" href="$test__stress_8cpp.html" title="Large&#45;input stress tests for 1D, real&#45;input and multidimensional transforms." alt="" coords="2200,108,2375,163"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1387,34,1544,41,1745,53,1967,74,2189,105,2200,107,2199,113,2188,111,1966,80,1744,59,1544,46,1387,39"/>
+</map>

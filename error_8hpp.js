@@ -17,7 +17,16 @@ var error_8hpp =
       [ "aliased_operands", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a57f0b554f9ffd5765392fb0aea884ec3", null ],
       [ "rank_deficient", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ad0bd7fac8dfed66d51b53a0dbee5f408", null ],
       [ "unsupported_operation", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acc640652ae07f015b97e295c1d10a537", null ],
-      [ "allocation_failed", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab4c08943c8c4b605e233af8e495d8b42", null ]
+      [ "allocation_failed", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab4c08943c8c4b605e233af8e495d8b42", null ],
+      [ "invalid_interval", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab151c2ca9013c134c93ab3b5709b3e7d", null ],
+      [ "invalid_tolerance", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aba364950f40a1cc744ec69b03d96bb7a", null ],
+      [ "max_subdivisions_reached", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904af128e58b50b40d90445e5d32eb351c06", null ],
+      [ "non_finite_integrand", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ae57fcb7bbc6ab59dd8d479730260e586", null ],
+      [ "subdivision_underflow", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a940217bdbd599699a1cc374e39afbac7", null ],
+      [ "roundoff_detected", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a039846e139480d8b6a3a80c40a3d9cf6", null ],
+      [ "ill_behaved_integrand", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b", null ],
+      [ "integral_divergent", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510", null ],
+      [ "unordered_values", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b", null ]
     ] ],
     [ "to_string", "error_8hpp.html#a2bee5af2274bcb5617a7de904ca02d65", null ]
 ];

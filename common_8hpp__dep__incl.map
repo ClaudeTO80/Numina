@@ -1,18 +1,40 @@
-<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima/approximation/common.hpp" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima/approximation/common.hpp">
-<area shape="rect" id="Node000001" title="Shared numerics for the polynomial and rational approximants." alt="" coords="401,5,636,104"/>
-<area shape="rect" id="Node000002" href="$least__squares_8hpp.html" title="Polynomial least&#45;squares approximation of sample sets." alt="" coords="5,152,248,251"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="389,106,249,158,247,153,388,101"/>
-<area shape="rect" id="Node000005" href="$minimax_8hpp.html" title="Discrete uniform (minimax) polynomial approximation by the Remez exchange algorithm." alt="" coords="272,152,507,251"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="468,116,435,153,431,150,464,113"/>
-<area shape="rect" id="Node000006" href="$orthogonal_8hpp.html" title="Least&#45;squares approximation in a basis of discrete orthogonal polynomials." alt="" coords="531,152,765,251"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="573,113,606,150,602,153,569,116"/>
-<area shape="rect" id="Node000007" href="$rational_8hpp.html" title="Rational approximation R(x) = P(x) / Q(x) of a sample set, with Lawson reweighting." alt="" coords="789,152,1024,251"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="650,102,790,154,788,159,648,107"/>
-<area shape="rect" id="Node000003" href="$approxima_8hpp.html" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="401,299,636,397"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,249,402,301,400,306,260,254"/>
-<area shape="rect" id="Node000004" href="$numinterp_8hpp.html" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="403,445,634,544"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="521,411,521,445,516,445,516,411"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="444,259,477,296,473,300,440,263"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="597,263,564,300,560,296,593,259"/>
-<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="777,253,637,306,635,301,776,248"/>
+<map id="/home/claude/numina/modules/interpolation/include/approxima/approximation/common.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/approximation/common.hpp">
+<area shape="rect" id="Node000001" title="Shared numerics for the polynomial and rational approximants." alt="" coords="1064,5,1311,75"/>
+<area shape="rect" id="Node000002" href="$least__squares_8hpp.html" title="Polynomial least&#45;squares approximation of sample sets." alt="" coords="659,123,905,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1056,81,901,125,899,120,1055,76"/>
+<area shape="rect" id="Node000016" href="$minimax_8hpp.html" title="Discrete uniform (minimax) polynomial approximation by the Remez exchange algorithm." alt="" coords="929,123,1176,192"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1140,85,1094,124,1091,120,1136,81"/>
+<area shape="rect" id="Node000017" href="$orthogonal_8hpp.html" title="Least&#45;squares approximation in a basis of discrete orthogonal polynomials." alt="" coords="1200,123,1447,192"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1239,81,1285,120,1282,124,1236,85"/>
+<area shape="rect" id="Node000018" href="$rational_8hpp.html" title="Rational approximation R(x) = P(x) / Q(x) of a sample set, with Lawson reweighting." alt="" coords="1471,123,1717,192"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="1320,76,1476,120,1475,125,1319,81"/>
+<area shape="rect" id="Node000003" href="$approxima_8hpp.html" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="1063,240,1312,295"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="920,192,1089,237,1088,242,918,198"/>
+<area shape="rect" id="Node000004" href="$basic_8cpp.html" title="Minimal example: builds a linear interpolant from three samples and evaluates it." alt="" coords="5,350,175,405"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1049,270,875,274,659,285,423,308,304,324,188,345,160,353,158,347,187,340,303,319,422,302,658,280,875,269,1049,265"/>
+<area shape="rect" id="Node000005" href="$numinterp_8hpp.html" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="199,350,442,405"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1049,279,773,303,613,321,454,345,418,353,417,347,454,340,612,316,772,297,1048,274"/>
+<area shape="rect" id="Node000007" href="$instantiations_8cpp.html" title="Explicit instantiations of the common double&#45;precision interpolators." alt="" coords="467,350,636,405"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="1049,283,858,306,752,323,648,345,622,353,620,347,647,340,751,318,857,301,1048,277"/>
+<area shape="rect" id="Node000008" href="$test__accuracy_8cpp.html" title="Deterministic accuracy tests for the interpolators, with recorded baselines." alt="" coords="660,350,837,405"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="1050,298,851,345,826,352,825,347,849,340,1049,293"/>
+<area shape="rect" id="Node000009" href="$test__approximation_8cpp.html" title="Tests for minimax, orthogonal and rational approximation." alt="" coords="862,350,1078,405"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="1123,303,1024,352,1022,347,1121,299"/>
+<area shape="rect" id="Node000010" href="$test__batch_8cpp.html" title="Checks that batch evaluation matches serial evaluation, with and without OpenMP." alt="" coords="1103,350,1272,405"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="1190,309,1190,350,1185,350,1185,309"/>
+<area shape="rect" id="Node000011" href="$test__input__robustness_8cpp.html" title="Tests that invalid inputs (NaN, infinity, unsorted or mismatched samples) are rejected." alt="" coords="1297,350,1529,405"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="1256,298,1359,347,1357,352,1254,303"/>
+<area shape="rect" id="Node000012" href="$test__least__squares_8cpp.html" title="Tests for LeastSquaresPolynomial: closed&#45;form fits, exact recovery, derivatives, rank and input error..." alt="" coords="1553,350,1763,405"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="1326,293,1541,340,1569,347,1568,352,1540,345,1325,298"/>
+<area shape="rect" id="Node000013" href="$test__numerical__quality_8cpp.html" title="Tests the numerical quality of derivatives and integrals against analytic references." alt="" coords="1788,343,1957,412"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1326,275,1539,298,1659,317,1776,340,1788,343,1787,348,1775,345,1658,322,1539,304,1326,281"/>
+<area shape="rect" id="Node000014" href="$test__numinterp_8cpp.html" title="Tests the deprecated numinterp names, checking they still resolve to the approxima API." alt="" coords="1981,350,2169,405"/>
+<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="1326,270,1462,278,1624,291,1798,311,1971,340,2000,347,1999,352,1969,345,1797,316,1623,296,1461,283,1326,276"/>
+<area shape="rect" id="Node000015" href="$test__regressions_8cpp.html" title="Regression tests for the defects listed in TODO.md, items 1&#45;4." alt="" coords="2193,350,2389,405"/>
+<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="1326,267,1499,271,1713,283,1948,305,2067,321,2183,340,2214,347,2212,352,2181,345,2066,326,1948,310,1713,289,1499,277,1326,272"/>
+<area shape="rect" id="Node000006" href="$test__legacy_8cpp.html" title="Checks that the deprecated numinterp/ headers and names still work." alt="" coords="236,460,405,515"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="323,419,323,460,318,460,318,419"/>
+<area shape="poly" id="edge16_Node000016_Node000003" title=" " alt="" coords="1107,198,1156,238,1153,242,1104,203"/>
+<area shape="poly" id="edge18_Node000017_Node000003" title=" " alt="" coords="1272,203,1222,242,1219,238,1269,198"/>
+<area shape="poly" id="edge20_Node000018_Node000003" title=" " alt="" coords="1458,197,1287,243,1285,237,1457,192"/>
 </map>

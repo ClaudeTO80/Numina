@@ -104,6 +104,7 @@ $(document).ready(function(){initNavTree('classnumina_1_1matrix_1_1CompressedMat
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="classnumina_1_1matrix_1_1CompressedMatrix-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">numina::matrix::CompressedMatrix&lt; T, I, M &gt; Class Template Reference</div></div>
 </div><!--header-->
@@ -137,9 +138,11 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a67bcc70c6d4903eb80b99e406cf0aa9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a264fae626e6349eca8f6f4e424b5cfc7" id="r_a264fae626e6349eca8f6f4e424b5cfc7"><td class="memItemLeft" align="right" valign="top"><a id="a264fae626e6349eca8f6f4e424b5cfc7" name="a264fae626e6349eca8f6f4e424b5cfc7"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>CompressedMatrix</b> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a264fae626e6349eca8f6f4e424b5cfc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copying is disabled: a sparse matrix owns its storage and must be moved or copied explicitly. <br /></td></tr>
 <tr class="separator:a264fae626e6349eca8f6f4e424b5cfc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab2661721fd4fa77dbf0858521efeef71" id="r_ab2661721fd4fa77dbf0858521efeef71"><td class="memItemLeft" align="right" valign="top"><a id="ab2661721fd4fa77dbf0858521efeef71" name="ab2661721fd4fa77dbf0858521efeef71"></a>
 <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ab2661721fd4fa77dbf0858521efeef71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled, as for the copy constructor. <br /></td></tr>
 <tr class="separator:ab2661721fd4fa77dbf0858521efeef71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6246aa9a3fa634e892d2ab18e3cdfdc5" id="r_a6246aa9a3fa634e892d2ab18e3cdfdc5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a6246aa9a3fa634e892d2ab18e3cdfdc5">CompressedMatrix</a> (<a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a6246aa9a3fa634e892d2ab18e3cdfdc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the pattern handle and the values. The source becomes an empty matrix.  <br /></td></tr>
@@ -147,9 +150,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a41c621c697ee27dd0f5d3f4697bf1878" id="r_a41c621c697ee27dd0f5d3f4697bf1878"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a41c621c697ee27dd0f5d3f4697bf1878">operator=</a> (<a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a41c621c697ee27dd0f5d3f4697bf1878"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment: takes the pattern handle and the values of the other matrix.  <br /></td></tr>
 <tr class="separator:a41c621c697ee27dd0f5d3f4697bf1878"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60e1bf36af9b4d06cf362c15ee24e90c" id="r_a60e1bf36af9b4d06cf362c15ee24e90c"><td class="memItemLeft" align="right" valign="top"><a id="a60e1bf36af9b4d06cf362c15ee24e90c" name="a60e1bf36af9b4d06cf362c15ee24e90c"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~CompressedMatrix</b> ()=default</td></tr>
+<tr class="memdesc:a60e1bf36af9b4d06cf362c15ee24e90c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. The topology is released together with the last handle that refers to it. <br /></td></tr>
+<tr class="separator:a60e1bf36af9b4d06cf362c15ee24e90c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a150f3cc7438bc4a3f87fa4b85e7106" id="r_a2a150f3cc7438bc4a3f87fa4b85e7106"><td class="memItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a2a150f3cc7438bc4a3f87fa4b85e7106">update_values</a> (std::span&lt; const T &gt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e">values</a>)</td></tr>
 <tr class="memdesc:a2a150f3cc7438bc4a3f87fa4b85e7106"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the values without touching the sparsity pattern.  <br /></td></tr>
 <tr class="separator:a2a150f3cc7438bc4a3f87fa4b85e7106"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9775c15010acc91b67cf7190471b1a1f" id="r_a9775c15010acc91b67cf7190471b1a1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a9775c15010acc91b67cf7190471b1a1f">scale_values</a> (T s) noexcept</td></tr>
+<tr class="memdesc:a9775c15010acc91b67cf7190471b1a1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplies every stored value by s, in place. The pattern is untouched.  <br /></td></tr>
+<tr class="separator:a9775c15010acc91b67cf7190471b1a1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab53de942afe9ce8861f702d46c291534" id="r_ab53de942afe9ce8861f702d46c291534"><td class="memItemLeft" align="right" valign="top"><a class="el" href="sparse__matrix_8hpp.html#a7dce1c03af39bdee85ca9d301c71cff5">TopologyHandle</a>&lt; I, M &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#ab53de942afe9ce8861f702d46c291534">topology</a> () const noexcept</td></tr>
 <tr class="memdesc:ab53de942afe9ce8861f702d46c291534"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle to the sparsity pattern. Null for a default-constructed matrix.  <br /></td></tr>
 <tr class="separator:ab53de942afe9ce8861f702d46c291534"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -205,12 +215,22 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a333144493f3ffdb2c9a547f4a987af7a" id="r_a333144493f3ffdb2c9a547f4a987af7a"><td class="memItemLeft" align="right" valign="top">static std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a333144493f3ffdb2c9a547f4a987af7a">from_topology</a> (<a class="el" href="sparse__matrix_8hpp.html#a7dce1c03af39bdee85ca9d301c71cff5">TopologyHandle</a>&lt; I, M &gt; topo, std::span&lt; const T &gt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e">values</a>)</td></tr>
 <tr class="memdesc:a333144493f3ffdb2c9a547f4a987af7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a matrix that shares an existing pattern and takes new values.  <br /></td></tr>
 <tr class="separator:a333144493f3ffdb2c9a547f4a987af7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c8a5acbf5f28237d6190eb14f677b75" id="r_a3c8a5acbf5f28237d6190eb14f677b75"><td class="memItemLeft" align="right" valign="top">static std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a3c8a5acbf5f28237d6190eb14f677b75">from_compressed</a> (std::size_t <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a8c5801a95a26781b299eb7bebfa8e3e1">rows</a>, std::size_t <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#ad3c13977b58fd91cc2f0f03b5206ad78">cols</a>, std::span&lt; const I &gt; ptr, std::span&lt; const I &gt; idx, std::span&lt; const T &gt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e">values</a>)</td></tr>
+<tr class="memdesc:a3c8a5acbf5f28237d6190eb14f677b75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a matrix from raw compressed arrays, copying and validating them.  <br /></td></tr>
+<tr class="separator:a3c8a5acbf5f28237d6190eb14f677b75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:ade85c78537d21687c6947c225b20d51b" id="r_ade85c78537d21687c6947c225b20d51b"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#ade85c78537d21687c6947c225b20d51b">major</a> = M</td></tr>
 <tr class="memdesc:ade85c78537d21687c6947c225b20d51b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compression direction of this type: Major::row for CSR, Major::col for CSC.  <br /></td></tr>
 <tr class="separator:ade85c78537d21687c6947c225b20d51b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a7af8ff58f0dc9f2e2ede6d29e5af8ed8" id="r_a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memTemplParams" colspan="2">template&lt;typename , typename , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> &gt; </td></tr>
+<tr class="memitem:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memTemplItemLeft" align="right" valign="top">class&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html#a7af8ff58f0dc9f2e2ede6d29e5af8ed8">CompressedMatrix</a></td></tr>
+<tr class="memdesc:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lets the matrix class pass its key to the private constructor.  <br /></td></tr>
+<tr class="separator:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename I, <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> M&gt;<br />
@@ -234,7 +254,7 @@ class numina::matrix::CompressedMatrix&lt; T, I, M &gt;</div><p>Owning compresse
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00203">203</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00205">205</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a38f30820b1e9ef071e21e8f0bb58aad9" name="a38f30820b1e9ef071e21e8f0bb58aad9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a38f30820b1e9ef071e21e8f0bb58aad9">&#9670;&#160;</a></span>index_type</h2>
@@ -252,7 +272,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Index type. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00214">214</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00217">217</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -272,7 +292,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Type of the sparsity pattern shared between matrices. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00218">218</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00221">221</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -292,7 +312,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Assembly entry type (same for CSR and CSC). </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00221">221</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00224">224</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -312,7 +332,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Element type. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00212">212</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00215">215</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -345,7 +365,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Moves the pattern handle and the values. The source becomes an empty matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00230">230</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00235">235</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -378,7 +398,11 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 <p>Deep copy of the values. The pattern is shared, not copied. </p>
 <p>Explicit by design, since copying the values is expensive. The shared pattern is immutable, so sharing it is not observable. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00523">523</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00578">578</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00211">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::CompressedMatrix</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sparse__arith_8hpp_source.html#l00024">numina::matrix::operator*()</a>.</p>
 
 </div>
 </div>
@@ -409,9 +433,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Number of columns; 0 for an empty matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00529">529</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00584">584</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ordering_8hpp_source.html#l00611">numina::matrix::approximate_minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00695">numina::matrix::colamd_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00669">numina::matrix::column_fill()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00460">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>, <a class="el" href="ordering_8hpp_source.html#l00645">numina::matrix::elimination_fill()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00349">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00279">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00555">numina::matrix::minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, and <a class="el" href="ordering_8hpp_source.html#l00501">numina::matrix::reverse_cuthill_mckee()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ordering_8hpp_source.html#l00611">numina::matrix::approximate_minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00695">numina::matrix::colamd_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00669">numina::matrix::column_fill()</a>, <a class="el" href="sparse__compare_8hpp_source.html#l00059">numina::matrix::detail_sparse::compare_sparse()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00515">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>, <a class="el" href="ordering_8hpp_source.html#l00645">numina::matrix::elimination_fill()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00401">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_compressed()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00355">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00285">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00555">numina::matrix::minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, and <a class="el" href="ordering_8hpp_source.html#l00501">numina::matrix::reverse_cuthill_mckee()</a>.</p>
 
 </div>
 </div>
@@ -452,9 +476,9 @@ requires (N != M)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00437">437</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00492">492</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00460">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00515">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
 
@@ -505,11 +529,85 @@ requires (N != M)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00460">460</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00515">515</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00529">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00531">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::nnz()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00527">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00586">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::nnz()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00437">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00492">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert()</a>.</p>
+
+</div>
+</div>
+<a id="a3c8a5acbf5f28237d6190eb14f677b75" name="a3c8a5acbf5f28237d6190eb14f677b75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c8a5acbf5f28237d6190eb14f677b75">&#9670;&#160;</a></span>from_compressed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">numina::matrix::CompressedMatrix</a>&lt; T, I, M &gt;::from_compressed </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>cols</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const I &gt;&#160;</td>
+          <td class="paramname"><em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const I &gt;&#160;</td>
+          <td class="paramname"><em>idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const T &gt;&#160;</td>
+          <td class="paramname"><em>values</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Builds a matrix from raw compressed arrays, copying and validating them. </p>
+<p>The arrays are copied into the matrix's aligned storage, so the caller keeps ownership of its buffers. The pointer array must have major_dim + 1 entries, start at zero and end at nnz; minor indices must be strictly increasing within each major slice. The pattern is checked with <a class="el" href="classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea" title="Checks the invariants of the pattern.">Topology::validate()</a> before the matrix is returned.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>Number of rows. </td></tr>
+    <tr><td class="paramname">cols</td><td>Number of columns. </td></tr>
+    <tr><td class="paramname">ptr</td><td>Major pointer array (row_ptr for CSR, col_ptr for CSC). </td></tr>
+    <tr><td class="paramname">idx</td><td>Minor index array (col_idx for CSR, row_idx for CSC). </td></tr>
+    <tr><td class="paramname">values</td><td>One value per nonzero, in the order of <code>idx</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The matrix, or index_overflow if a dimension does not fit I, invalid_structure if the sizes or pointers are inconsistent, index_out_of_range or invalid_structure if the pattern is invalid. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00401">401</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00211">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::CompressedMatrix</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00596">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::values()</a>.</p>
 
 </div>
 </div>
@@ -560,9 +658,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The matrix, or invalid_structure if <code>topo</code> is null or the number of values differs from its nnz. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00369">369</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00375">375</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00541">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::values()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00211">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::CompressedMatrix</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00596">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::values()</a>.</p>
 
 </div>
 </div>
@@ -611,9 +709,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 <p>Assembles from triplets, staging in a private arena sized for them. </p>
 <p>Same contract as the overload with an explicit arena. The arena is released before returning; use the overload to reuse one across calls. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00349">349</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00355">355</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00529">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="arena_8hpp_source.html#l00050">numina::matrix::Arena::create()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00279">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="arena_8hpp_source.html#l00032">numina::matrix::kArenaAlignment</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00527">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="arena_8hpp_source.html#l00050">numina::matrix::Arena::create()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00285">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="arena_8hpp_source.html#l00032">numina::matrix::kArenaAlignment</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
 
 </div>
 </div>
@@ -685,11 +783,11 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The matrix, or an Error if an index is out of range or does not fit the index type, or allocation_failed if the system cannot provide the memory for the result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00279">279</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00285">285</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="arena_8hpp_source.html#l00100">numina::matrix::Arena::allocate()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00529">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00527">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="arena_8hpp_source.html#l00103">numina::matrix::Arena::allocate()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00211">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::CompressedMatrix</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00349">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, and <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__compare_8hpp_source.html#l00059">numina::matrix::detail_sparse::compare_sparse()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00355">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>, and <a class="el" href="test__ordering_8cpp_source.html#l00420">test_column_graph_matches_dense_oracle()</a>.</p>
 
 </div>
 </div>
@@ -720,7 +818,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Major pointer array of the pattern, or nullptr for an empty matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00533">533</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00588">588</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -751,7 +849,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Minor index array of the pattern, or nullptr for an empty matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00537">537</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00592">592</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -782,9 +880,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Number of stored entries. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00531">531</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00586">586</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00460">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00515">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>.</p>
 
 </div>
 </div>
@@ -816,7 +914,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Move assignment: takes the pattern handle and the values of the other matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00234">234</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00239">239</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -847,9 +945,44 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Number of rows; 0 for an empty matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00527">527</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00582">582</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ordering_8hpp_source.html#l00611">numina::matrix::approximate_minimum_degree_order()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00460">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>, <a class="el" href="ordering_8hpp_source.html#l00645">numina::matrix::elimination_fill()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00349">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00279">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00555">numina::matrix::minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, and <a class="el" href="ordering_8hpp_source.html#l00501">numina::matrix::reverse_cuthill_mckee()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ordering_8hpp_source.html#l00611">numina::matrix::approximate_minimum_degree_order()</a>, <a class="el" href="sparse__compare_8hpp_source.html#l00059">numina::matrix::detail_sparse::compare_sparse()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00515">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert_into()</a>, <a class="el" href="ordering_8hpp_source.html#l00645">numina::matrix::elimination_fill()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00401">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_compressed()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00355">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00285">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, <a class="el" href="ordering_8hpp_source.html#l00555">numina::matrix::minimum_degree_order()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, and <a class="el" href="ordering_8hpp_source.html#l00501">numina::matrix::reverse_cuthill_mckee()</a>.</p>
+
+</div>
+</div>
+<a id="a9775c15010acc91b67cf7190471b1a1f" name="a9775c15010acc91b67cf7190471b1a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9775c15010acc91b67cf7190471b1a1f">&#9670;&#160;</a></span>scale_values()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">numina::matrix::CompressedMatrix</a>&lt; T, I, M &gt;::scale_values </td>
+          <td>(</td>
+          <td class="paramtype">T&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Multiplies every stored value by s, in place. The pattern is untouched. </p>
+<p>Allocates nothing, and the pattern stays shared with any other matrix that refers to it. </p>
+
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00442">442</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sparse__arith_8hpp_source.html#l00024">numina::matrix::operator*()</a>, and <a class="el" href="sparse__arith_8hpp_source.html#l00040">numina::matrix::operator*=()</a>.</p>
 
 </div>
 </div>
@@ -881,7 +1014,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>True if both matrices refer to the same pattern object (two empty matrices also count). </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00397">397</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00452">452</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -912,7 +1045,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Handle to the sparsity pattern. Null for a default-constructed matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00394">394</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00449">449</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -952,9 +1085,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Success, or invalid_structure if the count differs from nnz. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00385">385</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00428">428</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00541">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::values()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00596">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::values()</a>.</p>
 
 </div>
 </div>
@@ -985,7 +1118,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Checks the invariants of the pattern and that the values match it. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00413">413</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00468">468</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -1016,9 +1149,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Value array, one entry per stored nonzero, in pattern order. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00541">541</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00596">596</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00369">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_topology()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00385">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::update_values()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00401">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_compressed()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00375">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_topology()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00428">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::update_values()</a>.</p>
 
 </div>
 </div>
@@ -1049,9 +1182,9 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Non-owning view of the matrix. Pointers stay valid until the values are reallocated. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00402">402</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00457">457</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ginkgo_8hpp_source.html#l00036">numina::linalg::bind_csr()</a>, <a class="el" href="ordering_8hpp_source.html#l00418">numina::matrix::ordering::column_graph()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>, <a class="el" href="umfpack_8hpp_source.html#l00071">numina::linalg::UmfpackLU::refactor()</a>, <a class="el" href="ordering_8hpp_source.html#l00463">numina::matrix::ordering::row_lists()</a>, and <a class="el" href="ordering_8hpp_source.html#l00072">numina::matrix::ordering::symmetric_graph()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ginkgo_8hpp_source.html#l00036">numina::linalg::bind_csr()</a>, <a class="el" href="ordering_8hpp_source.html#l00418">numina::matrix::ordering::column_graph()</a>, <a class="el" href="sparse__compare_8hpp_source.html#l00059">numina::matrix::detail_sparse::compare_sparse()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="ordering_8hpp_source.html#l00712">numina::matrix::permute_columns()</a>, <a class="el" href="ordering_8hpp_source.html#l00746">numina::matrix::permute_symmetric()</a>, <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>, <a class="el" href="umfpack_8hpp_source.html#l00071">numina::linalg::UmfpackLU::refactor()</a>, <a class="el" href="ordering_8hpp_source.html#l00463">numina::matrix::ordering::row_lists()</a>, <a class="el" href="ordering_8hpp_source.html#l00072">numina::matrix::ordering::symmetric_graph()</a>, <a class="el" href="matrix__market_8hpp_source.html#l00298">numina::io::matrix_market::write()</a>, and <a class="el" href="harwell__boeing_8hpp_source.html#l00410">numina::io::harwell_boeing::write()</a>.</p>
 
 </div>
 </div>
@@ -1080,7 +1213,11 @@ template&lt;typename , typename , <a class="el" href="sparse__matrix_8hpp.html#a
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00208">208</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p>Lets the matrix class pass its key to the private constructor. </p>
+
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00211">211</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00578">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::clone()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00401">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_compressed()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00375">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_topology()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00285">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>.</p>
 
 </div>
 </div>
@@ -1109,7 +1246,7 @@ template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.ht
 
 <p>Compression direction of this type: Major::row for CSR, Major::col for CSC. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00216">216</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00219">219</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>

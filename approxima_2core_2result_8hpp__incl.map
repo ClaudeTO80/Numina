@@ -1,9 +1,9 @@
-<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima/core/result.hpp" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima/core/result.hpp">
-<area shape="rect" id="Node000001" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="24,5,259,104"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,152,88,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,106,68,143,64,140,97,102"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="112,152,171,177"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,104,144,138,139,138,139,104"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="195,152,255,177"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,102,210,139,206,143,177,106"/>
+<map id="/home/claude/numina/modules/interpolation/include/approxima/core/result.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/core/result.hpp">
+<area shape="rect" id="Node000001" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="52,5,231,75"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,88,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,77,70,115,66,111,105,73"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="112,123,171,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,75,144,109,139,109,139,75"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="195,123,255,148"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="174,73,208,110,204,114,170,77"/>
 </map>

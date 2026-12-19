@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['normalization_0',['Normalization',['../types_8hpp.html#aea86363de99a4eada7cc06093f123e08',1,'numina::spectrum']]]
+  ['ioerror_0',['IoError',['../io__error_8hpp.html#a376fe0ee5f9ed52554d0f1e00a3a7cf3',1,'numina::io']]]
 ];

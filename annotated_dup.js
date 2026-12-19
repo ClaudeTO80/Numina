@@ -21,6 +21,17 @@ var annotated_dup =
         [ "Sample", "structnumina_1_1approxima_1_1Sample.html", "structnumina_1_1approxima_1_1Sample" ],
         [ "SampleSet", "classnumina_1_1approxima_1_1SampleSet.html", "classnumina_1_1approxima_1_1SampleSet" ]
       ] ],
+      [ "io", null, [
+        [ "harwell_boeing", null, [
+          [ "ReadOptions", "structnumina_1_1io_1_1harwell__boeing_1_1ReadOptions.html", "structnumina_1_1io_1_1harwell__boeing_1_1ReadOptions" ],
+          [ "WriteOptions", "structnumina_1_1io_1_1harwell__boeing_1_1WriteOptions.html", "structnumina_1_1io_1_1harwell__boeing_1_1WriteOptions" ]
+        ] ],
+        [ "matrix_market", null, [
+          [ "DenseReadOptions", "structnumina_1_1io_1_1matrix__market_1_1DenseReadOptions.html", "structnumina_1_1io_1_1matrix__market_1_1DenseReadOptions" ],
+          [ "ReadOptions", "structnumina_1_1io_1_1matrix__market_1_1ReadOptions.html", "structnumina_1_1io_1_1matrix__market_1_1ReadOptions" ]
+        ] ],
+        [ "ParseError", "structnumina_1_1io_1_1ParseError.html", "structnumina_1_1io_1_1ParseError" ]
+      ] ],
       [ "linalg", null, [
         [ "CholeskyFactorization", "classnumina_1_1linalg_1_1CholeskyFactorization.html", "classnumina_1_1linalg_1_1CholeskyFactorization" ],
         [ "CholmodCholesky", "classnumina_1_1linalg_1_1CholmodCholesky.html", "classnumina_1_1linalg_1_1CholmodCholesky" ],
@@ -31,6 +42,9 @@ var annotated_dup =
         [ "KrylovOptions", "structnumina_1_1linalg_1_1KrylovOptions.html", "structnumina_1_1linalg_1_1KrylovOptions" ],
         [ "KrylovReport", "structnumina_1_1linalg_1_1KrylovReport.html", "structnumina_1_1linalg_1_1KrylovReport" ],
         [ "LUFactorization", "classnumina_1_1linalg_1_1LUFactorization.html", "classnumina_1_1linalg_1_1LUFactorization" ],
+        [ "PartialEigenOptions", "structnumina_1_1linalg_1_1PartialEigenOptions.html", "structnumina_1_1linalg_1_1PartialEigenOptions" ],
+        [ "PartialGeneralEigen", "structnumina_1_1linalg_1_1PartialGeneralEigen.html", "structnumina_1_1linalg_1_1PartialGeneralEigen" ],
+        [ "PartialSymmetricEigen", "structnumina_1_1linalg_1_1PartialSymmetricEigen.html", "structnumina_1_1linalg_1_1PartialSymmetricEigen" ],
         [ "PivotedLeastSquares", "structnumina_1_1linalg_1_1PivotedLeastSquares.html", "structnumina_1_1linalg_1_1PivotedLeastSquares" ],
         [ "QRFactorization", "classnumina_1_1linalg_1_1QRFactorization.html", "classnumina_1_1linalg_1_1QRFactorization" ],
         [ "RealSchur", "structnumina_1_1linalg_1_1RealSchur.html", "structnumina_1_1linalg_1_1RealSchur" ],
@@ -51,6 +65,13 @@ var annotated_dup =
         [ "Topology", "classnumina_1_1matrix_1_1Topology.html", "classnumina_1_1matrix_1_1Topology" ],
         [ "Triplet", "structnumina_1_1matrix_1_1Triplet.html", "structnumina_1_1matrix_1_1Triplet" ]
       ] ],
+      [ "quadrature", null, [
+        [ "GaussLegendreRule", "structnumina_1_1quadrature_1_1GaussLegendreRule.html", "structnumina_1_1quadrature_1_1GaussLegendreRule" ],
+        [ "Options", "structnumina_1_1quadrature_1_1Options.html", "structnumina_1_1quadrature_1_1Options" ],
+        [ "Result", "structnumina_1_1quadrature_1_1Result.html", "structnumina_1_1quadrature_1_1Result" ],
+        [ "TanhSinhOptions", "structnumina_1_1quadrature_1_1TanhSinhOptions.html", "structnumina_1_1quadrature_1_1TanhSinhOptions" ],
+        [ "TanhSinhResult", "structnumina_1_1quadrature_1_1TanhSinhResult.html", "structnumina_1_1quadrature_1_1TanhSinhResult" ]
+      ] ],
       [ "spectrum", null, [
         [ "FFTException", "classnumina_1_1spectrum_1_1FFTException.html", "classnumina_1_1spectrum_1_1FFTException" ],
         [ "FFTPlan", "classnumina_1_1spectrum_1_1FFTPlan.html", "classnumina_1_1spectrum_1_1FFTPlan" ],
@@ -67,5 +88,7 @@ var annotated_dup =
         [ "Workspace", "classnumina_1_1spectrum_1_1Workspace.html", "classnumina_1_1spectrum_1_1Workspace" ],
         [ "WorkspaceException", "classnumina_1_1spectrum_1_1WorkspaceException.html", "classnumina_1_1spectrum_1_1WorkspaceException" ]
       ] ]
-    ] ]
+    ] ],
+    [ "numina_qp_ctx", "structnumina__qp__ctx.html", "structnumina__qp__ctx" ],
+    [ "Vec2", "structVec2.html", "structVec2" ]
 ];

@@ -156,7 +156,7 @@ class numina::linalg::QRFactorization&lt; T &gt;</div><p>QR factorization A = Q 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01795">1795</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02123">2123</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a2e753eb7ad2c39be6fa0c8433bd055fd" name="a2e753eb7ad2c39be6fa0c8433bd055fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2e753eb7ad2c39be6fa0c8433bd055fd">&#9670;&#160;</a></span>apply_q()</h2>
@@ -187,7 +187,7 @@ template&lt;typename T &gt; </div>
 <p>Overwrites B (m x k) with Q B. </p>
 <dl class="section return"><dt>Returns</dt><dd>Success, dimension_mismatch if B.rows() != m, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01842">1842</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02170">2170</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -220,9 +220,9 @@ template&lt;typename T &gt; </div>
 <p>Overwrites B (m x k) with Qᵀ B. </p>
 <dl class="section return"><dt>Returns</dt><dd>Success, dimension_mismatch if B.rows() != m, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01834">1834</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02162">2162</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01857">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02185">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>.</p>
 
 </div>
 </div>
@@ -253,7 +253,7 @@ template&lt;typename T &gt; </div>
 
 <p>Number of columns of the factored matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01971">1971</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02299">2299</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -292,11 +292,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The factorization, or backend_failure if LAPACK reports an error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01802">1802</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02130">2130</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00263">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02141">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02159">numina::linalg::least_squares()</a>, and <a class="el" href="lapack_8hpp_source.html#l02125">numina::linalg::qr_factorize()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02471">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02489">numina::linalg::least_squares()</a>, and <a class="el" href="lapack_8hpp_source.html#l02455">numina::linalg::qr_factorize()</a>.</p>
 
 </div>
 </div>
@@ -336,9 +336,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution, dimension_mismatch if B.rows() != m or m &lt; n, rank_deficient if R is numerically rank deficient, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01857">1857</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02185">2185</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l01834">numina::linalg::QRFactorization&lt; T &gt;::apply_qt()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+<p class="reference">References <a class="el" href="lapack_8hpp_source.html#l02162">numina::linalg::QRFactorization&lt; T &gt;::apply_qt()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00263">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
 </div>
 </div>
@@ -371,9 +371,9 @@ template&lt;typename T &gt; </div>
 <p>Forms Q explicitly, which costs an m x k allocation and extra flops. Prefer apply_q and apply_qt when Q is only applied to a matrix.</p>
 <dl class="section return"><dt>Returns</dt><dd>The matrix, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01932">1932</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02260">2260</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00260">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00263">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
 </div>
 </div>
@@ -405,9 +405,9 @@ template&lt;typename T &gt; </div>
 <p>Returns R as a new k x n matrix, k = min(m, n), zero below the diagonal. </p>
 <dl class="section return"><dt>Returns</dt><dd>The matrix, or backend_failure if the allocation cannot be made. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01908">1908</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02236">2236</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>.</p>
 
 </div>
 </div>
@@ -438,7 +438,7 @@ template&lt;typename T &gt; </div>
 
 <p>Number of rows of the factored matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l01969">1969</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l02297">2297</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>

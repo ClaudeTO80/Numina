@@ -153,6 +153,7 @@ Public Member Functions</h2></td></tr>
 Friends</h2></td></tr>
 <tr class="memitem:a7af8ff58f0dc9f2e2ede6d29e5af8ed8" id="r_a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memTemplParams" colspan="2">template&lt;typename , typename , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> &gt; </td></tr>
 <tr class="memitem:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memTemplItemLeft" align="right" valign="top">class&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1Topology.html#a7af8ff58f0dc9f2e2ede6d29e5af8ed8">CompressedMatrix</a></td></tr>
+<tr class="memdesc:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lets the matrix class pass its key to the private constructor.  <br /></td></tr>
 <tr class="separator:a7af8ff58f0dc9f2e2ede6d29e5af8ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -185,7 +186,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Growable array of indices, aligned to kAlignment bytes. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00107">107</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00109">109</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -245,7 +246,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 </div><div class="memdoc">
 <p>Builds the pattern. Only <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html" title="Owning compressed sparse matrix: a shared pattern plus its own values.">CompressedMatrix</a> holds the PrivateKey, so only it can create a <a class="el" href="classnumina_1_1matrix_1_1Topology.html" title="Sparsity pattern of a compressed matrix. Immutable after construction.">Topology</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00111">111</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00113">113</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -277,7 +278,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Number of columns of the pattern. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00118">118</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00120">120</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -308,9 +309,9 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Length of the major dimension: rows for CSR, columns for CSC. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00122">122</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00124">124</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00136">numina::matrix::Topology&lt; I, M &gt;::validate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00138">numina::matrix::Topology&lt; I, M &gt;::validate()</a>.</p>
 
 </div>
 </div>
@@ -341,7 +342,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Major pointer array, of length <a class="el" href="classnumina_1_1matrix_1_1Topology.html#a0b93988b4458dfb0b15aaad8d31e5eaf" title="Length of the major dimension: rows for CSR, columns for CSC.">major_dim()</a> + 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00126">126</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00128">128</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -372,9 +373,9 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Length of the minor dimension: columns for CSR, rows for CSC. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00124">124</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00126">126</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00136">numina::matrix::Topology&lt; I, M &gt;::validate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sparse__matrix_8hpp_source.html#l00138">numina::matrix::Topology&lt; I, M &gt;::validate()</a>.</p>
 
 </div>
 </div>
@@ -405,7 +406,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Minor index array, of length <a class="el" href="classnumina_1_1matrix_1_1Topology.html#ad33cb6877b11a83a40d6139a4e912e6b" title="Number of stored entries: the length of the minor index array.">nnz()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00128">128</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00130">130</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -436,7 +437,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Number of stored entries: the length of the minor index array. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00120">120</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00122">122</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -467,7 +468,7 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 
 <p>Number of rows of the pattern. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00116">116</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00118">118</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -499,9 +500,9 @@ template&lt;typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5
 <p>Checks the invariants of the pattern. </p>
 <p>Verifies that pointers start at zero, are monotone and end at nnz, and that minor indices are in range and strictly increasing within each slice. </p>
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00136">136</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00138">138</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00122">numina::matrix::Topology&lt; I, M &gt;::major_dim()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00124">numina::matrix::Topology&lt; I, M &gt;::minor_dim()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00124">numina::matrix::Topology&lt; I, M &gt;::major_dim()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00126">numina::matrix::Topology&lt; I, M &gt;::minor_dim()</a>.</p>
 
 </div>
 </div>
@@ -530,7 +531,9 @@ template&lt;typename , typename , <a class="el" href="sparse__matrix_8hpp.html#a
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00098">98</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
+<p>Lets the matrix class pass its key to the private constructor. </p>
+
+<p class="definition">Definition at line <a class="el" href="sparse__matrix_8hpp_source.html#l00099">99</a> of file <a class="el" href="sparse__matrix_8hpp_source.html">sparse_matrix.hpp</a>.</p>
 
 </div>
 </div>

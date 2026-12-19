@@ -1,8 +1,4 @@
 var searchData=
 [
-  ['edgemode_0',['EdgeMode',['../filter_8hpp.html#a3bce0c41e4f34b4768ba84638730490a',1,'numina::spectrum']]],
-  ['eigendriver_1',['EigenDriver',['../lapack_8hpp.html#a42f7479f1791eba04736ab4f5f44e518',1,'numina::linalg']]],
-  ['eigenorder_2',['EigenOrder',['../lapack_8hpp.html#a776ef2f5fff382cf1afff752da5e7675',1,'numina::linalg']]],
-  ['error_3',['Error',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904',1,'numina']]],
-  ['errorcode_4',['ErrorCode',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3',1,'numina::approxima']]]
+  ['direction_0',['Direction',['../types_8hpp.html#aae83efa412d70a6d7c4c195b3c2bb181',1,'numina::spectrum']]]
 ];

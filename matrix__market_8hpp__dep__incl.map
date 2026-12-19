@@ -1,0 +1,10 @@
+<map id="numina/io/matrix_market.hpp" name="numina/io/matrix_market.hpp">
+<area shape="rect" id="Node000001" title="Read and write sparse matrices in the NIST Matrix Market coordinate format." alt="" coords="98,5,313,31"/>
+<area shape="rect" id="Node000002" href="$test__io_8cpp.html" title="Tests for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="5,79,168,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,41,117,81,114,76,175,36"/>
+<area shape="rect" id="Node000003" href="$test__io__dense_8cpp.html" title="Tests for the dense Matrix Market array reader and writer." alt="" coords="181,167,360,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,44,220,79,233,118,260,165,255,168,228,120,215,81,207,45"/>
+<area shape="rect" id="Node000004" href="$matrix__market__dense_8hpp.html" title="Read and write dense matrices in the Matrix Market array format." alt="" coords="243,79,429,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,36,306,76,303,81,235,40"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="315,131,287,168,283,165,311,128"/>
+</map>

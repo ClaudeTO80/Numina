@@ -118,6 +118,10 @@ Inheritance diagram for numina::linalg::SparseDirectFactorization:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a35b1392ec30b974635e532023df8be13" id="r_a35b1392ec30b974635e532023df8be13"><td class="memItemLeft" align="right" valign="top"><a id="a35b1392ec30b974635e532023df8be13" name="a35b1392ec30b974635e532023df8be13"></a>
+virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~SparseDirectFactorization</b> ()=default</td></tr>
+<tr class="memdesc:a35b1392ec30b974635e532023df8be13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Virtual, so that the factorization is released through the base pointer. <br /></td></tr>
+<tr class="separator:a35b1392ec30b974635e532023df8be13"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9eb3aafe5c1d7c325bac7139f606aabe" id="r_a9eb3aafe5c1d7c325bac7139f606aabe"><td class="memItemLeft" align="right" valign="top"><a id="a9eb3aafe5c1d7c325bac7139f606aabe" name="a9eb3aafe5c1d7c325bac7139f606aabe"></a>
 virtual <a class="el" href="structnumina_1_1linalg_1_1SparseDirectReport.html">SparseDirectReport</a>&#160;</td><td class="memItemRight" valign="bottom"><b>report</b> () const noexcept=0</td></tr>
 <tr class="memdesc:a9eb3aafe5c1d7c325bac7139f606aabe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend and fallback information, fixed at factorization time. <br /></td></tr>
@@ -166,7 +170,7 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_refa
 <p>Refactors with new values on the same pattern. </p>
 <p>Only UMFPACK supports it today. For the CHOLMOD handle this returns unsupported_operation: the caller must factorize again. </p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00437">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00279">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00402">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00492">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::convert()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="umfpack_8hpp_source.html#l00045">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00285">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::from_triplets()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
 </div>
 </div>

@@ -1,13 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,109,144,134"/>
-<area shape="rect" id="Node000001" href="$classnumina_1_1spectrum_1_1FFTException.html" title="Base class of all exceptions thrown by the library." alt="" coords="192,109,427,134"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="158,119,192,119,192,124,158,124"/>
-<area shape="rect" id="Node000002" href="$classnumina_1_1spectrum_1_1InvalidBufferException.html" title="A buffer pointer is null, or input and output buffers overlap." alt="" coords="488,5,680,45"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="353,101,474,55,511,43,512,48,476,60,355,106"/>
-<area shape="rect" id="Node000003" href="$classnumina_1_1spectrum_1_1InvalidSizeException.html" title="A length or extent is invalid, for example zero." alt="" coords="488,69,680,109"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="432,104,487,98,488,103,432,110"/>
-<area shape="rect" id="Node000004" href="$classnumina_1_1spectrum_1_1PlanningException.html" title="Reserved for planning failures." alt="" coords="482,133,686,173"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="432,133,482,139,482,144,432,138"/>
-<area shape="rect" id="Node000005" href="$classnumina_1_1spectrum_1_1WorkspaceException.html" title="Reserved for workspace failures." alt="" coords="475,197,693,237"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="355,137,476,183,512,195,511,200,474,188,353,142"/>
+<area shape="rect" id="Node000000" href="$structnumina_1_1quadrature_1_1Result.html" title="Result of a successful adaptive integration." alt="" coords="5,5,156,45"/>
 </map>

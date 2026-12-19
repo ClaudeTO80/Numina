@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['z_0',['5. Bluestein (chirp-z)',['../algorithms.html#autotoc_md30',1,'']]],
-  ['zero_1',['Zero',['../filter_8hpp.html#a3bce0c41e4f34b4768ba84638730490aad7ed4ee1df437474d005188535f74875',1,'numina::spectrum']]],
-  ['zero_20copy_20rule_2',['Zero-copy rule',['../index.html#autotoc_md11',1,'']]]
+  ['y_0',['y',['../structnumina_1_1approxima_1_1Sample.html#a2a29459a91a0cef9bef821fbcf5bb7f2',1,'numina::approxima::Sample::y'],['../structVec2.html#a9c6f37b5242919bccff799c8f05dee55',1,'Vec2::y']]]
 ];

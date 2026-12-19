@@ -132,6 +132,10 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a7b1199d36f546c838cc779ec64a5c6ac" id="r_a7b1199d36f546c838cc779ec64a5c6ac"><td class="memItemLeft" align="right" valign="top"><a id="a7b1199d36f546c838cc779ec64a5c6ac" name="a7b1199d36f546c838cc779ec64a5c6ac"></a>
+constexpr&#160;</td><td class="memItemRight" valign="bottom"><b>AlignedAllocator</b> () noexcept=default</td></tr>
+<tr class="memdesc:a7b1199d36f546c838cc779ec64a5c6ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. The allocator is stateless and noexcept. <br /></td></tr>
+<tr class="separator:a7b1199d36f546c838cc779ec64a5c6ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2bbb51ca60c0b3275826b42a296f3e1c" id="r_a2bbb51ca60c0b3275826b42a296f3e1c"><td class="memTemplParams" colspan="2">template&lt;typename U &gt; </td></tr>
 <tr class="memitem:a2bbb51ca60c0b3275826b42a296f3e1c"><td class="memTemplItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1AlignedAllocator.html#a2bbb51ca60c0b3275826b42a296f3e1c">AlignedAllocator</a> (const <a class="el" href="classnumina_1_1matrix_1_1AlignedAllocator.html">AlignedAllocator</a>&lt; U, Alignment &gt; &amp;) noexcept</td></tr>
 <tr class="separator:a2bbb51ca60c0b3275826b42a296f3e1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -236,7 +240,7 @@ template&lt;typename U &gt; </div>
 </div><div class="memdoc">
 <p>Converting constructor from the allocator of another element type with the same alignment. The allocator holds no state, so there is nothing to copy. </p>
 
-<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00051">51</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00052">52</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
 
 </div>
 </div>
@@ -283,9 +287,9 @@ template&lt;typename T , std::size_t Alignment = 64&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00060">60</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00061">61</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="aligned__allocator_8hpp_source.html#l00079">numina::matrix::AlignedAllocator&lt; T, Alignment &gt;::max_size()</a>.</p>
+<p class="reference">References <a class="el" href="aligned__allocator_8hpp_source.html#l00080">numina::matrix::AlignedAllocator&lt; T, Alignment &gt;::max_size()</a>.</p>
 
 </div>
 </div>
@@ -334,7 +338,7 @@ template&lt;typename T , std::size_t Alignment = 64&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00073">73</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00074">74</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
 
 </div>
 </div>
@@ -364,9 +368,9 @@ template&lt;typename T , std::size_t Alignment = 64&gt; </div>
 </div><div class="memdoc">
 <p>Largest element count for which <a class="el" href="classnumina_1_1matrix_1_1AlignedAllocator.html#a15ef8f36983595cf04cdfff1436b1ee2" title="Allocates storage for n objects of type T.">allocate()</a> does not overflow the byte count: (SIZE_MAX - Alignment) / sizeof(T). </p>
 
-<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00079">79</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00080">80</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="aligned__allocator_8hpp_source.html#l00060">numina::matrix::AlignedAllocator&lt; T, Alignment &gt;::allocate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="aligned__allocator_8hpp_source.html#l00061">numina::matrix::AlignedAllocator&lt; T, Alignment &gt;::allocate()</a>.</p>
 
 </div>
 </div>
@@ -410,7 +414,7 @@ template&lt;typename U &gt; </div>
 </div><div class="memdoc">
 <p>Always true: allocators of this type are stateless, so memory from one can be released through another. </p>
 
-<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00086">86</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="aligned__allocator_8hpp_source.html#l00087">87</a> of file <a class="el" href="aligned__allocator_8hpp_source.html">aligned_allocator.hpp</a>.</p>
 
 </div>
 </div>

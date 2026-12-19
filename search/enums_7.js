@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['op_0',['Op',['../blas_8hpp.html#a74c6cec17014412768132d94175f4d5e',1,'numina::linalg']]]
+  ['krylovmethod_0',['KrylovMethod',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487',1,'numina::linalg']]]
 ];

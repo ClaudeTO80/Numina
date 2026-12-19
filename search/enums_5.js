@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['major_0',['Major',['../sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd',1,'numina::matrix']]]
+  ['genselection_0',['GenSelection',['../spectra_8hpp.html#a5e380817adda44607dbb1d150768e88d',1,'numina::linalg']]]
 ];

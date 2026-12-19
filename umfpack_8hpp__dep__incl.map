@@ -1,5 +1,9 @@
 <map id="numina/backend/umfpack.hpp" name="numina/backend/umfpack.hpp">
-<area shape="rect" id="Node000001" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="5,5,224,31"/>
-<area shape="rect" id="Node000002" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="27,79,203,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,44,117,79,112,79,112,44"/>
+<area shape="rect" id="Node000001" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="89,5,307,31"/>
+<area shape="rect" id="Node000002" href="$test__backends_8cpp.html" title="Integration tests for the Ginkgo and CHOLMOD bindings." alt="" coords="5,79,188,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,41,123,81,119,76,171,37"/>
+<area shape="rect" id="Node000003" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="213,79,389,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,37,278,76,274,81,222,41"/>
+<area shape="rect" id="Node000004" href="$test__sparse__direct_8cpp.html" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="197,167,405,207"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="303,133,303,166,298,166,298,133"/>
 </map>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: /tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/spectral/include/fft/real_plan.hpp Source File</title>
+<title>Numina: /home/claude/numina/modules/spectral/include/fft/real_plan.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -114,7 +114,7 @@ $(document).ready(function(){initNavTree('real__plan_8hpp_source.html',''); init
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;fft_export.hpp&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="fft__export_8hpp.html">fft_export.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="types_8hpp.html">types.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="workspace_8hpp.html">workspace.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
@@ -122,63 +122,66 @@ $(document).ready(function(){initNavTree('real__plan_8hpp_source.html',''); init
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">   45</a></span><span class="keyword">class </span>FFT_API <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">   45</a></span><span class="keyword">class </span><a class="code hl_define" href="fft__export_8hpp.html#a970d73334383137115742a2ea952c803">FFT_API</a> <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">static_assert</span>(std::is_same_v&lt;T, float&gt; || std::is_same_v&lt;T, double&gt;,</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                  <span class="stringliteral">&quot;RealFFTPlan supports float and double only&quot;</span>);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a51eebc22464cdb745ac0753b46616166">   56</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a51eebc22464cdb745ac0753b46616166">RealFFTPlan</a>(std::size_t size,</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">explicit</span> <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>(std::size_t size,</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                         <a class="code hl_enumeration" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a> normalization = Normalization::Inverse);</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">~RealFFTPlan</a>();</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aef2ccf335d771407ef82df35ae19c32b">   62</a></span>    <a class="code hl_function" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aef2ccf335d771407ef82df35ae19c32b">RealFFTPlan</a>(<a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;&amp;) noexcept;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ac93c44f648d5711f6f6ba3f0dc65dbe4">   64</a></span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp; operator=(<a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;&amp;) noexcept;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>(const <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;) = delete;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp; operator=(const <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;) = delete;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a3ea0880171adf50435797afd677dc9ec">   70</a></span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> size() const noexcept;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a604bee657a6131a86bdac050ff9c1897">   60</a></span>    <a class="code hl_function" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a604bee657a6131a86bdac050ff9c1897">~RealFFTPlan</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aef2ccf335d771407ef82df35ae19c32b">   63</a></span>    <a class="code hl_function" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aef2ccf335d771407ef82df35ae19c32b">RealFFTPlan</a>(<a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a2895f3be66dd58beceabea5772dc0ae7">   65</a></span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp; operator=(<a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a012265f1588add2a599b26e73786c3c3">   68</a></span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>(const <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;) = delete;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aed29d3fcd4b255ec34444a6c31dd2b8c">   70</a></span>    <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp; operator=(const <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&amp;) = delete;</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#abbfd09f7dfa252168b785a9ff2ad382c">   73</a></span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> spectrum_size() const noexcept;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> size() const noexcept;</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a2626510b5fb40b6f07f2ce96fc963123">   76</a></span>    [[nodiscard]] <a class="code hl_enumeration" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a> normalization() const noexcept;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> spectrum_size() const noexcept;</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ac6aadec7492d886d277fa6e6fb3e7f9c">   79</a></span>    [[nodiscard]] <a class="code hl_enumeration" href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">Precision</a> precision() const noexcept;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    [[nodiscard]] <a class="code hl_enumeration" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a> normalization() const noexcept;</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ad5b0431a2744d36f60358fcabf89b4af">   87</a></span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> workspace_size() const noexcept;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a7242a16eeeb5a3c26076b641ed877ca1">   99</a></span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out) const;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#afb53792f68f6b259d2f77c1203f15eaa">  106</a></span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out,</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                         <a class="code hl_class" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt;T&gt;&amp; workspace) const;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a05aa96f5382be6efd5cc0f489fd70a9d">  120</a></span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out,</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                         std::complex&lt;T&gt;* scratch, std::<span class="keywordtype">size_t</span> scratch_size) const;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a01ac3f6ee1d79342d8f3482f23748dac">  135</a></span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out) const;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a4af8737938084537c1d70394473c53e3">  138</a></span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out,</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>                         <a class="code hl_class" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt;T&gt;&amp; workspace) const;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ada5a46e5e71d40c7266683c7d1f74eda">  147</a></span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out,</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                         std::complex&lt;T&gt;* scratch, std::<span class="keywordtype">size_t</span> scratch_size) const;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>private:</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    struct Impl;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    std::unique_ptr&lt;Impl&gt; impl_;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>};</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    [[nodiscard]] <a class="code hl_enumeration" href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">Precision</a> precision() const noexcept;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    [[nodiscard]] std::<span class="keywordtype">size_t</span> workspace_size() const noexcept;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out) const;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out,</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                         <a class="code hl_class" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt;T&gt;&amp; workspace) const;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">void</span> execute_forward(const T* in, std::complex&lt;T&gt;* out,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                         std::complex&lt;T&gt;* scratch, std::<span class="keywordtype">size_t</span> scratch_size) const;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out) const;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out,</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                         <a class="code hl_class" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt;T&gt;&amp; workspace) const;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordtype">void</span> execute_inverse(const std::complex&lt;T&gt;* in, T* out,</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                         std::complex&lt;T&gt;* scratch, std::<span class="keywordtype">size_t</span> scratch_size) const;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>private:</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    struct <a class="code hl_struct" href="structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html">Impl</a>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    std::unique_ptr&lt;<a class="code hl_struct" href="structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html">Impl</a>&gt; impl_; </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>};</div>
 </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">// Explicit instantiation declarations; the definitions are in src/real_plan.cpp.</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>extern template class <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&lt;<span class="keywordtype">float</span>&gt;;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>extern template class <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&lt;<span class="keywordtype">double</span>&gt;;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>} <span class="comment">// namespace numina::spectrum</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment">// Explicit instantiation declarations; the definitions are in src/real_plan.cpp.</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>extern template class <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&lt;<span class="keywordtype">float</span>&gt;;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>extern template class <a class="code hl_class" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a>&lt;<span class="keywordtype">double</span>&gt;;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>} <span class="comment">// namespace numina::spectrum</span></div>
 <div class="ttc" id="aclassnumina_1_1spectrum_1_1RealFFTPlan_html"><div class="ttname"><a href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a></div><div class="ttdoc">Immutable plan for the real-to-complex (R2C) and complex-to-real (C2R) transforms of a sequence of le...</div><div class="ttdef"><b>Definition</b> <a href="real__plan_8hpp_source.html#l00045">real_plan.hpp:45</a></div></div>
-<div class="ttc" id="aclassnumina_1_1spectrum_1_1RealFFTPlan_html_a51eebc22464cdb745ac0753b46616166"><div class="ttname"><a href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a51eebc22464cdb745ac0753b46616166">numina::spectrum::RealFFTPlan::RealFFTPlan</a></div><div class="ttdeci">RealFFTPlan(std::size_t size, Normalization normalization=Normalization::Inverse)</div><div class="ttdoc">Constructs a plan for a real transform of length size.</div></div>
+<div class="ttc" id="aclassnumina_1_1spectrum_1_1RealFFTPlan_html_a604bee657a6131a86bdac050ff9c1897"><div class="ttname"><a href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a604bee657a6131a86bdac050ff9c1897">numina::spectrum::RealFFTPlan::~RealFFTPlan</a></div><div class="ttdeci">~RealFFTPlan()</div><div class="ttdoc">Destructor. Releases the plan and its internal state.</div></div>
 <div class="ttc" id="aclassnumina_1_1spectrum_1_1RealFFTPlan_html_aef2ccf335d771407ef82df35ae19c32b"><div class="ttname"><a href="classnumina_1_1spectrum_1_1RealFFTPlan.html#aef2ccf335d771407ef82df35ae19c32b">numina::spectrum::RealFFTPlan::RealFFTPlan</a></div><div class="ttdeci">RealFFTPlan(RealFFTPlan &amp;&amp;) noexcept</div><div class="ttdoc">Move constructor. The source is left in a valid but unspecified state; reassign it before use.</div></div>
 <div class="ttc" id="aclassnumina_1_1spectrum_1_1Workspace_html"><div class="ttname"><a href="classnumina_1_1spectrum_1_1Workspace.html">numina::spectrum::Workspace</a></div><div class="ttdoc">Reusable scratch memory for plan execution.</div><div class="ttdef"><b>Definition</b> <a href="workspace_8hpp_source.html#l00034">workspace.hpp:34</a></div></div>
+<div class="ttc" id="afft__export_8hpp_html"><div class="ttname"><a href="fft__export_8hpp.html">fft_export.hpp</a></div><div class="ttdoc">Export macro FFT_API for the shared library build and static builds.</div></div>
+<div class="ttc" id="afft__export_8hpp_html_a970d73334383137115742a2ea952c803"><div class="ttname"><a href="fft__export_8hpp.html#a970d73334383137115742a2ea952c803">FFT_API</a></div><div class="ttdeci">#define FFT_API</div><div class="ttdoc">Export macro: expands to nothing for a static build, otherwise to the platform visibility attribute.</div><div class="ttdef"><b>Definition</b> <a href="fft__export_8hpp_source.html#l00020">fft_export.hpp:20</a></div></div>
+<div class="ttc" id="astructnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl_html"><div class="ttname"><a href="structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html">numina::spectrum::RealFFTPlan::Impl</a></div><div class="ttdoc">Internal state of RealFFTPlan.</div><div class="ttdef"><b>Definition</b> <a href="real__plan_8cpp_source.html#l00050">real_plan.cpp:50</a></div></div>
 <div class="ttc" id="atypes_8hpp_html"><div class="ttname"><a href="types_8hpp.html">types.hpp</a></div><div class="ttdoc">Enumerations shared by the public API.</div></div>
 <div class="ttc" id="atypes_8hpp_html_ab627630a0fa57ef9e65ed6cffec13e11"><div class="ttname"><a href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">numina::spectrum::Precision</a></div><div class="ttdeci">Precision</div><div class="ttdoc">Floating-point precision of a plan.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00056">types.hpp:56</a></div></div>
 <div class="ttc" id="atypes_8hpp_html_aea86363de99a4eada7cc06093f123e08"><div class="ttname"><a href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">numina::spectrum::Normalization</a></div><div class="ttdeci">Normalization</div><div class="ttdoc">Scaling convention applied by a plan.</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00031">types.hpp:31</a></div></div>

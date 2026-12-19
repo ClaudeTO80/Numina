@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['major_5fdim_0',['major_dim',['../classnumina_1_1matrix_1_1Topology.html#a0b93988b4458dfb0b15aaad8d31e5eaf',1,'numina::matrix::Topology']]],
-  ['major_5fptr_1',['major_ptr',['../classnumina_1_1matrix_1_1Topology.html#a3e505b1d449643af65a74d51b2f5a29b',1,'numina::matrix::Topology::major_ptr()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#aacd42c0a8a90b9bc4c199acbce98d32c',1,'numina::matrix::CompressedMatrix::major_ptr()']]],
-  ['make_5fworkspace_2',['make_workspace',['../classnumina_1_1spectrum_1_1FilterPlan.html#a3989ade1713d99e1d953be38ded9121e',1,'numina::spectrum::FilterPlan::make_workspace()'],['../classnumina_1_1spectrum_1_1FilterPlan2D.html#a24f038c9e6cc500104ae3f4648519c1f',1,'numina::spectrum::FilterPlan2D::make_workspace()']]],
-  ['max_5ferror_3',['max_error',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html#ab99be4a4c6d67bf64ed41e552156babd',1,'numina::approxima::MinimaxPolynomial::max_error()'],['../classnumina_1_1approxima_1_1RationalApproximation.html#a3a618e06915451595fd998474dc24118',1,'numina::approxima::RationalApproximation::max_error()']]],
-  ['max_5fresidual_4',['max_residual',['../classnumina_1_1approxima_1_1LeastSquaresPolynomial.html#a597c6713ac25a484738bfce6b4f63b21',1,'numina::approxima::LeastSquaresPolynomial::max_residual()'],['../classnumina_1_1approxima_1_1OrthogonalPolynomialApproximation.html#a431881c02e6a14e846e38b0fb3192d1a',1,'numina::approxima::OrthogonalPolynomialApproximation::max_residual()']]],
-  ['max_5fsize_5',['max_size',['../classnumina_1_1matrix_1_1AlignedAllocator.html#a530eea4f53c8a185a7783c16af77c57f',1,'numina::matrix::AlignedAllocator']]],
-  ['minimum_5fdegree_5forder_6',['minimum_degree_order',['../ordering_8hpp.html#ac76b632beb4047725df0bc72860ad6a0',1,'numina::matrix']]],
-  ['minor_5fdim_7',['minor_dim',['../classnumina_1_1matrix_1_1Topology.html#a4945361389d0d6e80e8bf67acb66324e',1,'numina::matrix::Topology']]],
-  ['minor_5fidx_8',['minor_idx',['../classnumina_1_1matrix_1_1Topology.html#ab7a2e2b8d9c9e3cbf99d5b12d54fa88a',1,'numina::matrix::Topology::minor_idx()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a4762607dcdf70dabfdfde065a983b9bd',1,'numina::matrix::CompressedMatrix::minor_idx()']]],
-  ['multilinearinterpolator_9',['MultilinearInterpolator',['../classnumina_1_1approxima_1_1MultilinearInterpolator.html#a5e55f7f2bd78fe7568f6dd681e914472',1,'numina::approxima::MultilinearInterpolator']]]
+  ['last_5flevel_5fmin_5fdegree_0',['last_level_min_degree',['../ordering_8hpp.html#aaa670f237bb447434195aaf7462fb97e',1,'numina::matrix::ordering']]],
+  ['lda_1',['lda',['../classnumina_1_1matrix_1_1DenseMatrix.html#a38e208ae9464b70ef4f9059356e943a6',1,'numina::matrix::DenseMatrix']]],
+  ['leading_2',['leading',['../structnumina_1_1spectrum_1_1RealFFTPlanND_1_1Impl.html#a3730cf4c873efc66ed92587d99d83305',1,'numina::spectrum::RealFFTPlanND::Impl']]],
+  ['least_5fsquares_3',['least_squares',['../classnumina_1_1linalg_1_1QRFactorization.html#a2849d15be920fa01ea037b67aae7e32b',1,'numina::linalg::QRFactorization::least_squares()'],['../lapack_8hpp.html#ae58cda8abe15f9b02edd35180c9ddfe3',1,'numina::linalg::least_squares(matrix::DenseMatrix&lt; T &gt; A, matrix::DenseMatrix&lt; T &gt; B)'],['../lapack_8hpp.html#a9991a4abbdef98f9b388dfdca1974724',1,'numina::linalg::least_squares(matrix::DenseMatrix&lt; T &gt; A, std::span&lt; const T &gt; b)']]],
+  ['least_5fsquares_5fpivoted_4',['least_squares_pivoted',['../lapack_8hpp.html#a813250e5e73a9b5825e51298aa15778a',1,'numina::linalg']]],
+  ['less_5',['less',['../compare_8hpp.html#a6c91c9271e6ed43502e6e1063bc31ca0',1,'numina::matrix::less(const DenseMatrix&lt; T &gt; &amp;a, const DenseMatrix&lt; T &gt; &amp;b)'],['../sparse__compare_8hpp.html#ab09f71ad62e1b22a25561f7a1f6c8f7e',1,'numina::matrix::less(const CompressedMatrix&lt; T, I, M &gt; &amp;a, const CompressedMatrix&lt; T, I, M &gt; &amp;b)']]],
+  ['less_5fequal_6',['less_equal',['../compare_8hpp.html#a38ba53c0754b099f67f63d49dd0dd96e',1,'numina::matrix::less_equal(const DenseMatrix&lt; T &gt; &amp;a, const DenseMatrix&lt; T &gt; &amp;b)'],['../sparse__compare_8hpp.html#a8c36b9e450b30ed984a782857492a933',1,'numina::matrix::less_equal(const CompressedMatrix&lt; T, I, M &gt; &amp;a, const CompressedMatrix&lt; T, I, M &gt; &amp;b)']]],
+  ['level_7',['level',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html#a6d88b75ca3b73d2e21caf631dac8e141',1,'numina::approxima::MinimaxPolynomial']]],
+  ['line_5felems_8',['line_elems',['../dense__matrix_8hpp.html#a5838957c05632b8837442950df373374',1,'numina::matrix']]],
+  ['linearinterpolator_9',['LinearInterpolator',['../classnumina_1_1approxima_1_1LinearInterpolator.html#ae8581e798b962e3aceafecc4ad484d7b',1,'numina::approxima::LinearInterpolator']]]
 ];

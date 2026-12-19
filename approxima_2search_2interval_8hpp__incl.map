@@ -1,0 +1,9 @@
+<map id="/home/claude/numina/modules/interpolation/include/approxima/search/interval.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/search/interval.hpp">
+<area shape="rect" id="Node000001" title="Binary search for the interval that contains a query point." alt="" coords="49,5,244,75"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,91,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,77,72,115,69,111,109,73"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="115,123,178,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,75,149,109,144,109,144,75"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="202,123,273,148"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,73,218,111,214,114,177,77"/>
+</map>

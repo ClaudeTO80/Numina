@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: /tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/interpolation/include/approxima/interpolation/lagrange.hpp Source File</title>
+<title>Numina: /home/claude/numina/modules/interpolation/include/approxima/interpolation/lagrange.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -204,24 +204,24 @@ $(document).ready(function(){initNavTree('approxima_2interpolation_2lagrange_8hp
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">return</span> value;</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    SampleSet&lt;X,Y&gt; data_;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    EvaluationOptions options_;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    std::vector&lt;double&gt; nodes_;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    std::vector&lt;double&gt; weights_;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    std::vector&lt;Y&gt; endpoint_slopes_;  <span class="comment">// [0] left end, [1] right end</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>};</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    SampleSet&lt;X,Y&gt; data_; </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    EvaluationOptions options_; </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    std::vector&lt;double&gt; nodes_; </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    std::vector&lt;double&gt; weights_; </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    std::vector&lt;Y&gt; endpoint_slopes_;  <span class="comment">// [0] left end, [1] right end</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>};</div>
 </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>} <span class="comment">// namespace numina::approxima</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>} <span class="comment">// namespace numina::approxima</span></div>
 <div class="ttc" id="aapproxima_2core_2result_8hpp_html_a8bfeba0efd0d3cd7533f8ad26ae501b8"><div class="ttname"><a href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numina::approxima::Result</a></div><div class="ttdeci">std::expected&lt; T, Error &gt; Result</div><div class="ttdoc">Value or Error. Equivalent to std::expected&lt;T, Error&gt;.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00039">result.hpp:39</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1BarycentricLagrange_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1BarycentricLagrange.html">numina::approxima::BarycentricLagrange</a></div><div class="ttdoc">Global polynomial interpolant evaluated in barycentric form.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2lagrange_8hpp_source.html#l00031">lagrange.hpp:31</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1BarycentricLagrange_html_a26929a2e808d4751ef5d9b6383a8e4fd"><div class="ttname"><a href="classnumina_1_1approxima_1_1BarycentricLagrange.html#a26929a2e808d4751ef5d9b6383a8e4fd">numina::approxima::BarycentricLagrange::max_rounding_estimate</a></div><div class="ttdeci">static constexpr double max_rounding_estimate</div><div class="ttdoc">Largest relative rounding error estimate accepted by evaluate().</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2lagrange_8hpp_source.html#l00034">lagrange.hpp:34</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1BarycentricLagrange_html_a730ff5199d4ba01bb1c851fb2f25952a"><div class="ttname"><a href="classnumina_1_1approxima_1_1BarycentricLagrange.html#a730ff5199d4ba01bb1c851fb2f25952a">numina::approxima::BarycentricLagrange::evaluate</a></div><div class="ttdeci">Result&lt; Y &gt; evaluate(X q) const</div><div class="ttdoc">Evaluates the interpolant at q.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2lagrange_8hpp_source.html#l00058">lagrange.hpp:58</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1BarycentricLagrange_html_aca72371566c5b91bb71ecc0699682faa"><div class="ttname"><a href="classnumina_1_1approxima_1_1BarycentricLagrange.html#aca72371566c5b91bb71ecc0699682faa">numina::approxima::BarycentricLagrange::BarycentricLagrange</a></div><div class="ttdeci">BarycentricLagrange(SampleSet&lt; X, Y &gt; data, EvaluationOptions options={})</div><div class="ttdoc">Builds the interpolant and its barycentric weights.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2lagrange_8hpp_source.html#l00041">lagrange.hpp:41</a></div></div>
-<div class="ttc" id="aclassnumina_1_1approxima_1_1SampleSet_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1SampleSet.html">numina::approxima::SampleSet</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2data_2sample__set_8hpp_source.html#l00027">sample_set.hpp:27</a></div></div>
+<div class="ttc" id="aclassnumina_1_1approxima_1_1SampleSet_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1SampleSet.html">numina::approxima::SampleSet</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2data_2sample__set_8hpp_source.html#l00031">sample_set.hpp:31</a></div></div>
 <div class="ttc" id="astructnumina_1_1approxima_1_1Error_html"><div class="ttname"><a href="structnumina_1_1approxima_1_1Error.html">numina::approxima::Error</a></div><div class="ttdoc">Description of a failed operation.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00029">result.hpp:29</a></div></div>
-<div class="ttc" id="astructnumina_1_1approxima_1_1EvaluationOptions_html"><div class="ttname"><a href="structnumina_1_1approxima_1_1EvaluationOptions.html">numina::approxima::EvaluationOptions</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2policies_8hpp_source.html#l00011">policies.hpp:11</a></div></div>
-<div class="ttc" id="astructnumina_1_1approxima_1_1EvaluationOptions_html_a10cbba59ef11898881460dd7ece8da5a"><div class="ttname"><a href="structnumina_1_1approxima_1_1EvaluationOptions.html#a10cbba59ef11898881460dd7ece8da5a">numina::approxima::EvaluationOptions::extrapolation</a></div><div class="ttdeci">Extrapolation extrapolation</div><div class="ttdoc">Behaviour outside the data domain. The default rejects such queries.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2policies_8hpp_source.html#l00013">policies.hpp:13</a></div></div>
+<div class="ttc" id="astructnumina_1_1approxima_1_1EvaluationOptions_html"><div class="ttname"><a href="structnumina_1_1approxima_1_1EvaluationOptions.html">numina::approxima::EvaluationOptions</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2policies_8hpp_source.html#l00017">policies.hpp:17</a></div></div>
+<div class="ttc" id="astructnumina_1_1approxima_1_1EvaluationOptions_html_a10cbba59ef11898881460dd7ece8da5a"><div class="ttname"><a href="structnumina_1_1approxima_1_1EvaluationOptions.html#a10cbba59ef11898881460dd7ece8da5a">numina::approxima::EvaluationOptions::extrapolation</a></div><div class="ttdeci">Extrapolation extrapolation</div><div class="ttdoc">Behaviour outside the data domain. The default rejects such queries.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2policies_8hpp_source.html#l00019">policies.hpp:19</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

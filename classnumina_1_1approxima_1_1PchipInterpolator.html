@@ -134,7 +134,7 @@ class numina::approxima::PchipInterpolator&lt; X, Y &gt;</div><p>Shape-preservin
 </p>
 <p> with the cubic Hermite basis \(h_{00}=2t^3-3t^2+1\), \(h_{10}=t^3-2t^2+t\), \(h_{01}=-2t^3+3t^2\), \(h_{11}=t^3-t^2\). Slopes come from the secants \(\delta_i=(y_{i+1}-y_i)/h_i\). Interior slopes are the weighted harmonic mean of the two neighbouring secants (Fritsch-Butland), and zero where the secant changes sign or is zero, so the interpolant is monotone where the data are. The endpoint slope is the three-point formula \(m_0=\frac{(2h_0+h_1)\delta_0-h_0\delta_1}{h_0+h_1}\), limited to keep the shape. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00030">30</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00034">34</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a806b6aa9f326661e0a9db9b6d52bc639" name="a806b6aa9f326661e0a9db9b6d52bc639"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a806b6aa9f326661e0a9db9b6d52bc639">&#9670;&#160;</a></span>PchipInterpolator()</h2>
@@ -179,7 +179,7 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00035">35</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00039">39</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 
 </div>
 </div>
@@ -211,7 +211,9 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
 
 <p>The samples the interpolant was built from. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00201">201</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00205">205</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__numinterp_8cpp_source.html#l00043">main()</a>.</p>
 
 </div>
 </div>
@@ -243,9 +245,11 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
 
 <p>Derivative at q: the derivative of the Hermite cubic. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00107">107</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00111">111</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__input__robustness_8cpp_source.html#l00015">main()</a>.</p>
 
 </div>
 </div>
@@ -276,9 +280,11 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
 </div><div class="memdoc">
 <p>Value at q, by the cubic Hermite formula on the cell that contains q. </p><dl class="section return"><dt>Returns</dt><dd>The value, or an <a class="el" href="structnumina_1_1approxima_1_1Error.html" title="Description of a failed operation.">Error</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00071">71</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00075">75</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__input__robustness_8cpp_source.html#l00015">main()</a>.</p>
 
 </div>
 </div>
@@ -319,11 +325,11 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
 </div><div class="memdoc">
 <p>Exact integral of the Hermite cubic over [a, b], summed cell by cell. </p><dl class="section return"><dt>Returns</dt><dd>The integral with orientation: integral(b, a) == -integral(a, b). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00141">141</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00145">145</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00141">numina::approxima::PchipInterpolator&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00145">numina::approxima::PchipInterpolator&lt; X, Y &gt;::integral()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00141">numina::approxima::PchipInterpolator&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00145">numina::approxima::PchipInterpolator&lt; X, Y &gt;::integral()</a>, and <a class="el" href="test__input__robustness_8cpp_source.html#l00015">main()</a>.</p>
 
 </div>
 </div>
@@ -354,12 +360,12 @@ template&lt;Coordinate X, std::floating_point Y&gt; </div>
 
 <p>The slope \(m_i\) at each node, as computed at construction. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00203">203</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html#l00207">207</a> of file <a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a></li>
+<li>/home/claude/numina/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2pchip_8hpp_source.html">pchip.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

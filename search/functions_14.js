@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['window_0',['window',['../classnumina_1_1spectrum_1_1StreamFilter.html#a9da3c242483eff923eca16e0ae8355ab',1,'numina::spectrum::StreamFilter']]],
-  ['workspace_1',['Workspace',['../classnumina_1_1spectrum_1_1Workspace.html#ac181ed06f2fbee68298b4cab1649dd44',1,'numina::spectrum::Workspace']]],
-  ['workspace_5fsize_2',['workspace_size',['../classnumina_1_1spectrum_1_1FFTPlan.html#a36686ff46b685a8685a41d67a91c5baf',1,'numina::spectrum::FFTPlan::workspace_size()'],['../classnumina_1_1spectrum_1_1FilterPlan.html#acaa9bfc15f7094320131c64fe3df17b1',1,'numina::spectrum::FilterPlan::workspace_size()'],['../classnumina_1_1spectrum_1_1FilterPlan2D.html#a4ff49c1138b76b3cbd91a2099d7ade60',1,'numina::spectrum::FilterPlan2D::workspace_size()'],['../classnumina_1_1spectrum_1_1FFTPlanND.html#a254464c5860948e72e725beea8deb5b7',1,'numina::spectrum::FFTPlanND::workspace_size()'],['../classnumina_1_1spectrum_1_1RealFFTPlanND.html#aa3e1cbf5061766419ff2cdc97e773fa1',1,'numina::spectrum::RealFFTPlanND::workspace_size()'],['../classnumina_1_1spectrum_1_1RealFFTPlan.html#ad5b0431a2744d36f60358fcabf89b4af',1,'numina::spectrum::RealFFTPlan::workspace_size()']]],
-  ['workspaceexception_3',['WorkspaceException',['../classnumina_1_1spectrum_1_1WorkspaceException.html#a0c13f14e86037de9bf69e81085e097d0',1,'numina::spectrum::WorkspaceException']]]
+  ['validate_0',['validate',['../classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea',1,'numina::matrix::Topology::validate()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a84bf87a1abea5a202e178d6163758382',1,'numina::matrix::CompressedMatrix::validate() const']]],
+  ['values_1',['values',['../classnumina_1_1matrix_1_1CompressedMatrix.html#a2220822641aa5c532a681a51621aac7e',1,'numina::matrix::CompressedMatrix::values()'],['../classnumina_1_1approxima_1_1GridND.html#a51829c0da9b1264abb21964c144b59f3',1,'numina::approxima::GridND::values()']]],
+  ['vec2_2',['Vec2',['../structVec2.html#a0b0ac697f4dd5bb5686408cdb7f0b644',1,'Vec2']]],
+  ['view_3',['view',['../classnumina_1_1matrix_1_1DenseMatrix.html#a6418b8efad5d88e4db4ef84dd10c1bd5',1,'numina::matrix::DenseMatrix::view()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#acd04c124c9b2acbf881bfe99fb5a73dd',1,'numina::matrix::CompressedMatrix::view()']]]
 ];

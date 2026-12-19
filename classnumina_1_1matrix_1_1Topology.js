@@ -9,5 +9,6 @@ var classnumina_1_1matrix_1_1Topology =
     [ "minor_idx", "classnumina_1_1matrix_1_1Topology.html#ab7a2e2b8d9c9e3cbf99d5b12d54fa88a", null ],
     [ "nnz", "classnumina_1_1matrix_1_1Topology.html#ad33cb6877b11a83a40d6139a4e912e6b", null ],
     [ "rows", "classnumina_1_1matrix_1_1Topology.html#a12717ec8dcf3167dadc718ee3c68b544", null ],
-    [ "validate", "classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea", null ]
+    [ "validate", "classnumina_1_1matrix_1_1Topology.html#a0a5e5de1e89b0e00cfed95d72b69b0ea", null ],
+    [ "CompressedMatrix", "classnumina_1_1matrix_1_1Topology.html#a7af8ff58f0dc9f2e2ede6d29e5af8ed8", null ]
 ];

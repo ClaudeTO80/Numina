@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['precision_0',['Precision',['../types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11',1,'numina::spectrum']]]
+  ['major_0',['Major',['../sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd',1,'numina::matrix']]]
 ];

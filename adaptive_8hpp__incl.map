@@ -1,0 +1,48 @@
+<map id="numina/quadrature/adaptive.hpp" name="numina/quadrature/adaptive.hpp">
+<area shape="rect" id="Node000001" title="Globally adaptive 1D quadrature, on finite and infinite intervals." alt="" coords="446,5,680,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="126,167,211,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="446,27,372,34,299,45,237,60,214,70,197,81,185,96,177,115,171,153,165,152,172,113,180,93,193,77,211,65,236,55,298,39,372,29,445,22"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="316,167,378,192"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="548,33,481,81,374,161,371,156,478,77,545,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="498,167,578,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="564,31,544,153,539,152,559,30"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="402,167,473,192"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="556,32,458,157,454,154,552,29"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="499,240,566,265"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="446,23,283,33,199,44,122,60,60,82,37,95,20,110,10,127,9,145,16,166,33,190,55,201,98,212,225,228,369,240,486,247,485,252,368,245,225,234,98,217,53,206,29,194,11,169,4,146,5,125,16,107,33,91,57,77,120,55,198,39,283,28,445,18"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="602,167,684,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="571,30,633,153,629,155,567,32"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="812,167,904,192"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="681,21,717,29,753,40,787,55,818,77,833,94,844,114,857,152,851,154,839,116,829,97,815,81,785,60,751,45,716,34,680,27"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="928,167,988,192"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="681,27,765,45,808,59,848,76,876,93,901,114,941,154,937,157,898,118,873,98,846,81,806,64,764,50,680,32"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1012,167,1074,192"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="681,26,786,44,841,58,893,76,930,94,965,115,1021,156,1018,160,962,119,928,98,891,81,839,63,785,49,680,31"/>
+<area shape="rect" id="Node000011" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="1099,167,1232,192"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="681,26,810,45,880,59,948,76,1001,94,1052,116,1135,158,1132,162,1050,121,999,99,946,81,879,64,809,50,680,32"/>
+<area shape="rect" id="Node000013" href="$gauss__kronrod_8hpp.html" title="7&#45;15 Gauss&#45;Kronrod pair used as the local rule of adaptive quadrature." alt="" coords="208,79,396,119"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="526,33,379,77,377,72,524,28"/>
+<area shape="rect" id="Node000016" href="$tanh__sinh_8hpp.html" title="Tanh&#45;sinh (double exponential) quadrature on a finite interval." alt="" coords="626,79,804,119"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="587,28,668,70,665,75,584,33"/>
+<area shape="poly" id="edge11_Node000011_Node000006" title=" " alt="" coords="1099,193,1087,195,800,227,580,249,580,244,799,222,1087,189,1099,188"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1117,240,1214,265"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="1168,192,1168,226,1163,226,1163,192"/>
+<area shape="poly" id="edge14_Node000013_Node000002" title=" " alt="" coords="271,121,201,162,198,157,269,116"/>
+<area shape="poly" id="edge16_Node000013_Node000003" title=" " alt="" coords="315,118,336,153,331,156,310,120"/>
+<area shape="poly" id="edge17_Node000013_Node000005" title=" " alt="" coords="336,116,407,157,405,162,333,121"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="235,167,291,192"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="295,120,277,155,273,153,290,118"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="43,167,102,192"/>
+<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="248,121,116,166,114,161,246,116"/>
+<area shape="poly" id="edge27_Node000016_Node000002" title=" " alt="" coords="626,113,445,136,225,169,224,164,444,131,625,108"/>
+<area shape="poly" id="edge20_Node000016_Node000003" title=" " alt="" coords="626,120,393,169,392,164,625,115"/>
+<area shape="poly" id="edge21_Node000016_Node000004" title=" " alt="" coords="674,121,577,164,575,159,672,116"/>
+<area shape="poly" id="edge22_Node000016_Node000005" title=" " alt="" coords="649,121,487,167,486,162,648,116"/>
+<area shape="poly" id="edge23_Node000016_Node000007" title=" " alt="" coords="700,121,665,158,661,155,696,117"/>
+<area shape="poly" id="edge25_Node000016_Node000008" title=" " alt="" coords="751,116,826,158,824,162,748,121"/>
+<area shape="poly" id="edge26_Node000016_Node000009" title=" " alt="" coords="774,116,915,162,914,167,772,121"/>
+<area shape="poly" id="edge28_Node000016_Node000010" title=" " alt="" coords="799,116,999,164,997,169,798,121"/>
+<area shape="poly" id="edge29_Node000016_Node000011" title=" " alt="" coords="805,113,1087,162,1086,167,804,118"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="709,167,788,192"/>
+<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="726,118,741,153,736,155,721,120"/>
+</map>

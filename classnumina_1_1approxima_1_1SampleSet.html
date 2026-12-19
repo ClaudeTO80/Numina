@@ -138,7 +138,7 @@ Static Public Member Functions</h2></td></tr>
 class numina::approxima::SampleSet&lt; X, Y &gt;</div><p>Validated, strictly increasing set of samples \(\{(x_i,y_i)\}_{i=0}^{n-1}\).</p>
 <p>Input is checked once, in <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html#a737602af6532329ba4c3bc7ed9f491ae">create()</a>. Every interpolator built from a <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a> relies on these invariants and does not check them again. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="structnumina_1_1approxima_1_1Sample.html">Sample</a>, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00027">27</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00031">31</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a153f82cba0b33bb000f4cf7811067d8a" name="a153f82cba0b33bb000f4cf7811067d8a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a153f82cba0b33bb000f4cf7811067d8a">&#9670;&#160;</a></span>sample_type</h2>
@@ -156,7 +156,7 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>Type of one (x, y) pair. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00030">30</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00034">34</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 
 </div>
 </div>
@@ -206,9 +206,9 @@ template&lt;Coordinate X, class Y &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The validated set, or an <a class="el" href="structnumina_1_1approxima_1_1Error.html" title="Description of a failed operation.">Error</a> describing the violated condition. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00037">37</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00041">41</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00067">numina::approxima::SampleSet&lt; X, Y &gt;::samples()</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00071">numina::approxima::SampleSet&lt; X, Y &gt;::samples()</a>.</p>
 
 </div>
 </div>
@@ -240,7 +240,7 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p><a class="el" href="structnumina_1_1approxima_1_1Sample.html">Sample</a> at index i, without bounds checking beyond the vector access. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00071">71</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00075">75</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 
 </div>
 </div>
@@ -271,9 +271,9 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>All samples, in increasing order of x. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00067">67</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00071">71</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00037">numina::approxima::SampleSet&lt; X, Y &gt;::create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00041">numina::approxima::SampleSet&lt; X, Y &gt;::create()</a>.</p>
 
 </div>
 </div>
@@ -304,12 +304,12 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>Number of samples. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00069">69</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2data_2sample__set_8hpp_source.html#l00073">73</a> of file <a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/interpolation/include/approxima/data/<a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a></li>
+<li>/home/claude/numina/modules/interpolation/include/approxima/data/<a class="el" href="approxima_2data_2sample__set_8hpp_source.html">sample_set.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

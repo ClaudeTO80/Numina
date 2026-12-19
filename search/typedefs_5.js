@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['other_0',['other',['../structnumina_1_1matrix_1_1AlignedAllocator_1_1rebind.html#af3a3353cbde8554f5ff94040e223f25a',1,'numina::matrix::AlignedAllocator::rebind']]]
+  ['numina_5fqp_5ffn_0',['numina_qp_fn',['../quadpack_8hpp.html#a8417925ecdfb0c6e723c74874e82db5d',1,'numina_qp_fn:&#160;quadpack.hpp'],['../numina__qp_8c.html#a8417925ecdfb0c6e723c74874e82db5d',1,'numina_qp_fn:&#160;numina_qp.c']]]
 ];

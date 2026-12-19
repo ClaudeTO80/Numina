@@ -1,0 +1,11 @@
+<map id="/home/claude/numina/modules/interpolation/include/numinterp/core/result.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/core/result.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima result type." alt="" coords="53,5,229,75"/>
+<area shape="rect" id="Node000002" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="45,123,238,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,75,144,109,139,109,139,75"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,196,88,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,150,75,190,72,185,125,146"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="112,196,171,221"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="144,148,144,182,139,182,139,148"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="195,196,255,221"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="157,146,203,185,199,189,153,150"/>
+</map>

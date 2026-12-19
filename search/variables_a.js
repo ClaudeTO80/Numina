@@ -1,12 +1,10 @@
 var searchData=
 [
-  ['m_0',['m',['../structnumina_1_1matrix_1_1BlasMatrix.html#aeff600cd8608ac316d6a1c132c6336b8',1,'numina::matrix::BlasMatrix']]],
-  ['major_1',['major',['../classnumina_1_1matrix_1_1CompressedMatrix.html#ade85c78537d21687c6947c225b20d51b',1,'numina::matrix::CompressedMatrix']]],
-  ['major_5fptr_2',['major_ptr',['../structnumina_1_1matrix_1_1CompressedView.html#a3913bd27b8667667d4539190b529a7c2',1,'numina::matrix::CompressedView']]],
-  ['max_5fiterations_3',['max_iterations',['../structnumina_1_1approxima_1_1MinimaxControl.html#ae5f7bb23aa47ca89f3bb49f472bfb42c',1,'numina::approxima::MinimaxControl::max_iterations'],['../structnumina_1_1approxima_1_1RationalControl.html#a3ac9ba1be37cb18d5bd26df8b53e1ff4',1,'numina::approxima::RationalControl::max_iterations']]],
-  ['max_5fiters_4',['max_iters',['../structnumina_1_1linalg_1_1KrylovOptions.html#ad0f5f9fc1fd60735425094c5ed833c8f',1,'numina::linalg::KrylovOptions']]],
-  ['max_5frounding_5festimate_5',['max_rounding_estimate',['../classnumina_1_1approxima_1_1BarycentricLagrange.html#a26929a2e808d4751ef5d9b6383a8e4fd',1,'numina::approxima::BarycentricLagrange']]],
-  ['message_6',['message',['../structnumina_1_1approxima_1_1Error.html#aa0793c45ccd8d8efd19b93249d41f86f',1,'numina::approxima::Error']]],
-  ['method_7',['method',['../structnumina_1_1linalg_1_1SparseDirectOptions.html#a9937c87cecde8d4df0935b17cdc26c3e',1,'numina::linalg::SparseDirectOptions']]],
-  ['minor_5fidx_8',['minor_idx',['../structnumina_1_1matrix_1_1CompressedView.html#af9d070949960f8a1773e3dc30cabdb99',1,'numina::matrix::CompressedView']]]
+  ['last_0',['last',['../structnumina_1_1spectrum_1_1RealFFTPlanND_1_1Impl.html#a32d43bc36b0f57a7ea065f5e10067f53',1,'numina::spectrum::RealFFTPlanND::Impl']]],
+  ['lda_1',['lda',['../structnumina_1_1matrix_1_1BlasMatrix.html#aec9733fa79cbcf27f0e97155b56dab14',1,'numina::matrix::BlasMatrix']]],
+  ['left_2',['left',['../structnumina_1_1linalg_1_1GeneralEigen.html#af2ea9ab51b938c1b0cf234b9f8c90f33',1,'numina::linalg::GeneralEigen::left'],['../structnumina_1_1linalg_1_1GeneralizedEigen.html#a73760bbd3cbc270511a651e68e428b05',1,'numina::linalg::GeneralizedEigen::left']]],
+  ['length_3',['length',['../structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#ae847c9e3abde9298706ccab459b0db78',1,'numina::spectrum::FFTPlan::Impl']]],
+  ['level_4',['level',['../structnumina_1_1quadrature_1_1TanhSinhResult.html#ab26747a4b63ca9ed0b509c142c99897d',1,'numina::quadrature::TanhSinhResult']]],
+  ['line_5',['line',['../structnumina_1_1io_1_1ParseError.html#acbc7f7e78cf463b8094323fb86677b88',1,'numina::io::ParseError']]],
+  ['linearinterpolator_3c_20double_2c_20double_20_3e_6',['LinearInterpolator&lt; double, double &gt;',['../instantiations_8cpp.html#a23e834e3036e9e0bf4766d1cebc1cf37',1,'numina::approxima']]]
 ];

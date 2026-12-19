@@ -100,6 +100,7 @@ $(document).ready(function(){initNavTree('classnumina_1_1spectrum_1_1RealFFTPlan
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classnumina_1_1spectrum_1_1RealFFTPlan-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">numina::spectrum::RealFFTPlan&lt; T &gt; Class Template Reference</div></div>
@@ -111,40 +112,48 @@ $(document).ready(function(){initNavTree('classnumina_1_1spectrum_1_1RealFFTPlan
 
 <p><code>#include &lt;<a class="el" href="real__plan_8hpp_source.html">real_plan.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html">Impl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal state of <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html" title="Immutable plan for the real-to-complex (R2C) and complex-to-real (C2R) transforms of a sequence of le...">RealFFTPlan</a>.  <a href="structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a51eebc22464cdb745ac0753b46616166" id="r_a51eebc22464cdb745ac0753b46616166"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a51eebc22464cdb745ac0753b46616166">RealFFTPlan</a> (std::size_t <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a3ea0880171adf50435797afd677dc9ec">size</a>, <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a> <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a2626510b5fb40b6f07f2ce96fc963123">normalization</a>=<a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a9f87f02f2da8f99c571b2a1c2a96132b">Normalization::Inverse</a>)</td></tr>
 <tr class="memdesc:a51eebc22464cdb745ac0753b46616166"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a plan for a real transform of length <code>size</code>.  <br /></td></tr>
 <tr class="separator:a51eebc22464cdb745ac0753b46616166"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a604bee657a6131a86bdac050ff9c1897" id="r_a604bee657a6131a86bdac050ff9c1897"><td class="memItemLeft" align="right" valign="top"><a id="a604bee657a6131a86bdac050ff9c1897" name="a604bee657a6131a86bdac050ff9c1897"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~RealFFTPlan</b> ()</td></tr>
+<tr class="memdesc:a604bee657a6131a86bdac050ff9c1897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Releases the plan and its internal state. <br /></td></tr>
+<tr class="separator:a604bee657a6131a86bdac050ff9c1897"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef2ccf335d771407ef82df35ae19c32b" id="r_aef2ccf335d771407ef82df35ae19c32b"><td class="memItemLeft" align="right" valign="top"><a id="aef2ccf335d771407ef82df35ae19c32b" name="aef2ccf335d771407ef82df35ae19c32b"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>RealFFTPlan</b> (<a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;&amp;) noexcept</td></tr>
 <tr class="memdesc:aef2ccf335d771407ef82df35ae19c32b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor. The source is left in a valid but unspecified state; reassign it before use. <br /></td></tr>
 <tr class="separator:aef2ccf335d771407ef82df35ae19c32b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac93c44f648d5711f6f6ba3f0dc65dbe4" id="r_ac93c44f648d5711f6f6ba3f0dc65dbe4"><td class="memItemLeft" align="right" valign="top"><a id="ac93c44f648d5711f6f6ba3f0dc65dbe4" name="ac93c44f648d5711f6f6ba3f0dc65dbe4"></a>
+<tr class="memitem:a2895f3be66dd58beceabea5772dc0ae7" id="r_a2895f3be66dd58beceabea5772dc0ae7"><td class="memItemLeft" align="right" valign="top"><a id="a2895f3be66dd58beceabea5772dc0ae7" name="a2895f3be66dd58beceabea5772dc0ae7"></a>
 <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;&amp;) noexcept</td></tr>
-<tr class="memdesc:ac93c44f648d5711f6f6ba3f0dc65dbe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment. The source is left in a valid but unspecified state; reassign it before use. <br /></td></tr>
-<tr class="separator:ac93c44f648d5711f6f6ba3f0dc65dbe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memdesc:a2895f3be66dd58beceabea5772dc0ae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment. The source is left in a valid but unspecified state; reassign it before use. <br /></td></tr>
+<tr class="separator:a2895f3be66dd58beceabea5772dc0ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a012265f1588add2a599b26e73786c3c3" id="r_a012265f1588add2a599b26e73786c3c3"><td class="memItemLeft" align="right" valign="top"><a id="a012265f1588add2a599b26e73786c3c3" name="a012265f1588add2a599b26e73786c3c3"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>RealFFTPlan</b> (const <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a012265f1588add2a599b26e73786c3c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor is disabled: a plan owns its internal state. <br /></td></tr>
 <tr class="separator:a012265f1588add2a599b26e73786c3c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed29d3fcd4b255ec34444a6c31dd2b8c" id="r_aed29d3fcd4b255ec34444a6c31dd2b8c"><td class="memItemLeft" align="right" valign="top"><a id="aed29d3fcd4b255ec34444a6c31dd2b8c" name="aed29d3fcd4b255ec34444a6c31dd2b8c"></a>
 <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">RealFFTPlan</a> &amp;)=delete</td></tr>
+<tr class="memdesc:aed29d3fcd4b255ec34444a6c31dd2b8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled: a plan owns its internal state. <br /></td></tr>
 <tr class="separator:aed29d3fcd4b255ec34444a6c31dd2b8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ea0880171adf50435797afd677dc9ec" id="r_a3ea0880171adf50435797afd677dc9ec"><td class="memItemLeft" align="right" valign="top"><a id="a3ea0880171adf50435797afd677dc9ec" name="a3ea0880171adf50435797afd677dc9ec"></a>
-std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>size</b> () const noexcept</td></tr>
-<tr class="memdesc:a3ea0880171adf50435797afd677dc9ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length of the real sequence N, or 0 if the plan was moved from. <br /></td></tr>
+<tr class="memitem:a3ea0880171adf50435797afd677dc9ec" id="r_a3ea0880171adf50435797afd677dc9ec"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a3ea0880171adf50435797afd677dc9ec">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a3ea0880171adf50435797afd677dc9ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length of the real sequence N, or 0 if the plan was moved from.  <br /></td></tr>
 <tr class="separator:a3ea0880171adf50435797afd677dc9ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abbfd09f7dfa252168b785a9ff2ad382c" id="r_abbfd09f7dfa252168b785a9ff2ad382c"><td class="memItemLeft" align="right" valign="top"><a id="abbfd09f7dfa252168b785a9ff2ad382c" name="abbfd09f7dfa252168b785a9ff2ad382c"></a>
-std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>spectrum_size</b> () const noexcept</td></tr>
-<tr class="memdesc:abbfd09f7dfa252168b785a9ff2ad382c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of spectrum bins, N/2 + 1, or 0 if the plan was moved from. <br /></td></tr>
+<tr class="memitem:abbfd09f7dfa252168b785a9ff2ad382c" id="r_abbfd09f7dfa252168b785a9ff2ad382c"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#abbfd09f7dfa252168b785a9ff2ad382c">spectrum_size</a> () const noexcept</td></tr>
+<tr class="memdesc:abbfd09f7dfa252168b785a9ff2ad382c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of spectrum bins, N/2 + 1, or 0 if the plan was moved from.  <br /></td></tr>
 <tr class="separator:abbfd09f7dfa252168b785a9ff2ad382c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2626510b5fb40b6f07f2ce96fc963123" id="r_a2626510b5fb40b6f07f2ce96fc963123"><td class="memItemLeft" align="right" valign="top"><a id="a2626510b5fb40b6f07f2ce96fc963123" name="a2626510b5fb40b6f07f2ce96fc963123"></a>
-<a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a>&#160;</td><td class="memItemRight" valign="bottom"><b>normalization</b> () const noexcept</td></tr>
-<tr class="memdesc:a2626510b5fb40b6f07f2ce96fc963123"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scaling convention, or <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a6adf97f83acf6453d4a6a4b1070f3754" title="No scaling in either direction.">Normalization::None</a> if moved from. <br /></td></tr>
+<tr class="memitem:a2626510b5fb40b6f07f2ce96fc963123" id="r_a2626510b5fb40b6f07f2ce96fc963123"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a2626510b5fb40b6f07f2ce96fc963123">normalization</a> () const noexcept</td></tr>
+<tr class="memdesc:a2626510b5fb40b6f07f2ce96fc963123"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scaling convention, or <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a6adf97f83acf6453d4a6a4b1070f3754" title="No scaling in either direction.">Normalization::None</a> if moved from.  <br /></td></tr>
 <tr class="separator:a2626510b5fb40b6f07f2ce96fc963123"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac6aadec7492d886d277fa6e6fb3e7f9c" id="r_ac6aadec7492d886d277fa6e6fb3e7f9c"><td class="memItemLeft" align="right" valign="top"><a id="ac6aadec7492d886d277fa6e6fb3e7f9c" name="ac6aadec7492d886d277fa6e6fb3e7f9c"></a>
-<a class="el" href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">Precision</a>&#160;</td><td class="memItemRight" valign="bottom"><b>precision</b> () const noexcept</td></tr>
-<tr class="memdesc:ac6aadec7492d886d277fa6e6fb3e7f9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point precision of the plan type <code>T</code>. <br /></td></tr>
+<tr class="memitem:ac6aadec7492d886d277fa6e6fb3e7f9c" id="r_ac6aadec7492d886d277fa6e6fb3e7f9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">Precision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ac6aadec7492d886d277fa6e6fb3e7f9c">precision</a> () const noexcept</td></tr>
+<tr class="memdesc:ac6aadec7492d886d277fa6e6fb3e7f9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point precision of the plan type <code>T</code>.  <br /></td></tr>
 <tr class="separator:ac6aadec7492d886d277fa6e6fb3e7f9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5b0431a2744d36f60358fcabf89b4af" id="r_ad5b0431a2744d36f60358fcabf89b4af"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ad5b0431a2744d36f60358fcabf89b4af">workspace_size</a> () const noexcept</td></tr>
 <tr class="memdesc:ad5b0431a2744d36f60358fcabf89b4af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scratch elements needed by the workspace overloads.  <br /></td></tr>
@@ -161,9 +170,8 @@ std::size_t&#160;</td><td class="memItemRight" valign="bottom"><b>spectrum_size<
 <tr class="memitem:a01ac3f6ee1d79342d8f3482f23748dac" id="r_a01ac3f6ee1d79342d8f3482f23748dac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a01ac3f6ee1d79342d8f3482f23748dac">execute_inverse</a> (const std::complex&lt; T &gt; *in, T *out) const</td></tr>
 <tr class="memdesc:a01ac3f6ee1d79342d8f3482f23748dac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse complex-to-real transform.  <br /></td></tr>
 <tr class="separator:a01ac3f6ee1d79342d8f3482f23748dac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4af8737938084537c1d70394473c53e3" id="r_a4af8737938084537c1d70394473c53e3"><td class="memItemLeft" align="right" valign="top"><a id="a4af8737938084537c1d70394473c53e3" name="a4af8737938084537c1d70394473c53e3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>execute_inverse</b> (const std::complex&lt; T &gt; *in, T *out, <a class="el" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt; T &gt; &amp;workspace) const</td></tr>
-<tr class="memdesc:a4af8737938084537c1d70394473c53e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse transform with a reusable workspace (grown if too small). <br /></td></tr>
+<tr class="memitem:a4af8737938084537c1d70394473c53e3" id="r_a4af8737938084537c1d70394473c53e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a4af8737938084537c1d70394473c53e3">execute_inverse</a> (const std::complex&lt; T &gt; *in, T *out, <a class="el" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt; T &gt; &amp;workspace) const</td></tr>
+<tr class="memdesc:a4af8737938084537c1d70394473c53e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse transform with a reusable workspace (grown if too small).  <br /></td></tr>
 <tr class="separator:a4af8737938084537c1d70394473c53e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada5a46e5e71d40c7266683c7d1f74eda" id="r_ada5a46e5e71d40c7266683c7d1f74eda"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#ada5a46e5e71d40c7266683c7d1f74eda">execute_inverse</a> (const std::complex&lt; T &gt; *in, T *out, std::complex&lt; T &gt; *scratch, std::size_t scratch_size) const</td></tr>
 <tr class="memdesc:ada5a46e5e71d40c7266683c7d1f74eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse transform with scratch memory given as a raw buffer.  <br /></td></tr>
@@ -237,6 +245,8 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00078">78</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
@@ -285,7 +295,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>This overload allocates a temporary workspace on each call. </dd></dl>
 
-<p class="reference">Referenced by <a class="el" href="simple_8hpp_source.html#l00084">numina::spectrum::forward_real()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00125">125</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="simple_8hpp_source.html#l00084">numina::spectrum::forward_real()</a>, <a class="el" href="test__core_8cpp_source.html#l00750">test_real_forward_float()</a>, <a class="el" href="test__core_8cpp_source.html#l00728">test_real_forward_reference()</a>, <a class="el" href="test__core_8cpp_source.html#l00793">test_real_hermitian_bins()</a>, <a class="el" href="test__core_8cpp_source.html#l00811">test_real_normalization()</a>, <a class="el" href="test__core_8cpp_source.html#l00769">test_real_round_trip()</a>, <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>, and <a class="el" href="test__core_8cpp_source.html#l00849">test_real_workspace_paths()</a>.</p>
 
 </div>
 </div>
@@ -346,6 +358,10 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00142">142</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="real__plan_8cpp_source.html#l00053">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::even</a>, <a class="el" href="real__plan_8cpp_source.html#l00052">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::half</a>, <a class="el" href="real__plan_8cpp_source.html#l00055">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::inner</a>, <a class="el" href="real__plan_8cpp_source.html#l00051">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::n</a>, <a class="el" href="real__plan_8cpp_source.html#l00054">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::normalization</a>, and <a class="el" href="real__plan_8cpp_source.html#l00056">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::twiddles</a>.</p>
+
 </div>
 </div>
 <a id="afb53792f68f6b259d2f77c1203f15eaa" name="afb53792f68f6b259d2f77c1203f15eaa"></a>
@@ -385,10 +401,14 @@ template&lt;typename T &gt; </div>
 <p>Forward transform with a reusable workspace (grown if too small). </p>
 <p>A workspace must not be used by two calls at the same time. </p>
 
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00131">131</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00053">numina::spectrum::Workspace&lt; T &gt;::capacity()</a>, <a class="el" href="workspace_8hpp_source.html#l00062">numina::spectrum::Workspace&lt; T &gt;::data()</a>, and <a class="el" href="workspace_8hpp_source.html#l00059">numina::spectrum::Workspace&lt; T &gt;::resize()</a>.</p>
+
 </div>
 </div>
 <a id="a01ac3f6ee1d79342d8f3482f23748dac" name="a01ac3f6ee1d79342d8f3482f23748dac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a01ac3f6ee1d79342d8f3482f23748dac">&#9670;&#160;</a></span>execute_inverse() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a01ac3f6ee1d79342d8f3482f23748dac">&#9670;&#160;</a></span>execute_inverse() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -432,12 +452,14 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
-<p class="reference">Referenced by <a class="el" href="simple_8hpp_source.html#l00102">numina::spectrum::inverse_real()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00200">200</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="simple_8hpp_source.html#l00102">numina::spectrum::inverse_real()</a>, <a class="el" href="test__core_8cpp_source.html#l00811">test_real_normalization()</a>, <a class="el" href="test__core_8cpp_source.html#l00769">test_real_round_trip()</a>, <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>, and <a class="el" href="test__core_8cpp_source.html#l00849">test_real_workspace_paths()</a>.</p>
 
 </div>
 </div>
 <a id="ada5a46e5e71d40c7266683c7d1f74eda" name="ada5a46e5e71d40c7266683c7d1f74eda"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada5a46e5e71d40c7266683c7d1f74eda">&#9670;&#160;</a></span>execute_inverse() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5a46e5e71d40c7266683c7d1f74eda">&#9670;&#160;</a></span>execute_inverse() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -484,6 +506,186 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00217">217</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="real__plan_8cpp_source.html#l00053">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::even</a>, <a class="el" href="real__plan_8cpp_source.html#l00052">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::half</a>, <a class="el" href="real__plan_8cpp_source.html#l00055">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::inner</a>, <a class="el" href="real__plan_8cpp_source.html#l00051">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::n</a>, <a class="el" href="real__plan_8cpp_source.html#l00054">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::normalization</a>, and <a class="el" href="real__plan_8cpp_source.html#l00056">numina::spectrum::RealFFTPlan&lt; T &gt;::Impl::twiddles</a>.</p>
+
+</div>
+</div>
+<a id="a4af8737938084537c1d70394473c53e3" name="a4af8737938084537c1d70394473c53e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4af8737938084537c1d70394473c53e3">&#9670;&#160;</a></span>execute_inverse() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a>&lt; T &gt;::execute_inverse </td>
+          <td>(</td>
+          <td class="paramtype">const std::complex&lt; T &gt; *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classnumina_1_1spectrum_1_1Workspace.html">Workspace</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inverse transform with a reusable workspace (grown if too small). </p>
+
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00206">206</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="workspace_8hpp_source.html#l00053">numina::spectrum::Workspace&lt; T &gt;::capacity()</a>, <a class="el" href="workspace_8hpp_source.html#l00062">numina::spectrum::Workspace&lt; T &gt;::data()</a>, and <a class="el" href="workspace_8hpp_source.html#l00059">numina::spectrum::Workspace&lt; T &gt;::resize()</a>.</p>
+
+</div>
+</div>
+<a id="a2626510b5fb40b6f07f2ce96fc963123" name="a2626510b5fb40b6f07f2ce96fc963123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2626510b5fb40b6f07f2ce96fc963123">&#9670;&#160;</a></span>normalization()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">Normalization</a> <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a>&lt; T &gt;::normalization </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scaling convention, or <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a6adf97f83acf6453d4a6a4b1070f3754" title="No scaling in either direction.">Normalization::None</a> if moved from. </p>
+
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00104">104</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="real__plan_8cpp_source.html#l00104">numina::spectrum::RealFFTPlan&lt; T &gt;::normalization()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="real__plan_8cpp_source.html#l00104">numina::spectrum::RealFFTPlan&lt; T &gt;::normalization()</a>, and <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>.</p>
+
+</div>
+</div>
+<a id="ac6aadec7492d886d277fa6e6fb3e7f9c" name="ac6aadec7492d886d277fa6e6fb3e7f9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6aadec7492d886d277fa6e6fb3e7f9c">&#9670;&#160;</a></span>precision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11">Precision</a> <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a>&lt; T &gt;::precision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Floating-point precision of the plan type <code>T</code>. </p>
+
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00109">109</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__core_8cpp_source.html#l00750">test_real_forward_float()</a>.</p>
+
+</div>
+</div>
+<a id="a3ea0880171adf50435797afd677dc9ec" name="a3ea0880171adf50435797afd677dc9ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea0880171adf50435797afd677dc9ec">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a>&lt; T &gt;::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Length of the real sequence N, or 0 if the plan was moved from. </p>
+
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00094">94</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>.</p>
+
+</div>
+</div>
+<a id="abbfd09f7dfa252168b785a9ff2ad382c" name="abbfd09f7dfa252168b785a9ff2ad382c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbfd09f7dfa252168b785a9ff2ad382c">&#9670;&#160;</a></span>spectrum_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a>&lt; T &gt;::spectrum_size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of spectrum bins, N/2 + 1, or 0 if the plan was moved from. </p>
+
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00099">99</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="simple_8hpp_source.html#l00084">numina::spectrum::forward_real()</a>, <a class="el" href="test__core_8cpp_source.html#l00750">test_real_forward_float()</a>, <a class="el" href="test__core_8cpp_source.html#l00728">test_real_forward_reference()</a>, <a class="el" href="test__core_8cpp_source.html#l00793">test_real_hermitian_bins()</a>, <a class="el" href="test__core_8cpp_source.html#l00811">test_real_normalization()</a>, <a class="el" href="test__core_8cpp_source.html#l00769">test_real_round_trip()</a>, <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>, and <a class="el" href="test__core_8cpp_source.html#l00849">test_real_workspace_paths()</a>.</p>
+
 </div>
 </div>
 <a id="ad5b0431a2744d36f60358fcabf89b4af" name="ad5b0431a2744d36f60358fcabf89b4af"></a>
@@ -514,10 +716,15 @@ template&lt;typename T &gt; </div>
 <p>Scratch elements needed by the workspace overloads. </p>
 <p>Two buffers of <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a3ea0880171adf50435797afd677dc9ec" title="Length of the real sequence N, or 0 if the plan was moved from.">size()</a>/2 (even N) or <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html#a3ea0880171adf50435797afd677dc9ec" title="Length of the real sequence N, or 0 if the plan was moved from.">size()</a> (odd N), plus the scratch of the inner complex plan. </p>
 
+<p class="definition">Definition at line <a class="el" href="real__plan_8cpp_source.html#l00117">117</a> of file <a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__core_8cpp_source.html#l00896">test_real_validation()</a>, and <a class="el" href="test__core_8cpp_source.html#l00849">test_real_workspace_paths()</a>.</p>
+
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following file:<ul>
-<li>/tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/spectral/include/fft/<a class="el" href="real__plan_8hpp_source.html">real_plan.hpp</a></li>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>/home/claude/numina/modules/spectral/include/fft/<a class="el" href="real__plan_8hpp_source.html">real_plan.hpp</a></li>
+<li>/home/claude/numina/modules/spectral/src/<a class="el" href="real__plan_8cpp_source.html">real_plan.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

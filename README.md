@@ -7,8 +7,8 @@
 [![Compilers](https://img.shields.io/badge/compilers-Clang%2020%20%7C%20GCC%2016%20%7C%20MinGW--w64-lightgrey)](#continuous-integration)
 
 Storage layer for dense and sparse vectors and matrices in C++23. It is designed
-to be passed without copies to BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK) and
-Ginkgo.
+to be passed without copies to BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK), Ginkgo
+and Spectra.
 
 The development plan and open tasks are in [TODO.md](TODO.md).
 
@@ -44,20 +44,33 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `docs/doxygen/` | Doxygen configuration (`Doxyfile`), the main page (`mainpage.md`) and the module pages (`modules/`) |
 | `include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
 | `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
-| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern |
+| `include/numina/dense_arith.hpp` | Operators of `DenseMatrix` (`+`, `-`, unary `-`, scalar `*` and `/`, matrix `*` through BLIS `gemm` for float and double, compound forms), plus `hadamard`, `approx_equal` and `block` views. Requires CBLAS |
+| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern, `scale_values` |
+| `include/numina/sparse_arith.hpp` | Scalar operators of `CompressedMatrix` (`*`, `*=`), which keep the sparsity pattern shared. No BLAS |
+| `include/numina/compare.hpp` | Element-wise comparisons of `DenseMatrix` as named functions (`compare_three_way`, `less`, `less_equal`, `greater`, `greater_equal`, `equal`), not overloaded operators. `compare_three_way` gives -1, 0, 1; the others 0/1 masks. `std::expected<DenseMatrix<int>, Error>`. No BLAS |
+| `include/numina/sparse_compare.hpp` | Same comparisons for `CompressedMatrix`, result in `CompressedMatrix<int, I, M>`. Relations that are zero on two zeros keep the result sparse; `less_equal`, `greater_equal` and `equal` store every position. No BLAS |
 | `include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
+| `include/numina/io/matrix_market.hpp` | Matrix Market `coordinate` format for `CompressedMatrix` (real, integer, pattern; general, symmetric, skew-symmetric): `read` and `write` for CSR and CSC. Header-only, no mdspan |
+| `include/numina/io/matrix_market_dense.hpp` | Matrix Market `array` format for `DenseMatrix` (real, integer; general, symmetric, skew-symmetric): `read_dense` and `write_dense`. Needs `DenseMatrix`, hence `std::mdspan` |
+| `include/numina/io/harwell_boeing.hpp` | Harwell-Boeing for `CompressedMatrix` in CSC (RUA, RSA, RZA): `read` and `write`, with Fortran fixed-width descriptors (`Iw`, `Ew.d`, `Dw.d`, `Fw.d`). Right-hand sides are not read |
+| `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
+| `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
+| `include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `3rdParty/`) |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
-| `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
+| `include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
+| `include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
+| `src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
+| `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense) |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
 | `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
@@ -105,7 +118,10 @@ repeated for 0.1.0.
   backend tests were not built here, so this verification does not cover them. The install
   step produces separate CMake packages (`Numina`, `Approxima`, `NumInterp`, `FFT`) and
   include directories that do not overlap.
+- **I/O** (2026-12-19, clang 20 + libc++ 20, `-Werror`, CTest 25/25 including `numina_io` and `numina_io_dense`): `test_io` 76/76 and `test_io_dense` 25/25, both clean under ASan and UBSan. Cross-checked against SciPy on generated matrices: Matrix Market coordinate 60/60 exact (general, symmetric, skew-symmetric; read and write), Matrix Market array 45/45 exact, Harwell-Boeing 25/25 exact with an independent writer and reparse. Real Harwell-Boeing files from the SuiteSparse collection were not tested.
 - **Dense storage**: 70/70 checks (re-run).
+- **Element-wise comparisons** (`compare.hpp`, `sparse_compare.hpp`): 34/34 checks on dense, 131/131 on sparse in CSR and CSC, clean under ASan and UBSan. Verified with clang 20 + libc++ 20; full default CTest 23/23.
+- **Dense arithmetic** (`dense_arith.hpp`): 54/54 checks, clean under ASan and UBSan. Sparse scalar operators: 15/15 checks, clean under ASan and UBSan. Full CMake build with clang 18 + libc++ 18 and OpenBLAS standing in for BLIS: 24/24 CTest passed after the merge with `main`.
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
   arena and deduplicates in place.
@@ -186,6 +202,24 @@ repeated for 0.1.0.
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
 Performance is not yet measured reliably. See [TODO.md](TODO.md).
+
+### 1D quadrature
+
+Public API: `numina::quadrature::integrate` and the infinite-interval variants. Build with `NUMINA_QUADPACK=OFF` (default): these use the native driver. Build with `NUMINA_QUADPACK=ON`: they use QUADPACK, and `Result::backend` says which one ran. The native driver stays in `numina::quadrature::native` in both builds; `tanh_sinh` is always native.
+
+**QUADPACK backend** (`NUMINA_QUADPACK=ON`, Clang 20 + libc++ 20, gfortran 13, Debug):
+- Configure, build and install OK. Full CTest suite (`numina_quadpack` and `numina_quadrature`) passes. An external project using `find_package(Numina)` builds and runs against the installed library.
+- `tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
+- Covers: accuracy at 1e-6 and 1e-10 on finite, singular and infinite cases; nested integrals (Ein(1)); exceptions from the integrand reaching the caller, also through a nested call; eight concurrent threads; non-finite values; invalid input; subdivision limit.
+- Accuracy against closed forms: QUADPACK meets every requested tolerance on all the cases tested, and its declared error is above the true error in each one measured.
+
+**Native driver** (`numina::quadrature::native`, always available):
+- `tests/test_quadrature.cpp`: **560/560** checks with Clang 20 + libc++ 20, under ASan and UBSan, and with g++ 13 (no sanitizers).
+- **A subdivided result is cross-checked with `tanh_sinh`.** The Gauss-Kronrod estimate is not a bound near an endpoint singularity: on `x^-0.9` over [0, 1] it was 5 times below the true error and the driver reported success. Now the result is returned only when `tanh_sinh` agrees within tolerance; otherwise the driver returns `Error::ill_behaved_integrand`. Measured on exponents 0.5 to 0.95, tolerances 1e-6 to 1e-10: exponent 0.5 is accepted and within tolerance; exponents 0.7 to 0.95 are refused. `x^-1.5` on [1, inf) at 1e-8 is within tolerance; at 2e-10 it is refused. No measured case returns a value outside tolerance as success. This is an empirical check, not a proof: `tanh_sinh` is an independent rule, not a guarantee.
+- Refused cases are not integrated by the native driver. Use `tanh_sinh` for one-sided endpoint singularities (it integrates `x^-0.9` at 1e-10 with 95 evaluations); QUADPACK was not re-measured here.
+- A smooth integrand on one interval takes 15 evaluations. A subdivided one also pays the `tanh_sinh` cross-check: `sin(20x)` on [0, 1] takes 546 evaluations (165 before the check), `4/(1+x^2)` on [0, 1] takes 236 (45 before). QUADPACK uses 21 for `exp` and 63 for `sin(20x)`.
+
+With QUADPACK in use, the per-case evaluation counts differ from the native ones: QUADPACK's 21-point rule (finite) and 15-point transformed rule (infinite) are fixed, and `Options` has no key.
 
 ## Build
 
@@ -332,7 +366,8 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | Generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 
 ## Using it as a library
 
@@ -403,6 +438,14 @@ auto r = numina::linalg::gemm(Op::none, Op::none, 2.0, A, B, 1.0, C);
 auto lu = numina::linalg::LUFactorization<double>::factorize(std::move(A));
 if (lu && lu->solve(B)) { /* B now holds X */ }
 ```
+
+`dense_arith.hpp` gives `DenseMatrix` its operators. Only the matrix product uses BLIS:
+`A * B` calls `gemm` with `beta = 0` for float and double, and was 6× to 60× faster than
+a plain loop for n = 64 to 512 in our measurements (one thread, OpenBLAS in place of BLIS).
+Element-wise sums, scaling and division are loops: against loops, `axpy` and `scal` made no
+measurable difference, since these operations are limited by memory traffic.
+`hadamard(A, B)` is the element-wise product, `approx_equal(A, B, tol)` compares within a
+tolerance, and `block(A, i0, j0, m, n)` returns a view of a sub-block without copying.
 
 Available for `float` and `double`: `gemm`, `gemv` and `axpy` from BLIS;
 `LUFactorization` (LU with partial pivoting), `CholeskyFactorization` (uses the
@@ -486,6 +529,12 @@ call still returns a value, with `converged == false`.
 
 ## Known limitations
 
+- **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
+- **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
+- **The native error estimate is not a bound.** It is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate. The native driver guards subdivided results with a `tanh_sinh` cross-check and refuses disagreements (see the native driver above); it does not extrapolate, so singularities such as `x^-0.9` on [0, 1] are refused rather than integrated. Use `NUMINA_QUADPACK=ON` or `tanh_sinh` for those cases.
+- **QUADPACK writes diagnostics to stderr** when it returns abnormally (its `xerror`). It does not stop the program: no call on the QAG path uses its error-stop level. The message is not suppressed, to keep the upstream source unchanged.
+- **QUADPACK refuses relative tolerances below 50 epsilon when `abs_tol == 0`.** The wrapper returns `invalid_tolerance`; the native driver accepts them.
+- **Windows is not verified.** The MinGW-w64 build of the QUADPACK backend (shared library with `-static` runtime, for MSVC consumers) was checked for exports and dependencies only, not linked or run from Visual Studio.
 - **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
   nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
   provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as
@@ -508,6 +557,12 @@ call still returns a value, with `converged == false`.
 - **Krylov solvers use only diagonal (Jacobi) preconditioning**, and reallocate
   their workspace on every call. There is no stronger preconditioner and no reuse
   across several right-hand sides.
+- **Dense arithmetic operators allocate their results.** `A + B`, `A * B` and the other binary forms
+  return a new matrix, so they are not allocation-free: inside loops use the compound forms
+  (`+=`, `-=`, `*=`, `/=`), which allocate nothing, or `gemm` with a preallocated output.
+- **Operator errors are exceptions, not `std::expected`.** Shape mismatches throw
+  `std::invalid_argument`; this differs from the BLAS and LAPACK wrappers, which return
+  `std::expected`.
 - **Dense operations only for `float` and `double`, and only LP64.** With
   `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
   with an explicit message.
@@ -520,6 +575,9 @@ call still returns a value, with `converged == false`.
   `least_squares_pivoted` allocate their results. The allocation test counts only
   `operator new`, so heap allocations made inside LAPACKE are not counted.
 - **QR is not thread-safe per object**: the workspace is shared by the const methods.
+- **I/O supports only `real`, `integer` and `pattern` fields, and `general`, `symmetric`, `skew-symmetric` symmetry.** `complex` and `hermitian` Matrix Market files are rejected with `unsupported_type`. Harwell-Boeing supports RUA, RSA and RZA only; right-hand sides are not read.
+- **I/O indices are `int32` in the sparse readers**, like the rest of the sparse storage. Harwell-Boeing symmetric files are assumed to store the lower triangle, as Matrix Market does; this is not yet checked against a real Harwell-Boeing file.
+- **Matrix Market duplicates are rejected by default** (`reject_duplicates`). With `false` they are summed, which is the behaviour of `from_triplets`.
 
 ## License
 

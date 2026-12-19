@@ -121,12 +121,17 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:aac68da5489ce066f81174467ec03ddc9" id="r_aac68da5489ce066f81174467ec03ddc9"><td class="memItemLeft" align="right" valign="top"><a id="aac68da5489ce066f81174467ec03ddc9" name="aac68da5489ce066f81174467ec03ddc9"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>DenseMatrix</b> () noexcept=default</td></tr>
+<tr class="memdesc:aac68da5489ce066f81174467ec03ddc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor: an empty matrix with no storage. <br /></td></tr>
+<tr class="separator:aac68da5489ce066f81174467ec03ddc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13ee166adcb051821439dfd32c1d8734" id="r_a13ee166adcb051821439dfd32c1d8734"><td class="memItemLeft" align="right" valign="top"><a id="a13ee166adcb051821439dfd32c1d8734" name="a13ee166adcb051821439dfd32c1d8734"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>DenseMatrix</b> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;)=delete</td></tr>
 <tr class="memdesc:a13ee166adcb051821439dfd32c1d8734"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-copyable: use <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#aacf9e18869584fb4f0d7422c3b1a3b55" title="Explicit deep copy of the matrix, including padding.">clone()</a> to copy explicitly. <br /></td></tr>
 <tr class="separator:a13ee166adcb051821439dfd32c1d8734"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a932e5b14747cbbdc412ce9f4e842011b" id="r_a932e5b14747cbbdc412ce9f4e842011b"><td class="memItemLeft" align="right" valign="top"><a id="a932e5b14747cbbdc412ce9f4e842011b" name="a932e5b14747cbbdc412ce9f4e842011b"></a>
 <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a932e5b14747cbbdc412ce9f4e842011b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled: use an explicit copy or move. <br /></td></tr>
 <tr class="separator:a932e5b14747cbbdc412ce9f4e842011b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57b572f7c78ea4afd80a6f4684d45271" id="r_a57b572f7c78ea4afd80a6f4684d45271"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#a57b572f7c78ea4afd80a6f4684d45271">DenseMatrix</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a57b572f7c78ea4afd80a6f4684d45271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor: leaves the source empty (0 x 0).  <br /></td></tr>
@@ -134,6 +139,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a45ffffd413fea7db8a069747f7619198" id="r_a45ffffd413fea7db8a069747f7619198"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#a45ffffd413fea7db8a069747f7619198">operator=</a> (<a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a45ffffd413fea7db8a069747f7619198"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment: leaves the source empty (0 x 0).  <br /></td></tr>
 <tr class="separator:a45ffffd413fea7db8a069747f7619198"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe9339d139b988513edb4c61136feec8" id="r_abe9339d139b988513edb4c61136feec8"><td class="memItemLeft" align="right" valign="top"><a id="abe9339d139b988513edb4c61136feec8" name="abe9339d139b988513edb4c61136feec8"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~DenseMatrix</b> ()=default</td></tr>
+<tr class="memdesc:abe9339d139b988513edb4c61136feec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. The aligned buffer is released with the matrix. <br /></td></tr>
+<tr class="separator:abe9339d139b988513edb4c61136feec8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33a12e24de57c980a3b8768fe971fe95" id="r_a33a12e24de57c980a3b8768fe971fe95"><td class="memItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#a33a12e24de57c980a3b8768fe971fe95">resize</a> (std::size_t <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#ae6e5807b7f492c67658706a1c99ef602">rows</a>, std::size_t <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#a073f3b1f378bf3ce2e98e419f6a1b848">cols</a>)</td></tr>
 <tr class="memdesc:a33a12e24de57c980a3b8768fe971fe95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reshapes the matrix, reusing existing capacity when possible.  <br /></td></tr>
 <tr class="separator:a33a12e24de57c980a3b8768fe971fe95"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -202,8 +211,8 @@ class numina::matrix::DenseMatrix&lt; T &gt;</div><p>Owning dense matrix, column
 <div class="line">A(8, 3) = 1.0;                       <span class="comment">// offset 8 + 3*16 = 56 (lda = 16)</span></div>
 <div class="line"><span class="keyword">auto</span> blas = A.<a class="code hl_function" href="classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c">to_blas</a>();             <span class="comment">// {data, m=9, n=4, lda=16}, no copy</span></div>
 <div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html">numina::matrix::DenseMatrix</a></div><div class="ttdoc">Owning dense matrix, column-major, with padded leading dimension.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00137">dense_matrix.hpp:137</a></div></div>
-<div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html_a33a12e24de57c980a3b8768fe971fe95"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html#a33a12e24de57c980a3b8768fe971fe95">numina::matrix::DenseMatrix::resize</a></div><div class="ttdeci">std::expected&lt; void, Error &gt; resize(std::size_t rows, std::size_t cols)</div><div class="ttdoc">Reshapes the matrix, reusing existing capacity when possible.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00181">dense_matrix.hpp:181</a></div></div>
-<div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html_abd57a5de2a5b53b4fffa1644910eff3c"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c">numina::matrix::DenseMatrix::to_blas</a></div><div class="ttdeci">std::expected&lt; BlasMatrix&lt; T &gt;, Error &gt; to_blas() noexcept</div><div class="ttdoc">Validates the matrix and exposes it in BLAS form.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00260">dense_matrix.hpp:260</a></div></div>
+<div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html_a33a12e24de57c980a3b8768fe971fe95"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html#a33a12e24de57c980a3b8768fe971fe95">numina::matrix::DenseMatrix::resize</a></div><div class="ttdeci">std::expected&lt; void, Error &gt; resize(std::size_t rows, std::size_t cols)</div><div class="ttdoc">Reshapes the matrix, reusing existing capacity when possible.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00184">dense_matrix.hpp:184</a></div></div>
+<div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html_abd57a5de2a5b53b4fffa1644910eff3c"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c">numina::matrix::DenseMatrix::to_blas</a></div><div class="ttdeci">std::expected&lt; BlasMatrix&lt; T &gt;, Error &gt; to_blas() noexcept</div><div class="ttdoc">Validates the matrix and exposes it in BLAS form.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00263">dense_matrix.hpp:263</a></div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="dense__matrix_8hpp.html#ac5c3c63c397ed985d6ffbae30f1d00ef" title="Leading dimension padded to a whole number of cache lines.">padded_lda()</a>, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c" title="Validates the matrix and exposes it in BLAS form.">to_blas()</a>, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#ab2f19f76c7f23a1973d2c656c3a17a5f" title="Validates an arbitrary mutable view and exposes it in BLAS form.">blas_from_view()</a>, <a class="el" href="dense__matrix_8hpp.html#a00c5c8dff9bbc2e8df548cf6a956e149" title="Non-owning, column-major view with explicit strides (padding-aware).">dense_view</a> </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -263,7 +272,7 @@ template&lt;typename T &gt; </div>
 
 <p>Move constructor: leaves the source empty (0 x 0). </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00152">152</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00154">154</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -297,7 +306,7 @@ template&lt;typename T &gt; </div>
 <p>Validates an arbitrary mutable view and exposes it in BLAS form. </p>
 <p>Enforces the rule from the design document: stride(0) must be 1, and stride(1) is then the leading dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00279">279</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00282">282</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -328,7 +337,7 @@ template&lt;typename T &gt; </div>
 
 <p>Number of elements the buffer can hold without reallocating. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00297">297</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00300">300</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -360,7 +369,7 @@ template&lt;typename T &gt; </div>
 <p>Explicit deep copy of the matrix, including padding. </p>
 <dl class="section return"><dt>Returns</dt><dd>A new <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html" title="Owning dense matrix, column-major, with padded leading dimension.">DenseMatrix</a> with identical shape and contents. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00224">224</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00227">227</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -391,9 +400,9 @@ template&lt;typename T &gt; </div>
 
 <p>Number of columns of the active area. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00289">289</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00292">292</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01558">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01731">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00372">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00447">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01165">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01857">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l01432">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01666">numina::linalg::real_schur_ordered()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="lapack_8hpp_source.html#l00399">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00471">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01292">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00588">numina::linalg::symmetric_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00553">numina::linalg::symmetric_eigenvalues()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00208">numina::matrix::DenseMatrix&lt; T &gt;::trim_to()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dense__arith_8hpp_source.html#l00236">numina::matrix::approx_equal()</a>, <a class="el" href="lapack_8hpp_source.html#l01886">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l02059">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00442">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00518">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l02130">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01493">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01425">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l02185">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02382">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="dense__arith_8hpp_source.html#l00164">numina::matrix::operator*()</a>, <a class="el" href="lapack_8hpp_source.html#l01760">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01994">numina::linalg::real_schur_ordered()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="lapack_8hpp_source.html#l00469">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00542">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01620">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00660">numina::linalg::symmetric_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::symmetric_eigenvalues()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00211">numina::matrix::DenseMatrix&lt; T &gt;::trim_to()</a>, and <a class="el" href="matrix__market__dense_8hpp_source.html#l00207">numina::io::matrix_market::write_dense()</a>.</p>
 
 </div>
 </div>
@@ -424,7 +433,7 @@ template&lt;typename T &gt; </div>
 
 <p>Read-only view over the active area. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00251">251</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00254">254</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -455,7 +464,7 @@ template&lt;typename T &gt; </div>
 
 <p>Const pointer to the buffer, padding included. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00295">295</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00298">298</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -486,7 +495,9 @@ template&lt;typename T &gt; </div>
 
 <p>Mutable pointer to the buffer, padding included. The pointer is not owned. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00293">293</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00296">296</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dense__arith_8hpp_source.html#l00276">numina::matrix::block()</a>, and <a class="el" href="dense__arith_8hpp_source.html#l00266">numina::matrix::block()</a>.</p>
 
 </div>
 </div>
@@ -517,7 +528,9 @@ template&lt;typename T &gt; </div>
 
 <p>Padded leading dimension, that is padded_lda&lt;T&gt;(rows()) for the current shape. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00291">291</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00294">294</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="dense__arith_8hpp_source.html#l00276">numina::matrix::block()</a>, and <a class="el" href="dense__arith_8hpp_source.html#l00266">numina::matrix::block()</a>.</p>
 
 </div>
 </div>
@@ -559,7 +572,7 @@ template&lt;typename T &gt; </div>
 
 <p>Const element access, column-major. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00240">240</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00243">243</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -601,7 +614,7 @@ template&lt;typename T &gt; </div>
 
 <p>Element access, column-major. Bounds are checked only in debug builds. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00234">234</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00237">237</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -633,7 +646,7 @@ template&lt;typename T &gt; </div>
 
 <p>Move assignment: leaves the source empty (0 x 0). </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00159">159</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00161">161</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -684,11 +697,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Success, or an Error describing why the shape is not representable. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00181">181</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00184">184</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02159">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l01857">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l01932">numina::linalg::QRFactorization&lt; T &gt;::q()</a>, and <a class="el" href="lapack_8hpp_source.html#l01908">numina::linalg::QRFactorization&lt; T &gt;::r()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l02489">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02185">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02382">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l02260">numina::linalg::QRFactorization&lt; T &gt;::q()</a>, and <a class="el" href="lapack_8hpp_source.html#l02236">numina::linalg::QRFactorization&lt; T &gt;::r()</a>.</p>
 
 </div>
 </div>
@@ -719,9 +732,9 @@ template&lt;typename T &gt; </div>
 
 <p>Number of rows of the active area, as set by the last <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#a33a12e24de57c980a3b8768fe971fe95" title="Reshapes the matrix, reusing existing capacity when possible.">resize()</a> or <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#ac78660a5db3a07281f3c2f4e9c93eb7e" title="Reshapes the matrix and releases any capacity beyond the new size.">trim_to()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00287">287</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00290">290</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01558">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01731">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00372">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00447">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01165">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l02159">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l01857">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l01432">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01666">numina::linalg::real_schur_ordered()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00181">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="lapack_8hpp_source.html#l00399">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00471">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01292">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00588">numina::linalg::symmetric_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00553">numina::linalg::symmetric_eigenvalues()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00208">numina::matrix::DenseMatrix&lt; T &gt;::trim_to()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="dense__arith_8hpp_source.html#l00236">numina::matrix::approx_equal()</a>, <a class="el" href="lapack_8hpp_source.html#l01886">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l02059">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00442">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00518">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l02130">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01493">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01425">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l02489">numina::linalg::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02185">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02382">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="dense__arith_8hpp_source.html#l00164">numina::matrix::operator*()</a>, <a class="el" href="lapack_8hpp_source.html#l01760">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01994">numina::linalg::real_schur_ordered()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, <a class="el" href="lapack_8hpp_source.html#l00469">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00542">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01620">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00660">numina::linalg::symmetric_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::symmetric_eigenvalues()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00211">numina::matrix::DenseMatrix&lt; T &gt;::trim_to()</a>, and <a class="el" href="matrix__market__dense_8hpp_source.html#l00207">numina::io::matrix_market::write_dense()</a>.</p>
 
 </div>
 </div>
@@ -753,7 +766,7 @@ template&lt;typename T &gt; </div>
 <p>Read-only counterpart of <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c" title="Validates the matrix and exposes it in BLAS form.">to_blas()</a>, for inputs to BLAS calls. </p>
 <dl class="section return"><dt>Returns</dt><dd>The pointer (to const), dimensions and lda, or an Error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00268">268</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00271">271</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -785,9 +798,9 @@ template&lt;typename T &gt; </div>
 <p>Validates the matrix and exposes it in BLAS form. </p>
 <dl class="section return"><dt>Returns</dt><dd>The pointer, dimensions and lda, or an Error if a value does not fit blas_int. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00260">260</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00263">263</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01558">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01731">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00372">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00447">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l01802">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01165">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01097">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01857">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02052">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l01932">numina::linalg::QRFactorization&lt; T &gt;::q()</a>, <a class="el" href="lapack_8hpp_source.html#l01432">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01666">numina::linalg::real_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00399">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00471">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01292">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00588">numina::linalg::symmetric_eigen()</a>, and <a class="el" href="lapack_8hpp_source.html#l00553">numina::linalg::symmetric_eigenvalues()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="lapack_8hpp_source.html#l01886">numina::linalg::complex_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l02059">numina::linalg::complex_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00442">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l00518">numina::linalg::CholeskyFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="lapack_8hpp_source.html#l02130">numina::linalg::QRFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="blas_8hpp_source.html#l00111">numina::linalg::gemm()</a>, <a class="el" href="blas_8hpp_source.html#l00162">numina::linalg::gemv()</a>, <a class="el" href="lapack_8hpp_source.html#l01493">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l01425">numina::linalg::generalized_eigen()</a>, <a class="el" href="lapack_8hpp_source.html#l02185">numina::linalg::QRFactorization&lt; T &gt;::least_squares()</a>, <a class="el" href="lapack_8hpp_source.html#l02382">numina::linalg::least_squares_pivoted()</a>, <a class="el" href="lapack_8hpp_source.html#l02260">numina::linalg::QRFactorization&lt; T &gt;::q()</a>, <a class="el" href="lapack_8hpp_source.html#l01760">numina::linalg::real_schur()</a>, <a class="el" href="lapack_8hpp_source.html#l01994">numina::linalg::real_schur_ordered()</a>, <a class="el" href="lapack_8hpp_source.html#l00469">numina::linalg::LUFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l00542">numina::linalg::CholeskyFactorization&lt; T &gt;::solve()</a>, <a class="el" href="lapack_8hpp_source.html#l01620">numina::linalg::svd()</a>, <a class="el" href="lapack_8hpp_source.html#l00660">numina::linalg::symmetric_eigen()</a>, and <a class="el" href="lapack_8hpp_source.html#l00625">numina::linalg::symmetric_eigenvalues()</a>.</p>
 
 </div>
 </div>
@@ -838,9 +851,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Success, or an Error describing why the shape is not representable. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00208">208</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00211">211</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00289">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00287">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
 
 </div>
 </div>
@@ -871,7 +884,7 @@ template&lt;typename T &gt; </div>
 
 <p>Mutable view over the active area [0, rows) x [0, cols). </p>
 
-<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00246">246</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dense__matrix_8hpp_source.html#l00249">249</a> of file <a class="el" href="dense__matrix_8hpp_source.html">dense_matrix.hpp</a>.</p>
 
 </div>
 </div>

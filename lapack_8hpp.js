@@ -60,5 +60,9 @@ var lapack_8hpp =
     [ "real_schur_ordered", "lapack_8hpp.html#ad4f203305aced409aed465587a1dc37c", null ],
     [ "svd", "lapack_8hpp.html#a2b53605dc6c09f951b932cfa104bd3b4", null ],
     [ "symmetric_eigen", "lapack_8hpp.html#a1f580604448bbf386ac986540cce1d43", null ],
-    [ "symmetric_eigenvalues", "lapack_8hpp.html#a71778706135e9ca87228dbe9dcdac418", null ]
+    [ "symmetric_eigen_by_index", "lapack_8hpp.html#a0e746098cfcf18fb5a85f4d9918fcfa8", null ],
+    [ "symmetric_eigen_in_interval", "lapack_8hpp.html#a9c34505584223bc78e98c477c9a90bce", null ],
+    [ "symmetric_eigenvalues", "lapack_8hpp.html#a71778706135e9ca87228dbe9dcdac418", null ],
+    [ "symmetric_eigenvalues_by_index", "lapack_8hpp.html#a8fcf4ee2d05481f8fb0f9a5b965eb3f3", null ],
+    [ "symmetric_eigenvalues_in_interval", "lapack_8hpp.html#a8b0d9f8f23aee1378d5141c10f8debab", null ]
 ];

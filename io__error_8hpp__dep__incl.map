@@ -1,0 +1,21 @@
+<map id="numina/io/io_error.hpp" name="numina/io/io_error.hpp">
+<area shape="rect" id="Node000001" title="Error reporting for the Numina file readers and writers." alt="" coords="271,5,439,31"/>
+<area shape="rect" id="Node000002" href="$detail_8hpp.html" title="Shared helpers for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="219,79,375,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="339,43,309,80,305,77,335,40"/>
+<area shape="rect" id="Node000003" href="$harwell__boeing_8hpp.html" title="Read and write sparse matrices in the Harwell&#45;Boeing (compressed column) format." alt="" coords="5,152,224,177"/>
+<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="303,38,256,56,208,81,161,118,127,153,123,150,157,114,205,76,253,51,301,33"/>
+<area shape="rect" id="Node000005" href="$matrix__market_8hpp.html" title="Read and write sparse matrices in the NIST Matrix Market coordinate format." alt="" coords="249,152,463,177"/>
+<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="373,41,391,78,392,99,386,120,368,153,363,150,381,118,386,99,385,79,369,43"/>
+<area shape="rect" id="Node000007" href="$matrix__market__dense_8hpp.html" title="Read and write dense matrices in the Matrix Market array format." alt="" coords="404,225,591,265"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="390,36,419,56,451,82,481,114,504,151,509,170,510,190,506,225,500,225,505,190,504,171,499,153,477,117,448,86,416,60,387,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,111,146,154,144,149,254,106"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="318,113,349,150,344,154,314,116"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="389,102,437,120,459,133,478,150,489,168,496,188,501,225,495,225,491,189,485,170,474,154,456,137,434,124,387,107"/>
+<area shape="rect" id="Node000004" href="$test__io_8cpp.html" title="Tests for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="99,225,261,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="135,186,166,223,162,227,131,190"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="319,185,223,228,221,223,317,180"/>
+<area shape="rect" id="Node000006" href="$test__io__dense_8cpp.html" title="Tests for the dense Matrix Market array reader and writer." alt="" coords="339,313,517,353"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="366,190,394,264,419,312,414,314,390,266,361,192"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="390,182,465,223,462,228,388,187"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="475,278,445,315,441,311,471,275"/>
+</map>

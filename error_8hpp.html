@@ -118,7 +118,7 @@ Include dependency graph for error.hpp:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="error_8hpp__dep__incl.svg" width="1126" height="344"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="error_8hpp__dep__incl.svg" width="4438" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="error_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -147,6 +147,17 @@ Enumerations</h2></td></tr>
 , <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acc640652ae07f015b97e295c1d10a537">unsupported_operation</a>
 , <br />
 &#160;&#160;<a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab4c08943c8c4b605e233af8e495d8b42">allocation_failed</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab151c2ca9013c134c93ab3b5709b3e7d">invalid_interval</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aba364950f40a1cc744ec69b03d96bb7a">invalid_tolerance</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904af128e58b50b40d90445e5d32eb351c06">max_subdivisions_reached</a>
+, <br />
+&#160;&#160;<a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ae57fcb7bbc6ab59dd8d479730260e586">non_finite_integrand</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a940217bdbd599699a1cc374e39afbac7">subdivision_underflow</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a039846e139480d8b6a3a80c40a3d9cf6">roundoff_detected</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b">ill_behaved_integrand</a>
+, <br />
+&#160;&#160;<a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510">integral_divergent</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b">unordered_values</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a98a7cd1752b695ebf0c718468a03b904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of storage-level error conditions.  <a href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">More...</a><br /></td></tr>
@@ -220,6 +231,24 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ab4c08943c8c4b605e233af8e495d8b42" name="a98a7cd1752b695ebf0c718468a03b904ab4c08943c8c4b605e233af8e495d8b42"></a>allocation_failed&#160;</td><td class="fielddoc"><p>A heap allocation failed (std::bad_alloc), for example because the requested size is far beyond what the system can provide. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ab151c2ca9013c134c93ab3b5709b3e7d" name="a98a7cd1752b695ebf0c718468a03b904ab151c2ca9013c134c93ab3b5709b3e7d"></a>invalid_interval&#160;</td><td class="fielddoc"><p>A quadrature interval has a non-finite endpoint (infinite intervals are not supported yet) or the integrand was asked on an invalid range. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904aba364950f40a1cc744ec69b03d96bb7a" name="a98a7cd1752b695ebf0c718468a03b904aba364950f40a1cc744ec69b03d96bb7a"></a>invalid_tolerance&#160;</td><td class="fielddoc"><p>A quadrature tolerance is negative, NaN, or both abs and rel are zero. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904af128e58b50b40d90445e5d32eb351c06" name="a98a7cd1752b695ebf0c718468a03b904af128e58b50b40d90445e5d32eb351c06"></a>max_subdivisions_reached&#160;</td><td class="fielddoc"><p>Adaptive quadrature used the allowed number of subintervals without meeting the requested tolerance. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ae57fcb7bbc6ab59dd8d479730260e586" name="a98a7cd1752b695ebf0c718468a03b904ae57fcb7bbc6ab59dd8d479730260e586"></a>non_finite_integrand&#160;</td><td class="fielddoc"><p>The integrand returned a NaN or infinite value at an evaluation point. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a940217bdbd599699a1cc374e39afbac7" name="a98a7cd1752b695ebf0c718468a03b904a940217bdbd599699a1cc374e39afbac7"></a>subdivision_underflow&#160;</td><td class="fielddoc"><p>An adaptive subinterval can no longer be bisected in floating point (its midpoint equals an endpoint) while the tolerance is still unmet. Typical of non-integrable tails, for example 1/x on [1, inf). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a039846e139480d8b6a3a80c40a3d9cf6" name="a98a7cd1752b695ebf0c718468a03b904a039846e139480d8b6a3a80c40a3d9cf6"></a>roundoff_detected&#160;</td><td class="fielddoc"><p>QUADPACK detected roundoff error that prevents the requested tolerance. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b" name="a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b"></a>ill_behaved_integrand&#160;</td><td class="fielddoc"><p>QUADPACK found extremely bad integrand behaviour at some point. The native driver also returns it when a subdivided result disagrees with tanh-sinh. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510" name="a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510"></a>integral_divergent&#160;</td><td class="fielddoc"><p>QUADPACK judges the integral divergent or too slowly convergent. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b" name="a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b"></a>unordered_values&#160;</td><td class="fielddoc"><p>A comparison met a NaN entry: the ordering of that element is undefined, so no -1/0/1 value or 0/1 mask is produced for the operation. </p>
+</td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00021">21</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
@@ -260,11 +289,11 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A string view with static storage duration. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00069">69</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00093">93</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="error_8hpp_source.html#l00069">numina::to_string()</a>.</p>
+<p class="reference">References <a class="el" href="error_8hpp_source.html#l00093">numina::to_string()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="error_8hpp_source.html#l00069">numina::to_string()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="error_8hpp_source.html#l00093">numina::to_string()</a>.</p>
 
 </div>
 </div>

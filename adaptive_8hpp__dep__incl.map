@@ -1,0 +1,14 @@
+<map id="numina/quadrature/adaptive.hpp" name="numina/quadrature/adaptive.hpp">
+<area shape="rect" id="Node000001" title="Globally adaptive 1D quadrature, on finite and infinite intervals." alt="" coords="149,5,384,31"/>
+<area shape="rect" id="Node000002" href="$quadpack_8hpp.html" title="QUADPACK backend for 1D quadrature (optional, needs NUMINA_QUADPACK)." alt="" coords="5,79,229,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,39,143,81,141,76,229,34"/>
+<area shape="rect" id="Node000003" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="257,152,431,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="274,44,283,73,296,103,314,129,333,150,330,154,310,132,291,105,278,75,269,45"/>
+<area shape="rect" id="Node000006" href="$dispatch_8hpp.html" title="Public 1D quadrature API: chooses QUADPACK when it is linked." alt="" coords="305,79,538,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="305,34,397,76,395,81,303,39"/>
+<area shape="rect" id="Node000004" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="147,225,331,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="319,188,266,227,262,223,316,184"/>
+<area shape="rect" id="Node000005" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="355,225,547,265"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="372,183,427,223,423,227,369,188"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="401,115,358,154,355,150,397,111"/>
+</map>

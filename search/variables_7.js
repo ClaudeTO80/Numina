@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['infinite_0',['infinite',['../structnumina_1_1linalg_1_1GeneralizedEigen.html#aac088db8bc3e325a3e939039427a9a15',1,'numina::linalg::GeneralizedEigen']]],
-  ['iterations_1',['iterations',['../structnumina_1_1linalg_1_1KrylovReport.html#a73708c9e7efc5320e2d80836a7933373',1,'numina::linalg::KrylovReport']]]
+  ['half_0',['half',['../structnumina_1_1spectrum_1_1RealFFTPlanND_1_1Impl.html#a32c47858f25b0ad122c2c5c9b096b264',1,'numina::spectrum::RealFFTPlanND::Impl::half'],['../structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html#a08f01e34760a63a6059b938c220da5e9',1,'numina::spectrum::RealFFTPlan::Impl::half']]]
 ];

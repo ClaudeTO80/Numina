@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['zero_0',['Zero',['../filter_8hpp.html#a3bce0c41e4f34b4768ba84638730490aad7ed4ee1df437474d005188535f74875',1,'numina::spectrum']]]
+  ['write_5ffailed_0',['write_failed',['../io__error_8hpp.html#a376fe0ee5f9ed52554d0f1e00a3a7cf3a88252431b33d7ba595145b50343dd0ef',1,'numina::io']]]
 ];

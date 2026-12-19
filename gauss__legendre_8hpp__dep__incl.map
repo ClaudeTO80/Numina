@@ -1,0 +1,9 @@
+<map id="numina/quadrature/gauss_legendre.hpp" name="numina/quadrature/gauss_legendre.hpp">
+<area shape="rect" id="Node000001" title="Fixed&#45;order Gauss&#45;Legendre quadrature." alt="" coords="109,5,297,45"/>
+<area shape="rect" id="Node000002" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="115,93,290,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,59,205,93,200,93,200,59"/>
+<area shape="rect" id="Node000003" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="5,167,189,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,129,124,169,121,164,175,125"/>
+<area shape="rect" id="Node000004" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="213,167,405,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="231,125,285,164,282,169,228,129"/>
+</map>

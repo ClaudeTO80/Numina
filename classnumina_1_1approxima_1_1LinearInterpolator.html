@@ -129,7 +129,7 @@ class numina::approxima::LinearInterpolator&lt; X, Y &gt;</div><p>Piecewise line
 </p>
 <p> The integral is exact. On each piece of the cell that the integration interval covers, with \([x_L,x_R]\) the part of the cell inside the interval, \(u\) the offsets from \(x_i\) and slope \((y_{i+1}-y_i)/h_i\), \(\int_{x_L}^{x_R} f = y_i\,(x_R-x_L)+\text{slope}\,\frac{u_1^2-u_0^2}{2}\). The derivative is discontinuous at the nodes. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a>, <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00020">20</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00024">24</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae8581e798b962e3aceafecc4ad484d7b" name="ae8581e798b962e3aceafecc4ad484d7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8581e798b962e3aceafecc4ad484d7b">&#9670;&#160;</a></span>LinearInterpolator()</h2>
@@ -174,7 +174,7 @@ template&lt;Coordinate X, class Y &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00025">25</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00029">29</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
 
 </div>
 </div>
@@ -207,9 +207,11 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>First derivative: the slope of the cell that contains q. Under clamp, zero outside the domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00047">47</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00051">51</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__regressions_8cpp_source.html#l00042">main()</a>.</p>
 
 </div>
 </div>
@@ -240,9 +242,11 @@ template&lt;Coordinate X, class Y &gt; </div>
 </div><div class="memdoc">
 <p>Value at q. Cell search is a binary search, so one query costs O(log n). </p><dl class="section return"><dt>Returns</dt><dd>The value, or an <a class="el" href="structnumina_1_1approxima_1_1Error.html" title="Description of a failed operation.">Error</a> (invalid_input, out_of_range, numerical_instability). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00029">29</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00033">33</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__numinterp_8cpp_source.html#l00043">main()</a>.</p>
 
 </div>
 </div>
@@ -283,16 +287,16 @@ template&lt;Coordinate X, class Y &gt; </div>
 </div><div class="memdoc">
 <p>Exact integral over [a, b] by the piece formula described in the class. </p><dl class="section return"><dt>Returns</dt><dd>The integral, oriented as integral(b, a) == -integral(a, b). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00067">67</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00071">71</a> of file <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00067">numina::approxima::LinearInterpolator&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00071">numina::approxima::LinearInterpolator&lt; X, Y &gt;::integral()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00067">numina::approxima::LinearInterpolator&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2linear_8hpp_source.html#l00071">numina::approxima::LinearInterpolator&lt; X, Y &gt;::integral()</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a></li>
+<li>/home/claude/numina/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2linear_8hpp_source.html">linear.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

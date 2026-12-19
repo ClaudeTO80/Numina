@@ -1,25 +1,39 @@
-<map id="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima" name="/tmp/claude&#45;0/&#45;home&#45;claude/68844e4e&#45;3b1e&#45;5840&#45;9d73&#45;6cc0df96a37b/scratchpad/docs&#45;tree/modules/interpolation/include/approxima">
-<area shape="rect" id="node2" href="dir_7c42a5368948889795294a0f3e699818.html" title="approximation" alt="" coords="112,136,229,161"/>
-<area shape="poly" id="edge3" href="dir_000000_000001.html" alt="" coords="309,90,211,133,209,128,307,86"/>
-<area shape="rect" id="edge3-headlabel" href="dir_000000_000001.html" title="4" alt="" coords="213,129,222,144"/>
-<area shape="rect" id="node3" href="dir_27807f5daf95b627dace6bce5615040f.html" title="core" alt="" coords="184,209,235,235"/>
-<area shape="poly" id="edge1" href="dir_000000_000003.html" alt="" coords="322,90,270,138,225,199,221,196,266,134,318,86"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000000_000003.html" title="14" alt="" coords="224,191,242,205"/>
-<area shape="rect" id="node5" href="dir_68eda18c5cf1d382d0045ef19a6b2299.html" title="interpolation" alt="" coords="279,136,385,161"/>
-<area shape="poly" id="edge2" href="dir_000000_000015.html" alt="" coords="337,88,336,123,330,122,332,88"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000000_000015.html" title="1" alt="" coords="337,111,346,125"/>
-<area shape="poly" id="edge4" href="dir_000001_000003.html" alt="" coords="179,160,199,196,194,199,175,163"/>
-<area shape="rect" id="edge4-headlabel" href="dir_000001_000003.html" title="5" alt="" coords="197,182,206,197"/>
-<area shape="rect" id="node4" href="dir_2fef53cafecfd656964de11e21a170ae.html" title="data" alt="" coords="37,136,88,161"/>
-<area shape="poly" id="edge5" href="dir_000005_000003.html" alt="" coords="87,159,174,201,172,206,85,164"/>
-<area shape="rect" id="edge5-headlabel" href="dir_000005_000003.html" title="4" alt="" coords="168,186,177,201"/>
-<area shape="poly" id="edge7" href="dir_000015_000003.html" alt="" coords="314,164,242,205,240,200,311,159"/>
-<area shape="rect" id="edge7-headlabel" href="dir_000015_000003.html" title="2" alt="" coords="245,200,254,215"/>
-<area shape="rect" id="node6" href="dir_048a43caaa67d05e7f84ae26a657de94.html" title="kernels" alt="" coords="297,209,367,235"/>
-<area shape="poly" id="edge6" href="dir_000015_000017.html" alt="" coords="335,162,335,196,329,196,329,162"/>
-<area shape="rect" id="edge6-headlabel" href="dir_000015_000017.html" title="1" alt="" coords="336,184,345,198"/>
-<area shape="rect" id="node7" href="dir_10f049e394d4a8e6386955c9f399e281.html" title="multidimensional" alt="" coords="128,63,264,88"/>
-<area shape="rect" id="node8" href="dir_9458792369044fc35e850202e2c91d78.html" title="search" alt="" coords="38,63,103,88"/>
-<area shape="rect" id="clust2" href="dir_c4b5f6e44c889442c32144e6326d9958.html" alt="" coords="27,52,395,245"/>
-<area shape="rect" id="clust1" href="dir_9f0c3613395cde7ffdb1b2c7a9729bba.html" title="include" alt="" coords="16,16,405,256"/>
+<map id="/home/claude/numina/modules/interpolation/include/approxima" name="/home/claude/numina/modules/interpolation/include/approxima">
+<area shape="rect" id="node2" href="dir_7c42a5368948889795294a0f3e699818.html" title="approximation" alt="" coords="352,136,469,161"/>
+<area shape="poly" id="edge5" href="dir_000000_000001.html" alt="" coords="285,86,375,128,372,132,283,90"/>
+<area shape="rect" id="edge5-headlabel" href="dir_000000_000001.html" title="4" alt="" coords="369,113,378,128"/>
+<area shape="rect" id="node3" href="dir_27807f5daf95b627dace6bce5615040f.html" title="core" alt="" coords="299,283,349,308"/>
+<area shape="poly" id="edge2" href="dir_000000_000005.html" alt="" coords="307,80,408,99,454,115,472,124,483,134,494,157,492,179,481,201,462,220,413,255,363,281,361,276,410,250,459,216,476,198,487,178,489,158,479,138,469,128,452,120,407,105,306,85"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000000_000005.html" title="27" alt="" coords="361,277,378,291"/>
+<area shape="rect" id="node4" href="dir_2fef53cafecfd656964de11e21a170ae.html" title="data" alt="" coords="248,209,299,235"/>
+<area shape="poly" id="edge3" href="dir_000000_000007.html" alt="" coords="236,90,213,104,192,121,180,140,179,150,182,160,193,174,206,186,236,205,234,209,203,191,189,178,178,163,174,150,175,138,188,117,210,99,233,86"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000000_000007.html" title="13" alt="" coords="226,190,243,205"/>
+<area shape="rect" id="node5" href="dir_68eda18c5cf1d382d0045ef19a6b2299.html" title="interpolation" alt="" coords="37,136,142,161"/>
+<area shape="poly" id="edge4" href="dir_000000_000019.html" alt="" coords="234,90,131,133,129,128,232,86"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000000_000019.html" title="7" alt="" coords="133,129,142,144"/>
+<area shape="rect" id="node7" href="dir_10f049e394d4a8e6386955c9f399e281.html" title="multidimensional" alt="" coords="192,136,328,161"/>
+<area shape="poly" id="edge1" href="dir_000000_000026.html" alt="" coords="263,88,263,122,257,122,257,88"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000000_000026.html" title="1" alt="" coords="264,110,273,125"/>
+<area shape="poly" id="edge6" href="dir_000001_000005.html" alt="" coords="406,163,340,272,336,269,401,160"/>
+<area shape="rect" id="edge6-headlabel" href="dir_000001_000005.html" title="10" alt="" coords="339,264,356,279"/>
+<area shape="poly" id="edge7" href="dir_000001_000007.html" alt="" coords="390,164,309,205,307,201,387,159"/>
+<area shape="rect" id="edge7-headlabel" href="dir_000001_000007.html" title="4" alt="" coords="311,201,320,216"/>
+<area shape="poly" id="edge8" href="dir_000007_000005.html" alt="" coords="284,233,310,270,306,273,280,237"/>
+<area shape="rect" id="edge8-headlabel" href="dir_000007_000005.html" title="4" alt="" coords="307,256,317,270"/>
+<area shape="poly" id="edge10" href="dir_000019_000005.html" alt="" coords="119,159,164,179,211,207,238,233,295,273,292,277,234,237,208,211,161,184,117,164"/>
+<area shape="rect" id="edge10-headlabel" href="dir_000019_000005.html" title="8" alt="" coords="290,258,299,273"/>
+<area shape="poly" id="edge11" href="dir_000019_000007.html" alt="" coords="120,159,236,204,234,208,118,164"/>
+<area shape="rect" id="edge11-headlabel" href="dir_000019_000007.html" title="6" alt="" coords="229,189,239,204"/>
+<area shape="rect" id="node6" href="dir_048a43caaa67d05e7f84ae26a657de94.html" title="kernels" alt="" coords="128,209,197,235"/>
+<area shape="poly" id="edge9" href="dir_000019_000022.html" alt="" coords="103,160,143,198,139,202,100,164"/>
+<area shape="rect" id="edge9-headlabel" href="dir_000019_000022.html" title="1" alt="" coords="139,183,148,198"/>
+<area shape="rect" id="node8" href="dir_9458792369044fc35e850202e2c91d78.html" title="search" alt="" coords="38,209,103,235"/>
+<area shape="poly" id="edge12" href="dir_000019_000033.html" alt="" coords="89,162,80,197,75,196,84,161"/>
+<area shape="rect" id="edge12-headlabel" href="dir_000019_000033.html" title="2" alt="" coords="82,187,91,201"/>
+<area shape="poly" id="edge13" href="dir_000026_000005.html" alt="" coords="276,160,295,181,313,208,323,239,326,269,321,269,317,240,308,210,291,184,272,164"/>
+<area shape="rect" id="edge13-headlabel" href="dir_000026_000005.html" title="1" alt="" coords="327,257,337,271"/>
+<area shape="poly" id="edge14" href="dir_000026_000007.html" alt="" coords="265,161,271,195,266,196,260,162"/>
+<area shape="rect" id="edge14-headlabel" href="dir_000026_000007.html" title="1" alt="" coords="271,183,281,197"/>
+<area shape="rect" id="clust2" href="dir_c4b5f6e44c889442c32144e6326d9958.html" alt="" coords="27,52,507,319"/>
+<area shape="rect" id="clust1" href="dir_9f0c3613395cde7ffdb1b2c7a9729bba.html" title="include" alt="" coords="16,16,517,329"/>
 </map>

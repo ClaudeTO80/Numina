@@ -1,0 +1,7 @@
+<map id="numina/quadrature.hpp" name="numina/quadrature.hpp">
+<area shape="rect" id="Node000001" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="115,5,290,31"/>
+<area shape="rect" id="Node000002" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="5,79,189,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,41,124,81,121,76,175,37"/>
+<area shape="rect" id="Node000003" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="213,79,405,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,37,285,76,282,81,228,41"/>
+</map>

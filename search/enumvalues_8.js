@@ -1,11 +1,15 @@
 var searchData=
 [
-  ['index_5fout_5fof_5frange_0',['index_out_of_range',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a1f9f7ae64275f50d67550866928188e3',1,'numina']]],
-  ['index_5foverflow_1',['index_overflow',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904af553b329abc69bbee0de195181cfb2da',1,'numina']]],
-  ['invalid_5fgrid_2',['invalid_grid',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3ae2bee33cae1cabbe561839f1d85a5dca',1,'numina::approxima']]],
-  ['invalid_5finput_3',['invalid_input',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3a1080ed39e08a161dc545804658700e33',1,'numina::approxima']]],
-  ['invalid_5fleading_5fdimension_4',['invalid_leading_dimension',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aa837701b85a89dbe9fe6e046ce356044',1,'numina']]],
-  ['invalid_5foption_5',['invalid_option',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acbaad4f86f7ee69d1e3bcce3cb25171f',1,'numina']]],
-  ['invalid_5fstructure_6',['invalid_structure',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aa9c9447d2f9469d247d70a9846cc3d00',1,'numina']]],
-  ['inverse_7',['inverse',['../types_8hpp.html#aae83efa412d70a6d7c4c195b3c2bb181a9f87f02f2da8f99c571b2a1c2a96132b',1,'Inversenumina::spectrum'],['../types_8hpp.html#aea86363de99a4eada7cc06093f123e08a9f87f02f2da8f99c571b2a1c2a96132b',1,'Inversenumina::spectrum']]]
+  ['ill_5fbehaved_5fintegrand_0',['ill_behaved_integrand',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b',1,'numina']]],
+  ['index_5fout_5fof_5frange_1',['index_out_of_range',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a1f9f7ae64275f50d67550866928188e3',1,'index_out_of_rangenumina'],['../io__error_8hpp.html#a376fe0ee5f9ed52554d0f1e00a3a7cf3a1f9f7ae64275f50d67550866928188e3',1,'index_out_of_rangenumina::io']]],
+  ['index_5foverflow_2',['index_overflow',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904af553b329abc69bbee0de195181cfb2da',1,'index_overflownumina'],['../io__error_8hpp.html#a376fe0ee5f9ed52554d0f1e00a3a7cf3af553b329abc69bbee0de195181cfb2da',1,'index_overflownumina::io']]],
+  ['integral_5fdivergent_3',['integral_divergent',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510',1,'numina']]],
+  ['invalid_5fgrid_4',['invalid_grid',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3ae2bee33cae1cabbe561839f1d85a5dca',1,'numina::approxima']]],
+  ['invalid_5finput_5',['invalid_input',['../approxima_2core_2result_8hpp.html#a978fe357e2da6763f0624afd80f631d3a1080ed39e08a161dc545804658700e33',1,'numina::approxima']]],
+  ['invalid_5finterval_6',['invalid_interval',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab151c2ca9013c134c93ab3b5709b3e7d',1,'numina']]],
+  ['invalid_5fleading_5fdimension_7',['invalid_leading_dimension',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aa837701b85a89dbe9fe6e046ce356044',1,'numina']]],
+  ['invalid_5foption_8',['invalid_option',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904acbaad4f86f7ee69d1e3bcce3cb25171f',1,'numina']]],
+  ['invalid_5fstructure_9',['invalid_structure',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aa9c9447d2f9469d247d70a9846cc3d00',1,'invalid_structurenumina'],['../io__error_8hpp.html#a376fe0ee5f9ed52554d0f1e00a3a7cf3aa9c9447d2f9469d247d70a9846cc3d00',1,'invalid_structurenumina::io']]],
+  ['invalid_5ftolerance_10',['invalid_tolerance',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aba364950f40a1cc744ec69b03d96bb7a',1,'numina']]],
+  ['inverse_11',['inverse',['../types_8hpp.html#aae83efa412d70a6d7c4c195b3c2bb181a9f87f02f2da8f99c571b2a1c2a96132b',1,'Inversenumina::spectrum'],['../types_8hpp.html#aea86363de99a4eada7cc06093f123e08a9f87f02f2da8f99c571b2a1c2a96132b',1,'Inversenumina::spectrum']]]
 ];

@@ -126,13 +126,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3ed0169eff805e5e056acf02ac704d85" id="r_a3ed0169eff805e5e056acf02ac704d85"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>&lt; X, Y &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#a3ed0169eff805e5e056acf02ac704d85">data</a> () const noexcept</td></tr>
 <tr class="memdesc:a3ed0169eff805e5e056acf02ac704d85"><td class="mdescLeft">&#160;</td><td class="mdescRight">The samples the spline was built from.  <br /></td></tr>
 <tr class="separator:a3ed0169eff805e5e056acf02ac704d85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc9ed7b6811f7a4d2d26b7825a0f7453" id="r_acc9ed7b6811f7a4d2d26b7825a0f7453"><td class="memItemLeft" align="right" valign="top">SplineBoundary&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453">boundary</a> () const noexcept</td></tr>
+<tr class="memitem:acc9ed7b6811f7a4d2d26b7825a0f7453" id="r_acc9ed7b6811f7a4d2d26b7825a0f7453"><td class="memItemLeft" align="right" valign="top"><a class="el" href="approxima_2core_2policies_8hpp.html#a7cb07a1ff29117dadcb5b0bdd68dd6f1">SplineBoundary</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453">boundary</a> () const noexcept</td></tr>
 <tr class="memdesc:acc9ed7b6811f7a4d2d26b7825a0f7453"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boundary condition the spline was built with.  <br /></td></tr>
 <tr class="separator:acc9ed7b6811f7a4d2d26b7825a0f7453"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a8e4e905bddd9576ae306965e7b81c1d2" id="r_a8e4e905bddd9576ae306965e7b81c1d2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">Result</a>&lt; <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html">CubicSpline</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#a8e4e905bddd9576ae306965e7b81c1d2">create</a> (<a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>&lt; X, Y &gt; <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#a3ed0169eff805e5e056acf02ac704d85">data</a>, SplineBoundary <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453">boundary</a>=SplineBoundary::natural, std::optional&lt; Y &gt; left_slope=std::nullopt, std::optional&lt; Y &gt; right_slope=std::nullopt, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> options={})</td></tr>
+<tr class="memitem:a8e4e905bddd9576ae306965e7b81c1d2" id="r_a8e4e905bddd9576ae306965e7b81c1d2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">Result</a>&lt; <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html">CubicSpline</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#a8e4e905bddd9576ae306965e7b81c1d2">create</a> (<a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>&lt; X, Y &gt; <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#a3ed0169eff805e5e056acf02ac704d85">data</a>, <a class="el" href="approxima_2core_2policies_8hpp.html#a7cb07a1ff29117dadcb5b0bdd68dd6f1">SplineBoundary</a> <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453">boundary</a>=SplineBoundary::natural, std::optional&lt; Y &gt; left_slope=std::nullopt, std::optional&lt; Y &gt; right_slope=std::nullopt, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> options={})</td></tr>
 <tr class="separator:a8e4e905bddd9576ae306965e7b81c1d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -145,9 +145,9 @@ class numina::approxima::CubicSpline&lt; X, Y &gt;</div><p>Cubic spline interpol
 <p> The \(M_i\) solve a tridiagonal system, with \(\delta_i=(y_{i+1}-y_i)/h_i\): </p><p class="formulaDsp">
 \[ h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}=6(\delta_i-\delta_{i-1}). \]
 </p>
-<p> The boundary condition closes the system: natural ( \(M_0=M_{n-1}=0\)), clamped (prescribed end slopes), not-a-knot (third derivative continuous at the second and penultimate nodes), or periodic. The periodic case needs at least four samples, scalar ordinates and \(y_0=y_{n-1}\); it makes \(S&#39;\) and \(S&#39;&#39;\) agree at the two ends. The natural and clamped systems are solved by the Thomas algorithm; the others by Gaussian elimination with partial pivoting. </p><dl class="section see"><dt>See also</dt><dd>SplineBoundary, <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> </dd></dl>
+<p> The boundary condition closes the system: natural ( \(M_0=M_{n-1}=0\)), clamped (prescribed end slopes), not-a-knot (third derivative continuous at the second and penultimate nodes), or periodic. The periodic case needs at least four samples, scalar ordinates and \(y_0=y_{n-1}\); it makes \(S&#39;\) and \(S&#39;&#39;\) agree at the two ends. The natural and clamped systems are solved by the Thomas algorithm; the others by Gaussian elimination with partial pivoting. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="approxima_2core_2policies_8hpp.html#a7cb07a1ff29117dadcb5b0bdd68dd6f1" title="End conditions of a cubic spline: natural, clamped, not-a-knot or periodic.">SplineBoundary</a>, <a class="el" href="classnumina_1_1approxima_1_1SampleSet.html">SampleSet</a>, <a class="el" href="structnumina_1_1approxima_1_1EvaluationOptions.html">EvaluationOptions</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00033">33</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00037">37</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="acc9ed7b6811f7a4d2d26b7825a0f7453" name="acc9ed7b6811f7a4d2d26b7825a0f7453"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc9ed7b6811f7a4d2d26b7825a0f7453">&#9670;&#160;</a></span>boundary()</h2>
@@ -161,7 +161,7 @@ template&lt;Coordinate X, class Y &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">SplineBoundary <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html">numina::approxima::CubicSpline</a>&lt; X, Y &gt;::boundary </td>
+          <td class="memname"><a class="el" href="approxima_2core_2policies_8hpp.html#a7cb07a1ff29117dadcb5b0bdd68dd6f1">SplineBoundary</a> <a class="el" href="classnumina_1_1approxima_1_1CubicSpline.html">numina::approxima::CubicSpline</a>&lt; X, Y &gt;::boundary </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -176,7 +176,7 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>Boundary condition the spline was built with. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00278">278</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00282">282</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
 </div>
 </div>
@@ -200,7 +200,7 @@ template&lt;Coordinate X, class Y &gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">SplineBoundary&#160;</td>
+          <td class="paramtype"><a class="el" href="approxima_2core_2policies_8hpp.html#a7cb07a1ff29117dadcb5b0bdd68dd6f1">SplineBoundary</a>&#160;</td>
           <td class="paramname"><em>boundary</em> = <code>SplineBoundary::natural</code>, </td>
         </tr>
         <tr>
@@ -245,7 +245,7 @@ template&lt;Coordinate X, class Y &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The spline, or an <a class="el" href="structnumina_1_1approxima_1_1Error.html" title="Description of a failed operation.">Error</a> (singular_system if the system is singular). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00042">42</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00046">46</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
 </div>
 </div>
@@ -276,7 +276,7 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>The samples the spline was built from. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00276">276</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00280">280</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
 </div>
 </div>
@@ -308,9 +308,9 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>First derivative \(S&#39;(q)\). </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00200">200</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00204">204</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
 
 </div>
 </div>
@@ -342,9 +342,9 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>Value of the spline at q. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00176">176</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00180">180</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
 
 </div>
 </div>
@@ -385,11 +385,11 @@ template&lt;Coordinate X, class Y &gt; </div>
 </div><div class="memdoc">
 <p>Exact integral of the cubic pieces over [a, b]. </p><dl class="section return"><dt>Returns</dt><dd>The integral, oriented as integral(b, a) == -integral(a, b). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00236">236</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00240">240</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00236">numina::approxima::CubicSpline&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>, and <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00240">numina::approxima::CubicSpline&lt; X, Y &gt;::integral()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00236">numina::approxima::CubicSpline&lt; X, Y &gt;::integral()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00240">numina::approxima::CubicSpline&lt; X, Y &gt;::integral()</a>.</p>
 
 </div>
 </div>
@@ -421,14 +421,14 @@ template&lt;Coordinate X, class Y &gt; </div>
 
 <p>Second derivative \(S&#39;&#39;(q)\), linear on each cell and continuous across the nodes. </p>
 
-<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00219">219</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html#l00223">223</a> of file <a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00013">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
+<p class="reference">References <a class="el" href="approxima_2core_2policies_8hpp_source.html#l00019">numina::approxima::EvaluationOptions::extrapolation</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/tmp/claude-0/-home-claude/68844e4e-3b1e-5840-9d73-6cc0df96a37b/scratchpad/docs-tree/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a></li>
+<li>/home/claude/numina/modules/interpolation/include/approxima/interpolation/<a class="el" href="approxima_2interpolation_2spline_8hpp_source.html">spline.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
