@@ -15,7 +15,8 @@ References `§` point to the design document `design_storage_array_high_performa
 
 - [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo a bisezione, errori via `std::expected`. Branch `feature/quadrature`, commit `173f36b`
 - [x] Verifica: 495/495 check (g++ 13 con ASan/UBSan, clang 20 + libc++ 20), 20/20 CTest con clang 20 + libc++, confronto con mpmath a 30 cifre su 6 integrandi a due tolleranze
-- [ ] Intervalli infiniti (trasformazioni per (-inf, inf) e semirette); oggi `invalid_interval`
+- [x] Intervalli infiniti: `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line` (cambio di variabile sul driver). Code non integrabili possono dare un valore finito senza errore: limite documentato, da risolvere con un criterio di coda affidabile
+- [x] `subdivision_underflow`: un sottointervallo che non si può più bisecare in virgola mobile è un errore, non una convergenza
 - [ ] Tanh-sinh per estremi singolari (`1/sqrt(x)` costa circa 1800 valutazioni a 1e-10)
 - [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
 - [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente

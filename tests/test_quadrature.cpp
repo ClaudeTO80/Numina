@@ -336,6 +336,154 @@ void test_adaptive_rel_tolerance_respected() {
     }
 }
 
+
+// ---------------------------------------------------------------------------
+// Layer 4: infinite intervals (change of variable onto a finite interval).
+// ---------------------------------------------------------------------------
+
+void test_infinite_half_line_exponential() {
+    // Integral of exp(-x) over [0, inf) = 1.
+    auto r = numina::quadrature::integrate_to_infinity(
+        [](double x) { return std::exp(-x); }, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - 1.0) < 1e-9);
+        report("exp(-x) on [0,inf)", r->value, 1.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_infinite_half_line_rational() {
+    // Integral of 1/(1+x^2) over [0, inf) = pi/2.
+    auto r = numina::quadrature::integrate_to_infinity(
+        [](double x) { return 1.0 / (1.0 + x * x); }, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - std::numbers::pi / 2.0) < 1e-9);
+        report("1/(1+x^2) on [0,inf)", r->value, std::numbers::pi / 2.0, r->evaluations,
+               r->subintervals);
+    }
+}
+
+void test_infinite_half_line_shifted_start() {
+    // Integral of 1/x^2 over [1, inf) = 1.
+    auto r = numina::quadrature::integrate_to_infinity(
+        [](double x) { return 1.0 / (x * x); }, 1.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - 1.0) < 1e-9);
+        report("1/x^2 on [1,inf)", r->value, 1.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_infinite_half_line_slow_decay() {
+    // Integral of x^(-3/2) over [1, inf) = 2. Algebraic decay: the transform
+    // stretches the tail, so this is a stress case for the driver.
+    numina::quadrature::Options opt;
+    opt.abs_tol = 1e-8;
+    opt.rel_tol = 1e-8;
+    opt.max_subdivisions = 2000;
+    auto r = numina::quadrature::integrate_to_infinity(
+        [](double x) { return std::pow(x, -1.5); }, 1.0, opt);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - 2.0) < 1e-6);
+        report("x^-1.5 on [1,inf)", r->value, 2.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_infinite_from_negative_infinity() {
+    // Integral of exp(x) over (-inf, 0] = 1.
+    auto r = numina::quadrature::integrate_from_infinity(
+        [](double x) { return std::exp(x); }, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value - 1.0) < 1e-9);
+        report("exp(x) on (-inf,0]", r->value, 1.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_infinite_whole_line() {
+    // Integral of exp(-x^2) over (-inf, inf) = sqrt(pi).
+    auto g = numina::quadrature::integrate_whole_line(
+        [](double x) { return std::exp(-x * x); });
+    CHECK(g.has_value());
+    if (g) {
+        CHECK(std::abs(g->value - std::sqrt(std::numbers::pi)) < 1e-9);
+        report("exp(-x^2) on R", g->value, std::sqrt(std::numbers::pi), g->evaluations,
+               g->subintervals);
+    }
+
+    // Integral of 1/(1+x^2) over R = pi. Symmetric about 0 and slow at the tails.
+    auto c = numina::quadrature::integrate_whole_line(
+        [](double x) { return 1.0 / (1.0 + x * x); });
+    CHECK(c.has_value());
+    if (c) {
+        CHECK(std::abs(c->value - std::numbers::pi) < 1e-9);
+        report("1/(1+x^2) on R", c->value, std::numbers::pi, c->evaluations, c->subintervals);
+    }
+}
+
+void test_infinite_only_finite_points_evaluated() {
+    // Every evaluation point must be finite: the transform must never leak
+    // an infinite or NaN abscissa into the integrand.
+    bool all_finite = true;
+    auto f = [&all_finite](double x) {
+        if (!std::isfinite(x)) {
+            all_finite = false;
+        }
+        return std::exp(-x * x);
+    };
+    auto r = numina::quadrature::integrate_whole_line(f);
+    CHECK(r.has_value());
+    CHECK(all_finite);
+}
+
+void test_infinite_evaluation_count_matches() {
+    int calls = 0;
+    auto r = numina::quadrature::integrate_to_infinity(
+        [&calls](double x) { ++calls; return std::exp(-x); }, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(r->evaluations == static_cast<std::size_t>(calls));
+    }
+}
+
+void test_infinite_oscillatory_tail_fails_cleanly() {
+    // Integral of sin(x)/x over [0, inf) = pi/2, but the integrand is not
+    // absolutely integrable. The driver may converge slowly or stop at the
+    // subdivision limit. It must never report non_finite_integrand, which would
+    // mean an infinite abscissa leaked into the integrand.
+    numina::quadrature::Options opt;
+    opt.abs_tol = 1e-8;
+    opt.rel_tol = 1e-8;
+    opt.max_subdivisions = 2000;
+    auto r = numina::quadrature::integrate_to_infinity(
+        [](double x) { return x == 0.0 ? 1.0 : std::sin(x) / x; }, 0.0, opt);
+    if (r) {
+        CHECK(std::abs(r->value - std::numbers::pi / 2.0) < 1e-6);
+    } else {
+        CHECK(r.error() == numina::Error::max_subdivisions_reached);
+    }
+}
+
+void test_infinite_invalid_endpoint() {
+    auto f = [](double x) { return std::exp(-x); };
+    CHECK(numina::quadrature::integrate_to_infinity(f, HUGE_VAL).error() ==
+          numina::Error::invalid_interval);
+    CHECK(numina::quadrature::integrate_from_infinity(f, std::nan("")).error() ==
+          numina::Error::invalid_interval);
+}
+
+void test_infinite_invalid_tolerance_forwarded() {
+    numina::quadrature::Options bad;
+    bad.abs_tol = -1.0;
+    auto f = [](double x) { return std::exp(-x); };
+    CHECK(numina::quadrature::integrate_to_infinity(f, 0.0, bad).error() ==
+          numina::Error::invalid_tolerance);
+    CHECK(numina::quadrature::integrate_whole_line(f, bad).error() ==
+          numina::Error::invalid_tolerance);
+}
+
 } // namespace
 
 int main() {
@@ -361,6 +509,19 @@ int main() {
     test_adaptive_non_finite_integrand();
     test_adaptive_subdivision_limit();
     test_adaptive_rel_tolerance_respected();
+
+    std::printf("Infinite intervals\n");
+    test_infinite_half_line_exponential();
+    test_infinite_half_line_rational();
+    test_infinite_half_line_shifted_start();
+    test_infinite_half_line_slow_decay();
+    test_infinite_from_negative_infinity();
+    test_infinite_whole_line();
+    test_infinite_only_finite_points_evaluated();
+    test_infinite_evaluation_count_matches();
+    test_infinite_invalid_endpoint();
+    test_infinite_invalid_tolerance_forwarded();
+    test_infinite_oscillatory_tail_fails_cleanly();
 
     std::printf("%d/%d quadrature checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

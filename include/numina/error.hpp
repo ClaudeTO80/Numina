@@ -69,6 +69,10 @@ enum class Error : std::uint8_t {
     max_subdivisions_reached,
     /// The integrand returned a NaN or infinite value at an evaluation point.
     non_finite_integrand,
+    /// An adaptive subinterval can no longer be bisected in floating point
+    /// (its midpoint equals an endpoint) while the tolerance is still unmet.
+    /// Typical of non-integrable tails, for example 1/x on [1, inf).
+    subdivision_underflow,
 };
 
 /**
@@ -99,6 +103,7 @@ enum class Error : std::uint8_t {
         case Error::invalid_tolerance:        return "quadrature tolerance is invalid";
         case Error::max_subdivisions_reached: return "quadrature subdivision limit reached";
         case Error::non_finite_integrand:     return "integrand is not finite";
+        case Error::subdivision_underflow:    return "subinterval cannot be bisected further";
     }
     return "unknown error";
 }

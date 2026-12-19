@@ -468,7 +468,8 @@ call still returns a value, with `converged == false`.
 
 ## Known limitations
 
-- **1D quadrature has no infinite intervals yet**: `integrate` returns `invalid_interval` for non-finite endpoints. Endpoint singularities converge slowly (`1/sqrt(x)` needs about 1800 evaluations at 1e-10). The error estimate is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate.
+- **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
+- **1D quadrature: endpoint singularities converge slowly** (`1/sqrt(x)` needs about 1800 evaluations at 1e-10). The error estimate is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate.
 - **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
   nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
   provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as
