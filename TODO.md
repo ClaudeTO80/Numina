@@ -11,20 +11,18 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Namespace uniformati sotto `numina::`: `numina::matrix`, `numina::linalg`, `numina::approxima`, `numina::spectrum`. Verificato con clang 20 + libc++ 20: 19/19 test di default, 510/510 dense ops, 36/36 allocazioni dense, 33/33 sparse direct
 - [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
 
-## 0b. Quadratura 1D (`include/numina/quadrature/`)
+## 0b. Quadratura 1D (`include/numina/quadrature/`, `backend/quadpack.hpp`)
 
-- [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo a bisezione, errori via `std::expected`. Branch `feature/quadrature`, commit `173f36b`
-- [x] Verifica: 495/495 check (g++ 13 con ASan/UBSan, clang 20 + libc++ 20), 20/20 CTest con clang 20 + libc++, confronto con mpmath a 30 cifre su 6 integrandi a due tolleranze
-- [x] Intervalli infiniti: `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line` (cambio di variabile sul driver). Code non integrabili possono dare un valore finito senza errore: limite documentato, da risolvere con un criterio di coda affidabile
-- [x] `subdivision_underflow`: un sottointervallo che non si può più bisecare in virgola mobile è un errore, non una convergenza
-- [x] Tanh-sinh per estremi singolari (`tanh_sinh`, livelli a passo dimezzato): `1/sqrt(x)` in 95 valutazioni contro 1335 dell'adattivo; `x^(-0.9)` esatto. Singolarità non risolte in virgola mobile vengono rifiutate con `subdivision_underflow`
-- [ ] Integrando che riceve anche la distanza dall'estremo (`f(x, d)`), per eliminare il limite su `1/sqrt(x(1-x))` a x = 1
-- [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
-- [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente
-- [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy
-- [ ] Clenshaw-Curtis o Fejér per integrandi lisci
-- [ ] Breakpoint interni per integrandi con singolarità note
-- [ ] Heap del driver adattivo su `arena` per un regime senza allocazioni
+- [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo nativo, errori via `std::expected` (`numina::quadrature::native`)
+- [x] Intervalli infiniti (`integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`) e `tanh_sinh` per estremi singolari, entrambi nativi
+- [x] Backend QUADPACK opzionale (`NUMINA_QUADPACK=ON`, `3rdParty/quadpack` fissato a `ab42d50`): primario nelle API pubbliche, con `Result::backend`. Shim C con contesto `thread_local` e workspace `calloc`; eccezioni rilanciate all'host; test `test_quadpack.cpp` 65/65, ASan/UBSan puliti; `find_package` verificato con un consumer esterno
+- [x] Toolchain: `-stdlib=libc++` solo sulle righe di link C++ (`CMAKE_CXX_LINK_FLAGS`), non più su tutti i linguaggi. Suite completa di default 20/20 dopo il cambio
+- [ ] Driver nativo: l'errore stimato non è un limite. Manca la tolleranza su `x^-0.9` su [0,1] e su `x^-1.5` su [1,inf) e dichiara successo. Da correggere con estrapolazione (QAGS/QAGI) o con una stima conservativa
+- [ ] Verifica su Windows: link di `numina_qp.dll` (MinGW-w64, `-static`) con un consumer MSVC e `lib.exe /def:`. Oggi solo export e dipendenze controllati. Rinviata su richiesta
+- [ ] Silenziare `xerror` di QUADPACK (stderr) senza modificare il sorgente fissato
+- [ ] Integrando che riceve anche la distanza dall'estremo (`f(x, d)`), per eliminare il limite su `1/sqrt(x(1-x))` a x = 1 nel backend nativo
+- [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy nel driver nativo
+- [ ] Heap del driver nativo su `arena` per un regime senza allocazioni
 - [ ] Decisione di API per integrandi vettoriali (`std::span`)
 
 ## 1. Dense storage

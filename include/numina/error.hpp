@@ -73,6 +73,12 @@ enum class Error : std::uint8_t {
     /// (its midpoint equals an endpoint) while the tolerance is still unmet.
     /// Typical of non-integrable tails, for example 1/x on [1, inf).
     subdivision_underflow,
+    /// QUADPACK detected roundoff error that prevents the requested tolerance.
+    roundoff_detected,
+    /// QUADPACK found extremely bad integrand behaviour at some point.
+    ill_behaved_integrand,
+    /// QUADPACK judges the integral divergent or too slowly convergent.
+    integral_divergent,
 };
 
 /**
@@ -104,6 +110,9 @@ enum class Error : std::uint8_t {
         case Error::max_subdivisions_reached: return "quadrature subdivision limit reached";
         case Error::non_finite_integrand:     return "integrand is not finite";
         case Error::subdivision_underflow:    return "subinterval cannot be bisected further";
+        case Error::roundoff_detected:        return "roundoff error prevents the tolerance";
+        case Error::ill_behaved_integrand:    return "integrand is extremely ill-behaved";
+        case Error::integral_divergent:       return "integral is divergent or too slowly convergent";
     }
     return "unknown error";
 }
