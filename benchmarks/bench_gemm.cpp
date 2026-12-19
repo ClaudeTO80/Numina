@@ -139,6 +139,7 @@ int run_size(std::size_t n, int reps) {
 
 } // namespace
 
+/// @brief Entry point: times the matrix-matrix product for a range of sizes.
 int main() {
     // Sizes are chosen so that padding really happens: lda = ceil(n/8)*8.
     //   250 -> lda 256 (padded), 500 -> lda 504 (padded),

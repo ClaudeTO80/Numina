@@ -56,6 +56,7 @@ public:
     explicit RealFFTPlan(std::size_t size,
                          Normalization normalization = Normalization::Inverse);
 
+    /// @brief Destructor. Releases the plan and its internal state.
     ~RealFFTPlan();
 
     /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
@@ -63,7 +64,9 @@ public:
     /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlan& operator=(RealFFTPlan&&) noexcept;
 
+    /// @brief Copy constructor is disabled: a plan owns its internal state.
     RealFFTPlan(const RealFFTPlan&) = delete;
+    /// @brief Copy assignment is disabled: a plan owns its internal state.
     RealFFTPlan& operator=(const RealFFTPlan&) = delete;
 
     /** @brief Length of the real sequence N, or 0 if the plan was moved from. */
@@ -149,7 +152,7 @@ public:
 
 private:
     struct Impl;
-    std::unique_ptr<Impl> impl_;
+    std::unique_ptr<Impl> impl_; ///< Pimpl pointer to the internal state.
 };
 
 // Explicit instantiation declarations; the definitions are in src/real_plan.cpp.

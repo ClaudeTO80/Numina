@@ -1,3 +1,7 @@
+/**
+ * @file spline.hpp
+ * @brief Cubic spline interpolation with natural, clamped, not-a-knot or periodic boundaries.
+ */
 #pragma once
 #include <expected>
 
@@ -279,11 +283,12 @@ public:
 
 private:
     struct Location {
-        std::size_t interval{};
-        bool clamped{false};
-        std::optional<Y> endpoint;
+        std::size_t interval{}; ///< Interval index of a location, used by the evaluation.
+        bool clamped{false}; ///< True if the query lies in the clamped tail (beyond an end of the range).
+        std::optional<Y> endpoint; ///< Value of the nearest end sample, used when the query is clamped beyond the range.
     };
 
+    /// @brief Builds the spline from validated samples and allocates the coefficient arrays.
     CubicSpline(SampleSet<X, Y> data, SplineBoundary boundary, EvaluationOptions options)
         : data_(std::move(data)), boundary_(boundary), options_(options) {
         const auto& s = data_.samples();
@@ -292,12 +297,14 @@ private:
         // Coefficients are completed after the second-derivative system is solved.
     }
 
+    /// @brief Value of the spline primitive (the antiderivative) on interval i, at offset x.
     [[nodiscard]] Y primitive(std::size_t i, double x) const {
         const double dx = x - static_cast<double>(data_[i].x);
         return a_[i] * dx + b_[i] * (dx*dx*0.5)
              + c_[i] * (dx*dx*dx/3.0) + d_[i] * (dx*dx*dx*dx/4.0);
     }
 
+    /// @brief Integral of the linear extension of the spline beyond one end of the range.
     [[nodiscard]] Y linear_tail_integral(bool right, double from, double to) const {
         const auto& s = data_.samples();
         if (!right) {
@@ -314,6 +321,7 @@ private:
         return s.back().y*(u1-u0)+slope*((u1*u1-u0*u0)*0.5);
     }
 
+    /// @brief Computes the cubic coefficients of every interval from the second derivatives.
     void build_coefficients() {
         const auto& s = data_.samples();
         for (std::size_t i = 0; i + 1 < s.size(); ++i) {
@@ -326,6 +334,7 @@ private:
         }
     }
 
+    /// @brief Locates the query: the interval, and whether it lies in a clamped tail.
     [[nodiscard]] Result<Location> locate(X q) const {
         const auto& s = data_.samples();
         if (!std::isfinite(static_cast<double>(q)))
@@ -339,10 +348,15 @@ private:
         return Location{search::interval(coordinates_, q), false, std::nullopt};
     }
 
-    SampleSet<X, Y> data_;
-    SplineBoundary boundary_;
-    EvaluationOptions options_;
-    std::vector<Y> second_, a_, b_, c_, d_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    SplineBoundary boundary_; ///< Boundary condition selected for the spline.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<Y> second_; ///< Second derivatives at the samples.
+    std::vector<Y> a_;      ///< Constant coefficient of each interval.
+    std::vector<Y> b_;      ///< Linear coefficient of each interval.
+    std::vector<Y> c_;      ///< Quadratic coefficient of each interval.
+    std::vector<Y> d_;      ///< Cubic coefficient of each interval.
+    /// @brief Abscissae of the samples, cached for the interval search.
     std::vector<X> coordinates_ = [&] {
         std::vector<X> result;
         result.reserve(data_.size());

@@ -32,8 +32,19 @@ INPUT                  = docs/doxygen/mainpage.md \
                          modules/spectral/docs/doxygen/algorithms.md \
                          include/numina \
                          modules/interpolation/include \
-                         modules/spectral/include
-FILE_PATTERNS          = *.hpp *.md
+                         modules/spectral/include \
+                         src \
+                         tests \
+                         benchmarks \
+                         prototypes \
+                         modules/interpolation/src \
+                         modules/interpolation/tests \
+                         modules/interpolation/examples \
+                         modules/spectral/src \
+                         modules/spectral/tests \
+                         modules/spectral/examples \
+                         modules/spectral/benchmarks
+FILE_PATTERNS          = *.hpp *.h *.cpp *.c *.F90 *.md
 RECURSIVE              = YES
 USE_MDFILE_AS_MAINPAGE = docs/doxygen/mainpage.md
 MARKDOWN_SUPPORT       = YES

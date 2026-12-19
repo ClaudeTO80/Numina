@@ -1,3 +1,7 @@
+/**
+ * @file akima.hpp
+ * @brief Akima cubic interpolation: C1 piecewise cubic that avoids overshoot near outliers.
+ */
 #pragma once
 #include <expected>
 
@@ -201,10 +205,12 @@ private:
         return value;
     }
 
+    /// @brief Difference of two abscissae, as a double.
     [[nodiscard]] static double dx(X a, X b) {
         return static_cast<double>(a) - static_cast<double>(b);
     }
 
+    /// @brief Cubic coefficients of the polynomial on interval i.
     [[nodiscard]] std::array<double, 4> coefficients(std::size_t i) const {
         const auto& s = data_.samples();
         const double y0 = static_cast<double>(s[i].y);
@@ -215,6 +221,7 @@ private:
                 2.0 * (y0 - y1) + hm0 + hm1};
     }
 
+    /// @brief Checks that the query is finite and, under the reject policy, inside the domain.
     [[nodiscard]] Result<bool> check_query(X q) const {
         if (!std::isfinite(static_cast<double>(q)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Query coordinate is not finite"});
@@ -224,6 +231,7 @@ private:
         return true;
     }
 
+    /// @brief Index of the interval that contains the query.
     [[nodiscard]] std::size_t interval(X q) const {
         const auto& s = data_.samples();
         auto it = std::upper_bound(s.begin(), s.end(), q,
@@ -231,9 +239,11 @@ private:
         return it == s.begin() ? 0 : static_cast<std::size_t>(it - s.begin() - 1);
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<double> h_, secants_, slopes_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<double> h_;       ///< Interval lengths.
+    std::vector<double> secants_; ///< Secant slopes of the intervals.
+    std::vector<double> slopes_;  ///< Slope at each sample (Akima estimate).
 };
 
 } // namespace numina::approxima

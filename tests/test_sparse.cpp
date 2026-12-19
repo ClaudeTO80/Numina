@@ -23,6 +23,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -416,6 +417,7 @@ void test_from_triplets_allocation_failure_is_an_error() {
 
 } // namespace
 
+/// @brief Entry point: runs the sparse matrix storage test cases of this file.
 int main() {
     test_from_triplets_allocation_failure_is_an_error();
     test_from_triplets_csr();

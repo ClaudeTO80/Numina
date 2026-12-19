@@ -28,6 +28,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -2034,6 +2035,7 @@ void test_ordered_schur(std::mt19937& rng) {
 
 } // namespace
 
+/// @brief Entry point: runs the dense matrix operators and views test cases of this file.
 int main() {
     std::mt19937 rng(20261215);
 

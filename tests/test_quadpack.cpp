@@ -26,6 +26,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -302,6 +303,7 @@ void test_subdivision_limit_maps_to_error() {
 
 } // namespace
 
+/// @brief Entry point: runs the the QUADPACK quadrature backend test cases of this file.
 int main() {
     std::printf("Dispatch\n");
     test_dispatch_selects_quadpack();

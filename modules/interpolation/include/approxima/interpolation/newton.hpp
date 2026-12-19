@@ -1,3 +1,7 @@
+/**
+ * @file newton.hpp
+ * @brief Newton divided-difference interpolating polynomial.
+ */
 #pragma once
 #include <expected>
 
@@ -91,6 +95,7 @@ public:
     [[nodiscard]] const std::vector<Y>& coefficients() const noexcept { return coefficients_; }
 
 private:
+    /// @brief Derivative of the Newton polynomial at q, without checking the domain.
     [[nodiscard]] Y derivative_unchecked(X q) const {
         const auto& s = data_.samples();
         // Simultaneous nested evaluation of polynomial and its first derivative.
@@ -104,9 +109,11 @@ private:
         return deriv;
     }
 
+    /// @brief True if q lies outside the sample range.
     [[nodiscard]] bool outside(X q) const noexcept {
         return q < data_[0].x || q > data_[data_.size() - 1].x;
     }
+    /// @brief Value of the Newton polynomial at q, without checking the domain.
     [[nodiscard]] Y evaluate_unchecked(X q) const {
         const auto& s = data_.samples();
         Y value = coefficients_.back();
@@ -116,9 +123,9 @@ private:
         return value;
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<Y> coefficients_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<Y> coefficients_; ///< Divided-difference coefficients of the Newton form.
 };
 
 } // namespace numina::approxima

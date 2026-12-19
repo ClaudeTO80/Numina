@@ -13,6 +13,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -74,6 +75,7 @@ void test_csc() {
 
 } // namespace
 
+/// @brief Entry point: runs the sparse matrix arithmetic test cases of this file.
 int main() {
     test_scalar_product_keeps_pattern();
     test_left_scalar_and_compound();

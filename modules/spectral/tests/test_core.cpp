@@ -1,3 +1,7 @@
+/**
+ * @file test_core.cpp
+ * @brief Tests the core FFT API: transforms, normalization and plan behaviour.
+ */
 #include <fft/fft.hpp>
 
 #include <algorithm>
@@ -101,6 +105,7 @@ double max_abs_error(const std::vector<std::complex<double>>& a,
 
 } // namespace
 
+/// @brief Records a failed check with its location; unlike assert it is active in Release builds too.
 #define FFT_TEST_CHECK(cond)                                    \
     do {                                                        \
         if (!(cond)) report_failure(#cond, __FILE__, __LINE__); \
@@ -1563,6 +1568,7 @@ static void test_real_valued_nd(const std::array<std::size_t, Rank>& dims) {
         });
 }
 
+/// @brief Entry point: runs the core FFT test cases of this file.
 int main() {
     test_simple_api();
     test_radix_kernels();

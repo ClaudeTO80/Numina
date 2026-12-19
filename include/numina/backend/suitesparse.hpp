@@ -105,17 +105,23 @@ public:
         return x;
     }
 
+    /// @brief Destructor. Frees the CHOLMOD factor and the common workspace.
     ~CholmodCholesky() {
         cholmod_free_factor(&L_, &c_);
         cholmod_finish(&c_);
     }
 
+    /// @brief Copy constructor is disabled: the factor is owned by this object.
     CholmodCholesky(const CholmodCholesky&) = delete;
+    /// @brief Copy assignment is disabled.
     CholmodCholesky& operator=(const CholmodCholesky&) = delete;
+    /// @brief Move constructor is disabled: the CHOLMOD handles are tied to this object.
     CholmodCholesky(CholmodCholesky&&) = delete;
+    /// @brief Move assignment is disabled.
     CholmodCholesky& operator=(CholmodCholesky&&) = delete;
 
 private:
+    /// @brief Default constructor: starts CHOLMOD and selects the LL' Cholesky factorization.
     CholmodCholesky() {
         cholmod_start(&c_);
         // Default is LDL' (accepts indefinite matrices). final_ll = 1 selects the
@@ -144,8 +150,8 @@ private:
         return sp;
     }
 
-    cholmod_common c_{};
-    cholmod_factor* L_ = nullptr;
+    cholmod_common c_{}; ///< CHOLMOD common structure: parameters and workspace.
+    cholmod_factor* L_ = nullptr; ///< Cholesky factor L, owned by CHOLMOD; null until a factorization exists.
 };
 
 } // namespace numina::linalg

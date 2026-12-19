@@ -1,3 +1,7 @@
+/**
+ * @file image_clean.cpp
+ * @brief Example command-line tool: low-, high-, band-pass or band-stop filtering of an image.
+ */
 // Image cleaning: load an image with stb, filter each colour channel in the
 // 2D frequency domain, and save the result with stb.
 //
@@ -17,8 +21,10 @@
 //   .hdr: Radiance RGBE, which keeps an 8-bit mantissa per channel. Use .pfm for precision.
 // Alpha channels (2- and 4-channel images) are copied unchanged.
 
+/// @brief Includes the stb_image implementation in this translation unit.
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb/stb_image.h"
+/// @brief Includes the stb_image_write implementation in this translation unit.
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb/stb_image_write.h"
 
@@ -174,6 +180,7 @@ bool save_image(const std::string& path, const Image& img) {
 
 } // namespace
 
+/// @brief Entry point: parses the command line and filters the image.
 int main(int argc, char** argv) {
     std::vector<std::string> positional;
     float transition = 0.0f;

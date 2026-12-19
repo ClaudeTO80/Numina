@@ -1,3 +1,7 @@
+/**
+ * @file grid_nd.hpp
+ * @brief Regular N-dimensional grid of values with one coordinate axis per dimension.
+ */
 #pragma once
 #include <expected>
 #include "../core/result.hpp"
@@ -63,7 +67,9 @@ public:
     /// The values in row-major order.
     const std::vector<Y>& values() const noexcept { return values_; }
 private:
+    /// @brief Builds the grid from validated axes and values, with sizes checked by the caller.
     GridND(axes_type a,std::vector<Y> v):axes_(std::move(a)),values_(std::move(v)){}
-    axes_type axes_; std::vector<Y> values_;
+    axes_type axes_;          ///< Coordinate axes of the grid, one per dimension.
+    std::vector<Y> values_;   ///< Values of the grid, in row-major order.
 };
 }

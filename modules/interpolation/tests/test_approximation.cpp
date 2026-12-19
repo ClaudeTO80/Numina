@@ -33,6 +33,7 @@ double max_error_on(const SampleSet<double, double>& set, auto&& model) {
 }
 } // namespace
 
+/// @brief Entry point: runs the approximation test cases of this file.
 int main() {
     // ---------------------------------------------------------------- minimax
     // Closed form. On [-1,1], x^4 = (T_4 + 4 T_2 + 3 T_0)/8. The best degree-3 approximation

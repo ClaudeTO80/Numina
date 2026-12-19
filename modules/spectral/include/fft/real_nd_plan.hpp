@@ -61,6 +61,7 @@ public:
     explicit RealFFTPlanND(Shape<Rank> shape,
                            Normalization normalization = Normalization::Inverse);
 
+    /// @brief Destructor. Releases the plan and its internal state.
     ~RealFFTPlanND();
 
     /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
@@ -68,7 +69,9 @@ public:
     /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     RealFFTPlanND& operator=(RealFFTPlanND&&) noexcept;
 
+    /// @brief Copy constructor is disabled: a plan owns its internal state.
     RealFFTPlanND(const RealFFTPlanND&) = delete;
+    /// @brief Copy assignment is disabled: a plan owns its internal state.
     RealFFTPlanND& operator=(const RealFFTPlanND&) = delete;
 
     /** @brief Number of real elements, the product of the extents; 0 if moved from. */
@@ -139,7 +142,7 @@ public:
 
 private:
     struct Impl;
-    std::unique_ptr<Impl> impl_;
+    std::unique_ptr<Impl> impl_; ///< Pimpl pointer to the internal state.
 };
 
 // Explicit instantiation declarations for the supported ranks. The definitions

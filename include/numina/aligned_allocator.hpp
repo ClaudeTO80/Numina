@@ -43,6 +43,7 @@ public:
         using other = AlignedAllocator<U, Alignment>;
     };
 
+    /// @brief Default constructor. The allocator is stateless and noexcept.
     constexpr AlignedAllocator() noexcept = default;
 
     template <typename U>

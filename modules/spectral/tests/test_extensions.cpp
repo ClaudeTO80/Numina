@@ -1,3 +1,7 @@
+/**
+ * @file test_extensions.cpp
+ * @brief Tests the extensions of the spectrum module: Kaiser windows and batch transforms.
+ */
 // Tests for: in-place 1D transforms, real-to-complex N-D transforms,
 // the 2D real simple API, transition bands in the filters, and edge modes / filter plans.
 
@@ -25,6 +29,7 @@ void report_failure(const char* expression, const char* file, int line) {
     ++g_failures;
 }
 
+/// @brief Records a failed check with its location; the test continues.
 #define EXT_CHECK(cond)                                    \
     do {                                                   \
         if (!(cond)) report_failure(#cond, __FILE__, __LINE__); \
@@ -945,6 +950,7 @@ double ref_i0(double x) {
 
 } // namespace
 
+/// @brief Checks the Kaiser window and the batch transforms.
 void test_kaiser_and_batch() {
     constexpr double fs = 1000.0;
     using SF = numina::spectrum::StreamFilter<double>;
@@ -1085,6 +1091,7 @@ void test_kaiser_and_batch() {
 }
 
 // 13. FilterPlan2D batch: sequential and threaded batches of planes
+/// @brief Checks the two-dimensional batch transforms.
 void test_batch_2d() {
     constexpr std::size_t rows = 17;
     constexpr std::size_t cols = 23;
@@ -1128,6 +1135,7 @@ void test_batch_2d() {
     EXT_CHECK(threw);
 }
 
+/// @brief Entry point: runs the extension test cases of this file.
 int main() {
     test_batch_2d();
     test_inplace_1d();

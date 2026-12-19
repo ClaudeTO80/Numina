@@ -21,6 +21,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -281,6 +282,7 @@ void test_errors_and_empty_input() {
 } // namespace
 
 // Dense symmetric matrix of size k: every node is adjacent to every other.
+/// @brief Builds the adjacency of a clique of k nodes, used by the AMD tests.
 Csr clique_matrix(std::size_t k) {
     std::vector<Tr> t;
     for (std::size_t i = 0; i < k; ++i)
@@ -288,6 +290,7 @@ Csr clique_matrix(std::size_t k) {
     return Csr::from_triplets(k, k, t).value();
 }
 
+/// @brief Checks that the AMD ordering is a permutation of the nodes.
 void test_amd_is_a_permutation() {
     const std::size_t n = 60;
     std::mt19937 gen(11);
@@ -315,6 +318,7 @@ void test_amd_is_a_permutation() {
     CHECK(numina::matrix::approximate_minimum_degree_order(rect).error() == numina::Error::dimension_mismatch);
 }
 
+/// @brief Checks that AMD produces no fill-in on a path and on an arrow matrix.
 void test_amd_path_and_arrow_have_no_fill() {
     const std::size_t n = 40;
     auto path = numina::matrix::approximate_minimum_degree_order(path_matrix(n));
@@ -329,6 +333,7 @@ void test_amd_path_and_arrow_have_no_fill() {
     CHECK(fill.has_value() && *fill == n - 1);  // the hub must not be eliminated first
 }
 
+/// @brief Checks that AMD merges indistinguishable nodes.
 void test_amd_merges_indistinguishable_nodes() {
     // In a clique every order has the same fill, k(k-1)/2, whatever the merging does.
     // A wrong supervariable merge would change the permutation's validity or this count.
@@ -340,6 +345,7 @@ void test_amd_merges_indistinguishable_nodes() {
     CHECK(fill.has_value() && *fill == k * (k - 1) / 2);
 }
 
+/// @brief Checks that the fill of AMD on a grid stays close to that of minimum degree.
 void test_amd_fill_close_to_minimum_degree_on_grid() {
     const Csr A = grid_matrix(20);
     const std::size_t n = A.rows();
@@ -360,6 +366,7 @@ void test_amd_fill_close_to_minimum_degree_on_grid() {
     CHECK(*fill_amd <= *fill_md * 3 / 2);
 }
 
+/// @brief Checks that AMD handles false twins correctly.
 void test_amd_handles_false_twins() {
     // Path of 6 base nodes, each duplicated: the copies are not adjacent to their
     // twin but have the same neighbours, so AMD merges them into supervariables.
@@ -391,6 +398,7 @@ void test_amd_handles_false_twins() {
 }
 
 // Random rectangular matrix with the given density, triplets in row-major order.
+/// @brief Builds a random sparse rectangular matrix with the given density and seed.
 Csr random_rect(std::size_t m, std::size_t n, double dens, unsigned seed) {
     std::mt19937 gen(seed);
     std::uniform_real_distribution<double> u(0.0, 1.0);
@@ -402,11 +410,13 @@ Csr random_rect(std::size_t m, std::size_t n, double dens, unsigned seed) {
 }
 
 // Dense row-major copy of a rectangular matrix, for the oracle comparisons.
+/// @brief Converts a sparse matrix to a dense array, as the oracle of the column tests.
 template <typename M>
 std::vector<T> dense_rect(const M& m) {
     return to_dense(m);
 }
 
+/// @brief Checks that the column graph matches the dense oracle.
 void test_column_graph_matches_dense_oracle() {
     // Columns i and j are adjacent iff some row has a nonzero in both.
     const std::size_t m = 15, n = 11;
@@ -437,6 +447,7 @@ void test_column_graph_matches_dense_oracle() {
     CHECK(numina::matrix::ordering::column_graph(csc) == adj);
 }
 
+/// @brief Checks that permute_columns matches the dense oracle.
 void test_permute_columns_matches_dense_oracle() {
     const std::size_t m = 9, n = 7;
     const Csr A = random_rect(m, n, 0.4, 8);
@@ -456,6 +467,7 @@ void test_permute_columns_matches_dense_oracle() {
     CHECK(numina::matrix::permute_columns(A, {0, 1}).error() == numina::Error::invalid_structure);
 }
 
+/// @brief Checks that COLAMD handles rectangular matrices.
 void test_colamd_handles_rectangular_matrices() {
     for (auto [m, n] : {std::pair<std::size_t, std::size_t>{40, 30}, {30, 40}, {1, 9}, {9, 1}}) {
         const Csr A = random_rect(m, n, 0.2, 13);
@@ -469,6 +481,7 @@ void test_colamd_handles_rectangular_matrices() {
     CHECK(qe.has_value() && qe->empty());
 }
 
+/// @brief Checks that COLAMD orders a dense column last.
 void test_colamd_puts_dense_column_last() {
     // Column 0 has an entry in every row; the other columns have one entry each
     // in their own row. AᵀA is an arrow centred on column 0: it must come last.
@@ -493,6 +506,7 @@ void test_colamd_puts_dense_column_last() {
     CHECK(fill_nat.has_value() && *fill_nat > *fill);
 }
 
+/// @brief Checks the fill of COLAMD on a block clique.
 void test_colamd_block_clique_fill() {
     // Column blocks of size s, each block sharing one row: AᵀA is a disjoint union
     // of cliques K_s. Every order gives the same fill, s(s-1)/2 per block.
@@ -509,6 +523,7 @@ void test_colamd_block_clique_fill() {
     CHECK(fill.has_value() && *fill == blocks * (size * (size - 1) / 2));
 }
 
+/// @brief Checks that a dense row is skipped in the ordering only, not in the permutation.
 void test_colamd_skips_dense_row_in_ordering_only() {
     // Row 0 is dense (every column). With n = 200 the threshold is 10*sqrt(200) ≈ 141,
     // so the row is left out of the ordering graph. The result must still be a permutation.
@@ -525,6 +540,7 @@ void test_colamd_skips_dense_row_in_ordering_only() {
     CHECK(!numina::matrix::ordering::column_graph(A)[5].empty());
 }
 
+/// @brief Checks that COLAMD gives less fill than the natural order on a grid.
 void test_colamd_beats_natural_on_grid() {
     // Measured: COLAMD 2096, natural 3056 on this 12x12 grid. The bound checks
     // that the ordering helps, not the exact figure.
@@ -540,6 +556,7 @@ void test_colamd_beats_natural_on_grid() {
     CHECK(fill.has_value() && *fill < *fill_nat);
 }
 
+/// @brief Entry point: runs the ordering test cases of this file.
 int main() {
     test_colamd_beats_natural_on_grid();
     test_column_graph_matches_dense_oracle();

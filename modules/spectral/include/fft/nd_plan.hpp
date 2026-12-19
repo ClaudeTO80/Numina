@@ -51,6 +51,7 @@ public:
     explicit FFTPlanND(Shape<Rank> shape,
                        Normalization normalization = Normalization::Inverse);
 
+    /// @brief Destructor. Releases the plan and its internal state.
     ~FFTPlanND();
 
     /// Move constructor. The source is left in a valid but unspecified state; reassign it before use.
@@ -58,7 +59,9 @@ public:
     /// Move assignment. The source is left in a valid but unspecified state; reassign it before use.
     FFTPlanND& operator=(FFTPlanND&&) noexcept;
 
+    /// @brief Copy constructor is disabled: a plan owns its internal state.
     FFTPlanND(const FFTPlanND&) = delete;
+    /// @brief Copy assignment is disabled: a plan owns its internal state.
     FFTPlanND& operator=(const FFTPlanND&) = delete;
 
     /** @brief Number of elements, the product of the extents; 0 if moved from. */
@@ -114,7 +117,7 @@ public:
 
 private:
     struct Impl;
-    std::unique_ptr<Impl> impl_;
+    std::unique_ptr<Impl> impl_; ///< Pimpl pointer to the internal state.
 };
 
 // Explicit instantiation declarations for the supported ranks. The definitions

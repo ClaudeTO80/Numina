@@ -10,6 +10,7 @@ module numina_qp_shim
     implicit none
     private
 
+    !> @brief C-callable integrand evaluation, implemented in the C layer.
     interface
         real(c_double) function numina_qp_eval(x) bind(C, name="numina_qp_eval")
             import :: c_double

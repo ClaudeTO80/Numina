@@ -76,6 +76,7 @@ struct SparseDirectReport {
  */
 class SparseDirectFactorization {
 public:
+    /// @brief Destructor. Virtual, so that the factorization is released through the base pointer.
     virtual ~SparseDirectFactorization() = default;
 
     /// Backend and fallback information, fixed at factorization time.

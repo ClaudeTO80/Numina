@@ -1,3 +1,7 @@
+/**
+ * @file filter_edges.cpp
+ * @brief Example: measures the error that the edge handling introduces near the ends of a filtered signal.
+ */
 // Filtering a non-periodic signal: why the edge mode matters.
 //
 // The transform treats the record as periodic. A ramp has different first and last
@@ -23,6 +27,7 @@ double edge_error(const std::vector<double>& y, const std::vector<double>& x, st
 
 } // namespace
 
+/// @brief Entry point: runs the edge-effects example.
 int main() {
     constexpr double fs = 1000.0;
     constexpr std::size_t n = 1000;

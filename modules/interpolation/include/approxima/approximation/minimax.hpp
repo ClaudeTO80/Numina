@@ -201,6 +201,7 @@ public:
     double domain_max() const noexcept { return domain_.upper(); }
 
 private:
+    /// @brief Stores the minimax coefficients, the scaled domain and the convergence information.
     MinimaxPolynomial(std::vector<double> coefficients, detail::ScaledDomain domain,
                       EvaluationOptions options, const SampleSet<X, Y>& data,
                       double level, std::size_t iterations, bool converged)

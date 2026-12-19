@@ -1,3 +1,7 @@
+/**
+ * @file linear.hpp
+ * @brief Piecewise linear interpolation over an ordered set of samples.
+ */
 #pragma once
 #include <expected>
 #include "../data/sample_set.hpp"
@@ -117,8 +121,8 @@ public:
         return total;
     }
 private:
-    SampleSet<X,Y> data_;
-    EvaluationOptions options_;
-    std::vector<X> coordinates_ = [&]{ std::vector<X> v; v.reserve(data_.size()); for(const auto& p:data_.samples()) v.push_back(p.x); return v; }();
+    SampleSet<X,Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<X> coordinates_ = [&]{ std::vector<X> v; v.reserve(data_.size()); for(const auto& p:data_.samples()) v.push_back(p.x); return v; }(); ///< Abscissae of the samples, cached for the interval search.
 };
 }

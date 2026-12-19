@@ -615,11 +615,11 @@ public:
     }
 
 private:
-    std::size_t size_;
-    std::size_t pad_;
-    EdgeMode edge_;
-    RealFFTPlan<T> plan_;
-    std::vector<T> gain_;
+    std::size_t size_; ///< Length of the signal.
+    std::size_t pad_; ///< Padding added on each side, in samples.
+    EdgeMode edge_; ///< Edge handling policy applied at the boundaries.
+    RealFFTPlan<T> plan_; ///< Real FFT plan of the padded length.
+    std::vector<T> gain_; ///< Frequency response of the filter, one value per frequency bin.
 };
 
 /**
@@ -890,16 +890,18 @@ public:
     }
 
 private:
+    /// @brief Number of rows after padding on both sides.
     [[nodiscard]] std::size_t padded_rows() const noexcept { return rows_ + 2 * pad_r_; }
+    /// @brief Number of columns after padding on both sides.
     [[nodiscard]] std::size_t padded_cols() const noexcept { return cols_ + 2 * pad_c_; }
 
-    std::size_t rows_;
-    std::size_t cols_;
-    std::size_t pad_r_;
-    std::size_t pad_c_;
-    EdgeMode edge_;
-    RealFFTPlanND<T, 2> plan_;
-    std::vector<T> gain_;
+    std::size_t rows_; ///< Number of rows of the signal.
+    std::size_t cols_; ///< Number of columns of the signal.
+    std::size_t pad_r_; ///< Padding in rows, on each side.
+    std::size_t pad_c_; ///< Padding in columns, on each side.
+    EdgeMode edge_; ///< Edge handling policy applied at the boundaries.
+    RealFFTPlanND<T, 2> plan_; ///< Two-dimensional real FFT plan of the padded size.
+    std::vector<T> gain_; ///< Frequency response of the filter, one value per frequency bin.
 };
 
 /**

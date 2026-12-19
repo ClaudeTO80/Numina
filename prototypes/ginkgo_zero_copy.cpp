@@ -22,6 +22,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location and aborts the prototype.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -142,6 +143,7 @@ void test_dense_zero_copy(const std::shared_ptr<const gko::Executor>& exec) {
 
 } // namespace
 
+/// @brief Entry point: runs the zero-copy Ginkgo prototype.
 int main() {
     auto exec = gko::ReferenceExecutor::create();
     test_zero_copy_const_matrix(exec);

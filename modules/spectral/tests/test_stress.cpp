@@ -390,6 +390,7 @@ void check_1d_real(std::size_t n, std::uint32_t seed, const Tolerances& tol, con
 
 } // namespace
 
+/// @brief Entry point: runs the stress test cases of this file.
 int main() {
     std::printf("Spectrum++ stress tests (large inputs)\n");
 

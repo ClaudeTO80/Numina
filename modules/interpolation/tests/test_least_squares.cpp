@@ -45,6 +45,7 @@ double horner(const std::vector<double>& c, double x) {
 
 } // namespace
 
+/// @brief Entry point: runs the least-squares test cases of this file.
 int main() {
     // 1. Closed form: samples {0,1,2,3} with y = {1,2,2,3}. The least-squares line has
     //    slope Sxy/Sxx = 3/5 = 0.6 and intercept mean(y) - 0.6*mean(x) = 2 - 0.9 = 1.1.

@@ -151,6 +151,7 @@ public:
     double domain_max() const noexcept { return domain_.upper(); }
 
 private:
+    /// @brief Stores the coefficients and the recurrence parameters, and computes the residuals of the fit.
     OrthogonalPolynomialApproximation(std::vector<double> coefficients, std::vector<double> alpha,
                                       std::vector<double> beta, detail::ScaledDomain domain,
                                       EvaluationOptions options, const SampleSet<X, Y>& data)
@@ -168,6 +169,7 @@ private:
 
     // Returns f(t) and df/dt, running the recurrence and its t-derivative together.
     // p_k is monic in t, so dp_{k+1}/dt = p_k + (t - alpha_k) dp_k - beta_k dp_{k-1}.
+    /// @brief Evaluates f(t) and its t-derivative together with the three-term recurrence.
     std::pair<double, double> value_and_slope(double t) const noexcept {
         double p_prev = 0.0, p = 1.0;     // p_{-1}, p_0
         double d_prev = 0.0, d = 0.0;     // dp_{-1}/dt, dp_0/dt

@@ -98,6 +98,7 @@ public:
     double domain_max() const noexcept { return domain_.upper(); }
 
 private:
+    /// @brief Builds the scaled domain of the samples, rejecting a degenerate or non-finite width.
     static Result<detail::ScaledDomain> make_domain(const SampleSet<X, Y>& data) {
         const auto& s = data.samples();
         const double lo = static_cast<double>(s.front().x);
@@ -108,6 +109,7 @@ private:
         return detail::ScaledDomain{0.5 * (lo + hi), half};
     }
 
+    /// @brief Stores the fitted coefficients and the scaled domain, and computes the residuals from the model.
     LeastSquaresPolynomial(std::vector<double> coefficients, detail::ScaledDomain domain,
                            EvaluationOptions options, const SampleSet<X, Y>& data)
         : coefficients_(std::move(coefficients)), domain_(domain), options_(options) {

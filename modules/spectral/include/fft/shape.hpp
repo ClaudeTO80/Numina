@@ -72,7 +72,7 @@ public:
     }
 
 private:
-    dimensions_type dimensions_;
+    dimensions_type dimensions_; ///< Extents of the transform, one per dimension.
 };
 
 } // namespace numina::spectrum

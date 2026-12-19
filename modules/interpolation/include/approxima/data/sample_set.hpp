@@ -1,3 +1,7 @@
+/**
+ * @file sample_set.hpp
+ * @brief Validated, sorted set of (x, y) samples used as the input of every interpolator.
+ */
 #pragma once
 #include <expected>
 #include "../core/result.hpp"
@@ -70,7 +74,8 @@ public:
     /// Sample at index i, without bounds checking beyond the vector access.
     const sample_type& operator[](std::size_t i) const { return samples_[i]; }
 private:
+    /// @brief Builds the set from samples already validated by create().
     explicit SampleSet(std::vector<sample_type> s) : samples_(std::move(s)) {}
-    std::vector<sample_type> samples_;
+    std::vector<sample_type> samples_; ///< Samples, sorted by strictly increasing abscissa.
 };
 }

@@ -1,3 +1,7 @@
+/**
+ * @file multilinear.hpp
+ * @brief Multilinear interpolation on a regular N-dimensional grid.
+ */
 #pragma once
 #include <expected>
 #include "../data/grid_nd.hpp"
@@ -58,6 +62,8 @@ public:
             return std::unexpected(Error{ErrorCode::numerical_instability,"Multilinear evaluation produced a non-finite value"});
         return result;
     }
-private: GridND<X,N,Y> grid_; EvaluationOptions options_;
+private:
+    GridND<X,N,Y> grid_;         ///< Grid of sample values.
+    EvaluationOptions options_;  ///< Evaluation options.
 };
 }

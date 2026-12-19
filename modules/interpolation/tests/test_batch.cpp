@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <vector>
 
+/// @brief Entry point: runs the batch evaluation test cases of this file.
 int main() {
     using namespace numina::approxima;
     std::vector<double> x, y;

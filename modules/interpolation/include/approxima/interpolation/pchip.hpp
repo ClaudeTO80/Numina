@@ -1,3 +1,7 @@
+/**
+ * @file pchip.hpp
+ * @brief Monotone piecewise cubic Hermite interpolation (PCHIP).
+ */
 #pragma once
 #include <expected>
 
@@ -203,6 +207,7 @@ public:
     [[nodiscard]] const std::vector<double>& nodal_slopes() const noexcept { return slopes_; }
 
 private:
+    /// @brief Cubic coefficients of the polynomial on interval i.
     [[nodiscard]] std::array<double, 4> coefficients(std::size_t i) const {
         const auto& s = data_.samples();
         const double y0 = static_cast<double>(s[i].y);
@@ -213,7 +218,9 @@ private:
                 2.0*(y0-y1) + hm0 + hm1};
     }
 
+    /// @brief Difference of two abscissae, as a double.
     static double dx(X a, X b) { return static_cast<double>(a) - static_cast<double>(b); }
+    /// @brief Endpoint slope, from the two adjacent interval lengths and secants, that keeps the interpolant monotone.
     static double endpoint_slope(double h0, double h1, double d0, double d1) {
         // Scale interval lengths before forming the weighted expression. This
         // avoids overflowing 2*h0+h1 when coordinates are large but valid.
@@ -226,6 +233,7 @@ private:
             m = 3.0 * d0;
         return m;
     }
+    /// @brief Checks that the query is finite and, under the reject policy, inside the domain.
     [[nodiscard]] Result<bool> check_query(X q) const {
         if (!std::isfinite(static_cast<double>(q)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Query coordinate is not finite"});
@@ -234,6 +242,7 @@ private:
             return std::unexpected(Error{ErrorCode::out_of_range, "Query is outside interpolation domain"});
         return true;
     }
+    /// @brief Index of the interval that contains the query.
     [[nodiscard]] std::size_t interval(X q) const {
         const auto& s = data_.samples();
         auto it = std::upper_bound(s.begin(), s.end(), q,
@@ -241,9 +250,11 @@ private:
         return it == s.begin() ? 0 : static_cast<std::size_t>(it - s.begin() - 1);
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<double> h_, delta_, slopes_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<double> h_;      ///< Interval lengths.
+    std::vector<double> delta_;  ///< Secant slopes of the intervals.
+    std::vector<double> slopes_; ///< Slope at each sample (PCHIP estimate).
 };
 
 } // namespace numina::approxima

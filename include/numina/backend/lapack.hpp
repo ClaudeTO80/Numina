@@ -490,10 +490,11 @@ public:
     [[nodiscard]] std::size_t size() const noexcept { return lu_.rows(); }
 
 private:
+    /// @brief Default constructor is private: the object is created only by its factory function.
     LUFactorization() = default;
 
-    matrix::DenseMatrix<T> lu_;
-    std::vector<lapack_int> piv_;
+    matrix::DenseMatrix<T> lu_; ///< Packed LU factors: L below the diagonal (unit diagonal) and U on and above it.
+    std::vector<lapack_int> piv_; ///< Pivot indices returned by the LU factorization.
 };
 
 /**
@@ -562,6 +563,7 @@ public:
     [[nodiscard]] std::size_t size() const noexcept { return l_.rows(); }
 
 private:
+    /// @brief Default constructor is private: the object is created only by its factory function.
     CholeskyFactorization() = default;
 
     matrix::DenseMatrix<T> l_; ///< Lower triangle holds L; upper triangle is the original input.
@@ -2297,9 +2299,11 @@ public:
     [[nodiscard]] std::size_t cols() const noexcept { return qr_.cols(); }
 
 private:
+    /// @brief Default constructor is private: the object is created only by its factory function.
     QRFactorization() = default;
 
     // trans = 'T' applies Qᵀ, trans = 'N' applies Q.
+    /// @brief Applies Q or its transpose to the matrix B in place, depending on trans.
     [[nodiscard]] std::expected<void, Error> apply(matrix::DenseMatrix<T>& B, char trans) const {
         if (B.rows() != qr_.rows()) {
             return std::unexpected(Error::dimension_mismatch);

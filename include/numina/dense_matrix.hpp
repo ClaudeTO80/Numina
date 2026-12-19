@@ -142,10 +142,12 @@ public:
     /// Element type.
     using value_type = T;
 
+    /// @brief Default constructor: an empty matrix with no storage.
     DenseMatrix() noexcept = default;
 
     /// Non-copyable: use clone() to copy explicitly.
     DenseMatrix(const DenseMatrix&) = delete;
+    /// @brief Copy assignment is disabled: use an explicit copy or move.
     DenseMatrix& operator=(const DenseMatrix&) = delete;
 
     /// Move constructor: leaves the source empty (0 x 0).
@@ -166,6 +168,7 @@ public:
         return *this;
     }
 
+    /// @brief Destructor. The aligned buffer is released with the matrix.
     ~DenseMatrix() = default;
 
     /**
@@ -297,12 +300,13 @@ public:
     [[nodiscard]] std::size_t capacity() const noexcept { return buf_.capacity(); }
 
 private:
+    /// @brief Aligned storage type of the elements, aligned to kAlignment bytes.
     using buffer_type = std::vector<T, AlignedAllocator<T, kAlignment>>;
 
-    buffer_type buf_;
-    std::size_t rows_ = 0;
-    std::size_t cols_ = 0;
-    std::size_t lda_ = 0;
+    buffer_type buf_; ///< Element storage, column-major with padded leading dimension.
+    std::size_t rows_ = 0; ///< Number of rows.
+    std::size_t cols_ = 0; ///< Number of columns.
+    std::size_t lda_ = 0; ///< Leading dimension: the distance in elements between consecutive columns.
 
     /**
      * @brief Returns {lda, total elements} for a shape, or an error if not representable.
@@ -329,6 +333,7 @@ private:
         return std::pair{*lda, *lda * cols};
     }
 
+    /// @brief Layout mapping of the padded column-major storage, for std::mdspan views.
     [[nodiscard]] std::layout_stride::mapping<dims2> make_mapping() const noexcept {
         return std::layout_stride::mapping<dims2>{
             dims2{rows_, cols_},
@@ -337,6 +342,7 @@ private:
 
     template <typename P>
     [[nodiscard]] static std::expected<BlasMatrix<P>, Error>
+    /// @brief Builds the BLAS view of a column-major block, checking that its sizes and leading dimension fit BLAS integers.
     make_blas(P* p, std::size_t m, std::size_t n, std::size_t lda) noexcept {
         constexpr auto max_int = static_cast<std::size_t>(std::numeric_limits<blas_int>::max());
         if (m > max_int || n > max_int || lda > max_int) {

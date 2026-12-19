@@ -1,15 +1,28 @@
+/**
+ * @file test_numinterp.cpp
+ * @brief Tests the deprecated numinterp names, checking they still resolve to the approxima API.
+ */
 #include <approxima/approxima.hpp>
 #include <cassert>
 #include <cmath>
 #include <array>
 #include <vector>
 
+/// @brief Two-dimensional vector, used as a sample value that supports the arithmetic the interpolators need.
 struct Vec2 {
-    double x, y;
+    /// @brief First component.
+    double x;
+    /// @brief Second component.
+    double y;
+    /// @brief Builds a vector from its two components.
     Vec2(double x_, double y_) : x(x_), y(y_) {}
+    /// @brief Component-wise sum of two vectors.
     friend Vec2 operator+(const Vec2& a, const Vec2& b) { return {a.x+b.x, a.y+b.y}; }
+    /// @brief Component-wise difference of two vectors.
     friend Vec2 operator-(const Vec2& a, const Vec2& b) { return {a.x-b.x, a.y-b.y}; }
+    /// @brief Scales a vector by a scalar.
     friend Vec2 operator*(const Vec2& a, double s) { return {a.x*s, a.y*s}; }
+    /// @brief Divides a vector by a scalar.
     friend Vec2 operator/(const Vec2& a, double s) { return {a.x/s, a.y/s}; }
 };
 
@@ -26,6 +39,7 @@ static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::Cubic
 static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::AkimaInterpolator<double,double>, double>);
 static_assert(numina::approxima::IntegrableInterpolator<numina::approxima::PchipInterpolator<double,double>, double>);
 
+/// @brief Entry point: runs the numinterp compatibility test cases of this file.
 int main() {
     using namespace numina::approxima;
     auto s=SampleSet<double,double>::create({0,1,2},{0,1,4}); assert(s);

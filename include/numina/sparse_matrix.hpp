@@ -94,11 +94,13 @@ template <typename I, Major M>
 class Topology {
     static_assert(std::is_integral_v<I> && std::is_signed_v<I>, "I must be a signed integer");
 
+    /// @brief Lets the matrix class pass its key to the private constructor.
     template <typename, typename, Major>
     friend class CompressedMatrix;
 
     /// Token that only CompressedMatrix can name, so only it can build a topology.
     struct PrivateKey {
+        /// @brief Tag type: only CompressedMatrix can create a PrivateKey, which restricts the private constructors.
         explicit PrivateKey() = default;
     };
 
@@ -164,10 +166,10 @@ public:
     }
 
 private:
-    std::size_t rows_ = 0;
-    std::size_t cols_ = 0;
-    index_buffer ptr_;
-    index_buffer idx_;
+    std::size_t rows_ = 0; ///< Number of rows.
+    std::size_t cols_ = 0; ///< Number of columns.
+    index_buffer ptr_; ///< Offsets of the major slices into idx_ and the values.
+    index_buffer idx_; ///< Indices of the minor dimension, one per stored entry.
 };
 
 /// Shared, immutable handle to a sparsity pattern.
@@ -204,6 +206,7 @@ class CompressedMatrix {
     static_assert(std::is_trivially_copyable_v<T>, "T must be trivially copyable");
     static_assert(std::is_integral_v<I> && std::is_signed_v<I>, "I must be a signed integer");
 
+    /// @brief Lets the matrix class pass its key to the private constructor.
     template <typename, typename, Major>
     friend class CompressedMatrix;
 
@@ -223,7 +226,9 @@ public:
     /// Default-constructed objects are empty and invalid until assigned.
     CompressedMatrix() noexcept = default;
 
+    /// @brief Copying is disabled: a sparse matrix owns its storage and must be moved or copied explicitly.
     CompressedMatrix(const CompressedMatrix&) = delete;
+    /// @brief Copy assignment is disabled, as for the copy constructor.
     CompressedMatrix& operator=(const CompressedMatrix&) = delete;
 
     /// Moves the pattern handle and the values. The source becomes an empty matrix.
@@ -239,6 +244,7 @@ public:
         return *this;
     }
 
+    /// @brief Destructor. The topology is released together with the last handle that refers to it.
     ~CompressedMatrix() = default;
 
     /**
@@ -590,14 +596,17 @@ public:
     [[nodiscard]] const T* values() const noexcept { return val_.data(); }
 
 private:
+    /// @brief Aligned storage type of the values, aligned to kAlignment bytes.
     using value_buffer = std::vector<T, AlignedAllocator<T, kAlignment>>;
 
-    TopologyHandle<I, M> topo_;
-    value_buffer val_;
+    TopologyHandle<I, M> topo_; ///< Shared topology: the sparsity pattern, shared by matrices with the same structure.
+    value_buffer val_; ///< Stored values, one per entry of the topology.
 
+    /// @brief Builds a matrix from an existing topology handle and its values, without validation.
     CompressedMatrix(TopologyHandle<I, M> topo, value_buffer val) noexcept
         : topo_(std::move(topo)), val_(std::move(val)) {}
 
+    /// @brief Creates the topology for the given shape from the triplets.
     [[nodiscard]] static TopologyHandle<I, M> make_topology(std::size_t rows, std::size_t cols,
                                                            typename topology_type::index_buffer ptr,
                                                            typename topology_type::index_buffer idx) {
@@ -605,15 +614,19 @@ private:
                                                std::move(ptr), std::move(idx));
     }
 
+    /// @brief Length of the major dimension for a matrix of the given shape.
     [[nodiscard]] static constexpr std::size_t major_dim(std::size_t rows, std::size_t cols) noexcept {
         return M == Major::row ? rows : cols;
     }
+    /// @brief Length of the minor dimension for a matrix of the given shape.
     [[nodiscard]] static constexpr std::size_t minor_dim(std::size_t rows, std::size_t cols) noexcept {
         return M == Major::row ? cols : rows;
     }
+    /// @brief Major-dimension index of a triplet.
     [[nodiscard]] static constexpr std::size_t major_of(const Triplet& t) noexcept {
         return M == Major::row ? t.row : t.col;
     }
+    /// @brief Minor-dimension index of a triplet.
     [[nodiscard]] static constexpr std::size_t minor_of(const Triplet& t) noexcept {
         return M == Major::row ? t.col : t.row;
     }

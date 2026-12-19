@@ -1,3 +1,7 @@
+/**
+ * @file test_image.cpp
+ * @brief Tests the image filtering path on synthetic images.
+ */
 // End-to-end test of image cleaning: stb I/O around filter_real_2d.
 //
 // A clean synthetic RGB image is corrupted with deterministic noise and written
@@ -5,8 +9,10 @@
 //  - the PNG round trip through stb is exact;
 //  - low-pass filtering each channel improves the PSNR against the clean image.
 
+/// @brief Includes the stb_image implementation in this translation unit.
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb/stb_image.h"
+/// @brief Includes the stb_image_write implementation in this translation unit.
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb/stb_image_write.h"
 
@@ -26,6 +32,7 @@ namespace {
 
 int g_failures = 0;
 
+/// @brief Records a failed check with its location to stderr; the test continues.
 #define IMAGE_TEST_CHECK(cond)                                                    \
     do {                                                                          \
         if (!(cond)) {                                                            \
@@ -124,6 +131,7 @@ std::vector<unsigned char> png_round_trip(const std::filesystem::path& path,
 
 } // namespace
 
+/// @brief Entry point: runs the image filtering test cases of this file.
 int main() {
     const auto clean = make_clean_image();
     const auto noisy = add_noise(clean, 40, 2024u);
