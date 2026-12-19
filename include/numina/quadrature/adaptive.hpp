@@ -21,6 +21,7 @@
 #include <cmath>
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <expected>
 #include <type_traits>
 #include <utility>
@@ -48,17 +49,30 @@ struct Options {
 };
 
 /**
+ * @brief Which implementation computed a result.
+ */
+enum class Backend : std::uint8_t {
+    /// Numina's own adaptive driver (header-only, always available).
+    native,
+    /// QUADPACK (Fortran, Jacob Williams' modernisation), linked with NUMINA_QUADPACK.
+    quadpack,
+};
+
+/**
  * @brief Result of a successful adaptive integration.
  */
 struct Result {
     /// Approximation of the integral.
     double value;
-    /// Sum of the subinterval error estimates. Always <= the tolerance used.
+    /// Estimate of the absolute error. For the native driver it is the sum of
+    /// the subinterval estimates; it is not a guaranteed bound (see README).
     double error;
     /// Number of integrand evaluations.
     std::size_t evaluations;
     /// Number of subintervals in the final partition.
     std::size_t subintervals;
+    /// Implementation that produced the value.
+    Backend backend = Backend::native;
 };
 
 namespace detail {
@@ -184,6 +198,8 @@ template <typename G>
 
 } // namespace detail
 
+namespace native {
+
 /**
  * @brief Integrates f over the finite interval [a, b].
  *
@@ -303,6 +319,8 @@ template <typename F>
     };
     return detail::adaptive_finite(g, -1.0, 1.0, opt);
 }
+
+} // namespace native
 
 } // namespace numina::quadrature
 

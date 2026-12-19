@@ -166,7 +166,7 @@ void report(const char* name, double computed, double exact, std::size_t evals,
 
 void test_adaptive_smooth() {
     const double e = std::exp(1.0) - 1.0;
-    auto r = numina::quadrature::integrate([](double x) { return std::exp(x); }, 0.0, 1.0);
+    auto r = numina::quadrature::native::integrate([](double x) { return std::exp(x); }, 0.0, 1.0);
     CHECK(r.has_value());
     if (r) {
         CHECK(std::abs(r->value - e) < 1e-12);
@@ -177,7 +177,7 @@ void test_adaptive_smooth() {
     }
 
     // Integral of 4/(1+x^2) over [0, 1] = pi.
-    auto pi_r = numina::quadrature::integrate(
+    auto pi_r = numina::quadrature::native::integrate(
         [](double x) { return 4.0 / (1.0 + x * x); }, 0.0, 1.0);
     CHECK(pi_r.has_value());
     if (pi_r) {
@@ -192,7 +192,7 @@ void test_adaptive_oscillatory() {
     // not symmetric about a zero of the integrand, so the symmetry of the
     // nodes cannot make the result exact by accident.
     const double exact = (1.0 - std::cos(20.0)) / 20.0;
-    auto r = numina::quadrature::integrate([](double x) { return std::sin(20.0 * x); },
+    auto r = numina::quadrature::native::integrate([](double x) { return std::sin(20.0 * x); },
                                            0.0, 1.0);
     CHECK(r.has_value());
     if (r) {
@@ -208,7 +208,7 @@ void test_adaptive_endpoint_singularity() {
     opt.abs_tol = 1e-8;
     opt.rel_tol = 1e-8;
     opt.max_subdivisions = 2000;
-    auto r = numina::quadrature::integrate([](double x) { return 1.0 / std::sqrt(x); },
+    auto r = numina::quadrature::native::integrate([](double x) { return 1.0 / std::sqrt(x); },
                                            0.0, 1.0, opt);
     CHECK(r.has_value());
     if (r) {
@@ -219,7 +219,7 @@ void test_adaptive_endpoint_singularity() {
 
 void test_adaptive_reversed_interval() {
     // Integral of x over [1, 0] = -1/2.
-    auto r = numina::quadrature::integrate([](double x) { return x; }, 1.0, 0.0);
+    auto r = numina::quadrature::native::integrate([](double x) { return x; }, 1.0, 0.0);
     CHECK(r.has_value());
     if (r) {
         CHECK(std::abs(r->value + 0.5) < 1e-14);
@@ -228,7 +228,7 @@ void test_adaptive_reversed_interval() {
 
 void test_adaptive_empty_interval() {
     int calls = 0;
-    auto r = numina::quadrature::integrate([&calls](double x) { ++calls; return x; },
+    auto r = numina::quadrature::native::integrate([&calls](double x) { ++calls; return x; },
                                            2.0, 2.0);
     CHECK(r.has_value());
     if (r) {
@@ -241,7 +241,7 @@ void test_adaptive_empty_interval() {
 void test_adaptive_evaluation_count_matches() {
     // The counter reported in the result must equal the real number of calls.
     int calls = 0;
-    auto r = numina::quadrature::integrate(
+    auto r = numina::quadrature::native::integrate(
         [&calls](double x) { ++calls; return std::exp(-x * x); }, -5.0, 5.0);
     CHECK(r.has_value());
     if (r) {
@@ -254,11 +254,11 @@ void test_adaptive_invalid_interval() {
     auto f = [](double x) { return x; };
     const double inf = HUGE_VAL;
     const double nan = std::nan("");
-    CHECK(!numina::quadrature::integrate(f, nan, 1.0).has_value());
-    CHECK(!numina::quadrature::integrate(f, 0.0, inf).has_value());
-    CHECK(numina::quadrature::integrate(f, 0.0, inf).error() ==
+    CHECK(!numina::quadrature::native::integrate(f, nan, 1.0).has_value());
+    CHECK(!numina::quadrature::native::integrate(f, 0.0, inf).has_value());
+    CHECK(numina::quadrature::native::integrate(f, 0.0, inf).error() ==
           numina::Error::invalid_interval);
-    CHECK(numina::quadrature::integrate(f, -inf, 0.0).error() ==
+    CHECK(numina::quadrature::native::integrate(f, -inf, 0.0).error() ==
           numina::Error::invalid_interval);
 }
 
@@ -270,29 +270,29 @@ void test_adaptive_invalid_tolerance() {
     Options zero;
     zero.abs_tol = 0.0;
     zero.rel_tol = 0.0;
-    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, zero).error() ==
+    CHECK(numina::quadrature::native::integrate(f, 0.0, 1.0, zero).error() ==
           numina::Error::invalid_tolerance);
 
     Options negative;
     negative.abs_tol = -1.0;
-    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, negative).error() ==
+    CHECK(numina::quadrature::native::integrate(f, 0.0, 1.0, negative).error() ==
           numina::Error::invalid_tolerance);
 
     Options nan_tol;
     nan_tol.rel_tol = nan;
-    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, nan_tol).error() ==
+    CHECK(numina::quadrature::native::integrate(f, 0.0, 1.0, nan_tol).error() ==
           numina::Error::invalid_tolerance);
 
     Options no_subdiv;
     no_subdiv.max_subdivisions = 0;
-    CHECK(numina::quadrature::integrate(f, 0.0, 1.0, no_subdiv).error() ==
+    CHECK(numina::quadrature::native::integrate(f, 0.0, 1.0, no_subdiv).error() ==
           numina::Error::invalid_option);
 }
 
 void test_adaptive_non_finite_integrand() {
     // NaN at an interior point of the first panel.
     auto nan_f = [](double x) { return x > 0.4 && x < 0.6 ? std::nan("") : x; };
-    auto r1 = numina::quadrature::integrate(nan_f, 0.0, 1.0);
+    auto r1 = numina::quadrature::native::integrate(nan_f, 0.0, 1.0);
     CHECK(!r1.has_value());
     if (!r1) {
         CHECK(r1.error() == numina::Error::non_finite_integrand);
@@ -300,7 +300,7 @@ void test_adaptive_non_finite_integrand() {
 
     // Infinity at the centre of the interval.
     auto inf_f = [](double x) { return std::abs(x - 0.5) < 1e-12 ? HUGE_VAL : 1.0; };
-    auto r2 = numina::quadrature::integrate(inf_f, 0.0, 1.0);
+    auto r2 = numina::quadrature::native::integrate(inf_f, 0.0, 1.0);
     CHECK(!r2.has_value());
     if (!r2) {
         CHECK(r2.error() == numina::Error::non_finite_integrand);
@@ -313,7 +313,7 @@ void test_adaptive_subdivision_limit() {
     opt.abs_tol = 1e-14;
     opt.rel_tol = 0.0;
     opt.max_subdivisions = 2;
-    auto r = numina::quadrature::integrate(
+    auto r = numina::quadrature::native::integrate(
         [](double x) { return 1.0 / (1e-4 + (x - 0.3) * (x - 0.3)); }, 0.0, 1.0, opt);
     CHECK(!r.has_value());
     if (!r) {
@@ -326,7 +326,7 @@ void test_adaptive_rel_tolerance_respected() {
     numina::quadrature::Options opt;
     opt.abs_tol = 0.0;
     opt.rel_tol = 1e-6;
-    auto r = numina::quadrature::integrate(
+    auto r = numina::quadrature::native::integrate(
         [](double x) { return 1e6 * std::exp(x); }, 0.0, 1.0, opt);
     CHECK(r.has_value());
     if (r) {
@@ -343,7 +343,7 @@ void test_adaptive_rel_tolerance_respected() {
 
 void test_infinite_half_line_exponential() {
     // Integral of exp(-x) over [0, inf) = 1.
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [](double x) { return std::exp(-x); }, 0.0);
     CHECK(r.has_value());
     if (r) {
@@ -354,7 +354,7 @@ void test_infinite_half_line_exponential() {
 
 void test_infinite_half_line_rational() {
     // Integral of 1/(1+x^2) over [0, inf) = pi/2.
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [](double x) { return 1.0 / (1.0 + x * x); }, 0.0);
     CHECK(r.has_value());
     if (r) {
@@ -366,7 +366,7 @@ void test_infinite_half_line_rational() {
 
 void test_infinite_half_line_shifted_start() {
     // Integral of 1/x^2 over [1, inf) = 1.
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [](double x) { return 1.0 / (x * x); }, 1.0);
     CHECK(r.has_value());
     if (r) {
@@ -382,7 +382,7 @@ void test_infinite_half_line_slow_decay() {
     opt.abs_tol = 1e-8;
     opt.rel_tol = 1e-8;
     opt.max_subdivisions = 2000;
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [](double x) { return std::pow(x, -1.5); }, 1.0, opt);
     CHECK(r.has_value());
     if (r) {
@@ -393,7 +393,7 @@ void test_infinite_half_line_slow_decay() {
 
 void test_infinite_from_negative_infinity() {
     // Integral of exp(x) over (-inf, 0] = 1.
-    auto r = numina::quadrature::integrate_from_infinity(
+    auto r = numina::quadrature::native::integrate_from_infinity(
         [](double x) { return std::exp(x); }, 0.0);
     CHECK(r.has_value());
     if (r) {
@@ -404,7 +404,7 @@ void test_infinite_from_negative_infinity() {
 
 void test_infinite_whole_line() {
     // Integral of exp(-x^2) over (-inf, inf) = sqrt(pi).
-    auto g = numina::quadrature::integrate_whole_line(
+    auto g = numina::quadrature::native::integrate_whole_line(
         [](double x) { return std::exp(-x * x); });
     CHECK(g.has_value());
     if (g) {
@@ -414,7 +414,7 @@ void test_infinite_whole_line() {
     }
 
     // Integral of 1/(1+x^2) over R = pi. Symmetric about 0 and slow at the tails.
-    auto c = numina::quadrature::integrate_whole_line(
+    auto c = numina::quadrature::native::integrate_whole_line(
         [](double x) { return 1.0 / (1.0 + x * x); });
     CHECK(c.has_value());
     if (c) {
@@ -433,14 +433,14 @@ void test_infinite_only_finite_points_evaluated() {
         }
         return std::exp(-x * x);
     };
-    auto r = numina::quadrature::integrate_whole_line(f);
+    auto r = numina::quadrature::native::integrate_whole_line(f);
     CHECK(r.has_value());
     CHECK(all_finite);
 }
 
 void test_infinite_evaluation_count_matches() {
     int calls = 0;
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [&calls](double x) { ++calls; return std::exp(-x); }, 0.0);
     CHECK(r.has_value());
     if (r) {
@@ -457,7 +457,7 @@ void test_infinite_oscillatory_tail_fails_cleanly() {
     opt.abs_tol = 1e-8;
     opt.rel_tol = 1e-8;
     opt.max_subdivisions = 2000;
-    auto r = numina::quadrature::integrate_to_infinity(
+    auto r = numina::quadrature::native::integrate_to_infinity(
         [](double x) { return x == 0.0 ? 1.0 : std::sin(x) / x; }, 0.0, opt);
     if (r) {
         CHECK(std::abs(r->value - std::numbers::pi / 2.0) < 1e-6);
@@ -468,9 +468,9 @@ void test_infinite_oscillatory_tail_fails_cleanly() {
 
 void test_infinite_invalid_endpoint() {
     auto f = [](double x) { return std::exp(-x); };
-    CHECK(numina::quadrature::integrate_to_infinity(f, HUGE_VAL).error() ==
+    CHECK(numina::quadrature::native::integrate_to_infinity(f, HUGE_VAL).error() ==
           numina::Error::invalid_interval);
-    CHECK(numina::quadrature::integrate_from_infinity(f, std::nan("")).error() ==
+    CHECK(numina::quadrature::native::integrate_from_infinity(f, std::nan("")).error() ==
           numina::Error::invalid_interval);
 }
 
@@ -478,9 +478,9 @@ void test_infinite_invalid_tolerance_forwarded() {
     numina::quadrature::Options bad;
     bad.abs_tol = -1.0;
     auto f = [](double x) { return std::exp(-x); };
-    CHECK(numina::quadrature::integrate_to_infinity(f, 0.0, bad).error() ==
+    CHECK(numina::quadrature::native::integrate_to_infinity(f, 0.0, bad).error() ==
           numina::Error::invalid_tolerance);
-    CHECK(numina::quadrature::integrate_whole_line(f, bad).error() ==
+    CHECK(numina::quadrature::native::integrate_whole_line(f, bad).error() ==
           numina::Error::invalid_tolerance);
 }
 
