@@ -11,6 +11,20 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Namespace uniformati sotto `numina::`: `numina::matrix`, `numina::linalg`, `numina::approxima`, `numina::spectrum`. Verificato con clang 20 + libc++ 20: 19/19 test di default, 510/510 dense ops, 36/36 allocazioni dense, 33/33 sparse direct
 - [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
 
+## 0b. Quadratura 1D (`include/numina/quadrature/`)
+
+- [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo a bisezione, errori via `std::expected`. Branch `feature/quadrature`, commit `173f36b`
+- [x] Verifica: 495/495 check (g++ 13 con ASan/UBSan, clang 20 + libc++ 20), 20/20 CTest con clang 20 + libc++, confronto con mpmath a 30 cifre su 6 integrandi a due tolleranze
+- [ ] Intervalli infiniti (trasformazioni per (-inf, inf) e semirette); oggi `invalid_interval`
+- [ ] Tanh-sinh per estremi singolari (`1/sqrt(x)` costa circa 1800 valutazioni a 1e-10)
+- [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
+- [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente
+- [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy
+- [ ] Clenshaw-Curtis o Fejér per integrandi lisci
+- [ ] Breakpoint interni per integrandi con singolarità note
+- [ ] Heap del driver adattivo su `arena` per un regime senza allocazioni
+- [ ] Decisione di API per integrandi vettoriali (`std::span`)
+
 ## 1. Dense storage
 
 - [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)
