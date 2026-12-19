@@ -8,6 +8,7 @@
  *  3. adaptive driver (convergence, error reporting, validation).
  * Reference values are closed-form integrals, not outputs of this code.
  */
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
@@ -214,6 +215,36 @@ void test_adaptive_endpoint_singularity() {
     if (r) {
         CHECK(std::abs(r->value - 2.0) < 1e-7);
         report("1/sqrt(x) on [0,1]", r->value, 2.0, r->evaluations, r->subintervals);
+    }
+}
+
+void test_adaptive_singularity_no_false_success() {
+    // Regression. x^-p on [0, 1] = 1/(1-p). Before the tanh-sinh cross-check the
+    // driver returned success with a true error 5x the tolerance (p = 0.9,
+    // tol 1e-8: estimate 9.7e-8, error 4.8e-7). The contract: a reported value
+    // is within tolerance, otherwise the driver returns an error.
+    const double exps[] = {0.5, 0.7, 0.9, 0.95};
+    const double tols[] = {1e-6, 1e-8};
+    for (double p : exps) {
+        for (double t : tols) {
+            numina::quadrature::Options opt;
+            opt.abs_tol = t;
+            opt.rel_tol = t;
+            opt.max_subdivisions = 2000;
+            const double exact = 1.0 / (1.0 - p);
+            auto r = numina::quadrature::native::integrate(
+                [p](double x) { return std::pow(x, -p); }, 0.0, 1.0, opt);
+            if (r) {
+                CHECK(std::abs(r->value - exact) <= t * std::max(1.0, std::abs(exact)));
+            } else {
+                // Refusing is allowed; a wrong value reported as success is not.
+                CHECK(r.error() == numina::Error::ill_behaved_integrand ||
+                      r.error() == numina::Error::max_subdivisions_reached);
+            }
+            if (p == 0.5) {
+                CHECK(r.has_value());  // mild singularity: must still be accepted
+            }
+        }
     }
 }
 
@@ -642,6 +673,7 @@ int main() {
     test_adaptive_smooth();
     test_adaptive_oscillatory();
     test_adaptive_endpoint_singularity();
+    test_adaptive_singularity_no_false_success();
     test_adaptive_reversed_interval();
     test_adaptive_empty_interval();
     test_adaptive_evaluation_count_matches();
