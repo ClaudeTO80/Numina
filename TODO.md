@@ -60,6 +60,10 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] `CompressedMatrix<T, I, Major>` with aliases `SparseMatrixCSR` and `SparseMatrixCSC`
 - [x] Three arrays aligned to 64 bytes, non-owning `CompressedView` (§4)
 - [x] Assembly from triplets: sorting, summing of duplicates, one sequential pass (§4.2)
+- [x] `from_compressed()`: builds a matrix from raw pointer, index and value arrays, copied and validated (used by the Harwell-Boeing reader)
+- [x] Matrix Market reader and writer for `CompressedMatrix` (coordinate; real, integer, pattern; general, symmetric, skew-symmetric), `numina::io::matrix_market`. Verified 2026-12-19 with clang 20 + libc++ 20: `test_io` 76/76, ASan/UBSan clean; SciPy cross-check 60/60 exact
+- [x] Matrix Market `array` reader and writer for `DenseMatrix` (`matrix_market_dense.hpp`). Verified 2026-12-19: `test_io_dense` 25/25, ASan/UBSan clean; SciPy cross-check 45/45 exact
+- [x] Harwell-Boeing reader and writer for `CompressedMatrix` in CSC (RUA, RSA, RZA), with Fortran fixed-width descriptors. Verified 2026-12-19: `test_io` 76/76; SciPy-independent writer and reparse 25/25 exact. Real Harwell-Boeing files still to test (see below)
 - [x] CSR↔CSC conversion in linear time, strictly increasing minor indices (§4.3, §4.5)
 - [x] `update_values()` without reallocation (§4.1)
 - [x] `validate()` checks monotonic pointers, ranges and ordering
@@ -106,7 +110,7 @@ References `§` point to the design document `design_storage_array_high_performa
 
 ### Integration tests
 - [x] Cross-backend: Ginkgo computes `b = A·x`, CHOLMOD and UMFPACK recover `x`
-- [ ] Tests with real matrices (e.g. Matrix Market) instead of generated ones
+- [~] Tests with real matrices: the I/O is cross-checked against SciPy on generated matrices. Still missing: real Harwell-Boeing files from the SuiteSparse collection (the host was unreachable from the verification environment) and the convention for the symmetric triangle checked against one of them
 - [ ] Tolerance regression tests: a threshold per backend, fixed and documented
 
 ## 5. Build, packaging and distribution

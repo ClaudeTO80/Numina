@@ -24,6 +24,11 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/compare.hpp` | Element-wise comparisons of `DenseMatrix` as named functions (`compare_three_way`, `less`, `less_equal`, `greater`, `greater_equal`, `equal`), not overloaded operators. `compare_three_way` gives -1, 0, 1; the others 0/1 masks. `std::expected<DenseMatrix<int>, Error>`. No BLAS |
 | `include/numina/sparse_compare.hpp` | Same comparisons for `CompressedMatrix`, result in `CompressedMatrix<int, I, M>`. Relations that are zero on two zeros keep the result sparse; `less_equal`, `greater_equal` and `equal` store every position. No BLAS |
 | `include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
+| `include/numina/io/matrix_market.hpp` | Matrix Market `coordinate` format for `CompressedMatrix` (real, integer, pattern; general, symmetric, skew-symmetric): `read` and `write` for CSR and CSC. Header-only, no mdspan |
+| `include/numina/io/matrix_market_dense.hpp` | Matrix Market `array` format for `DenseMatrix` (real, integer; general, symmetric, skew-symmetric): `read_dense` and `write_dense`. Needs `DenseMatrix`, hence `std::mdspan` |
+| `include/numina/io/harwell_boeing.hpp` | Harwell-Boeing for `CompressedMatrix` in CSC (RUA, RSA, RZA): `read` and `write`, with Fortran fixed-width descriptors (`Iw`, `Ew.d`, `Dw.d`, `Fw.d`). Right-hand sides are not read |
+| `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
+| `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
@@ -39,7 +44,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
 | `include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
 | `src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
-| `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
+| `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense) |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
 | `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
@@ -87,6 +92,7 @@ repeated for 0.1.0.
   backend tests were not built here, so this verification does not cover them. The install
   step produces separate CMake packages (`Numina`, `Approxima`, `NumInterp`, `FFT`) and
   include directories that do not overlap.
+- **I/O** (2026-12-19, clang 20 + libc++ 20, `-Werror`, CTest 25/25 including `numina_io` and `numina_io_dense`): `test_io` 76/76 and `test_io_dense` 25/25, both clean under ASan and UBSan. Cross-checked against SciPy on generated matrices: Matrix Market coordinate 60/60 exact (general, symmetric, skew-symmetric; read and write), Matrix Market array 45/45 exact, Harwell-Boeing 25/25 exact with an independent writer and reparse. Real Harwell-Boeing files from the SuiteSparse collection were not tested.
 - **Dense storage**: 70/70 checks (re-run).
 - **Element-wise comparisons** (`compare.hpp`, `sparse_compare.hpp`): 34/34 checks on dense, 131/131 on sparse in CSR and CSC, clean under ASan and UBSan. Verified with clang 20 + libc++ 20; full default CTest 23/23.
 - **Dense arithmetic** (`dense_arith.hpp`): 54/54 checks, clean under ASan and UBSan. Sparse scalar operators: 15/15 checks, clean under ASan and UBSan. Full CMake build with clang 18 + libc++ 18 and OpenBLAS standing in for BLIS: 24/24 CTest passed after the merge with `main`.
@@ -542,6 +548,9 @@ call still returns a value, with `converged == false`.
   `least_squares_pivoted` allocate their results. The allocation test counts only
   `operator new`, so heap allocations made inside LAPACKE are not counted.
 - **QR is not thread-safe per object**: the workspace is shared by the const methods.
+- **I/O supports only `real`, `integer` and `pattern` fields, and `general`, `symmetric`, `skew-symmetric` symmetry.** `complex` and `hermitian` Matrix Market files are rejected with `unsupported_type`. Harwell-Boeing supports RUA, RSA and RZA only; right-hand sides are not read.
+- **I/O indices are `int32` in the sparse readers**, like the rest of the sparse storage. Harwell-Boeing symmetric files are assumed to store the lower triangle, as Matrix Market does; this is not yet checked against a real Harwell-Boeing file.
+- **Matrix Market duplicates are rejected by default** (`reject_duplicates`). With `false` they are summed, which is the behaviour of `from_triplets`.
 
 ## License
 

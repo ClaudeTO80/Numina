@@ -95,6 +95,20 @@ if(NUMINA_BUILD_TESTS)
     endif()
     add_test(NAME numina_arena COMMAND numina_arena_tests)
 
+    add_executable(numina_io_tests tests/test_io.cpp)
+    target_link_libraries(numina_io_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_io_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_io COMMAND numina_io_tests)
+
+    add_executable(numina_io_dense_tests tests/test_io_dense.cpp)
+    target_link_libraries(numina_io_dense_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_io_dense_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_io_dense COMMAND numina_io_dense_tests)
+
     # Element-wise comparisons of DenseMatrix (compare.hpp). No external dependencies.
     add_executable(numina_compare_tests tests/test_compare.cpp)
     target_link_libraries(numina_compare_tests PRIVATE numina)
