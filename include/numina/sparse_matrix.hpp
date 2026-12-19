@@ -318,6 +318,43 @@ public:
     }
 
     /**
+     * @brief Builds a matrix from raw compressed arrays, copying and validating them.
+     *
+     * The arrays are copied into the matrix's aligned storage, so the caller
+     * keeps ownership of its buffers. The pointer array must have
+     * major_dim + 1 entries, start at zero and end at nnz; minor indices must
+     * be strictly increasing within each major slice. The pattern is checked
+     * with Topology::validate() before the matrix is returned.
+     *
+     * @param rows   Number of rows.
+     * @param cols   Number of columns.
+     * @param ptr    Major pointer array (row_ptr for CSR, col_ptr for CSC).
+     * @param idx    Minor index array (col_idx for CSR, row_idx for CSC).
+     * @param values One value per nonzero, in the order of \p idx.
+     * @return The matrix, or index_overflow if a dimension does not fit I,
+     *         invalid_structure if the sizes or pointers are inconsistent,
+     *         index_out_of_range or invalid_structure if the pattern is invalid.
+     */
+    [[nodiscard]] static std::expected<CompressedMatrix, Error>
+    from_compressed(std::size_t rows, std::size_t cols, std::span<const I> ptr,
+                    std::span<const I> idx, std::span<const T> values) {
+        constexpr auto max_i = static_cast<std::size_t>(std::numeric_limits<I>::max());
+        if (rows > max_i || cols > max_i || idx.size() > max_i) {
+            return std::unexpected(Error::index_overflow);
+        }
+        if (values.size() != idx.size() || ptr.size() != major_dim(rows, cols) + 1) {
+            return std::unexpected(Error::invalid_structure);
+        }
+        auto topo = make_topology(rows, cols,
+                                  typename topology_type::index_buffer(ptr.begin(), ptr.end()),
+                                  typename topology_type::index_buffer(idx.begin(), idx.end()));
+        if (auto ok = topo->validate(); !ok) {
+            return std::unexpected(ok.error());
+        }
+        return CompressedMatrix(std::move(topo), value_buffer(values.begin(), values.end()));
+    }
+
+    /**
      * @brief Replaces the values without touching the sparsity pattern.
      *
      * The buffer is reused, so no allocation happens. This is the path for
