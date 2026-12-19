@@ -29,6 +29,7 @@
 
 #include "numina/error.hpp"
 #include "numina/quadrature/gauss_kronrod.hpp"
+#include "numina/quadrature/tanh_sinh.hpp"
 
 namespace numina::quadrature {
 
@@ -93,7 +94,8 @@ namespace detail {
  */
 template <typename G>
 [[nodiscard]] std::expected<Result, Error> adaptive_finite(G& g, double a, double b,
-                                                           const Options& opt) {
+                                                           const Options& opt,
+                                                           std::size_t& calls) {
     // Written so that NaN fails every comparison and is rejected.
     if (!(opt.abs_tol >= 0.0) || !(opt.rel_tol >= 0.0) ||
         !(std::max(opt.abs_tol, opt.rel_tol) > 0.0)) {
@@ -123,12 +125,10 @@ template <typename G>
         return x.error < y.error;
     };
 
-    std::size_t evaluations = 0;
     // Evaluates one subinterval; fails if the integrand is not finite there.
-    const auto evaluate = [&g, &evaluations](double lo, double hi)
+    const auto evaluate = [&g](double lo, double hi)
         -> std::expected<Subinterval, Error> {
         const auto est = gauss_kronrod_15(g, lo, hi);
-        evaluations += 15;
         if (!std::isfinite(est.value) || !std::isfinite(est.error)) {
             return std::unexpected(Error::non_finite_integrand);
         }
@@ -193,7 +193,30 @@ template <typename G>
         value += s.value;
         error += s.error;
     }
-    return Result{sign * value, error, evaluations, heap.size()};
+
+    // A subdivided partition is cross-checked with tanh-sinh. A Gauss-Kronrod
+    // error estimate is not a bound near an endpoint singularity: it can fall
+    // below the tolerance while the true error is several times larger
+    // (x^-0.9 on [0, 1], tolerance 1e-8: estimate 9.7e-8, true error 4.8e-7).
+    // A disagreement is reported as an error, never as a converged value. If
+    // tanh-sinh does not converge, the result is returned unverified; that case
+    // is documented on integrate(). A single interval is not checked, so smooth
+    // integrands keep their evaluation count.
+    if (heap.size() > 1) {
+        TanhSinhOptions check_opt;
+        check_opt.abs_tol = opt.abs_tol;
+        check_opt.rel_tol = opt.rel_tol;
+        check_opt.max_level = 10;
+        const auto check = tanh_sinh(g, a, b, check_opt);
+        if (check) {
+            const double tol = std::max(opt.abs_tol, opt.rel_tol * std::abs(value));
+            if (!(std::abs(value - check->value) <= tol)) {
+                return std::unexpected(Error::ill_behaved_integrand);
+            }
+        }
+    }
+
+    return Result{sign * value, error, calls, heap.size()};
 }
 
 } // namespace detail
@@ -218,7 +241,14 @@ namespace native {
  *         - Error::invalid_option if max_subdivisions is zero;
  *         - Error::non_finite_integrand if f returned NaN or infinity;
  *         - Error::max_subdivisions_reached if the tolerance was not met in time;
- *         - Error::subdivision_underflow if an interval cannot be bisected further.
+ *         - Error::subdivision_underflow if an interval cannot be bisected further;
+ *         - Error::ill_behaved_integrand if a subdivided result disagrees with
+ *           tanh-sinh beyond the tolerance (typically an endpoint singularity
+ *           that the Gauss-Kronrod estimate cannot certify). Use tanh_sinh().
+ *
+ * A subdivided result is accepted only when tanh-sinh agrees with it. If
+ * tanh-sinh does not converge on the same integrand, the result is returned
+ * without this check.
  */
 template <typename F>
     requires std::convertible_to<std::invoke_result_t<F&, double>, double>
@@ -227,8 +257,12 @@ template <typename F>
     if (!std::isfinite(a) || !std::isfinite(b)) {
         return std::unexpected(Error::invalid_interval);
     }
-    auto g = [&f](double x) { return static_cast<double>(f(x)); };
-    return detail::adaptive_finite(g, a, b, opt);
+    std::size_t calls = 0;
+    auto g = [&f, &calls](double x) {
+        ++calls;
+        return static_cast<double>(f(x));
+    };
+    return detail::adaptive_finite(g, a, b, opt, calls);
 }
 
 /**
@@ -252,7 +286,8 @@ template <typename F>
     if (!std::isfinite(a)) {
         return std::unexpected(Error::invalid_interval);
     }
-    auto g = [&f, a](double t) {
+    std::size_t calls = 0;
+    auto g = [&f, a, &calls](double t) {
         const double omt = 1.0 - t;
         // t == 1 is the point at infinity: the integrand is taken to vanish
         // there, so the transformed value is zero instead of 0/0 or inf.
@@ -260,9 +295,10 @@ template <typename F>
             return 0.0;
         }
         const double x = a + t / omt;
+        ++calls;
         return static_cast<double>(f(x)) / (omt * omt);
     };
-    return detail::adaptive_finite(g, 0.0, 1.0, opt);
+    return detail::adaptive_finite(g, 0.0, 1.0, opt, calls);
 }
 
 /**
@@ -283,15 +319,17 @@ template <typename F>
     if (!std::isfinite(b)) {
         return std::unexpected(Error::invalid_interval);
     }
-    auto g = [&f, b](double t) {
+    std::size_t calls = 0;
+    auto g = [&f, b, &calls](double t) {
         const double omt = 1.0 - t;
         if (omt <= 0.0) {
             return 0.0;  // point at infinity, see integrate_to_infinity()
         }
         const double x = b - t / omt;
+        ++calls;
         return static_cast<double>(f(x)) / (omt * omt);
     };
-    return detail::adaptive_finite(g, 0.0, 1.0, opt);
+    return detail::adaptive_finite(g, 0.0, 1.0, opt, calls);
 }
 
 /**
@@ -308,16 +346,18 @@ template <typename F>
 template <typename F>
     requires std::convertible_to<std::invoke_result_t<F&, double>, double>
 [[nodiscard]] std::expected<Result, Error> integrate_whole_line(F&& f, Options opt = {}) {
-    auto g = [&f](double t) {
+    std::size_t calls = 0;
+    auto g = [&f, &calls](double t) {
         const double d = (1.0 - t) * (1.0 + t);
         if (d <= 0.0) {
             return 0.0;  // point at infinity, see integrate_to_infinity()
         }
         const double x = t / d;
         const double jac = (1.0 + t * t) / (d * d);
+        ++calls;
         return static_cast<double>(f(x)) * jac;
     };
-    return detail::adaptive_finite(g, -1.0, 1.0, opt);
+    return detail::adaptive_finite(g, -1.0, 1.0, opt, calls);
 }
 
 } // namespace native

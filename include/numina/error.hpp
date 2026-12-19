@@ -75,7 +75,8 @@ enum class Error : std::uint8_t {
     subdivision_underflow,
     /// QUADPACK detected roundoff error that prevents the requested tolerance.
     roundoff_detected,
-    /// QUADPACK found extremely bad integrand behaviour at some point.
+    /// QUADPACK found extremely bad integrand behaviour at some point. The native
+    /// driver also returns it when a subdivided result disagrees with tanh-sinh.
     ill_behaved_integrand,
     /// QUADPACK judges the integral divergent or too slowly convergent.
     integral_divergent,
