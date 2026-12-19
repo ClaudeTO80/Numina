@@ -3,12 +3,15 @@
  * @brief Unit tests for the DenseMatrix arithmetic operators (no external dependencies).
  *
  * Each result is compared with the same value computed by hand on a fixed
- * example, so a failure points to an operator, not to a library.
+ * example, or with a triple loop written in the test, so a failure points to an
+ * operator and not to BLIS. Requires CBLAS: the operators run through BLIS for
+ * float and double.
  */
+#include <cmath>
 #include <cstdio>
 #include <stdexcept>
 
-#include "numina/dense_matrix.hpp"
+#include "numina/dense_arith.hpp"
 
 namespace {
 
@@ -146,6 +149,74 @@ void test_empty_matrices() {
     CHECK(P.rows() == 0 && P.cols() == 0);
 }
 
+
+void test_float_path() {
+    // float uses sgemm/saxpy/sscal: same expected values as the double tests.
+    DenseMatrix<float> A, B;
+    CHECK(A.resize(2, 3).has_value() && B.resize(3, 2).has_value());
+    for (std::size_t i = 0; i < 2; ++i)
+        for (std::size_t j = 0; j < 3; ++j) A(i, j) = static_cast<float>(i + j + 1);
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 2; ++j) B(i, j) = static_cast<float>(i * 2 + j);
+    auto C = A * B;
+    CHECK(C(0, 0) == 16.0f && C(0, 1) == 22.0f && C(1, 0) == 22.0f && C(1, 1) == 31.0f);
+    auto S = C + C;
+    CHECK(S(1, 1) == 62.0f);
+    S -= C;
+    CHECK(S(1, 1) == 31.0f);
+    S *= 0.5f;
+    CHECK(S(1, 1) == 15.5f);
+    auto N = -S;
+    CHECK(N(0, 0) == -S(0, 0));
+}
+
+void test_int_fallback() {
+    // int has no CBLAS routine: every operator takes the loop path.
+    DenseMatrix<int> A, B;
+    CHECK(A.resize(2, 3).has_value() && B.resize(3, 2).has_value());
+    for (std::size_t i = 0; i < 2; ++i)
+        for (std::size_t j = 0; j < 3; ++j) A(i, j) = static_cast<int>(i + j + 1);
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 2; ++j) B(i, j) = static_cast<int>(i * 2 + j);
+    auto C = A * B;
+    CHECK(C(0, 0) == 16 && C(0, 1) == 22 && C(1, 0) == 22 && C(1, 1) == 31);
+    auto D = C - C;
+    CHECK(D(1, 1) == 0);
+    C /= 2;
+    CHECK(C(1, 1) == 15); // integer division
+}
+
+void test_product_against_reference() {
+    // Shapes that are not multiples of the cache-line padding (8 doubles).
+    const std::size_t m = 37, k = 41, n = 23;
+    auto A = make(m, k, [](std::size_t i, std::size_t j) { return std::sin(0.3 * i + 0.7 * j); });
+    auto B = make(k, n, [](std::size_t i, std::size_t j) { return std::cos(0.5 * i - 0.2 * j); });
+    auto C = A * B;
+    CHECK(C.rows() == m && C.cols() == n);
+    double worst = 0.0;
+    for (std::size_t j = 0; j < n; ++j) {
+        for (std::size_t i = 0; i < m; ++i) {
+            double ref = 0.0;
+            for (std::size_t p = 0; p < k; ++p) ref += A(i, p) * B(p, j);
+            worst = std::fmax(worst, std::fabs(C(i, j) - ref));
+        }
+    }
+    CHECK(worst < 1e-12);
+    // The product with an empty inner dimension is zero.
+    DenseMatrix<double> E, Z;
+    CHECK(E.resize(3, 0).has_value() && Z.resize(0, 2).has_value());
+    auto P = E * Z;
+    CHECK(P.rows() == 3 && P.cols() == 2 && P(2, 1) == 0.0);
+}
+
+void test_in_place_scaling_keeps_padding_out() {
+    // Scaling a column-major matrix must touch only the active rows of each column.
+    auto A = make(3, 2, [](std::size_t i, std::size_t j) { return 1.0 + i + 10.0 * j; });
+    A *= 2.0;
+    CHECK(A(2, 0) == 6.0 && A(2, 1) == 26.0);
+    CHECK(A.lda() == 8);
+}
+
 } // namespace
 
 int main() {
@@ -155,6 +226,10 @@ int main() {
     test_compound_in_place();
     test_shape_mismatch_throws();
     test_empty_matrices();
+    test_float_path();
+    test_int_fallback();
+    test_product_against_reference();
+    test_in_place_scaling_keeps_padding_out();
     std::printf("test_dense_arith: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
 }
