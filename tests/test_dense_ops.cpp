@@ -461,6 +461,274 @@ void test_eigen_drivers(std::mt19937& rng) {
     CHECK(empty.has_value() && empty->empty());
 }
 
+// Index-range eigensolver (syevr). The selected values must equal the matching slice of
+// the full spectrum, the vectors must satisfy A v = lambda v and be orthonormal, and the
+// values-only path must agree with the vectors path.
+template <typename T>
+void test_eigen_by_index(std::mt19937& rng) {
+    const std::size_t n = 30;
+    DenseMatrix<T> G = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> S;
+    CHECK(S.resize(n, n).has_value());
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+            S(i, j) = static_cast<T>(0.5 * (static_cast<double>(G(i, j)) +
+                                            static_cast<double>(G(j, i))));
+    DenseMatrix<T> S0 = S.clone();
+    const double ev_tol = std::is_same_v<T, double> ? 1e-11 : 1e-4;
+    const double scale = 1.0 + max_abs(S0);
+
+    // Reference: the full spectrum, sorted ascending.
+    auto full = numina::linalg::symmetric_eigen<T>(std::move(S));
+    CHECK(full.has_value());
+    if (!full) return;
+
+    struct Range { std::size_t first, last; };
+    // Smallest only, a middle block, largest only, an interior block, and the whole spectrum.
+    const Range ranges[] = {{0, 0}, {0, 4}, {n - 3, n - 1}, {7, 19}, {0, n - 1}};
+    for (const Range& r : ranges) {
+        const std::size_t count = r.last - r.first + 1;
+        auto vec = numina::linalg::symmetric_eigen_by_index<T>(S0.clone(), r.first, r.last);
+        CHECK(vec.has_value());
+        if (!vec) continue;
+        const auto& w = vec->values;
+        const auto& V = vec->vectors;
+        CHECK(w.size() == count);
+        CHECK(V.rows() == n && V.cols() == count);
+
+        // The values are the slice of the full spectrum at the same positions.
+        double worst_val = 0.0;
+        for (std::size_t j = 0; j < count; ++j)
+            worst_val = std::max(worst_val, std::abs(static_cast<double>(w[j]) -
+                                                     static_cast<double>(full->values[r.first + j])));
+        CHECK(worst_val <= ev_tol * scale);
+
+        // A v_j = lambda_j v_j, computed in double.
+        double worst_res = 0.0;
+        for (std::size_t c = 0; c < count; ++c)
+            for (std::size_t i = 0; i < n; ++i) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < n; ++p)
+                    acc += static_cast<double>(S0(i, p)) * static_cast<double>(V(p, c));
+                worst_res = std::max(worst_res,
+                                     std::abs(acc - static_cast<double>(w[c]) *
+                                                        static_cast<double>(V(i, c))));
+            }
+        CHECK(worst_res <= ev_tol * scale);
+
+        // Vᵀ V = I on the selected columns.
+        double worst_orth = 0.0;
+        for (std::size_t a = 0; a < count; ++a)
+            for (std::size_t b = 0; b < count; ++b) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < n; ++p)
+                    acc += static_cast<double>(V(p, a)) * static_cast<double>(V(p, b));
+                worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+            }
+        CHECK(worst_orth <= ev_tol);
+
+        // The values-only path returns the same values.
+        auto vals = numina::linalg::symmetric_eigenvalues_by_index<T>(S0.clone(), r.first, r.last);
+        CHECK(vals.has_value());
+        if (vals) {
+            CHECK(vals->size() == count);
+            double worst_path = 0.0;
+            for (std::size_t j = 0; j < count && j < vals->size(); ++j)
+                worst_path = std::max(worst_path, std::abs(static_cast<double>((*vals)[j]) -
+                                                           static_cast<double>(w[j])));
+            CHECK(worst_path <= ev_tol * scale);
+        }
+    }
+
+    // Repeated eigenvalues: diag(1, 1, 1, 2, 2, 5). Selecting the three 1s must return
+    // three orthonormal eigenvectors, not a single repeated one.
+    DenseMatrix<T> D;
+    CHECK(D.resize(6, 6).has_value());
+    const T diag[6] = {T(1), T(1), T(1), T(2), T(2), T(5)};
+    for (std::size_t i = 0; i < 6; ++i) D(i, i) = diag[i];
+    auto rep = numina::linalg::symmetric_eigen_by_index<T>(D.clone(), 0, 2);
+    CHECK(rep.has_value());
+    if (rep) {
+        for (std::size_t j = 0; j < 3; ++j)
+            CHECK(std::abs(rep->values[j] - T(1)) < T(1e-6));
+        double worst_orth = 0.0;
+        for (std::size_t a = 0; a < 3; ++a)
+            for (std::size_t b = 0; b < 3; ++b) {
+                double acc = 0.0;
+                for (std::size_t p = 0; p < 6; ++p)
+                    acc += static_cast<double>(rep->vectors(p, a)) *
+                           static_cast<double>(rep->vectors(p, b));
+                worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+            }
+        CHECK(worst_orth <= (std::is_same_v<T, double> ? 1e-11 : 1e-4));
+    }
+
+    // Errors: non-square input, an empty or reversed range, and an index past the end.
+    DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
+    auto nonsq = numina::linalg::symmetric_eigenvalues_by_index<T>(std::move(R), 0, 0);
+    CHECK(!nonsq.has_value() && nonsq.error() == Error::dimension_mismatch);
+    DenseMatrix<T> Q = S0.clone();
+    auto reversed = numina::linalg::symmetric_eigen_by_index<T>(std::move(Q), 5, 2);
+    CHECK(!reversed.has_value() && reversed.error() == Error::invalid_option);
+    DenseMatrix<T> P = S0.clone();
+    auto past_end = numina::linalg::symmetric_eigenvalues_by_index<T>(std::move(P), 0, n);
+    CHECK(!past_end.has_value() && past_end.error() == Error::invalid_option);
+}
+
+// Value-interval eigensolver (syevr with range 'V'). The interval is half-open, (vl, vu].
+// The selected values must equal the matching slice of the full spectrum, the vectors must
+// satisfy A v = lambda v and be orthonormal, and the values-only path must agree.
+template <typename T>
+void test_eigen_in_interval(std::mt19937& rng) {
+    const std::size_t n = 30;
+    DenseMatrix<T> G = random_matrix<T>(n, n, rng);
+    DenseMatrix<T> S;
+    CHECK(S.resize(n, n).has_value());
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+            S(i, j) = static_cast<T>(0.5 * (static_cast<double>(G(i, j)) +
+                                            static_cast<double>(G(j, i))));
+    DenseMatrix<T> S0 = S.clone();
+    const double ev_tol = std::is_same_v<T, double> ? 1e-11 : 1e-4;
+    const double scale = 1.0 + max_abs(S0);
+
+    auto full = numina::linalg::symmetric_eigen<T>(std::move(S));
+    CHECK(full.has_value());
+    if (!full) return;
+    const auto& wf = full->values;
+
+    // Interval between eigenvalues 3|4 and 10|11: exactly positions 4..10, seven values.
+    // The bounds sit in gaps, so the count does not depend on rounding.
+    {
+        const T vl = (wf[3] + wf[4]) / T(2);
+        const T vu = (wf[10] + wf[11]) / T(2);
+        auto vec = numina::linalg::symmetric_eigen_in_interval<T>(S0.clone(), vl, vu);
+        CHECK(vec.has_value());
+        if (vec) {
+            const auto& w = vec->values;
+            const auto& V = vec->vectors;
+            CHECK(w.size() == 7);
+            CHECK(V.rows() == n && V.cols() == w.size());
+            double worst_val = 0.0;
+            for (std::size_t j = 0; j < w.size() && j < 7; ++j)
+                worst_val = std::max(worst_val, std::abs(static_cast<double>(w[j]) -
+                                                         static_cast<double>(wf[4 + j])));
+            CHECK(worst_val <= ev_tol * scale);
+
+            double worst_res = 0.0;
+            for (std::size_t c = 0; c < w.size(); ++c)
+                for (std::size_t i = 0; i < n; ++i) {
+                    double acc = 0.0;
+                    for (std::size_t p = 0; p < n; ++p)
+                        acc += static_cast<double>(S0(i, p)) * static_cast<double>(V(p, c));
+                    worst_res = std::max(worst_res,
+                                         std::abs(acc - static_cast<double>(w[c]) *
+                                                            static_cast<double>(V(i, c))));
+                }
+            CHECK(worst_res <= ev_tol * scale);
+
+            double worst_orth = 0.0;
+            for (std::size_t a = 0; a < w.size(); ++a)
+                for (std::size_t b = 0; b < w.size(); ++b) {
+                    double acc = 0.0;
+                    for (std::size_t p = 0; p < n; ++p)
+                        acc += static_cast<double>(V(p, a)) * static_cast<double>(V(p, b));
+                    worst_orth = std::max(worst_orth, std::abs(acc - (a == b ? 1.0 : 0.0)));
+                }
+            CHECK(worst_orth <= ev_tol);
+        }
+
+        auto vals = numina::linalg::symmetric_eigenvalues_in_interval<T>(S0.clone(), vl, vu);
+        CHECK(vals.has_value());
+        if (vals) CHECK(vals->size() == 7);
+    }
+
+    // Empty interval inside the gap between eigenvalues 5 and 6: no values, n by 0 vectors.
+    {
+        const T mid = (wf[5] + wf[6]) / T(2);
+        const T half = (wf[6] - wf[5]) / T(4);
+        auto vec = numina::linalg::symmetric_eigen_in_interval<T>(S0.clone(), mid - half, mid + half);
+        CHECK(vec.has_value());
+        if (vec) {
+            CHECK(vec->values.empty());
+            CHECK(vec->vectors.rows() == n && vec->vectors.cols() == 0);
+        }
+        auto vals = numina::linalg::symmetric_eigenvalues_in_interval<T>(S0.clone(), mid - half, mid + half);
+        CHECK(vals.has_value() && vals->empty());
+    }
+
+    // An interval that covers the whole spectrum returns all n values, equal to the full spectrum.
+    {
+        auto all = numina::linalg::symmetric_eigenvalues_in_interval<T>(S0.clone(),
+                                                                        wf[0] - T(1), wf[n - 1] + T(1));
+        CHECK(all.has_value());
+        if (all) {
+            CHECK(all->size() == n);
+            double worst = 0.0;
+            for (std::size_t j = 0; j < n && j < all->size(); ++j)
+                worst = std::max(worst, std::abs(static_cast<double>((*all)[j]) -
+                                                 static_cast<double>(wf[j])));
+            CHECK(worst <= ev_tol * scale);
+        }
+    }
+
+    // Boundary semantics on exact eigenvalues: diag(1, 2, 3, 4).
+    // (1, 3] excludes 1 and includes 3; (2, 4] excludes 2 and includes 4.
+    {
+        DenseMatrix<T> D;
+        CHECK(D.resize(4, 4).has_value());
+        for (std::size_t i = 0; i < 4; ++i) D(i, i) = static_cast<T>(i + 1);
+        DenseMatrix<T> D2 = D.clone();
+        auto low = numina::linalg::symmetric_eigenvalues_in_interval<T>(std::move(D), T(1), T(3));
+        CHECK(low.has_value());
+        if (low) {
+            CHECK(low->size() == 2);
+            if (low->size() == 2) {
+                CHECK((*low)[0] == T(2));
+                CHECK((*low)[1] == T(3));
+            }
+        }
+        auto high = numina::linalg::symmetric_eigenvalues_in_interval<T>(std::move(D2), T(2), T(4));
+        CHECK(high.has_value());
+        if (high) {
+            CHECK(high->size() == 2);
+            if (high->size() == 2) {
+                CHECK((*high)[0] == T(3));
+                CHECK((*high)[1] == T(4));
+            }
+        }
+
+        // The same boundaries through the vectors path, which runs a different branch.
+        DenseMatrix<T> E;
+        CHECK(E.resize(4, 4).has_value());
+        for (std::size_t i = 0; i < 4; ++i) E(i, i) = static_cast<T>(i + 1);
+        auto low_vec = numina::linalg::symmetric_eigen_in_interval<T>(std::move(E), T(1), T(3));
+        CHECK(low_vec.has_value());
+        if (low_vec) {
+            CHECK(low_vec->values.size() == 2);
+            CHECK(low_vec->vectors.cols() == 2);
+            if (low_vec->values.size() == 2) {
+                CHECK((low_vec->values[0]) == T(2));
+                CHECK((low_vec->values[1]) == T(3));
+            }
+        }
+    }
+
+    // Errors: non-square input, an empty or reversed interval, and a NaN bound.
+    DenseMatrix<T> R = random_matrix<T>(3, 4, rng);
+    auto nonsq = numina::linalg::symmetric_eigenvalues_in_interval<T>(std::move(R), T(0), T(1));
+    CHECK(!nonsq.has_value() && nonsq.error() == Error::dimension_mismatch);
+    DenseMatrix<T> Q = S0.clone();
+    auto reversed = numina::linalg::symmetric_eigen_in_interval<T>(std::move(Q), T(2), T(1));
+    CHECK(!reversed.has_value() && reversed.error() == Error::invalid_option);
+    DenseMatrix<T> P = S0.clone();
+    auto equal = numina::linalg::symmetric_eigenvalues_in_interval<T>(std::move(P), T(1), T(1));
+    CHECK(!equal.has_value() && equal.error() == Error::invalid_option);
+    DenseMatrix<T> N = S0.clone();
+    auto nan = numina::linalg::symmetric_eigenvalues_in_interval<T>(std::move(N), std::numeric_limits<T>::quiet_NaN(), T(1));
+    CHECK(!nan.has_value() && nan.error() == Error::invalid_option);
+}
+
 // Nonsymmetric eigenproblem. Residuals are computed in double complex arithmetic,
 // so the check is the same for float and double.
 template <typename T>
@@ -1788,6 +2056,10 @@ int main() {
     test_eigen<float>(rng);
     test_eigen_drivers<double>(rng);
     test_eigen_drivers<float>(rng);
+    test_eigen_by_index<double>(rng);
+    test_eigen_by_index<float>(rng);
+    test_eigen_in_interval<double>(rng);
+    test_eigen_in_interval<float>(rng);
     test_general_eigen<double>(rng);
     test_general_eigen<float>(rng);
     test_general_options<double>(rng);

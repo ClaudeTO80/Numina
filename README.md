@@ -7,8 +7,8 @@
 [![Compilers](https://img.shields.io/badge/compilers-Clang%2020%20%7C%20GCC%2016%20%7C%20MinGW--w64-lightgrey)](#continuous-integration)
 
 Storage layer for dense and sparse vectors and matrices in C++23. It is designed
-to be passed without copies to BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK) and
-Ginkgo.
+to be passed without copies to BLIS, LAPACK, SuiteSparse (CHOLMOD, UMFPACK), Ginkgo
+and Spectra.
 
 The development plan and open tasks are in [TODO.md](TODO.md).
 
@@ -23,10 +23,11 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
 | `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
+| `include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `3rdParty/`) |
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |

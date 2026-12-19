@@ -167,6 +167,33 @@ if(NUMINA_BUILD_DENSE_OPS_TESTS)
         ENVIRONMENT "OPENBLAS_NUM_THREADS=1;BLIS_NUM_THREADS=1;OMP_NUM_THREADS=1")
 endif()
 
+# Partial eigenproblems through Spectra (header-only, needs Eigen). The Spectra
+# entry points are installed with the headers and need Eigen and Spectra in the
+# consumer's build. The tests also compare against LAPACK, so they need the same
+# BLIS and LAPACKE prefixes as the dense-operation tests.
+option(NUMINA_BUILD_SPECTRA_TESTS "Build the Spectra partial-eigenproblem tests (needs Eigen, Spectra, BLIS and LAPACKE)" OFF)
+
+if(NUMINA_BUILD_SPECTRA_TESTS)
+    if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_SPECTRA_TESTS needs NUMINA_BLIS_DIR and NUMINA_LAPACK_DIR")
+    endif()
+    find_package(Eigen3 3.4 CONFIG REQUIRED)
+    find_package(Spectra 1.2 CONFIG REQUIRED)
+    find_path(NUMINA_SPECTRA_CBLAS_INC cblas.h PATHS ${NUMINA_BLIS_DIR}/include REQUIRED)
+    find_library(NUMINA_SPECTRA_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
+    find_path(NUMINA_SPECTRA_LAPACKE_INC lapacke.h PATHS ${NUMINA_LAPACK_DIR}/include REQUIRED)
+    find_library(NUMINA_SPECTRA_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
+
+    add_executable(numina_spectra_tests tests/test_spectra.cpp)
+    target_link_libraries(numina_spectra_tests PRIVATE numina Eigen3::Eigen Spectra::Spectra
+        ${NUMINA_SPECTRA_BLIS_LIB} ${NUMINA_SPECTRA_LAPACKE_LIB})
+    # Eigen, Spectra and the BLAS and LAPACK headers are system headers for this target.
+    target_include_directories(numina_spectra_tests SYSTEM PRIVATE
+        ${NUMINA_SPECTRA_CBLAS_INC} ${NUMINA_SPECTRA_LAPACKE_INC})
+    target_compile_options(numina_spectra_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_spectra COMMAND numina_spectra_tests)
+endif()
+
 # Numerical modules. Each one is a self-contained project with its own tests,
 # sources and install rules, kept under modules/. Their namespaces and header
 # paths are unchanged from the standalone repositories they come from.
