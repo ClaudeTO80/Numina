@@ -18,7 +18,9 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 |---|---|
 | `include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
 | `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
-| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern |
+| `include/numina/dense_arith.hpp` | Operators of `DenseMatrix` (`+`, `-`, unary `-`, scalar `*` and `/`, matrix `*` through BLIS `gemm` for float and double, compound forms), plus `hadamard`, `approx_equal` and `block` views. Requires CBLAS |
+| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern, `scale_values` |
+| `include/numina/sparse_arith.hpp` | Scalar operators of `CompressedMatrix` (`*`, `*=`), which keep the sparsity pattern shared. No BLAS |
 | `include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
@@ -84,6 +86,7 @@ repeated for 0.1.0.
   step produces separate CMake packages (`Numina`, `Approxima`, `NumInterp`, `FFT`) and
   include directories that do not overlap.
 - **Dense storage**: 70/70 checks (re-run).
+- **Dense arithmetic** (`dense_arith.hpp`): 54/54 checks, clean under ASan and UBSan. Sparse scalar operators: 15/15 checks, clean under ASan and UBSan. Full CMake build with clang 18 + libc++ 18 and OpenBLAS standing in for BLIS: 24/24 CTest passed after the merge with `main`.
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the
   arena and deduplicates in place.
@@ -328,7 +331,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 
 ## Using it as a library
 
@@ -399,6 +402,14 @@ auto r = numina::linalg::gemm(Op::none, Op::none, 2.0, A, B, 1.0, C);
 auto lu = numina::linalg::LUFactorization<double>::factorize(std::move(A));
 if (lu && lu->solve(B)) { /* B now holds X */ }
 ```
+
+`dense_arith.hpp` gives `DenseMatrix` its operators. Only the matrix product uses BLIS:
+`A * B` calls `gemm` with `beta = 0` for float and double, and was 6× to 40× faster than
+a plain loop for n = 64 to 512 in one measurement (one thread, OpenBLAS in place of BLIS).
+Element-wise sums, scaling and division are loops: against loops, `axpy` and `scal` made no
+measurable difference, since these operations are limited by memory traffic.
+`hadamard(A, B)` is the element-wise product, `approx_equal(A, B, tol)` compares within a
+tolerance, and `block(A, i0, j0, m, n)` returns a view of a sub-block without copying.
 
 Available for `float` and `double`: `gemm`, `gemv` and `axpy` from BLIS;
 `LUFactorization` (LU with partial pivoting), `CholeskyFactorization` (uses the
@@ -510,6 +521,12 @@ call still returns a value, with `converged == false`.
 - **Krylov solvers use only diagonal (Jacobi) preconditioning**, and reallocate
   their workspace on every call. There is no stronger preconditioner and no reuse
   across several right-hand sides.
+- **Dense arithmetic operators allocate their results.** `A + B`, `A * B` and the other binary forms
+  return a new matrix, so they are not allocation-free: inside loops use the compound forms
+  (`+=`, `-=`, `*=`, `/=`), which allocate nothing, or `gemm` with a preallocated output.
+- **Operator errors are exceptions, not `std::expected`.** Shape mismatches throw
+  `std::invalid_argument`; this differs from the BLAS and LAPACK wrappers, which return
+  `std::expected`.
 - **Dense operations only for `float` and `double`, and only LP64.** With
   `NUMINA_BLAS_ILP64`, compiling `numina/backend/blas.hpp` and `lapack.hpp` fails
   with an explicit message.
