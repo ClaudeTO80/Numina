@@ -111,6 +111,13 @@ if(NUMINA_BUILD_TESTS)
     endif()
     add_test(NAME numina_ordering COMMAND numina_ordering_tests)
 
+    add_executable(numina_sparse_arith_tests tests/test_sparse_arith.cpp)
+    target_link_libraries(numina_sparse_arith_tests PRIVATE numina)
+    if(NOT MSVC)
+        target_compile_options(numina_sparse_arith_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME numina_sparse_arith COMMAND numina_sparse_arith_tests)
+
     add_executable(numina_quadrature_tests tests/test_quadrature.cpp)
     target_link_libraries(numina_quadrature_tests PRIVATE numina)
     if(NOT MSVC)
@@ -203,6 +210,13 @@ if(NUMINA_BUILD_DENSE_OPS_TESTS)
     target_include_directories(numina_dense_ops_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
     target_compile_options(numina_dense_ops_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_dense_ops COMMAND numina_dense_ops_tests)
+
+    # Arithmetic operators of DenseMatrix (dense_arith.hpp), executed by BLIS for float and double.
+    add_executable(numina_arith_tests tests/test_dense_arith.cpp)
+    target_link_libraries(numina_arith_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB})
+    target_include_directories(numina_arith_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC})
+    target_compile_options(numina_arith_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_arith COMMAND numina_arith_tests)
 
     # Allocations of the BLAS and LAPACKE wrappers after warm-up. The BLAS
     # threads are fixed to one, so that worker threads do not add to the count.

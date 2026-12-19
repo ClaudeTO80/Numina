@@ -334,6 +334,18 @@ public:
         return {};
     }
 
+    /**
+     * @brief Multiplies every stored value by s, in place. The pattern is untouched.
+     *
+     * Allocates nothing, and the pattern stays shared with any other matrix
+     * that refers to it.
+     */
+    void scale_values(T s) noexcept {
+        for (T& v : val_) {
+            v *= s;
+        }
+    }
+
     /// Handle to the sparsity pattern. Null for a default-constructed matrix.
     [[nodiscard]] TopologyHandle<I, M> topology() const noexcept { return topo_; }
 
