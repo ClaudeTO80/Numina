@@ -404,8 +404,8 @@ if (lu && lu->solve(B)) { /* B now holds X */ }
 ```
 
 `dense_arith.hpp` gives `DenseMatrix` its operators. Only the matrix product uses BLIS:
-`A * B` calls `gemm` with `beta = 0` for float and double, and was 6× to 40× faster than
-a plain loop for n = 64 to 512 in one measurement (one thread, OpenBLAS in place of BLIS).
+`A * B` calls `gemm` with `beta = 0` for float and double, and was 6× to 60× faster than
+a plain loop for n = 64 to 512 in our measurements (one thread, OpenBLAS in place of BLIS).
 Element-wise sums, scaling and division are loops: against loops, `axpy` and `scal` made no
 measurable difference, since these operations are limited by memory traffic.
 `hadamard(A, B)` is the element-wise product, `approx_equal(A, B, tol)` compares within a
