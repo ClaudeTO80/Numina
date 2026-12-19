@@ -217,6 +217,64 @@ void test_in_place_scaling_keeps_padding_out() {
     CHECK(A.lda() == 8);
 }
 
+
+void test_hadamard() {
+    auto A = make(2, 3, [](std::size_t i, std::size_t j) { return static_cast<double>(i * 3 + j + 1); });
+    auto B = make(2, 3, [](std::size_t i, std::size_t j) { return static_cast<double>(i + j + 2); });
+    auto H = hadamard(A, B);
+    // A = [1 2 3; 4 5 6], B = [2 3 4; 3 4 5] -> H = [2 6 12; 12 20 30]
+    CHECK(H(0, 0) == 2.0 && H(0, 1) == 6.0 && H(0, 2) == 12.0);
+    CHECK(H(1, 0) == 12.0 && H(1, 1) == 20.0 && H(1, 2) == 30.0);
+    CHECK(A(1, 2) == 6.0); // operands unchanged
+    bool thrown = false;
+    try { auto r = hadamard(A, make(3, 2, [](std::size_t, std::size_t) { return 1.0; })); (void)r; }
+    catch (const std::invalid_argument&) { thrown = true; }
+    CHECK(thrown);
+}
+
+void test_approx_equal() {
+    auto A = make(2, 2, [](std::size_t i, std::size_t j) { return 1.0 + i + j; });
+    auto B = make(2, 2, [](std::size_t i, std::size_t j) { return 1.0 + i + j + 1e-13; });
+    CHECK(approx_equal(A, B, 1e-12));
+    CHECK(!approx_equal(A, B, 1e-14));
+    // Exact tolerance boundary: |diff| == tol counts as equal.
+    auto C = make(1, 1, [](std::size_t, std::size_t) { return 0.5; });
+    auto D = make(1, 1, [](std::size_t, std::size_t) { return 0.75; });
+    CHECK(approx_equal(C, D, 0.25));
+    CHECK(!approx_equal(C, D, 0.2499));
+    // Shape mismatch is false, not an exception.
+    CHECK(!approx_equal(A, make(2, 3, [](std::size_t, std::size_t) { return 1.0; }), 1.0));
+    // NaN is never equal to anything.
+    auto N = make(1, 1, [](std::size_t, std::size_t) { return std::nan(""); });
+    CHECK(!approx_equal(N, N, 1.0));
+}
+
+void test_block_view() {
+    // 5x5 matrix, A(i, j) = 10 i + j. The 2x3 block at (1, 2) covers rows 1..2, columns 2..4.
+    auto A = make(5, 5, [](std::size_t i, std::size_t j) { return static_cast<double>(10 * i + j); });
+    auto V = block(A, 1, 2, 2, 3);
+    CHECK(V.extent(0) == 2 && V.extent(1) == 3);
+    const double v00 = V[0, 0];
+    const double v12 = V[1, 2];
+    CHECK(v00 == 12.0 && v12 == 24.0);
+    // Writes through the view reach the matrix, and nothing outside the block moves.
+    V[0, 1] = -1.0;
+    CHECK(A(1, 3) == -1.0);
+    CHECK(A(0, 3) == 3.0 && A(1, 1) == 11.0 && A(2, 2) == 22.0 && A(3, 3) == 33.0);
+    // Read-only overload on a const matrix.
+    const auto& Ac = A;
+    auto R = block(Ac, 0, 0, 5, 5);
+    const double r44 = R[4, 4];
+    CHECK(r44 == 44.0);
+    // Empty block at the far corner is allowed.
+    auto E = block(A, 5, 5, 0, 0);
+    CHECK(E.extent(0) == 0 && E.extent(1) == 0);
+    // Out of range throws: rows 4..5 do not fit in a 5-row matrix.
+    bool thrown = false;
+    try { auto X = block(A, 4, 0, 2, 1); (void)X; } catch (const std::out_of_range&) { thrown = true; }
+    CHECK(thrown);
+}
+
 } // namespace
 
 int main() {
@@ -230,6 +288,9 @@ int main() {
     test_int_fallback();
     test_product_against_reference();
     test_in_place_scaling_keeps_padding_out();
+    test_hadamard();
+    test_approx_equal();
+    test_block_view();
     std::printf("test_dense_arith: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
 }

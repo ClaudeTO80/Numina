@@ -18,12 +18,21 @@
  * represented throws std::length_error; a rejected gemm call throws
  * std::runtime_error (not reachable after the shape checks).
  *
+ * Named functions (not operators, because operator* is the matrix product):
+ *  - hadamard(A, B): element-wise product.
+ *  - approx_equal(A, B, tol): true when shapes match and every |a - b| <= tol.
+ *    A NaN entry makes the comparison false.
+ *  - block(A, i0, j0, m, n): a non-owning view of a sub-block, no copy. The view
+ *    is valid while A keeps its buffer; resize() or trim_to() invalidate it.
+ *
  * This header requires CBLAS, because it includes backend/blas.hpp. The
  * dependency is kept out of dense_matrix.hpp.
  */
 #ifndef NUMINA_DENSE_ARITH_HPP
 #define NUMINA_DENSE_ARITH_HPP
 
+#include <array>
+#include <cmath>
 #include <cstddef>
 #include <expected>
 #include <stdexcept>
@@ -209,6 +218,67 @@ template <typename T>
 DenseMatrix<T>& operator/=(DenseMatrix<T>& a, std::type_identity_t<T> s) {
     detail::update1(a, [s](T x) { return x / s; });
     return a;
+}
+
+
+/// Element-wise (Hadamard) product, A .* B.
+template <typename T>
+[[nodiscard]] DenseMatrix<T> hadamard(const DenseMatrix<T>& a, const DenseMatrix<T>& b) {
+    return detail::map2(a, b, [](T x, T y) { return x * y; });
+}
+
+/**
+ * @brief True when a and b have the same shape and every |a(i,j) - b(i,j)| <= tol.
+ *
+ * A NaN entry makes the comparison false, as in IEEE arithmetic.
+ */
+template <typename T>
+[[nodiscard]] bool approx_equal(const DenseMatrix<T>& a, const DenseMatrix<T>& b,
+                                std::type_identity_t<T> tol) {
+    if (a.rows() != b.rows() || a.cols() != b.cols()) {
+        return false;
+    }
+    for (std::size_t j = 0; j < a.cols(); ++j) {
+        for (std::size_t i = 0; i < a.rows(); ++i) {
+            if (!(std::abs(a(i, j) - b(i, j)) <= tol)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+namespace detail {
+
+/// Throws std::out_of_range unless the m x n block at (i0, j0) lies inside a.
+template <typename T>
+void check_block(const DenseMatrix<T>& a, std::size_t i0, std::size_t j0, std::size_t m,
+                 std::size_t n) {
+    if (i0 > a.rows() || m > a.rows() - i0 || j0 > a.cols() || n > a.cols() - j0) {
+        throw std::out_of_range("numina: block is outside the matrix");
+    }
+}
+
+} // namespace detail
+
+/// Mutable view of the m x n block at (i0, j0). No copy; shares A's buffer.
+template <typename T>
+[[nodiscard]] dense_view<T> block(DenseMatrix<T>& a, std::size_t i0, std::size_t j0,
+                                  std::size_t m, std::size_t n) {
+    detail::check_block(a, i0, j0, m, n);
+    return dense_view<T>(a.data() + i0 + j0 * a.lda(),
+                         std::layout_stride::mapping<dims2>{
+                             dims2{m, n}, std::array<std::size_t, 2>{1, a.lda()}});
+}
+
+/// Read-only view of the m x n block at (i0, j0). No copy; shares A's buffer.
+template <typename T>
+[[nodiscard]] dense_view<const T> block(const DenseMatrix<T>& a, std::size_t i0, std::size_t j0,
+                                        std::size_t m, std::size_t n) {
+    detail::check_block(a, i0, j0, m, n);
+    return dense_view<const T>(a.data() + i0 + j0 * a.lda(),
+                               std::layout_stride::mapping<dims2>{
+                                   dims2{m, n}, std::array<std::size_t, 2>{1, a.lda()}});
 }
 
 } // namespace numina::matrix
