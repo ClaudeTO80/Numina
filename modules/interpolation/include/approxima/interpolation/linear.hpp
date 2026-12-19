@@ -1,3 +1,7 @@
+/**
+ * @file linear.hpp
+ * @brief Piecewise linear interpolation over an ordered set of samples.
+ */
 #pragma once
 #include <expected>
 #include "../data/sample_set.hpp"
@@ -7,12 +11,25 @@
 #include <cmath>
 
 namespace numina::approxima {
+/// Piecewise linear interpolation.
+/// @details On the cell \f$[x_i,x_{i+1}]\f$, with \f$h_i=x_{i+1}-x_i\f$ and \f$t=(q-x_i)/h_i\f$:
+/// \f[ f(q) = (1-t)\,y_i + t\,y_{i+1}, \qquad f'(q)=\frac{y_{i+1}-y_i}{h_i}. \f]
+/// The integral is exact. On each piece of the cell that the integration interval covers, with
+/// \f$[x_L,x_R]\f$ the part of the cell inside the interval, \f$u\f$ the offsets from \f$x_i\f$
+/// and slope \f$(y_{i+1}-y_i)/h_i\f$,
+/// \f$\int_{x_L}^{x_R} f = y_i\,(x_R-x_L)+\text{slope}\,\frac{u_1^2-u_0^2}{2}\f$. The derivative is discontinuous at the nodes.
+/// @see EvaluationOptions, SampleSet
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
 class LinearInterpolator {
 public:
+    /// Builds the interpolant from a validated sample set. Cost is O(n) for the coordinate copy.
+    /// @param data Validated samples, at least two.
+    /// @param options Out-of-domain policy.
     explicit LinearInterpolator(SampleSet<X,Y> data, EvaluationOptions options = {})
         : data_(std::move(data)), options_(options) {}
+    /// Value at q. Cell search is a binary search, so one query costs O(log n).
+    /// @return The value, or an Error (invalid_input, out_of_range, numerical_instability).
     Result<Y> evaluate(X q) const {
         const auto& s=data_.samples();
         if (!std::isfinite(static_cast<double>(q))) return std::unexpected(Error{ErrorCode::invalid_input,"Query coordinate is not finite"});
@@ -30,6 +47,7 @@ public:
             return std::unexpected(Error{ErrorCode::numerical_instability,"Interpolation result is not finite"});
         return result;
     }
+    /// First derivative: the slope of the cell that contains q. Under clamp, zero outside the domain.
     Result<Y> derivative(X q) const {
         const auto& s=data_.samples();
         if (!std::isfinite(static_cast<double>(q)))
@@ -48,6 +66,8 @@ public:
     }
     // Exact integral of the piecewise-linear interpolant. The result is
     // oriented: integral(b,a) == -integral(a,b).
+    /// Exact integral over [a, b] by the piece formula described in the class.
+    /// @return The integral, oriented as integral(b, a) == -integral(a, b).
     [[nodiscard]] Result<Y> integral(X a, X b) const {
         if (!std::isfinite(static_cast<double>(a)) || !std::isfinite(static_cast<double>(b)))
             return std::unexpected(Error{ErrorCode::invalid_input,"Integration limits must be finite"});
@@ -101,8 +121,8 @@ public:
         return total;
     }
 private:
-    SampleSet<X,Y> data_;
-    EvaluationOptions options_;
-    std::vector<X> coordinates_ = [&]{ std::vector<X> v; v.reserve(data_.size()); for(const auto& p:data_.samples()) v.push_back(p.x); return v; }();
+    SampleSet<X,Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<X> coordinates_ = [&]{ std::vector<X> v; v.reserve(data_.size()); for(const auto& p:data_.samples()) v.push_back(p.x); return v; }(); ///< Abscissae of the samples, cached for the interval search.
 };
 }

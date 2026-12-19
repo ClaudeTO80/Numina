@@ -1,3 +1,7 @@
+/**
+ * @file akima.hpp
+ * @brief Akima cubic interpolation: C1 piecewise cubic that avoids overshoot near outliers.
+ */
 #pragma once
 #include <expected>
 
@@ -15,8 +19,20 @@ namespace numina::approxima {
 // Akima's local piecewise-cubic interpolant. Scalar ordinates are used because
 // the slope weighting is based on absolute differences between scalar secants.
 template<Coordinate X, std::floating_point Y>
+/// Akima interpolation: local piecewise cubic with reduced oscillation (Akima, 1970).
+/// @details Secants \f$\delta_i\f$ are extended by two values at each end, by linear extrapolation.
+/// The slope at node i is the weighted average
+/// \f[ m_i = \frac{|\delta_{i+1}-\delta_i|\,\delta_{i-1} + |\delta_{i-1}-\delta_{i-2}|\,\delta_i}
+///              {|\delta_{i+1}-\delta_i| + |\delta_{i-1}-\delta_{i-2}|}, \f]
+/// and the cell is the cubic Hermite interpolant with those slopes. When both weights vanish, the
+/// slope is the mean of the two adjacent secants. The weights damp the effect of a jump in the
+/// secants, so the curve flattens near outliers instead of overshooting.
+/// @see PchipInterpolator, SampleSet
 class AkimaInterpolator {
 public:
+    /// Computes the nodal slopes at construction.
+    /// @param data Validated samples, at least two.
+    /// @param options Out-of-domain policy.
     explicit AkimaInterpolator(SampleSet<X, Y> data, EvaluationOptions options = {})
         : data_(std::move(data)), options_(options) {
         const auto& s = data_.samples();
@@ -56,6 +72,7 @@ public:
         }
     }
 
+    /// Value at q, by the cubic Hermite formula on the cell that contains q.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -78,6 +95,7 @@ public:
         return result;
     }
 
+    /// First derivative at q.
     [[nodiscard]] Result<double> derivative(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -96,6 +114,7 @@ public:
     }
 
     // The second derivative is piecewise-defined and may jump at knots.
+    /// Second derivative at q, from the cubic on the cell (piecewise linear, discontinuous at nodes).
     [[nodiscard]] Result<double> second_derivative(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -112,6 +131,7 @@ public:
 
     // Exact integral of the piecewise-cubic Hermite representation.
     // Outside the sample domain, honor the configured reject/clamp/linear policy.
+    /// Exact integral over [a, b], summed cell by cell.
     [[nodiscard]] Result<double> integral(X a, X b) const {
         const double da = static_cast<double>(a), db = static_cast<double>(b);
         if (!std::isfinite(da) || !std::isfinite(db))
@@ -171,7 +191,9 @@ public:
         return total;
     }
 
+    /// The samples the interpolant was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// The Akima slope at each node.
     [[nodiscard]] const std::vector<double>& nodal_slopes() const noexcept { return slopes_; }
 
 private:
@@ -183,10 +205,12 @@ private:
         return value;
     }
 
+    /// @brief Difference of two abscissae, as a double.
     [[nodiscard]] static double dx(X a, X b) {
         return static_cast<double>(a) - static_cast<double>(b);
     }
 
+    /// @brief Cubic coefficients of the polynomial on interval i.
     [[nodiscard]] std::array<double, 4> coefficients(std::size_t i) const {
         const auto& s = data_.samples();
         const double y0 = static_cast<double>(s[i].y);
@@ -197,6 +221,7 @@ private:
                 2.0 * (y0 - y1) + hm0 + hm1};
     }
 
+    /// @brief Checks that the query is finite and, under the reject policy, inside the domain.
     [[nodiscard]] Result<bool> check_query(X q) const {
         if (!std::isfinite(static_cast<double>(q)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Query coordinate is not finite"});
@@ -206,6 +231,7 @@ private:
         return true;
     }
 
+    /// @brief Index of the interval that contains the query.
     [[nodiscard]] std::size_t interval(X q) const {
         const auto& s = data_.samples();
         auto it = std::upper_bound(s.begin(), s.end(), q,
@@ -213,9 +239,11 @@ private:
         return it == s.begin() ? 0 : static_cast<std::size_t>(it - s.begin() - 1);
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<double> h_, secants_, slopes_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<double> h_;       ///< Interval lengths.
+    std::vector<double> secants_; ///< Secant slopes of the intervals.
+    std::vector<double> slopes_;  ///< Slope at each sample (Akima estimate).
 };
 
 } // namespace numina::approxima

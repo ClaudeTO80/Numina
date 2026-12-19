@@ -23,6 +23,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -658,6 +659,7 @@ void test_tanh_sinh_level_limit() {
 
 } // namespace
 
+/// @brief Entry point: runs the the quadrature rules and the adaptive driver test cases of this file.
 int main() {
     std::printf("Gauss-Legendre\n");
     test_gauss_legendre_small_orders();

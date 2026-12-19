@@ -1,3 +1,7 @@
+/**
+ * @file fft_plan.cpp
+ * @brief Implementation of the complex one-dimensional FFT plan and its algorithms.
+ */
 #include "fft/fft_plan.hpp"
 
 #include <algorithm>
@@ -804,17 +808,24 @@ struct FFTPlan<T>::Impl {
         }
     }
 
-    std::size_t length;
-    Normalization normalization;
-    Algorithm algorithm;
-    std::vector<std::complex<double>> twiddles;
-    SwapList swaps;
+    std::size_t length; ///< Transform length.
+    Normalization normalization; ///< Scaling convention.
+    Algorithm algorithm; ///< Algorithm chosen for this length.
+    std::vector<std::complex<double>> twiddles; ///< Twiddle factors of the radix-2 and mixed-radix paths.
+    SwapList swaps; ///< Bit-reversal swap pairs of the radix-2 path.
+    /// @brief Stage twiddles for Radix2 and Radix4, see the kernels.
     std::vector<std::complex<T>> stage_tw;  // Radix2 and Radix4, see the kernels.
+    /// @brief MixedRadix only: prime factors of length.
     std::vector<std::size_t> factors;       // MixedRadix only: prime factors of length.
+    /// @brief MixedRadix only: per-level twiddle blocks, see mixed_radix_rec.
     std::vector<std::complex<T>> mixed_tw;  // MixedRadix only: per-level twiddle blocks, see mixed_radix_rec.
+    /// @brief Bluestein only: exp(-i*pi*j^2/n).
     std::vector<std::complex<T>> chirp;     // Bluestein only: exp(-i*pi*j^2/n).
+    /// @brief Bluestein and Rader: forward transform of the kernel.
     std::vector<std::complex<T>> kernel;    // Bluestein and Rader: forward transform of the kernel.
+    /// @brief Bluestein and Rader: plan of length kernel.size().
     std::unique_ptr<FFTPlan<T>> inner;      // Bluestein and Rader: plan of length kernel.size().
+    /// @brief Rader only: perm[q] = g^q mod length.
     std::vector<std::size_t> perm;          // Rader only: perm[q] = g^q mod length.
 };
 

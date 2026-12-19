@@ -1,3 +1,7 @@
+/**
+ * @file test_numerical_quality.cpp
+ * @brief Tests the numerical quality of derivatives and integrals against analytic references.
+ */
 #include <approxima/approxima.hpp>
 #include <algorithm>
 #include <cassert>
@@ -31,6 +35,7 @@ std::vector<double> uniform_coordinates(double first, double last, int intervals
 }
 }
 
+/// @brief Entry point: runs the numerical quality test cases of this file.
 int main() {
     using namespace numina::approxima;
 

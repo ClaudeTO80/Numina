@@ -122,10 +122,11 @@ private:
         return value;
     }
 
-    SampleSet<X,Y> data_;
-    EvaluationOptions options_;
-    std::vector<double> nodes_;
-    std::vector<double> weights_;
+    SampleSet<X,Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<double> nodes_; ///< Interpolation nodes, the abscissae of the samples.
+    std::vector<double> weights_; ///< Barycentric weights of the nodes.
+    /// @brief Slopes at the two ends, used by the derivative evaluation.
     std::vector<Y> endpoint_slopes_;  // [0] left end, [1] right end
 };
 

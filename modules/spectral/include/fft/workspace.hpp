@@ -83,9 +83,9 @@ public:
     [[nodiscard]] T* real_data() noexcept { return real_.data(); }
 
 private:
-    std::vector<std::complex<T>> storage_;
-    std::vector<std::complex<T>> spectrum_;
-    std::vector<T> real_;
+    std::vector<std::complex<T>> storage_; ///< Scratch storage for complex values, reused across calls.
+    std::vector<std::complex<T>> spectrum_; ///< Scratch storage for the spectrum, reused across calls.
+    std::vector<T> real_; ///< Scratch storage for real values, reused across calls.
 };
 
 } // namespace numina::spectrum

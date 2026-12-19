@@ -1,3 +1,7 @@
+/**
+ * @file fft_plan.hpp
+ * @brief Complex one-dimensional FFT plan with a fixed length.
+ */
 #pragma once
 
 #include <complex>
@@ -63,6 +67,7 @@ public:
     explicit FFTPlan(std::size_t size,
                      Normalization normalization = Normalization::Inverse);
 
+    /// @brief Destructor. Releases the plan and its internal state.
     ~FFTPlan();
 
     /** @brief Move constructor. The source is left in the empty state (see the class note). */
@@ -70,7 +75,9 @@ public:
     /** @brief Move assignment. The source is left in the empty state (see the class note). */
     FFTPlan& operator=(FFTPlan&&) noexcept;
 
+    /// @brief Copy constructor is disabled: a plan owns its internal state.
     FFTPlan(const FFTPlan&) = delete;
+    /// @brief Copy assignment is disabled: a plan owns its internal state.
     FFTPlan& operator=(const FFTPlan&) = delete;
 
     /**
@@ -265,7 +272,7 @@ public:
 
 private:
     struct Impl;
-    std::unique_ptr<Impl> impl_;
+    std::unique_ptr<Impl> impl_; ///< Pimpl pointer to the internal state, so that the header does not expose the algorithms.
 };
 
 // Explicit instantiation declarations. The FFT_API export attribute is on the

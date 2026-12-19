@@ -1,3 +1,7 @@
+/**
+ * @file stream_filter.cpp
+ * @brief Example: low-pass FIR filtering of a long signal in streaming blocks.
+ */
 // Block-wise filtering of a signal that arrives in chunks.
 //
 // StreamFilter is a causal FIR filter applied by overlap-add. Its output is delayed by
@@ -11,6 +15,7 @@
 #include <numbers>
 #include <vector>
 
+/// @brief Entry point: runs the streaming filter example.
 int main() {
     constexpr double fs = 1000.0;
     constexpr std::size_t taps = 255;

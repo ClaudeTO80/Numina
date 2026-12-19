@@ -94,17 +94,23 @@ public:
         return x;
     }
 
+    /// @brief Destructor. Frees the symbolic and numeric factorizations.
     ~UmfpackLU() {
         umfpack_di_free_numeric(&numeric_);
         umfpack_di_free_symbolic(&symbolic_);
     }
 
+    /// @brief Copy constructor is disabled: the factorization owns UMFPACK handles.
     UmfpackLU(const UmfpackLU&) = delete;
+    /// @brief Copy assignment is disabled.
     UmfpackLU& operator=(const UmfpackLU&) = delete;
+    /// @brief Move constructor is disabled: handles are tied to this object.
     UmfpackLU(UmfpackLU&&) = delete;
+    /// @brief Move assignment is disabled.
     UmfpackLU& operator=(UmfpackLU&&) = delete;
 
 private:
+    /// @brief Default constructor: sets the UMFPACK default control values.
     UmfpackLU() {
         umfpack_di_defaults(control_);
     }
@@ -138,6 +144,7 @@ private:
         val_.assign(v.values, v.values + v.nnz);
     }
 
+    /// @brief True if A has the same sparsity pattern as the matrix already factorized.
     [[nodiscard]] bool same_pattern(const UmfpackMatrix& A) const {
         const auto v = A.view();
         return v.rows == n_ && v.cols == n_ &&
@@ -145,13 +152,14 @@ private:
                std::equal(idx_.begin(), idx_.end(), v.minor_idx, v.minor_idx + v.nnz);
     }
 
-    std::size_t n_ = 0;
-    std::vector<std::int32_t> ptr_;
-    std::vector<std::int32_t> idx_;
-    std::vector<double> val_;
-    void* symbolic_ = nullptr;
-    void* numeric_ = nullptr;
-    double control_[UMFPACK_CONTROL];
+    std::size_t n_ = 0; ///< Order of the matrix.
+    std::vector<std::int32_t> ptr_; ///< Column pointers of the factorized matrix.
+    std::vector<std::int32_t> idx_; ///< Row indices of the factorized matrix.
+    std::vector<double> val_; ///< Values of the factorized matrix.
+    void* symbolic_ = nullptr; ///< Opaque UMFPACK symbolic analysis handle.
+    void* numeric_ = nullptr; ///< Opaque UMFPACK numeric factorization handle.
+    double control_[UMFPACK_CONTROL]; ///< UMFPACK control parameters.
+    /// @brief UMFPACK status information, written by the solve calls.
     mutable double info_[UMFPACK_INFO];  // written by umfpack_di_solve from a const method
 };
 

@@ -101,36 +101,56 @@ void* or_throw(void* p) {
 
 } // namespace
 
+/// @brief Replacement global operator new: counts the allocation and throws std::bad_alloc on failure.
 void* operator new(std::size_t n) { return or_throw(raw_malloc(n)); }
+/// @brief Replacement global operator new[]: counts the allocation and throws std::bad_alloc on failure.
 void* operator new[](std::size_t n) { return or_throw(raw_malloc(n)); }
+/// @brief Replacement non-throwing operator new: counts the allocation and returns null on failure.
 void* operator new(std::size_t n, const std::nothrow_t&) noexcept { return raw_malloc(n); }
+/// @brief Replacement non-throwing operator new[]: counts the allocation and returns null on failure.
 void* operator new[](std::size_t n, const std::nothrow_t&) noexcept { return raw_malloc(n); }
 
+/// @brief Replacement over-aligned operator new, aligned to the requested alignment.
 void* operator new(std::size_t n, std::align_val_t a) {
     return or_throw(raw_aligned(n, static_cast<std::size_t>(a)));
 }
+/// @brief Replacement over-aligned operator new[], aligned to the requested alignment.
 void* operator new[](std::size_t n, std::align_val_t a) {
     return or_throw(raw_aligned(n, static_cast<std::size_t>(a)));
 }
+/// @brief Replacement non-throwing over-aligned operator new.
 void* operator new(std::size_t n, std::align_val_t a, const std::nothrow_t&) noexcept {
     return raw_aligned(n, static_cast<std::size_t>(a));
 }
+/// @brief Replacement non-throwing over-aligned operator new[].
 void* operator new[](std::size_t n, std::align_val_t a, const std::nothrow_t&) noexcept {
     return raw_aligned(n, static_cast<std::size_t>(a));
 }
 
+/// @brief Replacement operator delete, releasing memory allocated by the replaced new.
 void operator delete(void* p) noexcept { std::free(p); }
+/// @brief Replacement operator delete[], releasing memory allocated by the replaced new[].
 void operator delete[](void* p) noexcept { std::free(p); }
+/// @brief Sized replacement operator delete.
 void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+/// @brief Sized replacement operator delete[].
 void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+/// @brief Replacement non-throwing operator delete.
 void operator delete(void* p, const std::nothrow_t&) noexcept { std::free(p); }
+/// @brief Replacement non-throwing operator delete[].
 void operator delete[](void* p, const std::nothrow_t&) noexcept { std::free(p); }
 
+/// @brief Replacement operator delete for over-aligned memory.
 void operator delete(void* p, std::align_val_t) noexcept { raw_free_aligned(p); }
+/// @brief Replacement operator delete[] for over-aligned memory.
 void operator delete[](void* p, std::align_val_t) noexcept { raw_free_aligned(p); }
+/// @brief Sized replacement operator delete for over-aligned memory.
 void operator delete(void* p, std::size_t, std::align_val_t) noexcept { raw_free_aligned(p); }
+/// @brief Sized replacement operator delete[] for over-aligned memory.
 void operator delete[](void* p, std::size_t, std::align_val_t) noexcept { raw_free_aligned(p); }
+/// @brief Non-throwing replacement operator delete for over-aligned memory.
 void operator delete(void* p, std::align_val_t, const std::nothrow_t&) noexcept { raw_free_aligned(p); }
+/// @brief Non-throwing replacement operator delete[] for over-aligned memory.
 void operator delete[](void* p, std::align_val_t, const std::nothrow_t&) noexcept { raw_free_aligned(p); }
 
 // ---------------------------------------------------------------------------
@@ -142,6 +162,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -478,6 +499,7 @@ void print_report() {
 
 } // namespace
 
+/// @brief Entry point: runs the allocation test cases of this file.
 int main() {
     dense_storage<double>("DenseMatrix<double>");
     dense_storage<float>("DenseMatrix<float>");

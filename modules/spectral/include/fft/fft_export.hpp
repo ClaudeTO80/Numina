@@ -1,3 +1,7 @@
+/**
+ * @file fft_export.hpp
+ * @brief Export macro FFT_API for the shared library build and static builds.
+ */
 #pragma once
 
 #if defined(FFT_STATIC)
@@ -12,6 +16,7 @@
 #  if defined(FFT_BUILDING_LIBRARY)
 #    define FFT_API __attribute__((visibility("default")))
 #  else
+/// @brief Export macro: expands to nothing for a static build, otherwise to the platform visibility attribute.
 #    define FFT_API
 #  endif
 #endif

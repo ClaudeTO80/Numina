@@ -54,6 +54,7 @@ enum class SparseDirectMethod : std::uint8_t {
 
 /// Options of the generic entry point.
 struct SparseDirectOptions {
+    /// Backend to use. SparseDirectMethod::automatic routes as described in the header.
     SparseDirectMethod method = SparseDirectMethod::automatic;
 };
 
@@ -75,6 +76,7 @@ struct SparseDirectReport {
  */
 class SparseDirectFactorization {
 public:
+    /// @brief Destructor. Virtual, so that the factorization is released through the base pointer.
     virtual ~SparseDirectFactorization() = default;
 
     /// Backend and fallback information, fixed at factorization time.

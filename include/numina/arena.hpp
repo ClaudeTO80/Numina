@@ -63,11 +63,14 @@ public:
         return Arena{data, rounded};
     }
 
+    /// Moves the block. The source is left without a block and with zero capacity, so
+    /// destroying it is safe.
     Arena(Arena&& other) noexcept
         : data_{std::exchange(other.data_, nullptr)},
           capacity_{std::exchange(other.capacity_, 0)},
           offset_{std::exchange(other.offset_, 0)} {}
 
+    /// Move assignment: releases the current block, then takes over the other one.
     Arena& operator=(Arena&& other) noexcept {
         if (this != &other) {
             release();
@@ -78,9 +81,12 @@ public:
         return *this;
     }
 
+    /// @brief Copy constructor is disabled: an arena owns its block.
     Arena(const Arena&) = delete;
+    /// @brief Copy assignment is disabled: an arena owns its block.
     Arena& operator=(const Arena&) = delete;
 
+    /// @brief Destructor. Releases the block and invalidates all spans handed out.
     ~Arena() { release(); }
 
     /**
@@ -133,17 +139,21 @@ public:
     [[nodiscard]] std::size_t used() const noexcept { return offset_; }
 
 private:
+    /// @brief Wraps an existing block of memory of the given capacity.
     Arena(std::byte* data, std::size_t capacity) noexcept
         : data_{data}, capacity_{capacity}, offset_{0} {}
 
+    /// @brief Largest capacity accepted, leaving room for the round-up to kArenaAlignment.
     static constexpr std::size_t max_capacity() noexcept {
         return static_cast<std::size_t>(-1) - kArenaAlignment;
     }
 
+    /// @brief Rounds a size up to the next multiple of kArenaAlignment.
     static constexpr std::size_t round_up(std::size_t n) noexcept {
         return (n + kArenaAlignment - 1) & ~(kArenaAlignment - 1);
     }
 
+    /// @brief Releases the block and resets the arena to the empty state.
     void release() noexcept {
         if (data_ != nullptr) {
             ::operator delete(data_, std::align_val_t{kArenaAlignment});
@@ -151,9 +161,9 @@ private:
         }
     }
 
-    std::byte* data_;
-    std::size_t capacity_;
-    std::size_t offset_;
+    std::byte* data_; ///< Start of the managed block.
+    std::size_t capacity_; ///< Capacity of the block in bytes.
+    std::size_t offset_; ///< Current bump offset in bytes.
 };
 
 } // namespace numina::matrix

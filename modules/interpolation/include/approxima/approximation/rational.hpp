@@ -219,6 +219,7 @@ public:
     double domain_max() const noexcept { return domain_.upper(); }
 
 private:
+    /// @brief Stores the numerator and denominator coefficients and the convergence information.
     RationalApproximation(std::vector<double> numerator, std::vector<double> denominator,
                           detail::ScaledDomain domain, EvaluationOptions options,
                           const SampleSet<X, Y>& data, std::size_t iterations, bool converged)

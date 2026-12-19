@@ -18,6 +18,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -63,6 +64,7 @@ bool is_2x3(const DenseMatrix<int>& m, const int (&v)[6]) {
 
 } // namespace
 
+/// @brief Entry point: runs the element-wise comparisons of dense matrices test cases of this file.
 int main() {
     namespace nm = numina::matrix;
 

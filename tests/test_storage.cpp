@@ -21,6 +21,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -183,6 +184,7 @@ void test_rows_zero_is_valid() {
 
 } // namespace
 
+/// @brief Entry point: runs the dense and sparse storage test cases of this file.
 int main() {
     test_aligned_allocator();
     test_padded_lda();

@@ -2,7 +2,7 @@
  * @file bench_plan.cpp
  * @brief Times the forward transform of one plan length.
  *
- * Usage: fft_bench_plan <length> [repetitions]
+ * Usage: `fft_bench_plan <length> [repetitions]`
  *
  * Reports the fastest of the repetitions, which is the least sensitive to
  * scheduling noise. Compare runs only when they come from the same binary and
@@ -19,6 +19,7 @@
 #include <cstdlib>
 #include <vector>
 
+/// @brief Entry point: times the FFT plan for a range of sizes.
 int main(int argc, char** argv) {
     if (argc < 2) {
         std::fprintf(stderr, "usage: %s <length> [repetitions]\n", argv[0]);

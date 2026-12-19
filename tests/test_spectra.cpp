@@ -39,6 +39,7 @@ using numina::matrix::Triplet;
 int checks = 0;
 int failures = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                          \
     do {                                                                     \
         ++checks;                                                            \
@@ -459,6 +460,7 @@ void test_errors(std::mt19937& rng) {
 
 }  // namespace
 
+/// @brief Entry point: runs the the Spectra partial eigensolver test cases of this file.
 int main() {
     std::mt19937 rng(20261218);
     test_symmetric_sparse(rng);

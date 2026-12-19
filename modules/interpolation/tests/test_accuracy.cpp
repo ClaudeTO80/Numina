@@ -103,6 +103,7 @@ build_2d(const std::vector<double>& xs, const std::vector<double>& ys, F f) {
 
 } // namespace
 
+/// @brief Entry point: runs the accuracy test cases of this file.
 int main(int argc, char** argv) {
     using namespace numina::approxima;
     constexpr double pi = 3.14159265358979323846;

@@ -25,6 +25,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -225,6 +226,7 @@ void test_umfpack_rejects_non_square_and_singular() {
 
 // b = A x_true, computed by Ginkgo's own apply, so that the Krylov tests do not
 // reuse the arithmetic of the solver they check.
+/// @brief Builds the right-hand side A*x_true for a known solution.
 std::vector<double> rhs_for(const SparseMatrixCSR<double>& A, const std::vector<double>& x_true) {
     auto exec = gko::ReferenceExecutor::create();
     std::vector<double> b(A.rows(), 0.0);
@@ -236,12 +238,14 @@ std::vector<double> rhs_for(const SparseMatrixCSR<double>& A, const std::vector<
     return b;
 }
 
+/// @brief Largest absolute error between x and the reference solution.
 double max_error(const std::vector<double>& x, const std::vector<double>& x_true) {
     double e = 0.0;
     for (std::size_t i = 0; i < x.size(); ++i) e = std::fmax(e, std::fabs(x[i] - x_true[i]));
     return e;
 }
 
+/// @brief Checks that a non-symmetric Krylov method converges to the known solution.
 void test_krylov_nonsymmetric(numina::linalg::KrylovMethod method, const char* name) {
     auto exec = gko::ReferenceExecutor::create();
     auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
@@ -264,6 +268,7 @@ void test_krylov_nonsymmetric(numina::linalg::KrylovMethod method, const char* n
     CHECK(err < 1e-8);
 }
 
+/// @brief Checks that conjugate gradients solve a symmetric positive definite system.
 void test_cg_spd() {
     auto exec = gko::ReferenceExecutor::create();
     auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, laplacian_full()).value();
@@ -284,6 +289,7 @@ void test_cg_spd() {
     CHECK(err < 1e-8);
 }
 
+/// @brief Checks that a Krylov method reports non-convergence when it runs out of iterations.
 void test_krylov_reports_non_convergence() {
     auto exec = gko::ReferenceExecutor::create();
     auto A = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
@@ -299,6 +305,7 @@ void test_krylov_reports_non_convergence() {
     CHECK(r->iterations <= 2);
 }
 
+/// @brief Checks that the Krylov solvers reject invalid input.
 void test_krylov_rejects_bad_input() {
     auto exec = gko::ReferenceExecutor::create();
     auto square = SparseMatrixCSR<double>::from_triplets(kN, kN, nonsymmetric_full()).value();
@@ -322,6 +329,7 @@ void test_krylov_rejects_bad_input() {
     CHECK(!zero_iters.has_value() && zero_iters.error() == numina::Error::invalid_option);
 }
 
+/// @brief Entry point: runs the backend test cases of this file.
 int main() {
     test_cross_backend_solve();
     test_krylov_nonsymmetric(numina::linalg::KrylovMethod::gmres, "GMRES(50)");

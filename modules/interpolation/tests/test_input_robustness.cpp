@@ -1,11 +1,17 @@
+/**
+ * @file test_input_robustness.cpp
+ * @brief Tests that invalid inputs (NaN, infinity, unsorted or mismatched samples) are rejected.
+ */
 #include <approxima/approxima.hpp>
 #include <cassert>
 #include <cmath>
 #include <limits>
 #include <vector>
 
+/// @brief Asserts the condition; the check is active only when assertions are enabled.
 #define CHECK(...) assert((__VA_ARGS__))
 
+/// @brief Entry point: runs the input robustness test cases of this file.
 int main() {
     using namespace numina::approxima;
     const double nan = std::numeric_limits<double>::quiet_NaN();

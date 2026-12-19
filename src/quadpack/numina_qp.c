@@ -20,13 +20,15 @@
 /** @brief Integrand callback: value of f at x, with the caller's data pointer. */
 typedef double (*numina_qp_fn)(double x, void* data);
 
+/** @brief Integrand callback together with the caller's data pointer, kept in a thread-local context. */
 typedef struct {
-    numina_qp_fn fn;
-    void* data;
+    numina_qp_fn fn; ///< Integrand callback.
+    void* data; ///< Caller's data pointer, passed unchanged to the callback.
 } numina_qp_ctx;
 
 /* Thread-local: each thread (and each nesting level, via save/restore below)
  * sees its own callback. */
+/// @brief Current integrand context of this thread; saved and restored around nested calls.
 static _Thread_local numina_qp_ctx* numina_qp_current = 0;
 
 /**
@@ -42,9 +44,11 @@ double numina_qp_eval(double x) {
     return numina_qp_current->fn(x, numina_qp_current->data);
 }
 
+/// @brief Fortran entry point for QAGS: integral over the finite interval [a, b].
 void numina_qags_fortran(double a, double b, double epsabs, double epsrel, int limit, int lenw,
                          double* result, double* abserr, int* neval, int* ier, int* last,
                          int* iwork, double* work);
+/// @brief Fortran entry point for QAGI: integral over an infinite interval, with the transformation bound and inf.
 void numina_qagi_fortran(double bound, int inf, double epsabs, double epsrel, int limit, int lenw,
                          double* result, double* abserr, int* neval, int* ier, int* last,
                          int* iwork, double* work);
@@ -84,7 +88,17 @@ int numina_qags(numina_qp_fn fn, void* data, double a, double b, double epsabs, 
 
 /**
  * @brief Infinite interval (QUADPACK dqagi), with the 15-point transformed rule.
+ * @param fn Integrand callback.
+ * @param data Caller's data pointer, passed unchanged to fn.
+ * @param bound Finite end of the interval; ignored when inf is 2.
  * @param inf 1 for (bound, +inf), -1 for (-inf, bound], 2 for the whole line.
+ * @param epsabs Absolute error tolerance.
+ * @param epsrel Relative error tolerance.
+ * @param limit Maximum number of subintervals.
+ * @param result Receives the integral estimate.
+ * @param abserr Receives the absolute error estimate.
+ * @param neval Receives the number of integrand evaluations.
+ * @param last Receives the number of subintervals used.
  * @return As numina_qags().
  */
 int numina_qagi(numina_qp_fn fn, void* data, double bound, int inf, double epsabs, double epsrel,

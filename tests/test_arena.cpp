@@ -15,6 +15,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -167,6 +168,7 @@ void test_arena_reused_across_assemblies() {
 
 } // namespace
 
+/// @brief Entry point: runs the arena allocation and rollback test cases of this file.
 int main() {
     test_alignment_and_bounds();
     test_exhaustion_does_not_invalidate_earlier_spans();

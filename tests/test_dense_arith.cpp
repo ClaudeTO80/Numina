@@ -18,6 +18,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -277,6 +278,7 @@ void test_block_view() {
 
 } // namespace
 
+/// @brief Entry point: runs the dense matrix arithmetic test cases of this file.
 int main() {
     test_add_sub_neg();
     test_scalar_ops();

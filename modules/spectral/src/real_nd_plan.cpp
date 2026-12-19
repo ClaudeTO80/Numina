@@ -42,12 +42,14 @@ struct RealFFTPlanND<T, Rank>::Impl {
     RealFFTPlan<T> row_plan;                  ///< Unnormalized real plan of length last.
     detail::AxisTransforms<T> axes;           ///< Unnormalized complex plans, axes 0..Rank-2.
 
+    /// @brief Dimensions of the shape with the last extent halved, for the complex spectrum of a real signal.
     static typename Shape<Rank>::dimensions_type halved(const Shape<Rank>& s) {
         auto d = s.dimensions();
         d[Rank - 1] = d[Rank - 1] / 2 + 1;
         return d;
     }
 
+    /// @brief Extents of all axes but the last, in axis order.
     static std::vector<std::size_t> leading(const Shape<Rank>& s) {
         std::vector<std::size_t> e;
         e.reserve(Rank - 1);
@@ -56,6 +58,7 @@ struct RealFFTPlanND<T, Rank>::Impl {
         return e;
     }
 
+    /// @brief Builds the implementation: real row plan and complex plans for the other axes.
     Impl(Shape<Rank> s, Normalization norm)
         : shape(s),
           spectrum(halved(s)),

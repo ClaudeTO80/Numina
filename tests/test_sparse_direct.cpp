@@ -17,6 +17,7 @@ namespace {
 int g_failures = 0;
 int g_checks = 0;
 
+/// @brief Records a failed check with its location; the test continues.
 #define CHECK(cond)                                                              \
     do {                                                                         \
         ++g_checks;                                                              \
@@ -198,6 +199,7 @@ void test_solve_checks_lengths() {
 
 } // namespace
 
+/// @brief Entry point: runs the sparse direct factorization test cases of this file.
 int main() {
     test_auto_spd_uses_cholmod();
     test_auto_nonsymmetric_uses_umfpack();

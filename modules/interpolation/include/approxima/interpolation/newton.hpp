@@ -1,3 +1,7 @@
+/**
+ * @file newton.hpp
+ * @brief Newton divided-difference interpolating polynomial.
+ */
 #pragma once
 #include <expected>
 
@@ -8,10 +12,21 @@
 
 namespace numina::approxima {
 
+/// Newton form of the interpolating polynomial, from divided differences.
+/// @details The unique polynomial of degree at most \f$n-1\f$ through the \f$n\f$ samples is
+/// \f[ p(q) = \sum_{k=0}^{n-1} c_k \prod_{j=0}^{k-1}(q-x_j), \qquad c_k = f[x_0,\ldots,x_k], \f]
+/// with the divided differences computed in place by
+/// \f$f[x_i,\ldots,x_{i+k}]=\dfrac{f[x_{i+1},\ldots,x_{i+k}]-f[x_i,\ldots,x_{i+k-1}]}{x_{i+k}-x_i}\f$.
+/// Evaluation uses Horner form on the Newton basis. This is a global polynomial: it is exact at
+/// the nodes but can oscillate between them for many samples. Prefer splines or PCHIP for large n.
+/// @see SampleSet, EvaluationOptions
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
 class NewtonInterpolator {
 public:
+    /// Computes the divided differences once, at construction, in O(n^2) operations.
+    /// @param data Validated samples.
+    /// @param options Out-of-domain policy (see EvaluationOptions).
     explicit NewtonInterpolator(SampleSet<X, Y> data, EvaluationOptions options = {})
         : data_(std::move(data)), options_(options) {
         const auto& samples = data_.samples();
@@ -29,6 +44,8 @@ public:
         }
     }
 
+    /// Value of the polynomial at q, by Horner evaluation in O(n).
+    /// @return The value, or an Error.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         const auto& s = data_.samples();
         if (!std::isfinite(static_cast<double>(q)))
@@ -53,6 +70,7 @@ public:
         return result;
     }
 
+    /// Derivative of the polynomial at q, from the same Newton basis.
     [[nodiscard]] Result<Y> derivative(X q) const {
         const auto& s = data_.samples();
         if (!std::isfinite(static_cast<double>(q)))
@@ -71,10 +89,13 @@ public:
         return result;
     }
 
+    /// The samples the polynomial was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// Divided differences \f$c_k=f[x_0,\ldots,x_k]\f$, one per sample.
     [[nodiscard]] const std::vector<Y>& coefficients() const noexcept { return coefficients_; }
 
 private:
+    /// @brief Derivative of the Newton polynomial at q, without checking the domain.
     [[nodiscard]] Y derivative_unchecked(X q) const {
         const auto& s = data_.samples();
         // Simultaneous nested evaluation of polynomial and its first derivative.
@@ -88,9 +109,11 @@ private:
         return deriv;
     }
 
+    /// @brief True if q lies outside the sample range.
     [[nodiscard]] bool outside(X q) const noexcept {
         return q < data_[0].x || q > data_[data_.size() - 1].x;
     }
+    /// @brief Value of the Newton polynomial at q, without checking the domain.
     [[nodiscard]] Y evaluate_unchecked(X q) const {
         const auto& s = data_.samples();
         Y value = coefficients_.back();
@@ -100,9 +123,9 @@ private:
         return value;
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<Y> coefficients_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<Y> coefficients_; ///< Divided-difference coefficients of the Newton form.
 };
 
 } // namespace numina::approxima

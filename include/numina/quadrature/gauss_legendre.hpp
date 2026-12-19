@@ -40,6 +40,7 @@ struct GaussLegendreRule {
     }
 
 private:
+    /// @brief Builds the Gauss-Legendre rule of the order fixed by the class, with its nodes and weights.
     [[nodiscard]] static GaussLegendreRule make() {
         GaussLegendreRule r;
         const std::size_t half = (N + 1) / 2;

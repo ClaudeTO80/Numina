@@ -55,6 +55,7 @@ struct RealFFTPlan<T>::Impl {
     FFTPlan<T> inner;               ///< Unscaled complex plan of length @c half.
     std::vector<std::complex<T>> twiddles; ///< W^k for k = 0..half (even N only).
 
+    /// @brief Builds the implementation for a real sequence of the given length and normalization.
     Impl(std::size_t size, Normalization norm)
         : n(size),
           half(size % 2 == 0 ? size / 2 : size),

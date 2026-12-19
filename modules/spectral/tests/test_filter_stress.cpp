@@ -287,6 +287,7 @@ void check_2d(std::size_t rows, std::size_t cols, double x_cycles, const char* l
 
 } // namespace
 
+/// @brief Entry point: runs the filter stress test cases of this file.
 int main() {
 #ifdef NDEBUG
     std::printf("build: Release, timings are representative\n");

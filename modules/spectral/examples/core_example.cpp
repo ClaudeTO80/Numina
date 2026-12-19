@@ -1,3 +1,7 @@
+/**
+ * @file core_example.cpp
+ * @brief Basic example: forward transform and inverse of a short complex sequence.
+ */
 // Basic API: forward and inverse transforms in one call each.
 #include <fft/fft.hpp>
 
@@ -5,6 +9,7 @@
 #include <cstdio>
 #include <vector>
 
+/// @brief Entry point: runs the core API example.
 int main() {
     const std::vector<std::complex<double>> samples = {
         {1.0, 0.0}, {2.0, 0.0}, {3.0, 0.0}, {4.0, 0.0}};

@@ -36,6 +36,7 @@ struct FFTPlanND<T, Rank>::Impl {
     std::vector<std::size_t> dims;         ///< Extents as a vector, for the axis helper.
     detail::AxisTransforms<T> axes;        ///< One unscaled plan per axis.
 
+    /// @brief Extents of the shape as a plain array, in axis order.
     static std::vector<std::size_t> extents(const Shape<Rank>& s) {
         std::vector<std::size_t> e;
         e.reserve(Rank);
@@ -44,6 +45,7 @@ struct FFTPlanND<T, Rank>::Impl {
         return e;
     }
 
+    /// @brief Builds the implementation for the shape and normalization, with one plan per axis.
     Impl(Shape<Rank> s, Normalization norm)
         : shape(s),
           normalization(norm),

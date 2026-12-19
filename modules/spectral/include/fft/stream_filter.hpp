@@ -394,22 +394,22 @@ private:
         produced_ += block_;
     }
 
-    std::size_t taps_;
-    std::size_t block_;
-    std::size_t fft_size_ = 0;
-    std::vector<T> h_;
-    std::unique_ptr<RealFFTPlan<T>> plan_;
-    Workspace<T> ws_;
-    std::vector<std::complex<T>> taps_spectrum_;
-    std::vector<std::complex<T>> spectrum_;
-    std::vector<T> buffer_;
-    std::vector<T> pending_;
-    std::vector<T> tail_;
-    std::size_t total_in_ = 0;
-    std::size_t produced_ = 0;
-    bool aligned_ = false;
-    FirWindow window_ = FirWindow::Hann;
-    T beta_ = T{0};
+    std::size_t taps_; ///< Number of filter taps.
+    std::size_t block_; ///< Input block length, in samples.
+    std::size_t fft_size_ = 0; ///< Length of the FFT used for each block.
+    std::vector<T> h_; ///< Filter impulse response.
+    std::unique_ptr<RealFFTPlan<T>> plan_; ///< Real FFT plan of length fft_size_.
+    Workspace<T> ws_; ///< Scratch workspace of the FFT.
+    std::vector<std::complex<T>> taps_spectrum_; ///< Spectrum of the zero-padded filter taps.
+    std::vector<std::complex<T>> spectrum_; ///< Spectrum of the current block.
+    std::vector<T> buffer_; ///< Samples of the current block, before filtering.
+    std::vector<T> pending_; ///< Input samples not yet forming a full block.
+    std::vector<T> tail_; ///< Overlap-add tail carried from the previous block.
+    std::size_t total_in_ = 0; ///< Total number of input samples received.
+    std::size_t produced_ = 0; ///< Total number of output samples produced.
+    bool aligned_ = false; ///< True when the output is delay-compensated, so that it lines up with the input.
+    FirWindow window_ = FirWindow::Hann; ///< Window used to design the filter.
+    T beta_ = T{0}; ///< Shape parameter of the Kaiser window; unused by the other windows.
     std::size_t skip_ = 0;   ///< Raw outputs still to be discarded (aligned mode only).
 };
 

@@ -1,3 +1,7 @@
+/**
+ * @file spline.hpp
+ * @brief Cubic spline interpolation with natural, clamped, not-a-knot or periodic boundaries.
+ */
 #pragma once
 #include <expected>
 
@@ -16,10 +20,29 @@ namespace numina::approxima {
 // Piecewise cubic spline. Supports natural and clamped endpoint conditions.
 // The tridiagonal system is solved using the Thomas algorithm; its matrix
 // coefficients are scalar while the right-hand side may be vector/tensor-like.
+/// Cubic spline interpolant of class \f$C^2\f$, with four boundary conditions.
+/// @details On each cell the spline is cubic. With \f$h_i=x_{i+1}-x_i\f$ and the second
+/// derivatives \f$M_i = S''(x_i)\f$, the cell formula is
+/// \f[ S(x)= y_i + b_i\,dx + \tfrac{M_i}{2}dx^2 + \frac{M_{i+1}-M_i}{6h_i}dx^3,\qquad dx=x-x_i. \f]
+/// The \f$M_i\f$ solve a tridiagonal system, with \f$\delta_i=(y_{i+1}-y_i)/h_i\f$:
+/// \f[ h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}=6(\delta_i-\delta_{i-1}). \f]
+/// The boundary condition closes the system: natural (\f$M_0=M_{n-1}=0\f$), clamped (prescribed
+/// end slopes), not-a-knot (third derivative continuous at the second and penultimate nodes),
+/// or periodic. The periodic case needs at least four samples, scalar ordinates and
+/// \f$y_0=y_{n-1}\f$; it makes \f$S'\f$ and \f$S''\f$ agree at the two ends. The natural and clamped
+/// systems are solved by the Thomas algorithm; the others by Gaussian elimination with partial pivoting.
+/// @see SplineBoundary, SampleSet, EvaluationOptions
 template<Coordinate X, class Y>
 requires InterpolationOrdinate<Y>
 class CubicSpline {
 public:
+    /// Builds the spline: assembles and solves the system for the second derivatives.
+    /// @param data Validated samples, at least three for the chosen boundary.
+    /// @param boundary Boundary condition; default natural.
+    /// @param left_slope Required end slope for SplineBoundary::clamped, at the left end.
+    /// @param right_slope Required end slope for SplineBoundary::clamped, at the right end.
+    /// @param options Out-of-domain policy stored with the spline.
+    /// @return The spline, or an Error (singular_system if the system is singular).
     static Result<CubicSpline> create(
         SampleSet<X, Y> data,
         SplineBoundary boundary = SplineBoundary::natural,
@@ -153,6 +176,7 @@ public:
         return spline;
     }
 
+    /// Value of the spline at q.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -176,6 +200,7 @@ public:
         return result;
     }
 
+    /// First derivative \f$S'(q)\f$.
     [[nodiscard]] Result<Y> derivative(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -194,6 +219,7 @@ public:
         return result;
     }
 
+    /// Second derivative \f$S''(q)\f$, linear on each cell and continuous across the nodes.
     [[nodiscard]] Result<Y> second_derivative(X q) const {
         auto location = locate(q);
         if (!location) return std::unexpected(location.error());
@@ -209,6 +235,8 @@ public:
 
     // Exact integral of the piecewise-cubic representation, including the
     // selected clamp/linear extrapolation policy outside the data domain.
+    /// Exact integral of the cubic pieces over [a, b].
+    /// @return The integral, oriented as integral(b, a) == -integral(a, b).
     [[nodiscard]] Result<Y> integral(X a, X b) const {
         if (!std::isfinite(static_cast<double>(a)) || !std::isfinite(static_cast<double>(b)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Integration limits must be finite"});
@@ -248,16 +276,19 @@ public:
         return total;
     }
 
+    /// The samples the spline was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// Boundary condition the spline was built with.
     [[nodiscard]] SplineBoundary boundary() const noexcept { return boundary_; }
 
 private:
     struct Location {
-        std::size_t interval{};
-        bool clamped{false};
-        std::optional<Y> endpoint;
+        std::size_t interval{}; ///< Interval index of a location, used by the evaluation.
+        bool clamped{false}; ///< True if the query lies in the clamped tail (beyond an end of the range).
+        std::optional<Y> endpoint; ///< Value of the nearest end sample, used when the query is clamped beyond the range.
     };
 
+    /// @brief Builds the spline from validated samples and allocates the coefficient arrays.
     CubicSpline(SampleSet<X, Y> data, SplineBoundary boundary, EvaluationOptions options)
         : data_(std::move(data)), boundary_(boundary), options_(options) {
         const auto& s = data_.samples();
@@ -266,12 +297,14 @@ private:
         // Coefficients are completed after the second-derivative system is solved.
     }
 
+    /// @brief Value of the spline primitive (the antiderivative) on interval i, at offset x.
     [[nodiscard]] Y primitive(std::size_t i, double x) const {
         const double dx = x - static_cast<double>(data_[i].x);
         return a_[i] * dx + b_[i] * (dx*dx*0.5)
              + c_[i] * (dx*dx*dx/3.0) + d_[i] * (dx*dx*dx*dx/4.0);
     }
 
+    /// @brief Integral of the linear extension of the spline beyond one end of the range.
     [[nodiscard]] Y linear_tail_integral(bool right, double from, double to) const {
         const auto& s = data_.samples();
         if (!right) {
@@ -288,6 +321,7 @@ private:
         return s.back().y*(u1-u0)+slope*((u1*u1-u0*u0)*0.5);
     }
 
+    /// @brief Computes the cubic coefficients of every interval from the second derivatives.
     void build_coefficients() {
         const auto& s = data_.samples();
         for (std::size_t i = 0; i + 1 < s.size(); ++i) {
@@ -300,6 +334,7 @@ private:
         }
     }
 
+    /// @brief Locates the query: the interval, and whether it lies in a clamped tail.
     [[nodiscard]] Result<Location> locate(X q) const {
         const auto& s = data_.samples();
         if (!std::isfinite(static_cast<double>(q)))
@@ -313,10 +348,15 @@ private:
         return Location{search::interval(coordinates_, q), false, std::nullopt};
     }
 
-    SampleSet<X, Y> data_;
-    SplineBoundary boundary_;
-    EvaluationOptions options_;
-    std::vector<Y> second_, a_, b_, c_, d_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    SplineBoundary boundary_; ///< Boundary condition selected for the spline.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<Y> second_; ///< Second derivatives at the samples.
+    std::vector<Y> a_;      ///< Constant coefficient of each interval.
+    std::vector<Y> b_;      ///< Linear coefficient of each interval.
+    std::vector<Y> c_;      ///< Quadratic coefficient of each interval.
+    std::vector<Y> d_;      ///< Cubic coefficient of each interval.
+    /// @brief Abscissae of the samples, cached for the interval search.
     std::vector<X> coordinates_ = [&] {
         std::vector<X> result;
         result.reserve(data_.size());

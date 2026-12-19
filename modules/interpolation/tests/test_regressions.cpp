@@ -38,6 +38,7 @@ concept CanInstantiateLinear = requires(numina::approxima::SampleSet<double, Y> 
 
 } // namespace
 
+/// @brief Entry point: runs the regression test cases of this file.
 int main() {
     using namespace numina::approxima;
 

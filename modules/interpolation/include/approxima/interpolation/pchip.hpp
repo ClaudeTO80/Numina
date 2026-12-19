@@ -1,3 +1,7 @@
+/**
+ * @file pchip.hpp
+ * @brief Monotone piecewise cubic Hermite interpolation (PCHIP).
+ */
 #pragma once
 #include <expected>
 
@@ -16,8 +20,22 @@ namespace numina::approxima {
 // This implementation intentionally targets scalar arithmetic ordinates:
 // monotonicity requires an ordering operation on the dependent variable.
 template<Coordinate X, std::floating_point Y>
+/// Shape-preserving piecewise cubic Hermite interpolation (PCHIP, Fritsch-Carlson type).
+/// @details On a cell of width \f$h\f$ with \f$t=(q-x_i)/h\f$ and nodal slopes \f$m_i\f$, \f$m_{i+1}\f$:
+/// \f[ f(q) = h_{00}(t)\,y_i + h\,h_{10}(t)\,m_i + h_{01}(t)\,y_{i+1} + h\,h_{11}(t)\,m_{i+1}, \f]
+/// with the cubic Hermite basis \f$h_{00}=2t^3-3t^2+1\f$, \f$h_{10}=t^3-2t^2+t\f$,
+/// \f$h_{01}=-2t^3+3t^2\f$, \f$h_{11}=t^3-t^2\f$.
+/// Slopes come from the secants \f$\delta_i=(y_{i+1}-y_i)/h_i\f$. Interior slopes are the
+/// weighted harmonic mean of the two neighbouring secants (Fritsch-Butland), and zero where
+/// the secant changes sign or is zero, so the interpolant is monotone where the data are.
+/// The endpoint slope is the three-point formula
+/// \f$m_0=\frac{(2h_0+h_1)\delta_0-h_0\delta_1}{h_0+h_1}\f$, limited to keep the shape.
+/// @see SampleSet, EvaluationOptions
 class PchipInterpolator {
 public:
+    /// Computes the secants and the nodal slopes at construction.
+    /// @param data Validated samples, at least two.
+    /// @param options Out-of-domain policy.
     explicit PchipInterpolator(SampleSet<X, Y> data, EvaluationOptions options = {})
         : data_(std::move(data)), options_(options) {
         const auto& s = data_.samples();
@@ -52,6 +70,8 @@ public:
         }
     }
 
+    /// Value at q, by the cubic Hermite formula on the cell that contains q.
+    /// @return The value, or an Error.
     [[nodiscard]] Result<Y> evaluate(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -87,6 +107,7 @@ public:
         return result;
     }
 
+    /// Derivative at q: the derivative of the Hermite cubic.
     [[nodiscard]] Result<double> derivative(X q) const {
         auto checked = check_query(q);
         if (!checked) return std::unexpected(checked.error());
@@ -119,6 +140,8 @@ public:
 
     // Exact integral of the piecewise-cubic Hermite representation.
     // Outside the sample domain, honor the configured reject/clamp/linear policy.
+    /// Exact integral of the Hermite cubic over [a, b], summed cell by cell.
+    /// @return The integral with orientation: integral(b, a) == -integral(a, b).
     [[nodiscard]] Result<double> integral(X a, X b) const {
         const double da = static_cast<double>(a), db = static_cast<double>(b);
         if (!std::isfinite(da) || !std::isfinite(db))
@@ -178,10 +201,13 @@ public:
         return total;
     }
 
+    /// The samples the interpolant was built from.
     [[nodiscard]] const SampleSet<X, Y>& data() const noexcept { return data_; }
+    /// The slope \f$m_i\f$ at each node, as computed at construction.
     [[nodiscard]] const std::vector<double>& nodal_slopes() const noexcept { return slopes_; }
 
 private:
+    /// @brief Cubic coefficients of the polynomial on interval i.
     [[nodiscard]] std::array<double, 4> coefficients(std::size_t i) const {
         const auto& s = data_.samples();
         const double y0 = static_cast<double>(s[i].y);
@@ -192,7 +218,9 @@ private:
                 2.0*(y0-y1) + hm0 + hm1};
     }
 
+    /// @brief Difference of two abscissae, as a double.
     static double dx(X a, X b) { return static_cast<double>(a) - static_cast<double>(b); }
+    /// @brief Endpoint slope, from the two adjacent interval lengths and secants, that keeps the interpolant monotone.
     static double endpoint_slope(double h0, double h1, double d0, double d1) {
         // Scale interval lengths before forming the weighted expression. This
         // avoids overflowing 2*h0+h1 when coordinates are large but valid.
@@ -205,6 +233,7 @@ private:
             m = 3.0 * d0;
         return m;
     }
+    /// @brief Checks that the query is finite and, under the reject policy, inside the domain.
     [[nodiscard]] Result<bool> check_query(X q) const {
         if (!std::isfinite(static_cast<double>(q)))
             return std::unexpected(Error{ErrorCode::invalid_input, "Query coordinate is not finite"});
@@ -213,6 +242,7 @@ private:
             return std::unexpected(Error{ErrorCode::out_of_range, "Query is outside interpolation domain"});
         return true;
     }
+    /// @brief Index of the interval that contains the query.
     [[nodiscard]] std::size_t interval(X q) const {
         const auto& s = data_.samples();
         auto it = std::upper_bound(s.begin(), s.end(), q,
@@ -220,9 +250,11 @@ private:
         return it == s.begin() ? 0 : static_cast<std::size_t>(it - s.begin() - 1);
     }
 
-    SampleSet<X, Y> data_;
-    EvaluationOptions options_;
-    std::vector<double> h_, delta_, slopes_;
+    SampleSet<X, Y> data_; ///< Copy of the samples, owned by the interpolator.
+    EvaluationOptions options_; ///< Evaluation options: extrapolation policy and related settings.
+    std::vector<double> h_;      ///< Interval lengths.
+    std::vector<double> delta_;  ///< Secant slopes of the intervals.
+    std::vector<double> slopes_; ///< Slope at each sample (PCHIP estimate).
 };
 
 } // namespace numina::approxima

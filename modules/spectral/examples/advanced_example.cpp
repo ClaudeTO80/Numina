@@ -1,3 +1,7 @@
+/**
+ * @file advanced_example.cpp
+ * @brief Advanced example: explicit FFT plan with orthonormal normalization.
+ */
 // Advanced API: reuse an explicit plan with a chosen normalization.
 #include <fft/fft.hpp>
 
@@ -5,6 +9,7 @@
 #include <cstdio>
 #include <vector>
 
+/// @brief Entry point: runs the advanced plan example.
 int main() {
     // Ortho normalization makes the transform unitary (energy preserving).
     numina::spectrum::FFTPlan<float> plan(8, numina::spectrum::Normalization::Ortho);

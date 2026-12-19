@@ -1,3 +1,7 @@
+/**
+ * @file fft.hpp
+ * @brief Umbrella header: includes the whole public API of the spectrum module.
+ */
 #pragma once
 
 // Basic API: numina::spectrum::forward, numina::spectrum::inverse.
