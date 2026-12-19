@@ -11,6 +11,22 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Namespace uniformati sotto `numina::`: `numina::matrix`, `numina::linalg`, `numina::approxima`, `numina::spectrum`. Verificato con clang 20 + libc++ 20: 19/19 test di default, 510/510 dense ops, 36/36 allocazioni dense, 33/33 sparse direct
 - [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
 
+## 0b. Quadratura 1D (`include/numina/quadrature/`)
+
+- [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo a bisezione, errori via `std::expected`. Branch `feature/quadrature`, commit `173f36b`
+- [x] Verifica: 495/495 check (g++ 13 con ASan/UBSan, clang 20 + libc++ 20), 20/20 CTest con clang 20 + libc++, confronto con mpmath a 30 cifre su 6 integrandi a due tolleranze
+- [x] Intervalli infiniti: `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line` (cambio di variabile sul driver). Code non integrabili possono dare un valore finito senza errore: limite documentato, da risolvere con un criterio di coda affidabile
+- [x] `subdivision_underflow`: un sottointervallo che non si può più bisecare in virgola mobile è un errore, non una convergenza
+- [x] Tanh-sinh per estremi singolari (`tanh_sinh`, livelli a passo dimezzato): `1/sqrt(x)` in 95 valutazioni contro 1335 dell'adattivo; `x^(-0.9)` esatto. Singolarità non risolte in virgola mobile vengono rifiutate con `subdivision_underflow`
+- [ ] Integrando che riceve anche la distanza dall'estremo (`f(x, d)`), per eliminare il limite su `1/sqrt(x(1-x))` a x = 1
+- [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
+- [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente
+- [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy
+- [ ] Clenshaw-Curtis o Fejér per integrandi lisci
+- [ ] Breakpoint interni per integrandi con singolarità note
+- [ ] Heap del driver adattivo su `arena` per un regime senza allocazioni
+- [ ] Decisione di API per integrandi vettoriali (`std::span`)
+
 ## 1. Dense storage
 
 - [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)
