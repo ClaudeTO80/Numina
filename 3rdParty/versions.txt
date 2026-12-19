@@ -6,5 +6,6 @@ lapack      https://github.com/Reference-LAPACK/lapack         dd5ca4f203c0f1c47
 SuiteSparse https://github.com/DrTimothyAldenDavis/SuiteSparse 39d0c10cb5a2664b50ce02bbaf7224a7d96a77c8
 ginkgo      https://github.com/ginkgo-project/ginkgo           57101bed0bcbdd9d161f966091ed5e0785b57d5c
 spectra     https://github.com/yixuan/spectra                  49045c19b752b5df5243aa90f64bc4fd95df7dc8
+quadpack    https://github.com/jacobwilliams/quadpack          ab42d50794280a8e7996f2ee4cda1f8753dfde5b
 # Eigen 3.4 is not pinned here yet: it comes from the system package (libeigen3-dev) and
 # its commit has to be taken from the official repository before it can be fetched.

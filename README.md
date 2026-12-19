@@ -32,7 +32,10 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
-| `tests/` | Tests for dense storage, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
+| `include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
+| `include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
+| `src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
+| `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
 | `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
@@ -161,6 +164,23 @@ repeated for 0.1.0.
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
 Performance is not yet measured reliably. See [TODO.md](TODO.md).
+
+### 1D quadrature
+
+Public API: `numina::quadrature::integrate` and the infinite-interval variants. Build with `NUMINA_QUADPACK=OFF` (default): these use the native driver. Build with `NUMINA_QUADPACK=ON`: they use QUADPACK, and `Result::backend` says which one ran. The native driver stays in `numina::quadrature::native` in both builds; `tanh_sinh` is always native.
+
+**QUADPACK backend** (`NUMINA_QUADPACK=ON`, Clang 20 + libc++ 20, gfortran 13, Debug):
+- Configure, build and install OK. Full CTest suite (`numina_quadpack` and `numina_quadrature`) passes. An external project using `find_package(Numina)` builds and runs against the installed library.
+- `tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
+- Covers: accuracy at 1e-6 and 1e-10 on finite, singular and infinite cases; nested integrals (Ein(1)); exceptions from the integrand reaching the caller, also through a nested call; eight concurrent threads; non-finite values; invalid input; subdivision limit.
+- Accuracy against closed forms: QUADPACK meets every requested tolerance on all the cases tested, and its declared error is above the true error in each one measured.
+
+**Native driver** (`numina::quadrature::native`, always available):
+- `tests/test_quadrature.cpp`: **550/550** checks, under ASan and UBSan (g++ 13) and with Clang 20 + libc++ 20.
+- **It misses the requested tolerance on two cases, and it reports success.** `x^-0.9` on [0, 1] (true error 4.6e-5 at tolerance 1e-5, and 3.7e-9 at 1e-9) and `x^-1.5` on [1, inf) (2.2e-8 at 2e-10). Its declared error is below the tolerance in both: the estimate is not a bound. QUADPACK, and `tanh_sinh` for the one-sided endpoint singularity, do not have this problem on these cases.
+- Smooth integrands take 15 to 225 evaluations. QUADPACK uses 21 for `exp` and 63 for `sin(20x)`, where the native 7-15 rule uses 15 and 225.
+
+With QUADPACK in use, the per-case evaluation counts differ from the native ones: QUADPACK's 21-point rule (finite) and 15-point transformed rule (infinite) are fixed, and `Options` has no key.
 
 ## Build
 
@@ -307,6 +327,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | Generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
+| `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 
 ## Using it as a library
@@ -461,6 +482,12 @@ call still returns a value, with `converged == false`.
 
 ## Known limitations
 
+- **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
+- **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
+- **The native error estimate is not a bound.** It is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate, and it misses the tolerance on `x^-0.9` and `x^-1.5` (see the native driver above). Use `NUMINA_QUADPACK=ON` for those cases.
+- **QUADPACK writes diagnostics to stderr** when it returns abnormally (its `xerror`). It does not stop the program: no call on the QAG path uses its error-stop level. The message is not suppressed, to keep the upstream source unchanged.
+- **QUADPACK refuses relative tolerances below 50 epsilon when `abs_tol == 0`.** The wrapper returns `invalid_tolerance`; the native driver accepts them.
+- **Windows is not verified.** The MinGW-w64 build of the QUADPACK backend (shared library with `-static` runtime, for MSVC consumers) was checked for exports and dependencies only, not linked or run from Visual Studio.
 - **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
   nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
   provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as

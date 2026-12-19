@@ -59,6 +59,26 @@ enum class Error : std::uint8_t {
     /// A heap allocation failed (std::bad_alloc), for example because the
     /// requested size is far beyond what the system can provide.
     allocation_failed,
+    /// A quadrature interval has a non-finite endpoint (infinite intervals are
+    /// not supported yet) or the integrand was asked on an invalid range.
+    invalid_interval,
+    /// A quadrature tolerance is negative, NaN, or both abs and rel are zero.
+    invalid_tolerance,
+    /// Adaptive quadrature used the allowed number of subintervals without
+    /// meeting the requested tolerance.
+    max_subdivisions_reached,
+    /// The integrand returned a NaN or infinite value at an evaluation point.
+    non_finite_integrand,
+    /// An adaptive subinterval can no longer be bisected in floating point
+    /// (its midpoint equals an endpoint) while the tolerance is still unmet.
+    /// Typical of non-integrable tails, for example 1/x on [1, inf).
+    subdivision_underflow,
+    /// QUADPACK detected roundoff error that prevents the requested tolerance.
+    roundoff_detected,
+    /// QUADPACK found extremely bad integrand behaviour at some point.
+    ill_behaved_integrand,
+    /// QUADPACK judges the integral divergent or too slowly convergent.
+    integral_divergent,
 };
 
 /**
@@ -85,6 +105,14 @@ enum class Error : std::uint8_t {
         case Error::rank_deficient:           return "matrix is rank deficient";
         case Error::unsupported_operation:    return "operation not supported by this backend";
         case Error::allocation_failed:        return "heap allocation failed";
+        case Error::invalid_interval:         return "quadrature interval is not finite";
+        case Error::invalid_tolerance:        return "quadrature tolerance is invalid";
+        case Error::max_subdivisions_reached: return "quadrature subdivision limit reached";
+        case Error::non_finite_integrand:     return "integrand is not finite";
+        case Error::subdivision_underflow:    return "subinterval cannot be bisected further";
+        case Error::roundoff_detected:        return "roundoff error prevents the tolerance";
+        case Error::ill_behaved_integrand:    return "integrand is extremely ill-behaved";
+        case Error::integral_divergent:       return "integral is divergent or too slowly convergent";
     }
     return "unknown error";
 }
