@@ -21,6 +21,8 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/dense_arith.hpp` | Operators of `DenseMatrix` (`+`, `-`, unary `-`, scalar `*` and `/`, matrix `*` through BLIS `gemm` for float and double, compound forms), plus `hadamard`, `approx_equal` and `block` views. Requires CBLAS |
 | `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern, `scale_values` |
 | `include/numina/sparse_arith.hpp` | Scalar operators of `CompressedMatrix` (`*`, `*=`), which keep the sparsity pattern shared. No BLAS |
+| `include/numina/compare.hpp` | Element-wise comparisons of `DenseMatrix` as named functions (`compare_three_way`, `less`, `less_equal`, `greater`, `greater_equal`, `equal`), not overloaded operators. `compare_three_way` gives -1, 0, 1; the others 0/1 masks. `std::expected<DenseMatrix<int>, Error>`. No BLAS |
+| `include/numina/sparse_compare.hpp` | Same comparisons for `CompressedMatrix`, result in `CompressedMatrix<int, I, M>`. Relations that are zero on two zeros keep the result sparse; `less_equal`, `greater_equal` and `equal` store every position. No BLAS |
 | `include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
@@ -86,6 +88,7 @@ repeated for 0.1.0.
   step produces separate CMake packages (`Numina`, `Approxima`, `NumInterp`, `FFT`) and
   include directories that do not overlap.
 - **Dense storage**: 70/70 checks (re-run).
+- **Element-wise comparisons** (`compare.hpp`, `sparse_compare.hpp`): 34/34 checks on dense, 131/131 on sparse in CSR and CSC, clean under ASan and UBSan. Verified with clang 20 + libc++ 20; full default CTest 23/23.
 - **Dense arithmetic** (`dense_arith.hpp`): 54/54 checks, clean under ASan and UBSan. Sparse scalar operators: 15/15 checks, clean under ASan and UBSan. Full CMake build with clang 18 + libc++ 18 and OpenBLAS standing in for BLIS: 24/24 CTest passed after the merge with `main`.
 - **Arena**: 153/153 checks (re-run). 64-byte alignment, exhaustion without invalidating
   earlier views, checkpoint/rollback, move. The `from_triplets` staging uses the

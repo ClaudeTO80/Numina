@@ -95,6 +95,18 @@ if(NUMINA_BUILD_TESTS)
     endif()
     add_test(NAME numina_arena COMMAND numina_arena_tests)
 
+    # Element-wise comparisons of DenseMatrix (compare.hpp). No external dependencies.
+    add_executable(numina_compare_tests tests/test_compare.cpp)
+    target_link_libraries(numina_compare_tests PRIVATE numina)
+    target_compile_options(numina_compare_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_compare COMMAND numina_compare_tests)
+
+    # Element-wise comparisons of CompressedMatrix (sparse_compare.hpp). No external dependencies.
+    add_executable(numina_sparse_compare_tests tests/test_sparse_compare.cpp)
+    target_link_libraries(numina_sparse_compare_tests PRIVATE numina)
+    target_compile_options(numina_sparse_compare_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_sparse_compare COMMAND numina_sparse_compare_tests)
+
     # Heap allocations after warm-up. Replaces the global operator new, so it
     # is a separate executable with no other test linked in.
     add_executable(numina_alloc_tests tests/test_alloc.cpp)

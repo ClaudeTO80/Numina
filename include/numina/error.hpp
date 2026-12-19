@@ -79,6 +79,9 @@ enum class Error : std::uint8_t {
     ill_behaved_integrand,
     /// QUADPACK judges the integral divergent or too slowly convergent.
     integral_divergent,
+    /// A comparison met a NaN entry: the ordering of that element is undefined,
+    /// so no -1/0/1 value or 0/1 mask is produced for the operation.
+    unordered_values,
 };
 
 /**
@@ -113,6 +116,7 @@ enum class Error : std::uint8_t {
         case Error::roundoff_detected:        return "roundoff error prevents the tolerance";
         case Error::ill_behaved_integrand:    return "integrand is extremely ill-behaved";
         case Error::integral_divergent:       return "integral is divergent or too slowly convergent";
+        case Error::unordered_values:         return "comparison met a NaN entry";
     }
     return "unknown error";
 }
