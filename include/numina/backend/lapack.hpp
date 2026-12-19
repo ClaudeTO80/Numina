@@ -17,6 +17,8 @@
  *   - LU with an exactly zero pivot     -> singular_matrix
  *   - Cholesky of a non-SPD matrix      -> backend_failure
  *   - eigen solver not converging       -> backend_failure
+ *   - eigenvalue index range invalid    -> invalid_option (first > last, or last >= n)
+ *   - eigenvalue interval invalid       -> invalid_option (vl >= vu, or a NaN bound)
  *   - QR least squares, m < n           -> dimension_mismatch
  *   - QR least squares, rank deficient  -> rank_deficient (see QRFactorization)
  */
@@ -116,6 +118,74 @@ inline lapack_int lapacke_syev(char jobz, lapack_int n, double* a, lapack_int ld
 inline lapack_int lapacke_syev(char jobz, lapack_int n, float* a, lapack_int lda,
                                float* w) {
     return LAPACKE_ssyev(LAPACK_COL_MAJOR, jobz, 'L', n, a, lda, w);
+}
+
+/**
+ * @brief Symmetric eigensolver on an index range, LAPACKE syevr with range 'I'.
+ *
+ * il and iu are 1-based and inclusive, as LAPACK expects. abstol is 0, which selects
+ * LAPACK's default tolerance. Only the lower triangle is read.
+ *
+ * @param jobz 'V' for values and vectors, 'N' for values only.
+ * @param n Order of the matrix.
+ * @param a Matrix, overwritten by the solver.
+ * @param lda Leading dimension of a.
+ * @param il Index of the smallest selected eigenvalue, 1-based.
+ * @param iu Index of the largest selected eigenvalue, 1-based and inclusive.
+ * @param m On return, the number of eigenvalues found (iu - il + 1).
+ * @param w Eigenvalues in ascending order; must hold at least n entries.
+ * @param z Eigenvectors, in the first *m columns, when jobz is 'V'. Null when 'N'.
+ * @param ldz Leading dimension of z. Must be 1 when z is null.
+ * @param isuppz Support array of 2 * max(1, iu - il + 1) entries.
+ * @return The LAPACK info code: 0 on success.
+ */
+inline lapack_int lapacke_syevr_index(char jobz, lapack_int n, double* a, lapack_int lda,
+                                      lapack_int il, lapack_int iu, lapack_int* m, double* w,
+                                      double* z, lapack_int ldz, lapack_int* isuppz) {
+    return LAPACKE_dsyevr(LAPACK_COL_MAJOR, jobz, 'I', 'L', n, a, lda, 0.0, 0.0, il, iu, 0.0,
+                          m, w, z, ldz, isuppz);
+}
+/// Single-precision overload of lapacke_syevr_index; the arguments are those of the double overload.
+inline lapack_int lapacke_syevr_index(char jobz, lapack_int n, float* a, lapack_int lda,
+                                      lapack_int il, lapack_int iu, lapack_int* m, float* w,
+                                      float* z, lapack_int ldz, lapack_int* isuppz) {
+    return LAPACKE_ssyevr(LAPACK_COL_MAJOR, jobz, 'I', 'L', n, a, lda, 0.0f, 0.0f, il, iu, 0.0f,
+                          m, w, z, ldz, isuppz);
+}
+
+/**
+ * @brief Symmetric eigensolver on a value interval, LAPACKE syevr with range 'V'.
+ *
+ * Selects the eigenvalues in the half-open interval (vl, vu]: vl is excluded, vu is
+ * included. Since the number of eigenvalues is not known beforehand, z must have n
+ * columns when jobz is 'V', and isuppz must have 2 * n entries. Only the lower triangle
+ * is read.
+ *
+ * @param jobz 'V' for values and vectors, 'N' for values only.
+ * @param n Order of the matrix.
+ * @param a Matrix, overwritten by the solver.
+ * @param lda Leading dimension of a.
+ * @param vl Lower bound of the interval, excluded.
+ * @param vu Upper bound of the interval, included.
+ * @param m On return, the number of eigenvalues found.
+ * @param w Eigenvalues in ascending order; must hold at least n entries.
+ * @param z Eigenvectors, in the first *m columns, when jobz is 'V'. Null when 'N'.
+ * @param ldz Leading dimension of z. Must be 1 when z is null.
+ * @param isuppz Support array of 2 * n entries.
+ * @return The LAPACK info code: 0 on success.
+ */
+inline lapack_int lapacke_syevr_value(char jobz, lapack_int n, double* a, lapack_int lda,
+                                      double vl, double vu, lapack_int* m, double* w,
+                                      double* z, lapack_int ldz, lapack_int* isuppz) {
+    return LAPACKE_dsyevr(LAPACK_COL_MAJOR, jobz, 'V', 'L', n, a, lda, vl, vu, 0, 0, 0.0,
+                          m, w, z, ldz, isuppz);
+}
+/// Single-precision overload of lapacke_syevr_value; the arguments are those of the double overload.
+inline lapack_int lapacke_syevr_value(char jobz, lapack_int n, float* a, lapack_int lda,
+                                      float vl, float vu, lapack_int* m, float* w,
+                                      float* z, lapack_int ldz, lapack_int* isuppz) {
+    return LAPACKE_ssyevr(LAPACK_COL_MAJOR, jobz, 'V', 'L', n, a, lda, vl, vu, 0, 0, 0.0f,
+                          m, w, z, ldz, isuppz);
 }
 
 // General (nonsymmetric) eigensolver. jobvl and jobvr are 'N' or 'V'. When a job is
@@ -604,6 +674,262 @@ symmetric_eigen(matrix::DenseMatrix<T> A, EigenDriver driver = EigenDriver::divi
         return std::unexpected(Error::backend_failure);
     }
     return SymmetricEigen<T>{std::move(w), std::move(A)};
+}
+
+namespace detail {
+
+/**
+ * @brief Shared body of symmetric_eigenvalues_by_index and symmetric_eigen_by_index.
+ *
+ * Validates the shape and the index range, then calls syevr on [first, last].
+ * When jobz is 'V', Z is resized to n by (last - first + 1) and receives the
+ * eigenvectors. When jobz is 'N', Z is not touched.
+ *
+ * @param jobz 'V' for values and vectors, 'N' for values only.
+ * @param A Square symmetric matrix, overwritten by the solver.
+ * @param Z Receives the eigenvectors when jobz is 'V'.
+ * @param first Index of the smallest selected eigenvalue, 0-based.
+ * @param last Index of the largest selected eigenvalue, 0-based and inclusive.
+ * @return The selected eigenvalues in ascending order, or the failure.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<T>, Error>
+symmetric_index_range(char jobz, matrix::DenseMatrix<T>& A, matrix::DenseMatrix<T>& Z,
+                      std::size_t first, std::size_t last) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    const std::size_t n = A.rows();
+    if (first > last || last >= n) {
+        return std::unexpected(Error::invalid_option);
+    }
+    const std::size_t count = last - first + 1;
+
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    // LAPACK expects 1-based, inclusive indices. n fits in lapack_int, so these do too.
+    const auto il = static_cast<lapack_int>(first + 1);
+    const auto iu = static_cast<lapack_int>(last + 1);
+
+    std::vector<T> w(n);
+    std::vector<lapack_int> isuppz(2 * count);
+    lapack_int m = 0;
+    lapack_int info = 0;
+    if (jobz == 'V') {
+        if (auto r = Z.resize(n, count); !r) {
+            return std::unexpected(r.error());
+        }
+        auto bZ = Z.to_blas();
+        if (!bZ) {
+            return std::unexpected(bZ.error());
+        }
+        info = lapacke_syevr_index(jobz, bA->n, bA->data, bA->lda, il, iu, &m, w.data(),
+                                   bZ->data, bZ->lda, isuppz.data());
+    } else {
+        info = lapacke_syevr_index(jobz, bA->n, bA->data, bA->lda, il, iu, &m, w.data(),
+                                   nullptr, 1, isuppz.data());
+    }
+    if (info != 0 || m != static_cast<lapack_int>(count)) {
+        return std::unexpected(Error::backend_failure);
+    }
+    w.resize(count);
+    return w;
+}
+
+/**
+ * @brief Shared body of symmetric_eigenvalues_in_interval and symmetric_eigen_in_interval.
+ *
+ * Validates the shape and the bounds, then calls syevr with range 'V'. The number of
+ * eigenvalues is known only after the call, so when jobz is 'V' the solver writes into
+ * a temporary n by n matrix and the first m columns are copied into Z.
+ *
+ * @param jobz 'V' for values and vectors, 'N' for values only.
+ * @param A Square symmetric matrix, overwritten by the solver.
+ * @param Z Receives the eigenvectors when jobz is 'V'; n by m on return.
+ * @param vl Lower bound, excluded.
+ * @param vu Upper bound, included. Must be greater than vl.
+ * @return The eigenvalues in the interval in ascending order, or the failure.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<T>, Error>
+symmetric_value_range(char jobz, matrix::DenseMatrix<T>& A, matrix::DenseMatrix<T>& Z,
+                      T vl, T vu) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    // The negated comparison also rejects NaN bounds.
+    if (!(vl < vu)) {
+        return std::unexpected(Error::invalid_option);
+    }
+    const std::size_t n = A.rows();
+    if (n == 0) {
+        if (jobz == 'V') {
+            if (auto r = Z.resize(0, 0); !r) {
+                return std::unexpected(r.error());
+            }
+        }
+        return std::vector<T>{};
+    }
+
+    auto bA = A.to_blas();
+    if (!bA) {
+        return std::unexpected(bA.error());
+    }
+    std::vector<T> w(n);
+    std::vector<lapack_int> isuppz(2 * n);
+    lapack_int m = 0;
+    lapack_int info = 0;
+    if (jobz == 'V') {
+        matrix::DenseMatrix<T> full;
+        if (auto r = full.resize(n, n); !r) {
+            return std::unexpected(r.error());
+        }
+        auto bFull = full.to_blas();
+        if (!bFull) {
+            return std::unexpected(bFull.error());
+        }
+        info = lapacke_syevr_value(jobz, bA->n, bA->data, bA->lda, vl, vu, &m, w.data(),
+                                   bFull->data, bFull->lda, isuppz.data());
+        if (info != 0 || m < 0 || static_cast<std::size_t>(m) > n) {
+            return std::unexpected(Error::backend_failure);
+        }
+        const auto count = static_cast<std::size_t>(m);
+        if (auto r = Z.resize(n, count); !r) {
+            return std::unexpected(r.error());
+        }
+        for (std::size_t c = 0; c < count; ++c) {
+            for (std::size_t i = 0; i < n; ++i) {
+                Z(i, c) = full(i, c);
+            }
+        }
+    } else {
+        info = lapacke_syevr_value(jobz, bA->n, bA->data, bA->lda, vl, vu, &m, w.data(),
+                                   nullptr, 1, isuppz.data());
+        if (info != 0 || m < 0 || static_cast<std::size_t>(m) > n) {
+            return std::unexpected(Error::backend_failure);
+        }
+    }
+    w.resize(static_cast<std::size_t>(m));
+    return w;
+}
+
+} // namespace detail
+
+/**
+ * @brief Computes a range of the eigenvalues of a symmetric matrix, selected by index.
+ *
+ * The eigenvalues are sorted in ascending order and numbered from 0. The range
+ * [first, last], both ends inclusive, selects positions in that order: the k largest
+ * eigenvalues are the range [n - k, n - 1], the k smallest are [0, k - 1]. The range
+ * [0, n - 1] returns the same values as symmetric_eigenvalues.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer is overwritten by
+ * the solver and must not be used afterwards.
+ *
+ * @tparam T float or double.
+ * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param first Index of the smallest selected eigenvalue, 0-based.
+ * @param last Index of the largest selected eigenvalue, 0-based and inclusive. Must be below n.
+ * @return The selected eigenvalues in ascending order. dimension_mismatch if A is not
+ *         square, invalid_option if first > last or last >= n, backend_failure if the
+ *         solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<T>, Error>
+symmetric_eigenvalues_by_index(matrix::DenseMatrix<T> A, std::size_t first, std::size_t last) {
+    matrix::DenseMatrix<T> unused;
+    return detail::symmetric_index_range<T>('N', A, unused, first, last);
+}
+
+/**
+ * @brief Computes a range of the eigenvalues and eigenvectors of a symmetric matrix,
+ *        selected by index.
+ *
+ * Same selection rule as symmetric_eigenvalues_by_index. Column j of the returned
+ * vectors is the eigenvector of values[j]. The vectors matrix has n rows and
+ * last - first + 1 columns, and its columns are orthonormal.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer is overwritten by
+ * the solver and must not be used afterwards.
+ *
+ * @tparam T float or double.
+ * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param first Index of the smallest selected eigenvalue, 0-based.
+ * @param last Index of the largest selected eigenvalue, 0-based and inclusive. Must be below n.
+ * @return The selected eigenvalues and their eigenvectors. dimension_mismatch if A is
+ *         not square, invalid_option if first > last or last >= n, backend_failure if
+ *         the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<SymmetricEigen<T>, Error>
+symmetric_eigen_by_index(matrix::DenseMatrix<T> A, std::size_t first, std::size_t last) {
+    matrix::DenseMatrix<T> Z;
+    auto values = detail::symmetric_index_range<T>('V', A, Z, first, last);
+    if (!values) {
+        return std::unexpected(values.error());
+    }
+    return SymmetricEigen<T>{std::move(*values), std::move(Z)};
+}
+
+/**
+ * @brief Computes the eigenvalues of a symmetric matrix that lie in an interval.
+ *
+ * Selects the eigenvalues lambda with vl < lambda <= vu: the lower bound is excluded,
+ * the upper bound is included, as in LAPACK syevr. The number of eigenvalues is not
+ * known in advance: the result holds as many values as the interval contains, which
+ * can be none. The values are in ascending order.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer is overwritten by
+ * the solver and must not be used afterwards.
+ *
+ * @tparam T float or double.
+ * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param vl Lower bound of the interval, excluded.
+ * @param vu Upper bound of the interval, included. Must be greater than vl.
+ * @return The eigenvalues in the interval in ascending order. dimension_mismatch if A is
+ *         not square, invalid_option if vl >= vu or a bound is NaN, backend_failure if
+ *         the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<std::vector<T>, Error>
+symmetric_eigenvalues_in_interval(matrix::DenseMatrix<T> A, T vl, T vu) {
+    matrix::DenseMatrix<T> unused;
+    return detail::symmetric_value_range<T>('N', A, unused, vl, vu);
+}
+
+/**
+ * @brief Computes the eigenvalues and eigenvectors of a symmetric matrix that lie in an
+ *        interval.
+ *
+ * Same selection rule as symmetric_eigenvalues_in_interval. Column j of the returned
+ * vectors is the eigenvector of values[j]; the vectors matrix has n rows and as many
+ * columns as there are values, and its columns are orthonormal.
+ *
+ * The eigenvectors are computed in a temporary n by n matrix, so the peak memory is
+ * n * n elements even when the interval holds few eigenvalues.
+ *
+ * Only the lower triangle of A is read. A is consumed: its buffer is overwritten by
+ * the solver and must not be used afterwards.
+ *
+ * @tparam T float or double.
+ * @param A Square symmetric matrix. Pass std::move(A) to avoid a copy.
+ * @param vl Lower bound of the interval, excluded.
+ * @param vu Upper bound of the interval, included. Must be greater than vl.
+ * @return The eigenvalues in the interval and their eigenvectors. dimension_mismatch if A
+ *         is not square, invalid_option if vl >= vu or a bound is NaN, backend_failure if
+ *         the solver does not converge.
+ */
+template <typename T>
+[[nodiscard]] std::expected<SymmetricEigen<T>, Error>
+symmetric_eigen_in_interval(matrix::DenseMatrix<T> A, T vl, T vu) {
+    matrix::DenseMatrix<T> Z;
+    auto values = detail::symmetric_value_range<T>('V', A, Z, vl, vu);
+    if (!values) {
+        return std::unexpected(values.error());
+    }
+    return SymmetricEigen<T>{std::move(*values), std::move(Z)};
 }
 
 // ---------------------------------------------------------------------------
