@@ -17,7 +17,8 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Verifica: 495/495 check (g++ 13 con ASan/UBSan, clang 20 + libc++ 20), 20/20 CTest con clang 20 + libc++, confronto con mpmath a 30 cifre su 6 integrandi a due tolleranze
 - [x] Intervalli infiniti: `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line` (cambio di variabile sul driver). Code non integrabili possono dare un valore finito senza errore: limite documentato, da risolvere con un criterio di coda affidabile
 - [x] `subdivision_underflow`: un sottointervallo che non si può più bisecare in virgola mobile è un errore, non una convergenza
-- [ ] Tanh-sinh per estremi singolari (`1/sqrt(x)` costa circa 1800 valutazioni a 1e-10)
+- [x] Tanh-sinh per estremi singolari (`tanh_sinh`, livelli a passo dimezzato): `1/sqrt(x)` in 95 valutazioni contro 1335 dell'adattivo; `x^(-0.9)` esatto. Singolarità non risolte in virgola mobile vengono rifiutate con `subdivision_underflow`
+- [ ] Integrando che riceve anche la distanza dall'estremo (`f(x, d)`), per eliminare il limite su `1/sqrt(x(1-x))` a x = 1
 - [ ] Stima dell'errore secondo QUADPACK (scala con `resasc`) da confrontare con quella attuale
 - [ ] Estrapolazione (epsilon, come QAGS) per successioni che convergono lentamente
 - [ ] Regole Kronrod di ordine superiore (G10-K21, G15-K31) come policy

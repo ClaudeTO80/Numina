@@ -484,6 +484,147 @@ void test_infinite_invalid_tolerance_forwarded() {
           numina::Error::invalid_tolerance);
 }
 
+
+// ---------------------------------------------------------------------------
+// Layer 5: tanh-sinh quadrature (endpoint singularities).
+// ---------------------------------------------------------------------------
+
+void report_ts(const char* name, double computed, double exact,
+               const numina::quadrature::TanhSinhResult& r) {
+    std::printf("  ts %-24s evals=%5zu level=%2zu |err|=%.3e\n", name, r.evaluations,
+                r.level, std::abs(computed - exact));
+}
+
+void test_tanh_sinh_singularities() {
+    using numina::quadrature::tanh_sinh;
+
+    // 1/sqrt(x) on [0,1] = 2: the adaptive driver needs ~1335 evaluations here.
+    auto a = tanh_sinh([](double x) { return 1.0 / std::sqrt(x); }, 0.0, 1.0);
+    CHECK(a.has_value());
+    if (a) {
+        CHECK(std::abs(a->value - 2.0) < 1e-12);
+        CHECK(a->evaluations < 300);
+        report_ts("1/sqrt(x)", a->value, 2.0, *a);
+    }
+
+    // log(x) on [0,1] = -1.
+    auto b = tanh_sinh([](double x) { return std::log(x); }, 0.0, 1.0);
+    CHECK(b.has_value());
+    if (b) {
+        CHECK(std::abs(b->value + 1.0) < 1e-12);
+        report_ts("log(x)", b->value, -1.0, *b);
+    }
+
+    // x^(-0.9) on [0,1] = 10: a slow power singularity. Needs the wide cutoff.
+    auto c = tanh_sinh([](double x) { return std::pow(x, -0.9); }, 0.0, 1.0);
+    CHECK(c.has_value());
+    if (c) {
+        CHECK(std::abs(c->value - 10.0) < 1e-10);
+        report_ts("x^-0.9", c->value, 10.0, *c);
+    }
+
+    // Singularity at a nonzero endpoint: 1/sqrt(x - 1) on [1, 3] = 2 sqrt(2).
+    auto d = tanh_sinh([](double x) { return 1.0 / std::sqrt(x - 1.0); }, 1.0, 3.0);
+    CHECK(!d.has_value());
+    if (!d) {
+        // x = 1 rounds onto the endpoint, where f is infinite: refuse to certify.
+        CHECK(d.error() == numina::Error::subdivision_underflow);
+    }
+}
+
+void test_tanh_sinh_smooth_and_oscillatory() {
+    using numina::quadrature::tanh_sinh;
+
+    auto e = tanh_sinh([](double x) { return std::exp(x); }, 0.0, 1.0);
+    CHECK(e.has_value());
+    if (e) {
+        CHECK(std::abs(e->value - (std::exp(1.0) - 1.0)) < 1e-13);
+        CHECK(e->evaluations < 300);
+        report_ts("exp", e->value, std::exp(1.0) - 1.0, *e);
+    }
+
+    auto s = tanh_sinh([](double x) { return std::sin(x); }, 0.0, std::numbers::pi);
+    CHECK(s.has_value());
+    if (s) {
+        CHECK(std::abs(s->value - 2.0) < 1e-13);
+        report_ts("sin on [0,pi]", s->value, 2.0, *s);
+    }
+
+    // Both endpoints singular and integrable: 1/sqrt(x(1-x)) = pi. The endpoint
+    // at 1 is below resolution, so the honest answer is a refusal, not pi.
+    auto both = tanh_sinh([](double x) { return 1.0 / std::sqrt(x * (1.0 - x)); }, 0.0, 1.0);
+    CHECK(!both.has_value());
+    if (!both) {
+        CHECK(both.error() == numina::Error::subdivision_underflow);
+    }
+}
+
+void test_tanh_sinh_reversed_and_empty() {
+    using numina::quadrature::tanh_sinh;
+
+    // Integral of sqrt(x) over [1, 0] = -2/3.
+    auto r = tanh_sinh([](double x) { return std::sqrt(x); }, 1.0, 0.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(std::abs(r->value + 2.0 / 3.0) < 1e-13);
+    }
+
+    int calls = 0;
+    auto z = tanh_sinh([&calls](double x) { ++calls; return x; }, 0.5, 0.5);
+    CHECK(z.has_value());
+    if (z) {
+        CHECK(z->value == 0.0);
+        CHECK(z->evaluations == 0);
+    }
+    CHECK(calls == 0);
+}
+
+void test_tanh_sinh_evaluation_count_matches() {
+    int calls = 0;
+    auto r = numina::quadrature::tanh_sinh(
+        [&calls](double x) { ++calls; return std::sqrt(x); },
+        0.0, 1.0);
+    CHECK(r.has_value());
+    if (r) {
+        CHECK(r->evaluations == static_cast<std::size_t>(calls));
+    }
+}
+
+void test_tanh_sinh_invalid_input() {
+    using numina::quadrature::tanh_sinh;
+    auto f = [](double x) { return x; };
+    CHECK(tanh_sinh(f, HUGE_VAL, 1.0).error() == numina::Error::invalid_interval);
+    CHECK(tanh_sinh(f, 0.0, std::nan("")).error() == numina::Error::invalid_interval);
+
+    numina::quadrature::TanhSinhOptions bad_tol;
+    bad_tol.abs_tol = -1.0;
+    CHECK(tanh_sinh(f, 0.0, 1.0, bad_tol).error() == numina::Error::invalid_tolerance);
+
+    numina::quadrature::TanhSinhOptions no_level;
+    no_level.max_level = 0;
+    CHECK(tanh_sinh(f, 0.0, 1.0, no_level).error() == numina::Error::invalid_option);
+}
+
+void test_tanh_sinh_non_finite_interior() {
+    auto r = numina::quadrature::tanh_sinh(
+        [](double x) { return x > 0.4 && x < 0.6 ? std::nan("") : x; }, 0.0, 1.0);
+    CHECK(!r.has_value());
+    if (!r) {
+        CHECK(r.error() == numina::Error::non_finite_integrand);
+    }
+}
+
+void test_tanh_sinh_level_limit() {
+    // One level is never enough to certify convergence.
+    numina::quadrature::TanhSinhOptions opt;
+    opt.max_level = 1;
+    auto r = numina::quadrature::tanh_sinh([](double x) { return std::log(x); }, 0.0, 1.0, opt);
+    CHECK(!r.has_value());
+    if (!r) {
+        CHECK(r.error() == numina::Error::max_subdivisions_reached);
+    }
+}
+
 } // namespace
 
 int main() {
@@ -522,6 +663,15 @@ int main() {
     test_infinite_invalid_endpoint();
     test_infinite_invalid_tolerance_forwarded();
     test_infinite_oscillatory_tail_fails_cleanly();
+
+    std::printf("Tanh-sinh\n");
+    test_tanh_sinh_singularities();
+    test_tanh_sinh_smooth_and_oscillatory();
+    test_tanh_sinh_reversed_and_empty();
+    test_tanh_sinh_evaluation_count_matches();
+    test_tanh_sinh_invalid_input();
+    test_tanh_sinh_non_finite_interior();
+    test_tanh_sinh_level_limit();
 
     std::printf("%d/%d quadrature checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

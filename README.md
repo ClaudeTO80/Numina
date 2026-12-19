@@ -32,7 +32,7 @@ The development plan and open tasks are in [TODO.md](TODO.md).
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
-| `include/numina/quadrature.hpp` | 1D quadrature, umbrella header: `quadrature/gauss_legendre.hpp` (fixed-order Gauss-Legendre rules), `quadrature/gauss_kronrod.hpp` (7-15 pair, QUADPACK constants), `quadrature/adaptive.hpp` (`integrate(f, a, b, Options)`, globally adaptive bisection, `std::expected<Result, Error>`). Header-only, no external dependency |
+| `include/numina/quadrature.hpp` | 1D quadrature, umbrella header: `quadrature/gauss_legendre.hpp` (fixed-order Gauss-Legendre rules), `quadrature/gauss_kronrod.hpp` (7-15 pair, QUADPACK constants), `quadrature/adaptive.hpp` (`integrate(f, a, b, Options)`, globally adaptive bisection, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`), `quadrature/tanh_sinh.hpp` (`tanh_sinh(f, a, b, TanhSinhOptions)`, for integrable endpoint singularities). `std::expected<Result, Error>` throughout. Header-only, no external dependency |
 | `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration and dense operations |
 | `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
@@ -469,7 +469,8 @@ call still returns a value, with `converged == false`.
 ## Known limitations
 
 - **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
-- **1D quadrature: endpoint singularities converge slowly** (`1/sqrt(x)` needs about 1800 evaluations at 1e-10). The error estimate is `|Kronrod - Gauss|` with a rounding floor, not QUADPACK's scaled estimate.
+- **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
+- **The adaptive error estimate is `|Kronrod - Gauss|` with a rounding floor**, not QUADPACK's scaled estimate.
 - **Sparse pointer arrays cost O(rows) for CSR and O(cols) for CSC**, whatever the number of
   nonzeros: one entry in a matrix with 2^28 rows allocates about 1 GB. If the system cannot
   provide it, `from_triplets` returns `allocation_failed`. Choosing the smaller dimension as
