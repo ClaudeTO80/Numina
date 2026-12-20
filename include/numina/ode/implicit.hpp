@@ -2,16 +2,20 @@
  * @file implicit.hpp
  * @brief Adaptive diagonally implicit Runge-Kutta (SDIRK) integrator for stiff y' = f(t, y).
  *
+ * The step logic is shared by two linear-algebra policies:
+ *  - DenseNewton (this file): the Jacobian by forward differences, one column per
+ *    component (n evaluations of f), and dense LU of dense_lu.hpp;
+ *  - SparseNewton (implicit_sparse.hpp): the Jacobian by forward differences
+ *    over a column coloring of the sparsity pattern, and UMFPACK.
+ *
  * Each step solves the stage equations by simplified Newton iteration:
- *  - the Jacobian J = df/dy is estimated by forward differences, one column per
- *    component (n extra evaluations of f). It is reused across steps: it is
- *    rebuilt only when missing, when it is older than kJacobianMaxAge steps, when
- *    a step fails with a Jacobian built before the step, or when the Newton
- *    correction of a stage shrinks by less than kNewtonSlowRate (then it is
- *    rebuilt at the step start, at most once per attempt);
+ *  - the Jacobian J = df/dy is reused across steps. It is rebuilt only when
+ *    missing, when it is older than kJacobianMaxAge steps, when a step fails
+ *    with a Jacobian built before the step, or when the Newton correction of a
+ *    stage shrinks by less than kNewtonSlowRate (then it is rebuilt at the step
+ *    start, at most once per attempt);
  *  - the Newton matrix M = I - h*gamma*J depends on h, so it is formed and
- *    factored once per step with the dense LU of dense_lu.hpp, and reused by
- *    every stage and iteration;
+ *    factored once per attempt and reused by every stage and iteration;
  *  - a stage converges when the scaled correction h*gamma*dk is at most
  *    kNewtonTol in units of the local tolerance.
  *
@@ -56,24 +60,18 @@ inline constexpr std::size_t kJacobianMaxAge = 20;
 /// A Newton correction larger than this fraction of the previous one counts as slow convergence.
 inline constexpr double kNewtonSlowRate = 0.5;
 
-}  // namespace detail
+/// Forward-difference step relative to |y_j| (at least 1): sqrt(eps) * max(|y_j|, 1).
+inline double fd_step(double yj) {
+    static const double sqrt_eps = std::sqrt(std::numeric_limits<double>::epsilon());
+    return sqrt_eps * std::max(std::abs(yj), 1.0);
+}
 
-/**
- * @brief Adaptive SDIRK integration of y' = f(t, y) from t0 to tf.
- *
- * @tparam S Number of stages.
- * @tparam F Callable void(double, std::span<const double>, std::span<double>).
- * @return The accepted points, or an Error:
- *  - the errors of integrate() (dimension_mismatch, invalid_interval, non_finite_state,
- *    invalid_tolerance, invalid_option, max_steps_reached, step_underflow);
- *  - invalid_option also when the tableau is not diagonally implicit or has no embedded pair;
- *  - singular_matrix is not returned: a singular Newton matrix makes the step fail and shrink.
- */
-template <std::size_t S, class F>
-[[nodiscard]] std::expected<Solution, Error>
-integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
-                   std::span<const double> y0, const Options& opt = {}) {
-    if (auto ok = detail::validate_input(y0, t0, tf); !ok) {
+/// Checks the options and the tableau. Dense and sparse drivers share it.
+template <std::size_t S>
+[[nodiscard]] std::expected<void, Error> validate_implicit(const Tableau<S>& tab,
+                                                           std::span<const double> y0, double t0,
+                                                           double tf, const Options& opt) {
+    if (auto ok = validate_input(y0, t0, tf); !ok) {
         return std::unexpected(ok.error());
     }
     if (opt.rtol < 0.0 || opt.atol < 0.0 || (opt.rtol == 0.0 && opt.atol == 0.0)) {
@@ -97,7 +95,68 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
             }
         }
     }
+    return {};
+}
 
+/**
+ * @brief Linear-algebra policy of the dense driver.
+ *
+ * build_jacobian() fills the full n x n Jacobian with n evaluations of f;
+ * factor(hg) forms I - hg*J and factors it with dense LU; solve() works in place.
+ */
+class DenseNewton {
+public:
+    /// Policy for systems of dimension n.
+    explicit DenseNewton(std::size_t n) : n_(n), yp_(n), fcol_(n), jac_(n * n), m_(n * n), piv_(n) {}
+
+    /// Jacobian at (t, y) from f0 = f(t, y), one column per component.
+    template <class Eval>
+    void build_jacobian(Eval& fc, double t, std::span<const double> y, std::span<const double> f0) {
+        for (std::size_t j = 0; j < n_; ++j) {
+            std::copy(y.begin(), y.end(), yp_.begin());
+            const double d = fd_step(y[j]);
+            yp_[j] = y[j] + d;
+            const double dj = yp_[j] - y[j];  // exact increment after rounding
+            fc(t, std::span<const double>(yp_), std::span<double>(fcol_));
+            for (std::size_t i = 0; i < n_; ++i) {
+                jac_[i * n_ + j] = (fcol_[i] - f0[i]) / dj;
+            }
+        }
+    }
+
+    /// Forms M = I - hg*J and factors it. False when M is singular.
+    bool factor(double hg) {
+        for (std::size_t i = 0; i < n_; ++i) {
+            for (std::size_t j = 0; j < n_; ++j) {
+                m_[i * n_ + j] = (i == j ? 1.0 : 0.0) - hg * jac_[i * n_ + j];
+            }
+        }
+        return lu_factor(m_, piv_, n_).has_value();
+    }
+
+    /// Solves M x = rhs, overwriting rhs. Always succeeds for a factored M.
+    bool solve(std::span<double> rhs) {
+        lu_solve(m_, piv_, n_, rhs);
+        return true;
+    }
+
+private:
+    std::size_t n_;
+    std::vector<double> yp_, fcol_, jac_, m_;
+    std::vector<std::size_t> piv_;
+};
+
+/**
+ * @brief Shared SDIRK step loop for any linear-algebra policy.
+ *
+ * Lin must provide build_jacobian(fc, t, y, f0), factor(hg) and solve(rhs), as
+ * DenseNewton does. The tableau and the options must already be validated.
+ */
+template <std::size_t S, class F, class Lin>
+[[nodiscard]] std::expected<Solution, Error> sdirk_run(const Tableau<S>& tab, F&& f, double t0,
+                                                       double tf, std::span<const double> y0,
+                                                       const Options& opt, Lin& lin) {
+    const double gamma = tab.a[0][0];
     const std::size_t n = y0.size();
     Solution sol;
     sol.dimension = n;
@@ -114,49 +173,31 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
     const double floor_mag = 16.0 * std::numeric_limits<double>::epsilon() *
                              std::max({std::abs(t0), std::abs(tf), span});
     const double q = static_cast<double>(std::min(tab.order, tab.embedded_order));
-    const double sqrt_eps = std::sqrt(std::numeric_limits<double>::epsilon());
 
     // Every evaluation of f goes through this counter, so Stats is exact.
     auto fc = [&](double tt, std::span<const double> yy, std::span<double> dd) {
         ++sol.stats.evaluations;
         f(tt, yy, dd);
     };
+    // Every factorization goes through this counter.
+    auto factor_newton = [&](double hh) {
+        ++sol.stats.factorizations;
+        return lin.factor(hh * gamma);
+    };
 
     std::vector<double> y(y0.begin(), y0.end());
     std::vector<double> ynew(n), err(n), f0(n), fcol(n), yp(n), base(n), yst(n);
-    std::vector<double> k(S * n), jac(n * n), m(n * n), delta(n), rhs(n);
-    std::vector<std::size_t> piv(n);
+    std::vector<double> k(S * n), delta(n), rhs(n);
     double t = t0;
-    // The Jacobian in jac is valid when jac_valid; jac_age counts attempts since its
-    // last rebuild, and jac_fresh says whether it was built at (t, y) for this attempt.
+    // jac_valid: the policy holds a Jacobian. jac_age counts attempts since its last
+    // rebuild; jac_fresh says whether it was built at (t, y) for this attempt.
     bool jac_valid = false;
     bool jac_fresh = false;
     std::size_t jac_age = 0;
 
-    // Jacobian at (t, y) by forward differences, one column per component.
     auto rebuild_jacobian = [&]() {
-        for (std::size_t j = 0; j < n; ++j) {
-            yp = y;
-            const double d = sqrt_eps * std::max(std::abs(y[j]), 1.0);
-            yp[j] = y[j] + d;
-            const double dj = yp[j] - y[j];  // exact increment after rounding
-            fc(t, yp, fcol);
-            for (std::size_t i = 0; i < n; ++i) {
-                jac[i * n + j] = (fcol[i] - f0[i]) / dj;
-            }
-        }
+        lin.build_jacobian(fc, t, std::span<const double>(y), std::span<const double>(f0));
         ++sol.stats.jacobians;
-    };
-
-    // Newton matrix M = I - h*gamma*J, factored. Returns false when M is singular.
-    auto factor_newton = [&](double hh) {
-        for (std::size_t i = 0; i < n; ++i) {
-            for (std::size_t j = 0; j < n; ++j) {
-                m[i * n + j] = (i == j ? 1.0 : 0.0) - hh * gamma * jac[i * n + j];
-            }
-        }
-        ++sol.stats.factorizations;
-        return detail::lu_factor(m, piv, n).has_value();
     };
 
     while (dir * (tf - t) > 0.0) {
@@ -170,7 +211,7 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
 
         // f(t, y) is the stage guess in every attempt.
         fc(t, y, f0);
-        jac_fresh = !jac_valid || jac_age >= detail::kJacobianMaxAge;
+        jac_fresh = !jac_valid || jac_age >= kJacobianMaxAge;
         if (jac_fresh) {
             rebuild_jacobian();
             jac_valid = true;
@@ -193,7 +234,7 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
             std::copy(f0.begin(), f0.end(), ks.begin());  // initial guess: f at the step start
             bool converged = false;
             double prev_corr = 0.0;
-            for (int it = 0; it < detail::kMaxNewton && !converged; ++it) {
+            for (int it = 0; it < kMaxNewton && !converged; ++it) {
                 for (std::size_t i = 0; i < n; ++i) {
                     yst[i] = base[i] + h * gamma * ks[i];
                 }
@@ -202,7 +243,9 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
                 for (std::size_t i = 0; i < n; ++i) {
                     rhs[i] = -(ks[i] - fcol[i]);
                 }
-                detail::lu_solve(m, piv, n, rhs);
+                if (!lin.solve(rhs)) {
+                    break;
+                }
                 for (std::size_t i = 0; i < n; ++i) {
                     ks[i] += rhs[i];
                 }
@@ -210,12 +253,12 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
                 for (std::size_t i = 0; i < n; ++i) {
                     delta[i] = h * gamma * rhs[i];
                 }
-                const double corr = detail::scaled_error_norm(delta, y, y, opt.rtol, opt.atol);
-                converged = corr <= detail::kNewtonTol;
+                const double corr = scaled_error_norm(delta, y, y, opt.rtol, opt.atol);
+                converged = corr <= kNewtonTol;
                 // Slow convergence with a Jacobian from an earlier point: rebuild it at
                 // (t, y) once per attempt and refactor M. A fresh Jacobian is not rebuilt,
                 // because it would be the same matrix.
-                if (!converged && !jac_fresh && it > 0 && corr > detail::kNewtonSlowRate * prev_corr) {
+                if (!converged && !jac_fresh && it > 0 && corr > kNewtonSlowRate * prev_corr) {
                     rebuild_jacobian();
                     ++sol.stats.jacobian_refreshes;
                     jac_valid = true;
@@ -257,7 +300,7 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
             ynew[i] = acc;
             err[i] = e;
         }
-        const double e = detail::scaled_error_norm(err, y, ynew, opt.rtol, opt.atol);
+        const double e = scaled_error_norm(err, y, ynew, opt.rtol, opt.atol);
 
         double factor;
         if (e <= 1.0) {
@@ -278,6 +321,30 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
         }
     }
     return sol;
+}
+
+}  // namespace detail
+
+/**
+ * @brief Adaptive SDIRK integration of y' = f(t, y) from t0 to tf, dense linear algebra.
+ *
+ * @tparam S Number of stages.
+ * @tparam F Callable void(double, std::span<const double>, std::span<double>).
+ * @return The accepted points, or an Error:
+ *  - the errors of integrate() (dimension_mismatch, invalid_interval, non_finite_state,
+ *    invalid_tolerance, invalid_option, max_steps_reached, step_underflow);
+ *  - invalid_option also when the tableau is not diagonally implicit or has no embedded pair;
+ *  - singular_matrix is not returned: a singular Newton matrix makes the step fail and shrink.
+ */
+template <std::size_t S, class F>
+[[nodiscard]] std::expected<Solution, Error>
+integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
+                   std::span<const double> y0, const Options& opt = {}) {
+    if (auto ok = detail::validate_implicit(tab, y0, t0, tf, opt); !ok) {
+        return std::unexpected(ok.error());
+    }
+    detail::DenseNewton lin(y0.size());
+    return detail::sdirk_run(tab, std::forward<F>(f), t0, tf, y0, opt, lin);
 }
 
 /**

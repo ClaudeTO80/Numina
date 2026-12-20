@@ -245,6 +245,21 @@ if(NUMINA_BUILD_SPARSE_DIRECT_TESTS)
     add_test(NAME numina_sparse_direct COMMAND numina_sparse_direct_tests)
 endif()
 
+# Sparse SDIRK integrator (numina/ode/implicit_sparse.hpp): needs SuiteSparse UMFPACK.
+option(NUMINA_BUILD_ODE_SPARSE_TESTS "Build the sparse SDIRK tests (UMFPACK)" OFF)
+
+if(NUMINA_BUILD_ODE_SPARSE_TESTS)
+    if(NOT NUMINA_SUITESPARSE_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_ODE_SPARSE_TESTS needs NUMINA_SUITESPARSE_DIR")
+    endif()
+    find_library(NUMINA_ODE_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+    add_executable(numina_ode_sparse_tests tests/test_ode_implicit_sparse.cpp)
+    target_link_libraries(numina_ode_sparse_tests PRIVATE numina ${NUMINA_ODE_UMFPACK_LIB})
+    target_include_directories(numina_ode_sparse_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
+    target_compile_options(numina_ode_sparse_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_ode_sparse COMMAND numina_ode_sparse_tests)
+endif()
+
 # Dense operations: BLIS (CBLAS) level 1-3 wrappers and LAPACKE factorizations.
 # NUMINA_BLIS_DIR is shared with the benchmark above: it must contain include/cblas.h
 # and lib/libblis.so. NUMINA_LAPACK_DIR must contain include/lapacke.h and lib/liblapacke.so.
