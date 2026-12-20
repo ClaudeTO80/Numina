@@ -58,7 +58,8 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
 | `include/numina/ode/tableau.hpp` | Butcher tableaux. Explicit, fixed step: `euler` (1), `midpoint` and `heun` (2), `kutta3` (3), `rk4` (4). Explicit, embedded: `heun_euler_2_1` (2(1)), `bogacki_shampine_3_2` (3(2)), `dormand_prince_5_4` (5(4)). Diagonally implicit: `alexander_sdirk2` (two-stage, order 2, L-stable), `sdirk_3_2` (three-stage, order 3, embedded 2, L-stable) |
 | `include/numina/ode/explicit_rk.hpp` | `integrate` (adaptive explicit RK, RMS error control) and `integrate_fixed` (fixed step), `Solution`, `Stats`, `Options` |
-| `include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, Jacobian by forward differences, one Newton matrix per step |
+| `include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, dense. Jacobian by forward differences, reused across steps and rebuilt when Newton converges slowly; one Newton matrix per attempt. The step loop is `detail::sdirk_run`, shared with the sparse driver |
+| `include/numina/ode/implicit_sparse.hpp` | `integrate_implicit_sparse`: the same SDIRK for a sparse Jacobian. Colored forward differences over the given pattern, Newton matrix factored by UMFPACK with `refactor()`. Needs SuiteSparse, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
 | `include/numina/ode/dense_lu.hpp` | LU with partial pivoting for the Newton matrix, no dependencies |
 | `include/numina/ode/expression.hpp` | `ExpressionSystem` (text equations, parameters changeable without recompiling) and `integrate_expression`. Needs `NUMINA_EXPRTK` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
@@ -373,6 +374,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 
 ## Using it as a library
@@ -542,7 +544,8 @@ driver call accepts either.
 
 Every driver returns `std::expected<Solution, Error>`. `Solution` holds the
 accepted points, and `Stats` counts accepted and rejected steps, evaluations,
-Newton failures and LU factorizations.
+Newton failures, LU factorizations, Jacobian estimates and the Jacobians rebuilt
+within a step.
 
 ### Verified status
 
@@ -555,21 +558,38 @@ Newton failures and LU factorizations.
   3e-8 of the Hairer and Wanner reference values, mass conserved to 1e-8. Stiff
   problem with decay rate 1000: 588 accepted steps, against 3021 for the explicit
   driver on the same problem.
+- **Jacobian reuse.** The implicit driver keeps its Jacobian across steps. It
+  rebuilds it when missing, after 20 attempts, after a failed attempt that used
+  an older one, or when Newton's correction shrinks by less than half in one
+  iteration. On Robertson at t = 40 the evaluations drop from 24516 (rebuilt at
+  every step, as on `main` before this change) to 15823, with the same 3050
+  accepted steps. Linear decay and the stiff scalar problem keep their step
+  counts, and their evaluations fall by 16% and 19%.
+- **Sparse implicit.** On a banded nonlinear problem with n = 120 the sparse
+  driver agrees with the dense one to 1e-15 and needs 27332 evaluations against
+  58454 for the dense one. A 1D heat equation with a stiff mode (n = 200)
+  matches the exact modal solution to 3e-10. A 12x12 five-point grid agrees
+  with the dense driver to 3e-20.
 - **Expressions.** A text equation and the lambda with the same arithmetic give
   bit-identical solutions in the tests. Parameters change through `set_parameter`
   without recompiling.
 - **Dense LU.** Solves a 4x4 system that needs pivoting to 1e-12 against a known
   solution; a singular matrix is reported as `singular_matrix`.
+- **Sparse UMFPACK factorization** of the Newton matrix, with the symbolic
+  analysis reused when the step size changes.
 - **Toolchain.** clang 20 with libc++ 20, `-Werror`, AddressSanitizer and
   UndefinedBehaviorSanitizer clean: 44 checks (explicit), 34 (implicit), 31
-  (expressions). g++ 13 also builds the explicit and implicit tests.
+  (expressions). The implicit driver's later changes (Jacobian reuse, slow-
+  convergence refresh, sparse driver) were verified with g++ 13 and SuiteSparse
+  7.6.1 under AddressSanitizer and UBSan: 73 (implicit), 13 (sparse) and 66
+  (explicit) checks. clang 20 with libc++ 20 has not been rerun on those changes.
 
 ## Known limitations
 
 - **ODE: `alexander_sdirk2` uses a first-order error estimate.** Its embedded weights give an estimate of order 1 for a second-order method, so the controller takes more steps than needed: 506 steps for linear decay at rtol 1e-6. The order-3 pair `sdirk_3_2` (embedded order 2) is the better choice: 50 steps on the same problem, 789 instead of 3050 on Robertson at t = 40.
-- **ODE: the Jacobian is recomputed at every step** with n+1 evaluations of the right-hand side, and the Newton iteration is simplified (the matrix is fixed at the start of the step). No reuse across steps yet.
+- **ODE: the Newton iteration is simplified.** The matrix is fixed within an attempt, and the Jacobian may come from an earlier point (reused across steps, rebuilt only when needed). Each stage costs at least one Newton evaluation of f.
 - **ODE: only diagonally implicit (SDIRK) tableaux.** Fully implicit methods such as Radau IIA are not implemented; `integrate_implicit` rejects them.
-- **ODE: dense state and dense Jacobian only.** There is no sparse Jacobian and no LAPACK LU for the Newton matrix; each step costs O(n^3) in the factorization.
+- **ODE: the dense driver is O(n^3) per factorization, and it has no LAPACK LU.** For large sparse systems use `integrate_implicit_sparse`, which needs SuiteSparse. The sparse driver allocates the solution vector inside the UMFPACK binding at each Newton iteration, and it trusts the caller's pattern: entries missing from it are silently dropped from the Jacobian.
 - **ODE: no event detection and no dense output** beyond the accepted points. Dormand-Prince does not reuse the last stage (FSAL): seven evaluations per step, six would suffice.
 - **ODE: expression systems copy the state** into their storage at each evaluation.
 - **ODE: no multistep methods** (BDF, Adams) and **no differential-algebraic solvers**. Both are planned in `TODO.md`, section 0c.

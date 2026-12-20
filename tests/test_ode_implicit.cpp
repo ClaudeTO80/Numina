@@ -249,8 +249,9 @@ void test_stiff_scalar() {
                     sol->stats.accepted, sol->stats.rejected, sol->stats.newton_failures, err);
         check(err < 1e-3, "stiff scalar: error below 1e-3 on the slow solution");
         check(sol->stats.accepted < 2000, "stiff scalar: step count bounded by accuracy, not stability");
-        check(sol->stats.factorizations == sol->stats.accepted + sol->stats.rejected,
-              "stats: one factorization per attempted step");
+        check(sol->stats.factorizations >= sol->stats.accepted + sol->stats.rejected &&
+                  sol->stats.factorizations <= sol->stats.accepted + sol->stats.rejected + sol->stats.jacobian_refreshes,
+              "stats: one factorization per attempt, plus one per in-step Jacobian refresh");
     }
 
     // The explicit driver on the same problem. Its step is limited by stability,
@@ -344,8 +345,9 @@ void test_sdirk32_integrator() {
         std::printf("sdirk32 stiff scalar: accepted=%zu rejected=%zu error=%.3e | alexander2 accepted=%zu\n",
                     st3->stats.accepted, st3->stats.rejected, err3, st2->stats.accepted);
         check(err3 < 1e-3, "sdirk32 stiff scalar: error below 1e-3 on the slow solution");
-        check(st3->stats.factorizations == st3->stats.accepted + st3->stats.rejected,
-              "sdirk32 stats: one factorization per attempted step");
+        check(st3->stats.factorizations >= st3->stats.accepted + st3->stats.rejected &&
+                  st3->stats.factorizations <= st3->stats.accepted + st3->stats.rejected + st3->stats.jacobian_refreshes,
+              "sdirk32 stats: one factorization per attempt, plus one per in-step Jacobian refresh");
     }
 
     // Robertson at t = 40, against the same reference values as the order-2 test.
@@ -368,6 +370,76 @@ void test_sdirk32_integrator() {
         check(std::abs(y[2] - 0.2841637457) < 1e-4, "sdirk32 robertson: y3 matches the reference");
         check(std::abs(y[1] - 9.185534764e-6) < 1e-7, "sdirk32 robertson: y2 matches the reference");
         check(std::abs(y[0] + y[1] + y[2] - 1.0) < 1e-8, "sdirk32 robertson: mass is conserved");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 3b. Jacobian reuse across steps.
+
+void test_jacobian_reuse() {
+    using namespace numina::ode;
+    const std::size_t max_age = numina::ode::detail::kJacobianMaxAge;
+
+    // Linear decay: the Jacobian is constant, so reuse is exact and the only
+    // refresh is the periodic one. Attempts are accepted + rejected.
+    const double y0[1] = {1.0};
+    auto decay = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
+    Options opt;
+    opt.rtol = 1e-6;
+    opt.atol = 1e-10;
+    auto lin = integrate_implicit(decay, 0.0, 1.0, y0, opt);
+    check(lin.has_value(), "jacobian reuse: linear run succeeds");
+    if (lin) {
+        const std::size_t attempts = lin->stats.accepted + lin->stats.rejected;
+        std::printf("jacobian reuse, linear: attempts=%zu jacobians=%zu\n", attempts, lin->stats.jacobians);
+        check(lin->stats.jacobians >= 1, "jacobian reuse: the first attempt builds a Jacobian");
+        check(lin->stats.jacobians <= attempts / max_age + 1,
+              "jacobian reuse: linear problem rebuilds only at the periodic refresh");
+        check(lin->stats.jacobians < attempts, "jacobian reuse: fewer Jacobians than attempts");
+    }
+
+    // Stiff scalar: the Jacobian is -1000 everywhere, so the reuse is exact here too.
+    auto stiff = [](double t, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -1000.0 * (y[0] - std::cos(t)) - std::sin(t);
+    };
+    Options stiff_opt;
+    stiff_opt.rtol = 1e-4;
+    stiff_opt.atol = 1e-6;
+    auto st = integrate_implicit(stiff, 0.0, 10.0, y0, stiff_opt);
+    check(st.has_value(), "jacobian reuse: stiff run succeeds");
+    if (st) {
+        const std::size_t attempts = st->stats.accepted + st->stats.rejected;
+        std::printf("jacobian reuse, stiff: attempts=%zu jacobians=%zu evaluations=%zu\n", attempts,
+                    st->stats.jacobians, st->stats.evaluations);
+        check(st->stats.jacobians <= attempts / max_age + st->stats.newton_failures +
+                                       st->stats.jacobian_refreshes + 1,
+              "jacobian reuse: stiff rebuilds only at refresh, after a failed attempt or on slow Newton");
+        check(std::abs(st->y.back() - std::cos(10.0)) < 1e-3,
+              "jacobian reuse: stiff error still below 1e-3");
+    }
+
+    // Robertson: the Jacobian changes strongly along the trajectory. Reuse must not
+    // change the answer beyond the tolerance, and must save Jacobians.
+    const double rob0[3] = {1.0, 0.0, 0.0};
+    auto rob = [](double, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -0.04 * y[0] + 1e4 * y[1] * y[2];
+        dy[1] = 0.04 * y[0] - 1e4 * y[1] * y[2] - 3e7 * y[1] * y[1];
+        dy[2] = 3e7 * y[1] * y[1];
+    };
+    Options rob_opt;
+    rob_opt.rtol = 1e-6;
+    rob_opt.atol = 1e-12;
+    auto r = integrate_implicit(rob, 0.0, 40.0, rob0, rob_opt);
+    check(r.has_value(), "jacobian reuse: robertson run succeeds");
+    if (r) {
+        const std::size_t attempts = r->stats.accepted + r->stats.rejected;
+        std::printf("jacobian reuse, robertson: attempts=%zu jacobians=%zu newton_failures=%zu\n",
+                    attempts, r->stats.jacobians, r->stats.newton_failures);
+        check(r->stats.jacobians < attempts, "jacobian reuse: robertson saves Jacobians");
+        check(r->stats.jacobian_refreshes >= 1, "jacobian reuse: slow Newton triggers an in-step refresh");
+        const auto y = r->state(r->t.size() - 1);
+        check(std::abs(y[0] - 0.7158270687) < 1e-4 && std::abs(y[2] - 0.2841637457) < 1e-4,
+              "jacobian reuse: robertson still matches the reference");
     }
 }
 
@@ -431,6 +503,7 @@ int main() {
     test_robertson();
     test_sdirk32_integrator();
     test_backward();
+    test_jacobian_reuse();
     test_errors();
     std::printf("%d/%d checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? 0 : 1;
