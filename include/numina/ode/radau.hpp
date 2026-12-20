@@ -22,6 +22,11 @@
  * but needs an embedded pair that Radau IIA does not have in the same form. The
  * stiff tests in tests/test_ode_radau.cpp check the accuracy this gives.
  *
+ * Coefficients, stage order and stiff stability: Hairer and Wanner, Solving Ordinary
+ * Differential Equations II, Chapter IV. The step-doubling error estimate and the
+ * controller are the ones described in the mainpage, section "Stiff integration:
+ * Radau IIA".
+ *
  * Solution::dydt holds the derivative at each accepted point, taken from the last
  * stage (Radau IIA is stiffly accurate). That derivative carries the Newton
  * tolerance, amplified by the stiffness: 2.7e-7 on Robertson at rtol 1e-6.

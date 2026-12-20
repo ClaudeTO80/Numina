@@ -1,7 +1,11 @@
 /**
  * @file tableau.hpp
  * @brief Butcher tableaux of the Runge-Kutta methods used by Numina: explicit
- *        (rk4, Dormand-Prince 5(4)) and diagonally implicit (SDIRK).
+ *        (euler, midpoint, heun, kutta3, rk4, Dormand-Prince 5(4)) and
+ *        diagonally implicit (Alexander SDIRK 2, SDIRK 3(2)).
+ *
+ * The fully implicit Radau IIA method is not a Tableau of this form: its
+ * coefficients are in radau.hpp (RadauIIA5), because its stage system is coupled.
  *
  * A tableau describes an s-stage explicit Runge-Kutta method by its nodes c,
  * its stage coefficients a (strictly lower triangular) and its weights b.
@@ -127,8 +131,8 @@ inline constexpr double kSdirk32Gamma = 0.43586652150845906;
  * A-stable, hence L-stable because it is stiffly accurate.
  *
  * The coefficients solve the order conditions of order 3 for the stiffly accurate
- * family, with gamma fixed by the cubic above (the other real root in (0, 1) gives
- * a method that is not A-stable and is discarded). The embedded weights b_hat are
+ * family. gamma is the root of the cubic above that gives an A-stable method; the
+ * cubic has two roots in (0, 1), and the one used here is 0.43586652... . The embedded weights b_hat are
  * the order-2 solution with b_hat_3 = 0 (the two order-2 conditions then determine
  * b_hat_1 and b_hat_2 uniquely). The local error is h * (b - b_hat) . k, with
  * estimate order 2 used by the step controller.

@@ -25,7 +25,7 @@
  * the same as in explicit_rk.hpp.
  *
  * The tableau must be diagonally implicit: lower triangular a, constant
- * diagonal gamma > 0. alexander_sdirk2 satisfies this. Each stage uses the
+ * diagonal gamma > 0. alexander_sdirk2 and sdirk_3_2 satisfy this. Each stage uses the
  * Jacobian of the last refresh, which may be from an earlier point than the
  * step start, so the method is not exact in the implicit equations; the stiff
  * accuracy tests measure what this costs.
