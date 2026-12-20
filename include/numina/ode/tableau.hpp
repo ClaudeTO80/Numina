@@ -1,6 +1,7 @@
 /**
  * @file tableau.hpp
- * @brief Butcher tableaux of the explicit Runge-Kutta methods used by Numina.
+ * @brief Butcher tableaux of the Runge-Kutta methods used by Numina: explicit
+ *        (rk4, Dormand-Prince 5(4)) and diagonally implicit (SDIRK).
  *
  * A tableau describes an s-stage explicit Runge-Kutta method by its nodes c,
  * its stage coefficients a (strictly lower triangular) and its weights b.
@@ -110,6 +111,40 @@ inline constexpr Tableau<2> alexander_sdirk2{
     }},
     .b = {1.0 - kAlexanderGamma, kAlexanderGamma},
     .b_hat = {1.0, 0.0},
+};
+
+/// Diagonal entry gamma of sdirk_3_2: the real root of 6g^3 - 18g^2 + 9g - 1 = 0 in (0, 1).
+inline constexpr double kSdirk32Gamma = 0.43586652150845906;
+
+/**
+ * @brief Three-stage stiffly accurate SDIRK pair, order 3 with an embedded order-2 solution.
+ *
+ * Diagonally implicit: every stage has the diagonal entry gamma, so one Newton
+ * matrix I - h*gamma*J serves all stages. Stiffly accurate: b equals the last row
+ * of a and c_3 = 1, so the step solution is the last stage value. The method is
+ * A-stable, hence L-stable because it is stiffly accurate.
+ *
+ * The coefficients solve the order conditions of order 3 for the stiffly accurate
+ * family, with gamma fixed by the cubic above (the other real root in (0, 1) gives
+ * a method that is not A-stable and is discarded). The embedded weights b_hat are
+ * the order-2 solution with b_hat_3 = 0 (the two order-2 conditions then determine
+ * b_hat_1 and b_hat_2 uniquely). The local error is h * (b - b_hat) . k, with
+ * estimate order 2 used by the step controller.
+ *
+ * The order conditions and A-stability are checked in the unit tests from the
+ * coefficients, not assumed here.
+ */
+inline constexpr Tableau<3> sdirk_3_2{
+    .order = 3,
+    .embedded_order = 2,
+    .c = {kSdirk32Gamma, 0.7179332607542297, 1.0},
+    .a = {{
+        {kSdirk32Gamma, 0.0, 0.0},
+        {0.28206673924577064, kSdirk32Gamma, 0.0},
+        {1.2084966491760099, -0.6443631706844689, kSdirk32Gamma},
+    }},
+    .b = {1.2084966491760099, -0.6443631706844689, kSdirk32Gamma},
+    .b_hat = {0.7726301276675513, 0.22736987233244865, 0.0},
 };
 
 }  // namespace numina::ode

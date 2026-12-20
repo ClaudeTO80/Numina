@@ -30,7 +30,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Driver esplicito adattivo su stato denso (`integrate`), RK4 a passo fisso (`integrate_fixed`) e Dormand-Prince 5(4) come default; errori via `std::expected`. Verificato: ordine 4 misurato per RK4, condizioni d'ordine dei tableau controllate sui coefficienti, 44/44 check, ASan/UBSan, clang 20 + libc++ 20
 - [x] Equazioni testuali con ExprTk (`expression.hpp`): `ExpressionSystem` richiamabile come un lambda, parametri modificabili senza ricompilare, `integrate_expression`. Opzione `NUMINA_EXPRTK`, ExprTk fissata a `1e4a80b5`. 31/31 check, risultati identici bit a bit al lambda
 - [x] Solutore implicito SDIRK a 2 stadi (`integrate_implicit`, `alexander_sdirk2`), Jacobiana per differenze finite, LU densa senza dipendenze. 34/34 check; Robertson a t = 40 entro 3e-8 dei riferimenti
-- [ ] Coppia embedded di ordine 2 o 3 per l'SDIRK: oggi la stima è di ordine 1 e il controllore usa più passi del necessario (506 passi per il decadimento lineare a 6e-8)
+- [x] Coppia embedded di ordine 2 o 3 per l'SDIRK: `sdirk_3_2` (ordine 3, embedded di ordine 2, 3 stadi, stiffly accurate, A-stabile). Condizioni d'ordine, A-stabilità e radice di gamma verificate nei test; decadimento lineare 50 passi contro 506, Robertson a t = 40 789 contro 3050. Build clang 20 + libc++ 20 CTest 27/27, ASan/UBSan puliti
 - [ ] Riuso della Jacobiana tra passi con una strategia di aggiornamento (oggi n+1 valutazioni a ogni tentativo)
 - [ ] Newton con Jacobiana aggiornata quando la convergenza rallenta, al posto del Newton semplificato a Jacobiana fissa
 - [ ] Jacobiana sparsa e fattorizzazione via backend LAPACK o UMFPACK per sistemi grandi
