@@ -7,5 +7,6 @@ SuiteSparse https://github.com/DrTimothyAldenDavis/SuiteSparse 39d0c10cb5a2664b5
 ginkgo      https://github.com/ginkgo-project/ginkgo           57101bed0bcbdd9d161f966091ed5e0785b57d5c
 spectra     https://github.com/yixuan/spectra                  49045c19b752b5df5243aa90f64bc4fd95df7dc8
 quadpack    https://github.com/jacobwilliams/quadpack          ab42d50794280a8e7996f2ee4cda1f8753dfde5b
+exprtk      https://github.com/ArashPartow/exprtk              1e4a80b5ec9b4832ed59c6faa65f625a01b18ef0
 # Eigen 3.4 is not pinned here yet: it comes from the system package (libeigen3-dev) and
 # its commit has to be taken from the official repository before it can be fetched.
