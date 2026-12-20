@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(NUMINA_BUILD_TESTS "Build the Numina unit tests" ON)
 option(NUMINA_BLAS_ILP64  "Use 64-bit integers in the BLAS/LAPACK ABI" OFF)
+option(NUMINA_EXPRTK "Build the ODE text-expression tests with ExprTk (3rdParty/exprtk)" OFF)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -156,6 +157,23 @@ if(NUMINA_BUILD_TESTS)
     target_link_libraries(numina_ode_tests PRIVATE numina)
     target_compile_options(numina_ode_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_ode COMMAND numina_ode_tests)
+
+    # Text-equation right-hand sides for the ODE drivers (ExprTk, 3rdParty/exprtk).
+    # Only built when NUMINA_EXPRTK is on, so the default build stays dependency-free.
+    if(NUMINA_EXPRTK)
+        if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/3rdParty/exprtk/exprtk.hpp)
+            message(FATAL_ERROR "ExprTk not found in 3rdParty/exprtk. Run scripts/fetch-3rdparty.sh")
+        endif()
+        add_executable(numina_ode_expression_tests tests/test_ode_expression.cpp)
+        target_link_libraries(numina_ode_expression_tests PRIVATE numina)
+        # ExprTk is third-party: its headers go in as SYSTEM so their warnings do not hit -Werror.
+        target_include_directories(numina_ode_expression_tests SYSTEM PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/3rdParty/exprtk)
+        if(NOT MSVC)
+            target_compile_options(numina_ode_expression_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        endif()
+        add_test(NAME numina_ode_expression COMMAND numina_ode_expression_tests)
+    endif()
 
     if(NUMINA_QUADPACK)
         add_executable(numina_quadpack_tests tests/test_quadpack.cpp)

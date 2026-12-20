@@ -90,6 +90,8 @@ enum class Error : std::uint8_t {
     step_underflow,
     /// An adaptive ODE integration needed more accepted steps than allowed.
     max_steps_reached,
+    /// A text equation of an ODE system does not parse, or uses an unknown symbol.
+    expression_error,
 };
 
 /**
@@ -128,6 +130,7 @@ enum class Error : std::uint8_t {
         case Error::non_finite_state:         return "ODE initial state is not finite";
         case Error::step_underflow:           return "ODE step size below rounding floor";
         case Error::max_steps_reached:        return "ODE step limit reached";
+        case Error::expression_error:         return "ODE expression does not compile";
     }
     return "unknown error";
 }
