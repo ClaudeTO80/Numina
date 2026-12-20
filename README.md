@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library" width="760">
+</p>
+
 # Numina
 
 [![CI](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml)
@@ -649,3 +653,11 @@ within a step.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://github.com/ClaudeTO80/Numina">Repository on GitHub</a> ·
+  <a href="LICENSE">License (MIT)</a> ·
+  <a href="https://claudeto80.github.io/Numina/">Documentation</a>
+</p>
