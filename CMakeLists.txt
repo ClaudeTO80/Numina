@@ -151,6 +151,12 @@ if(NUMINA_BUILD_TESTS)
     endif()
     add_test(NAME numina_quadrature COMMAND numina_quadrature_tests)
 
+    # Explicit Runge-Kutta integrators (numina/ode). No external dependencies.
+    add_executable(numina_ode_tests tests/test_ode.cpp)
+    target_link_libraries(numina_ode_tests PRIVATE numina)
+    target_compile_options(numina_ode_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_ode COMMAND numina_ode_tests)
+
     if(NUMINA_QUADPACK)
         add_executable(numina_quadpack_tests tests/test_quadpack.cpp)
         target_link_libraries(numina_quadpack_tests PRIVATE numina)

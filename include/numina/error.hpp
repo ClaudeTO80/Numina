@@ -83,6 +83,13 @@ enum class Error : std::uint8_t {
     /// A comparison met a NaN entry: the ordering of that element is undefined,
     /// so no -1/0/1 value or 0/1 mask is produced for the operation.
     unordered_values,
+    /// An ODE initial state has a NaN or infinite entry.
+    non_finite_state,
+    /// An adaptive ODE step shrank below the rounding floor of the time variable
+    /// without meeting the tolerance (typically a singularity or a stiff problem).
+    step_underflow,
+    /// An adaptive ODE integration needed more accepted steps than allowed.
+    max_steps_reached,
 };
 
 /**
@@ -118,6 +125,9 @@ enum class Error : std::uint8_t {
         case Error::ill_behaved_integrand:    return "integrand is extremely ill-behaved";
         case Error::integral_divergent:       return "integral is divergent or too slowly convergent";
         case Error::unordered_values:         return "comparison met a NaN entry";
+        case Error::non_finite_state:         return "ODE initial state is not finite";
+        case Error::step_underflow:           return "ODE step size below rounding floor";
+        case Error::max_steps_reached:        return "ODE step limit reached";
     }
     return "unknown error";
 }
