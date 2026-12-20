@@ -1,6 +1,16 @@
 Numina {#mainpage}
 ======
 
+\htmlonly
+<div class="numina-hero">
+\endhtmlonly
+
+<img src="numina-logo.jpg" alt="Numina logo, C++ general-purpose math library" width="100%"/>
+
+\htmlonly
+</div>
+\endhtmlonly
+
 Numina is a C++23 storage layer for dense and sparse vectors and matrices. It
 owns the memory once, in a layout that external numerical libraries can read
 without copying it: BLIS and LAPACK for dense algebra, SuiteSparse (CHOLMOD and

@@ -1,0 +1,175 @@
+/*
+ * Numina Doxygen theme: colours taken from the project logo (docs/img/numina-logo.jpg).
+ *
+ * Palette (contrast ratios measured on the pairs used below, WCAG 2.1):
+ *   --numina-night   #0c131f  page chrome and footer background     (title text 17.4:1)
+ *   --numina-panel   #112232  navigation menu background             (menu text 15.2:1)
+ *   --numina-ice     #f4f8fc  text on dark surfaces                  (17.4:1 on night)
+ *   --numina-cyan    #7fd8f2  accent on dark surfaces, links         (11.5:1 on night)
+ *   --numina-mist    #8fb3cc  secondary text on dark surfaces         (8.4:1 on night)
+ *   --numina-violet  #a88cf7  decorative accent on dark surfaces     (6.9:1 on night)
+ *   --numina-link    #0b6b87  links on white                         (6.1:1 on white)
+ *   --numina-visited #5b3fd0  visited links on white                 (6.9:1 on white)
+ *
+ * The file only overrides the default Doxygen theme. It never hides content, so the
+ * site still works without it.
+ */
+:root {
+  --numina-night: #0c131f;
+  --numina-panel: #112232;
+  --numina-ice: #f4f8fc;
+  --numina-cyan: #7fd8f2;
+  --numina-mist: #8fb3cc;
+  --numina-violet: #a88cf7;
+  --numina-link: #0b6b87;
+  --numina-visited: #5b3fd0;
+  --numina-tint: #e6f6fb;
+}
+
+/* Title bar: the logo sits on the night background, with a cyan rule underneath. */
+#titlearea {
+  background: var(--numina-night);
+  border-bottom: 3px solid var(--numina-cyan);
+  padding: 8px 0;
+}
+#projectlogo img {
+  max-height: 64px;
+  width: auto;
+  border-radius: 4px;
+}
+#projectname {
+  color: var(--numina-ice);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+#projectbrief {
+  color: var(--numina-mist);
+}
+#projectnumber {
+  color: var(--numina-cyan);
+}
+
+/* Navigation tabs. */
+.sm-dox,
+.sm-dox ul {
+  background: var(--numina-panel);
+}
+.sm-dox a,
+.sm-dox a:focus,
+.sm-dox a:hover,
+.sm-dox a:active {
+  color: var(--numina-ice);
+  text-shadow: none;
+}
+.sm-dox a:hover,
+.sm-dox a:focus {
+  background: var(--numina-night);
+  color: var(--numina-cyan);
+}
+.sm-dox a.current,
+.sm-dox a.current:focus {
+  color: var(--numina-cyan);
+}
+.sm-dox li.current > a {
+  border-bottom: 2px solid var(--numina-cyan);
+}
+
+/* Headings and body. */
+div.contents h1,
+div.contents h2,
+div.contents h3,
+h1.doxter {
+  color: var(--numina-night);
+}
+div.contents h2 {
+  border-bottom: 2px solid var(--numina-cyan);
+  padding-bottom: 0.15em;
+}
+div.contents a,
+.contents a {
+  color: var(--numina-link);
+  text-decoration: none;
+}
+div.contents a:hover {
+  text-decoration: underline;
+}
+div.contents a:visited {
+  color: var(--numina-visited);
+}
+
+/* Tables and memberdecls: the header rows take the tint of the logo's glow. */
+table.markdownTable th,
+table.doxtable th,
+table.markdownTable td.ac,
+table.doxtable th {
+  background: var(--numina-tint);
+  color: var(--numina-night);
+}
+table.markdownTable,
+table.doxtable {
+  border-color: var(--numina-mist);
+}
+.memtitle {
+  background: var(--numina-tint);
+  border-left: 4px solid var(--numina-cyan);
+}
+
+/* Footer, provided by HTML_FOOTER (docs/doxygen/footer.html). */
+.numina-footer {
+  background: var(--numina-night);
+  color: var(--numina-mist);
+  margin-top: 2em;
+  padding: 1.2em 1.5em;
+  border-top: 3px solid var(--numina-cyan);
+  font-size: 0.92em;
+}
+.numina-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+  align-items: center;
+  justify-content: space-between;
+}
+.numina-footer .numina-name {
+  color: var(--numina-ice);
+  font-weight: 700;
+}
+.numina-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.2em;
+}
+.numina-footer a {
+  color: var(--numina-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.numina-footer a:hover,
+.numina-footer a:focus {
+  color: var(--numina-violet);
+  border-bottom-color: var(--numina-violet);
+}
+.numina-footer small {
+  color: var(--numina-mist);
+}
+
+/* Hero image on the main page. */
+.numina-hero {
+  text-align: center;
+  margin: 0.5em 0 1.5em;
+}
+.numina-hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(12, 19, 31, 0.35);
+}
+
+/* Narrow screens: no horizontal scroll, 16px gutter. */
+@media (max-width: 720px) {
+  #projectlogo img { max-height: 48px; }
+  div.contents { padding: 0 16px; }
+  .numina-footer { padding: 1em 16px; }
+}
