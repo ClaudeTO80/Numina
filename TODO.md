@@ -44,7 +44,7 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Pair esplicito di ordine alto per tolleranze strette (per esempio Dormand-Prince 8(7) o Verner), oggi il massimo è il 5(4)
 - [ ] Metodi multistep BDF e Adams a passo e ordine variabili, per problemi stiff e non stiff
 - [ ] Equazioni differenziali-algebriche (DAE), almeno di indice 1, con i metodi impliciti esistenti
-- [ ] Sistemi a molte variabili con Jacobiana sparsa collegata a UMFPACK del backend SuiteSparse (vedi la voce sopra), come base per la sezione 0d
+- [x] Sistemi a molte variabili con Jacobiana sparsa collegata a UMFPACK del backend SuiteSparse: fatto con `integrate_implicit_sparse` (vedi la voce sopra). Base disponibile per la sezione 0d, che resta da progettare
 
 ## 0d. Discretizzazione spaziale per PDE in più dimensioni (da progettare)
 
