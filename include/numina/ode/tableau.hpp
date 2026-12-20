@@ -147,6 +147,102 @@ inline constexpr Tableau<3> sdirk_3_2{
     .b_hat = {0.7726301276675513, 0.22736987233244865, 0.0},
 };
 
+/**
+ * @brief Explicit Euler method. Order 1, fixed step.
+ */
+inline constexpr Tableau<1> euler{
+    .order = 1,
+    .embedded_order = 0,
+    .c = {0.0},
+    .a = {{{0.0}}},
+    .b = {1.0},
+    .b_hat = {0.0},
+};
+
+/**
+ * @brief Explicit midpoint method. Order 2, fixed step.
+ */
+inline constexpr Tableau<2> midpoint{
+    .order = 2,
+    .embedded_order = 0,
+    .c = {0.0, 0.5},
+    .a = {{
+        {0.0, 0.0},
+        {0.5, 0.0},
+    }},
+    .b = {0.0, 1.0},
+    .b_hat = {0.0, 0.0},
+};
+
+/**
+ * @brief Heun's method (explicit trapezoidal rule). Order 2, fixed step.
+ */
+inline constexpr Tableau<2> heun{
+    .order = 2,
+    .embedded_order = 0,
+    .c = {0.0, 1.0},
+    .a = {{
+        {0.0, 0.0},
+        {1.0, 0.0},
+    }},
+    .b = {0.5, 0.5},
+    .b_hat = {0.0, 0.0},
+};
+
+/**
+ * @brief Kutta's third-order method. Order 3, fixed step.
+ */
+inline constexpr Tableau<3> kutta3{
+    .order = 3,
+    .embedded_order = 0,
+    .c = {0.0, 0.5, 1.0},
+    .a = {{
+        {0.0, 0.0, 0.0},
+        {0.5, 0.0, 0.0},
+        {-1.0, 2.0, 0.0},
+    }},
+    .b = {1.0 / 6.0, 2.0 / 3.0, 1.0 / 6.0},
+    .b_hat = {0.0, 0.0, 0.0},
+};
+
+/**
+ * @brief Heun-Euler pair, order 2 with an embedded order-1 solution (explicit Euler).
+ *
+ * Two stages. The error estimate is of order 1, the lowest of the pairs here,
+ * so it is the cheapest adaptive method and the least efficient at tight tolerances.
+ */
+inline constexpr Tableau<2> heun_euler_2_1{
+    .order = 2,
+    .embedded_order = 1,
+    .c = {0.0, 1.0},
+    .a = {{
+        {0.0, 0.0},
+        {1.0, 0.0},
+    }},
+    .b = {0.5, 0.5},
+    .b_hat = {1.0, 0.0},
+};
+
+/**
+ * @brief Bogacki-Shampine 3(2) pair. Order 3 with an embedded order-2 solution.
+ *
+ * Four stages, FSAL (the last stage equals the first stage of the next step, and
+ * b equals the last row of a). The driver here does not reuse that stage.
+ */
+inline constexpr Tableau<4> bogacki_shampine_3_2{
+    .order = 3,
+    .embedded_order = 2,
+    .c = {0.0, 0.5, 0.75, 1.0},
+    .a = {{
+        {0.0, 0.0, 0.0, 0.0},
+        {0.5, 0.0, 0.0, 0.0},
+        {0.0, 0.75, 0.0, 0.0},
+        {2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0},
+    }},
+    .b = {2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0},
+    .b_hat = {7.0 / 24.0, 1.0 / 4.0, 1.0 / 3.0, 1.0 / 8.0},
+};
+
 }  // namespace numina::ode
 
 #endif  // NUMINA_ODE_TABLEAU_HPP

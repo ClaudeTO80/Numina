@@ -56,7 +56,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
 | `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
-| `include/numina/ode/tableau.hpp` | Butcher tableaux: `rk4`, `dormand_prince_5_4` (embedded 5(4)), `alexander_sdirk2` (two-stage SDIRK, order 2, L-stable) |
+| `include/numina/ode/tableau.hpp` | Butcher tableaux. Explicit, fixed step: `euler` (1), `midpoint` and `heun` (2), `kutta3` (3), `rk4` (4). Explicit, embedded: `heun_euler_2_1` (2(1)), `bogacki_shampine_3_2` (3(2)), `dormand_prince_5_4` (5(4)). Diagonally implicit: `alexander_sdirk2` (two-stage, order 2, L-stable), `sdirk_3_2` (three-stage, order 3, embedded 2, L-stable) |
 | `include/numina/ode/explicit_rk.hpp` | `integrate` (adaptive explicit RK, RMS error control) and `integrate_fixed` (fixed step), `Solution`, `Stats`, `Options` |
 | `include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, Jacobian by forward differences, one Newton matrix per step |
 | `include/numina/ode/dense_lu.hpp` | LU with partial pivoting for the Newton matrix, no dependencies |
