@@ -41,6 +41,21 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Tolleranza e iterazioni di Newton del driver implicito nelle `Options`, invece di costanti interne
 - [ ] Verifica su MSVC e Windows dei moduli ODE
 - [ ] Confronto con una libreria di riferimento (SUNDIALS o Boost.Odeint) su problemi comuni, con errore e numero di valutazioni
+- [ ] Pair esplicito di ordine alto per tolleranze strette (per esempio Dormand-Prince 8(7) o Verner), oggi il massimo è il 5(4)
+- [ ] Metodi multistep BDF e Adams a passo e ordine variabili, per problemi stiff e non stiff
+- [ ] Equazioni differenziali-algebriche (DAE), almeno di indice 1, con i metodi impliciti esistenti
+- [ ] Sistemi a molte variabili con Jacobiana sparsa collegata a UMFPACK del backend SuiteSparse (vedi la voce sopra), come base per la sezione 0d
+
+## 0d. Discretizzazione spaziale per PDE in più dimensioni (da progettare)
+
+Nessuna voce è implementata. Il percorso previsto è il method of lines: lo spazio si discretizza su una griglia, il problema diventa un sistema ODE grande e spesso stiff, e si usa il solutore della sezione 0c.
+
+- [ ] Progettazione del modulo: griglie 1D, 2D e 3D (cartesiane, uniformi), e il ruolo rispetto a `include/numina/ode/`
+- [ ] Operatori di differenze finite come matrici sparse (Laplaciano, divergenza, gradiente) su `CompressedMatrix`
+- [ ] Condizioni al contorno di Dirichlet, Neumann e periodiche sulla griglia
+- [ ] Elementi finiti o volumi finiti come alternativa alle differenze finite, da valutare su un problema di riferimento
+- [ ] Test di convergenza spaziale su un problema con soluzione esatta (per esempio il calore con soluzione gaussiana), con ordine misurato
+- [ ] Benchmark del sistema risultante: dimensione, nonzeri e costo della fattorizzazione, contro il solutore denso
 
 ## 1. Dense storage
 
