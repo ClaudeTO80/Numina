@@ -41,6 +41,8 @@ struct Tableau {
     std::array<double, S> b;
     /// Weights of the embedded solution (all zero when embedded_order == 0).
     std::array<double, S> b_hat;
+    /// True when the last stage equals f at the next step's start (first same as last).
+    bool fsal = false;
 };
 
 /**
@@ -64,9 +66,8 @@ inline constexpr Tableau<4> rk4{
  * @brief Dormand-Prince 5(4) pair. Propagates the fifth-order solution and
  *        estimates the local error with the embedded fourth-order one.
  *
- * Seven stages per step. The method is FSAL (first same as last), so an
- * implementation could reuse the last stage as the next first stage; the
- * current driver does not use that, and pays one extra evaluation per step.
+ * Seven stages per step. The method is FSAL (first same as last): the last
+ * stage is f at the accepted point and is reused as the next step's first stage.
  */
 inline constexpr Tableau<7> dormand_prince_5_4{
     .order = 5,
@@ -84,6 +85,7 @@ inline constexpr Tableau<7> dormand_prince_5_4{
     .b = {35.0 / 384.0, 0.0, 500.0 / 1113.0, 125.0 / 192.0, -2187.0 / 6784.0, 11.0 / 84.0, 0.0},
     .b_hat = {5179.0 / 57600.0, 0.0, 7571.0 / 16695.0, 393.0 / 640.0,
               -92097.0 / 339200.0, 187.0 / 2100.0, 1.0 / 40.0},
+    .fsal = true,
 };
 
 /// gamma = 1 - sqrt(2)/2 for the two-stage SDIRK below.
@@ -227,7 +229,7 @@ inline constexpr Tableau<2> heun_euler_2_1{
  * @brief Bogacki-Shampine 3(2) pair. Order 3 with an embedded order-2 solution.
  *
  * Four stages, FSAL (the last stage equals the first stage of the next step, and
- * b equals the last row of a). The driver here does not reuse that stage.
+ * b equals the last row of a).
  */
 inline constexpr Tableau<4> bogacki_shampine_3_2{
     .order = 3,
@@ -241,6 +243,7 @@ inline constexpr Tableau<4> bogacki_shampine_3_2{
     }},
     .b = {2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0},
     .b_hat = {7.0 / 24.0, 1.0 / 4.0, 1.0 / 3.0, 1.0 / 8.0},
+    .fsal = true,
 };
 
 }  // namespace numina::ode

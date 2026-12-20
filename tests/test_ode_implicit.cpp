@@ -494,7 +494,35 @@ void test_errors() {
 
 }  // namespace
 
+// Derivatives stored for dense output (last SDIRK stage) equal f at the accepted points.
+void test_stored_derivatives_sdirk() {
+    // Runtime-opaque dimension. With a compile-time size of 1, GCC 13 -O2 reported an
+    // array-bounds error inside the inlined LU under -Werror, while ASan at -O1 found no
+    // out-of-bounds access. Hiding the size removes the warning; the cause was not isolated further.
+    const volatile std::size_t dim = 1;  // runtime-opaque size: no constant folding into the LU
+    const std::vector<double> y0(dim, 1.0);
+    auto f = [](double t, std::span<const double> y, std::span<double> d) { d[0] = -50.0 * y[0] + std::sin(t); };
+    numina::ode::Options opt;
+    opt.rtol = 1e-8;
+    opt.atol = 1e-10;
+    auto sol = numina::ode::integrate_implicit(f, 0.0, 3.0, std::span<const double>(y0), opt);
+    check(sol.has_value(), "sdirk stored: succeeded");
+    if (!sol) {
+        return;
+    }
+    check(sol->dydt.size() == sol->y.size(), "sdirk stored: one derivative per accepted point");
+    double worst = 0.0;
+    for (std::size_t k = 0; k < sol->t.size(); ++k) {
+        double fk[1];
+        f(sol->t[k], sol->state(k), std::span<double>(fk, 1));
+        worst = std::max(worst, std::abs(fk[0] - sol->dydt[k]));
+    }
+    std::printf("sdirk stored derivative worst mismatch %.3e\n", worst);
+    check(worst < 1e-6, "sdirk stored: derivatives match f at the accepted points");
+}
+
 int main() {
+    test_stored_derivatives_sdirk();
     test_tableau();
     test_sdirk32_tableau();
     test_lu();

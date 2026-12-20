@@ -89,6 +89,10 @@ struct Solution {
     std::size_t dimension = 0;
     /// Counters for this run.
     Stats stats;
+    /// Derivatives f(t, y) at the accepted points, flattened like y. Filled by the drivers
+    /// whose last stage is f at the accepted point (FSAL, stiffly accurate tableaux); empty
+    /// otherwise, and then DenseOutput evaluates f itself.
+    std::vector<double> dydt;
 
     /// @brief Returns the state at point k as a view into y.
     [[nodiscard]] std::span<const double> state(std::size_t k) const noexcept {
@@ -117,13 +121,16 @@ inline double scaled_error_norm(std::span<const double> err, std::span<const dou
  * Writes the propagated state to ynew. If the tableau has an embedded pair,
  * writes the local error estimate h * sum_j (b_j - b_hat_j) k_j to err.
  * Stage derivatives are stored in k, which must hold stages * n values.
+ *
+ * Stages before first_stage are assumed to be already present in k (FSAL reuse)
+ * and are not evaluated. Pass 0 to evaluate all of them.
  */
 template <std::size_t S, class F>
 void rk_step(const Tableau<S>& tab, F& f, double t, double h, std::span<const double> y,
              std::span<double> ynew, std::span<double> err, std::span<double> k,
-             std::span<double> ytmp) {
+             std::span<double> ytmp, std::size_t first_stage = 0) {
     const std::size_t n = y.size();
-    for (std::size_t s = 0; s < S; ++s) {
+    for (std::size_t s = first_stage; s < S; ++s) {
         for (std::size_t i = 0; i < n; ++i) {
             double acc = y[i];
             for (std::size_t j = 0; j < s; ++j) {
@@ -229,6 +236,22 @@ integrate(const Tableau<S>& tab, F&& f, double t0, double tf,
     std::vector<double> k(S * n), ynew(n), err(n), ytmp(n);
     std::vector<double> y(y0.begin(), y0.end());
     double t = t0;
+    // FSAL: when the tableau is first-same-as-last and the previous step was
+    // accepted, stage S-1 already holds f(t, y) and is reused as stage 0.
+    // Stage S-1 is the derivative at the accepted point; a rejected step
+    // leaves y unchanged, so its stage 0 stays valid for the retry.
+    // The first stage 0 is evaluated here, once, which is what the first attempt
+    // would have done anyway; its value is also the derivative at t0.
+    const bool store_dydt = tab.fsal && tab.c[S - 1] == 1.0;
+    bool have_k0 = false;
+    if (tab.fsal) {
+        f(t0, std::span<const double>(y), std::span<double>(k.data(), n));
+        ++sol.stats.evaluations;
+        have_k0 = true;
+        if (store_dydt) {
+            sol.dydt.assign(k.begin(), k.begin() + static_cast<std::ptrdiff_t>(n));
+        }
+    }
 
     while (dir * (tf - t) > 0.0) {
         if (sol.stats.accepted >= opt.max_steps) {
@@ -239,8 +262,9 @@ integrate(const Tableau<S>& tab, F&& f, double t0, double tf,
         const double step_mag = last ? remaining : h_mag;
         const double h = dir * step_mag;
 
-        detail::rk_step(tab, f, t, h, y, ynew, err, k, ytmp);
-        sol.stats.evaluations += S;
+        const std::size_t first_stage = (tab.fsal && have_k0) ? 1 : 0;
+        detail::rk_step(tab, f, t, h, y, ynew, err, k, ytmp, first_stage);
+        sol.stats.evaluations += S - first_stage;
 
         const double e = detail::scaled_error_norm(err, y, ynew, opt.rtol, opt.atol);
         double factor;
@@ -251,6 +275,16 @@ integrate(const Tableau<S>& tab, F&& f, double t0, double tf,
             sol.t.push_back(t);
             sol.y.insert(sol.y.end(), y.begin(), y.end());
             ++sol.stats.accepted;
+            if (tab.fsal) {
+                // The last stage is f at the new point: keep it for dense output, then move
+                // it into slot 0 for the next step.
+                const auto last = k.begin() + static_cast<std::ptrdiff_t>((S - 1) * n);
+                if (store_dydt) {
+                    sol.dydt.insert(sol.dydt.end(), last, last + static_cast<std::ptrdiff_t>(n));
+                }
+                std::copy_n(last, n, k.begin());
+                have_k0 = true;
+            }
             factor = e == 0.0 ? 5.0 : std::clamp(0.9 * std::pow(e, -1.0 / (q + 1.0)), 0.2, 5.0);
         } else {
             ++sol.stats.rejected;

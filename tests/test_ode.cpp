@@ -242,8 +242,10 @@ void test_embedded_adaptive() {
         std::printf("bogacki-shampine adaptive rtol=1e-8: accepted=%zu rejected=%zu error=%.3e\n",
                     bs->stats.accepted, bs->stats.rejected, err);
         check(err < 1e-7, "bogacki-shampine adaptive: error below 1e-7 at rtol 1e-8");
-        check(bs->stats.evaluations == 4 * (bs->stats.accepted + bs->stats.rejected),
-              "bogacki-shampine adaptive: 4 evaluations per attempted step");
+        // FSAL: the first attempt costs all 4 stages, every later attempt reuses one.
+        const std::size_t attempts = bs->stats.accepted + bs->stats.rejected;
+        check(bs->stats.evaluations == 4 + 3 * (attempts - 1),
+              "bogacki-shampine adaptive: 4 evaluations first attempt, 3 after (FSAL)");
     }
 
     // Heun-Euler estimates only the first-order error, so it needs many more steps for the
@@ -279,8 +281,10 @@ void test_adaptive_accuracy() {
         check(std::abs(sol->y.back() - std::exp(-1.0)) < 1e-7,
               "adaptive exp decay: error below 1e-7 at rtol 1e-8");
         check(sol->stats.accepted > 0, "adaptive exp decay: some steps accepted");
-        check(sol->stats.evaluations == 7 * (sol->stats.accepted + sol->stats.rejected),
-              "adaptive exp decay: 7 evaluations per attempted step");
+        // FSAL: the first attempt costs all 7 stages, every later attempt reuses one.
+        const std::size_t attempts = sol->stats.accepted + sol->stats.rejected;
+        check(sol->stats.evaluations == 7 + 6 * (attempts - 1),
+              "adaptive exp decay: 7 evaluations first attempt, 6 after (FSAL)");
         check(sol->t.size() == sol->stats.accepted + 1, "adaptive exp decay: one point per step plus t0");
         check(sol->y.size() == sol->t.size() * sol->dimension, "adaptive exp decay: y layout");
     }

@@ -185,6 +185,13 @@ template <std::size_t S, class F, class Lin>
         return lin.factor(hh * gamma);
     };
 
+    // Stiffly accurate tableau (last row of a equals b, last node 1): the last stage is f at
+    // the new point, so accepted points store it for dense output at no extra cost.
+    bool stiffly_accurate = std::abs(tab.c[S - 1] - 1.0) < 1e-14;
+    for (std::size_t j = 0; j < S; ++j) {
+        stiffly_accurate = stiffly_accurate && std::abs(tab.a[S - 1][j] - tab.b[j]) < 1e-14;
+    }
+
     std::vector<double> y(y0.begin(), y0.end());
     std::vector<double> ynew(n), err(n), f0(n), fcol(n), yp(n), base(n), yst(n);
     std::vector<double> k(S * n), delta(n), rhs(n);
@@ -211,6 +218,10 @@ template <std::size_t S, class F, class Lin>
 
         // f(t, y) is the stage guess in every attempt.
         fc(t, y, f0);
+        if (stiffly_accurate && sol.dydt.empty()) {
+            // Derivative at t0; f0 is the same at every retry of the first step.
+            sol.dydt.assign(f0.begin(), f0.end());
+        }
         jac_fresh = !jac_valid || jac_age >= kJacobianMaxAge;
         if (jac_fresh) {
             rebuild_jacobian();
@@ -308,6 +319,10 @@ template <std::size_t S, class F, class Lin>
             y.swap(ynew);
             sol.t.push_back(t);
             sol.y.insert(sol.y.end(), y.begin(), y.end());
+            if (stiffly_accurate) {
+                const auto last_stage = k.begin() + static_cast<std::ptrdiff_t>((S - 1) * n);
+                sol.dydt.insert(sol.dydt.end(), last_stage, last_stage + static_cast<std::ptrdiff_t>(n));
+            }
             ++sol.stats.accepted;
             factor = e == 0.0 ? 5.0 : std::clamp(0.9 * std::pow(e, -1.0 / (q + 1.0)), 0.2, 5.0);
         } else {
