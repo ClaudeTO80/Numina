@@ -158,6 +158,109 @@ void test_fixed_order() {
 }
 
 // ---------------------------------------------------------------------------
+// 2b. Euler, midpoint, Heun, Kutta 3 and the embedded pairs of order 2(1) and 3(2).
+
+// Order conditions up to order p (p <= 3): sum b = 1, sum b c = 1/2, sum b c^2 = 1/3,
+// sum b a c = 1/6. Returns true only if every condition of order <= p holds.
+template <std::size_t S>
+bool holds_up_to(const numina::ode::Tableau<S>& tab, int p) {
+    if (!rows_consistent(tab)) return false;
+    if (p >= 1 && !near<S>(weighted_power(tab.b, tab.c, 0), 1.0)) return false;
+    if (p >= 2 && !near<S>(weighted_power(tab.b, tab.c, 1), 0.5)) return false;
+    if (p >= 3 && !near<S>(weighted_power(tab.b, tab.c, 2), 1.0 / 3.0)) return false;
+    if (p >= 3 && !near<S>(bac(tab), 1.0 / 6.0)) return false;
+    return true;
+}
+
+// Error at t = 1 for y' = -y with n fixed steps, for any tableau.
+template <std::size_t S>
+double fixed_error_t(const numina::ode::Tableau<S>& tab, std::size_t steps) {
+    const double y0[1] = {1.0};
+    auto f = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
+    auto sol = numina::ode::integrate_fixed(tab, f, 0.0, 1.0, y0, steps);
+    if (!sol) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+    return std::abs(sol->y.back() - std::exp(-1.0));
+}
+
+// Measured order from n = 80, 160, 320, as in test_fixed_order.
+template <std::size_t S>
+void check_order(const numina::ode::Tableau<S>& tab, double expected, const char* name) {
+    const double e1 = fixed_error_t(tab, 80);
+    const double e2 = fixed_error_t(tab, 160);
+    const double e3 = fixed_error_t(tab, 320);
+    const double p1 = std::log2(e1 / e2);
+    const double p2 = std::log2(e2 / e3);
+    std::printf("%s measured order (n=80,160,320): %.5f, %.5f (expected %.0f)\n", name, p1, p2, expected);
+    check(std::abs(p1 - expected) < 0.02 && std::abs(p2 - expected) < 0.02, name);
+}
+
+void test_more_tableaux() {
+    using namespace numina::ode;
+
+    // Each method satisfies the order conditions of its order, and no higher one
+    // that the classical theory forbids at this stage count.
+    check(holds_up_to(euler, 1), "euler: order 1 conditions");
+    check(holds_up_to(midpoint, 2), "midpoint: order 2 conditions");
+    check(holds_up_to(heun, 2), "heun: order 2 conditions");
+    check(holds_up_to(kutta3, 3), "kutta3: order 3 conditions");
+    check(!holds_up_to(midpoint, 3), "midpoint: order 3 fails (sum b a c != 1/6), as it must");
+    check(!holds_up_to(heun, 3), "heun: order 3 fails (sum b a c != 1/6), as it must");
+    check(holds_up_to(heun_euler_2_1, 2), "heun-euler: order 2 conditions");
+    check(holds_up_to(bogacki_shampine_3_2, 3), "bogacki-shampine: order 3 conditions");
+
+    // Embedded solutions: order 1 for Heun-Euler, order 2 for Bogacki-Shampine.
+    check(near<2>(weighted_power(heun_euler_2_1.b_hat, heun_euler_2_1.c, 0), 1.0),
+          "heun-euler embedded: sum b_hat = 1");
+    check(near<4>(weighted_power(bogacki_shampine_3_2.b_hat, bogacki_shampine_3_2.c, 0), 1.0),
+          "bogacki-shampine embedded: sum b_hat = 1");
+    check(near<4>(weighted_power(bogacki_shampine_3_2.b_hat, bogacki_shampine_3_2.c, 1), 0.5),
+          "bogacki-shampine embedded: sum b_hat c = 1/2 (order 2)");
+    check(rows_consistent(bogacki_shampine_3_2), "bogacki-shampine: row sums equal c");
+
+    // Measured order of convergence at fixed step.
+    check_order(euler, 1.0, "euler");
+    check_order(midpoint, 2.0, "midpoint");
+    check_order(heun, 2.0, "heun");
+    check_order(kutta3, 3.0, "kutta3");
+    check_order(bogacki_shampine_3_2, 3.0, "bogacki-shampine 3(2), propagated");
+}
+
+void test_embedded_adaptive() {
+    using namespace numina::ode;
+    const double y0[1] = {1.0};
+    auto f = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
+
+    Options opt;
+    opt.rtol = 1e-8;
+    opt.atol = 1e-12;
+    auto bs = integrate(bogacki_shampine_3_2, f, 0.0, 1.0, y0, opt);
+    check(bs.has_value(), "bogacki-shampine adaptive: succeeded");
+    if (bs) {
+        const double err = std::abs(bs->y.back() - std::exp(-1.0));
+        std::printf("bogacki-shampine adaptive rtol=1e-8: accepted=%zu rejected=%zu error=%.3e\n",
+                    bs->stats.accepted, bs->stats.rejected, err);
+        check(err < 1e-7, "bogacki-shampine adaptive: error below 1e-7 at rtol 1e-8");
+        check(bs->stats.evaluations == 4 * (bs->stats.accepted + bs->stats.rejected),
+              "bogacki-shampine adaptive: 4 evaluations per attempted step");
+    }
+
+    // Heun-Euler estimates only the first-order error, so it needs many more steps for the
+    // same tolerance. The check is on accuracy; the step counts are printed for comparison.
+    Options loose;
+    loose.rtol = 1e-6;
+    loose.atol = 1e-10;
+    auto he = integrate(heun_euler_2_1, f, 0.0, 1.0, y0, loose);
+    check(he.has_value(), "heun-euler adaptive: succeeded");
+    if (he) {
+        const double err = std::abs(he->y.back() - std::exp(-1.0));
+        std::printf("heun-euler adaptive rtol=1e-6: accepted=%zu error=%.3e\n", he->stats.accepted, err);
+        check(err < 1e-5, "heun-euler adaptive: error below 1e-5 at rtol 1e-6");
+    }
+}
+
+// ---------------------------------------------------------------------------
 // 3. Adaptive driver.
 
 void test_adaptive_accuracy() {
@@ -297,6 +400,8 @@ void test_errors() {
 int main() {
     test_tableaux();
     test_fixed_order();
+    test_more_tableaux();
+    test_embedded_adaptive();
     test_adaptive_accuracy();
     test_adaptive_oscillator();
     test_backward();

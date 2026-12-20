@@ -56,7 +56,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
 | `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
-| `include/numina/ode/tableau.hpp` | Butcher tableaux: `rk4`, `dormand_prince_5_4` (embedded 5(4)), `alexander_sdirk2` (two-stage SDIRK, order 2, L-stable) |
+| `include/numina/ode/tableau.hpp` | Butcher tableaux. Explicit, fixed step: `euler` (1), `midpoint` and `heun` (2), `kutta3` (3), `rk4` (4). Explicit, embedded: `heun_euler_2_1` (2(1)), `bogacki_shampine_3_2` (3(2)), `dormand_prince_5_4` (5(4)). Diagonally implicit: `alexander_sdirk2` (two-stage, order 2, L-stable), `sdirk_3_2` (three-stage, order 3, embedded 2, L-stable) |
 | `include/numina/ode/explicit_rk.hpp` | `integrate` (adaptive explicit RK, RMS error control) and `integrate_fixed` (fixed step), `Solution`, `Stats`, `Options` |
 | `include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, Jacobian by forward differences, one Newton matrix per step |
 | `include/numina/ode/dense_lu.hpp` | LU with partial pivoting for the Newton matrix, no dependencies |
@@ -566,7 +566,7 @@ Newton failures and LU factorizations.
 
 ## Known limitations
 
-- **ODE: the step controller of `alexander_sdirk2` uses a first-order estimate.** The error estimate is of order 1 for a second-order method, so the controller takes more steps than needed: 506 steps for linear decay to 6e-8. A second- or third-order embedded pair is the fix; not implemented yet.
+- **ODE: `alexander_sdirk2` uses a first-order error estimate.** Its embedded weights give an estimate of order 1 for a second-order method, so the controller takes more steps than needed: 506 steps for linear decay at rtol 1e-6. The order-3 pair `sdirk_3_2` (embedded order 2) is the better choice: 50 steps on the same problem, 789 instead of 3050 on Robertson at t = 40.
 - **ODE: the Jacobian is recomputed at every step** with n+1 evaluations of the right-hand side, and the Newton iteration is simplified (the matrix is fixed at the start of the step). No reuse across steps yet.
 - **ODE: only diagonally implicit (SDIRK) tableaux.** Fully implicit methods such as Radau IIA are not implemented; `integrate_implicit` rejects them.
 - **ODE: dense state and dense Jacobian only.** There is no sparse Jacobian and no LAPACK LU for the Newton matrix; each step costs O(n^3) in the factorization.

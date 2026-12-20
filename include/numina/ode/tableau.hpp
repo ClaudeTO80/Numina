@@ -1,6 +1,7 @@
 /**
  * @file tableau.hpp
- * @brief Butcher tableaux of the explicit Runge-Kutta methods used by Numina.
+ * @brief Butcher tableaux of the Runge-Kutta methods used by Numina: explicit
+ *        (rk4, Dormand-Prince 5(4)) and diagonally implicit (SDIRK).
  *
  * A tableau describes an s-stage explicit Runge-Kutta method by its nodes c,
  * its stage coefficients a (strictly lower triangular) and its weights b.
@@ -110,6 +111,136 @@ inline constexpr Tableau<2> alexander_sdirk2{
     }},
     .b = {1.0 - kAlexanderGamma, kAlexanderGamma},
     .b_hat = {1.0, 0.0},
+};
+
+/// Diagonal entry gamma of sdirk_3_2: the real root of 6g^3 - 18g^2 + 9g - 1 = 0 in (0, 1).
+inline constexpr double kSdirk32Gamma = 0.43586652150845906;
+
+/**
+ * @brief Three-stage stiffly accurate SDIRK pair, order 3 with an embedded order-2 solution.
+ *
+ * Diagonally implicit: every stage has the diagonal entry gamma, so one Newton
+ * matrix I - h*gamma*J serves all stages. Stiffly accurate: b equals the last row
+ * of a and c_3 = 1, so the step solution is the last stage value. The method is
+ * A-stable, hence L-stable because it is stiffly accurate.
+ *
+ * The coefficients solve the order conditions of order 3 for the stiffly accurate
+ * family, with gamma fixed by the cubic above (the other real root in (0, 1) gives
+ * a method that is not A-stable and is discarded). The embedded weights b_hat are
+ * the order-2 solution with b_hat_3 = 0 (the two order-2 conditions then determine
+ * b_hat_1 and b_hat_2 uniquely). The local error is h * (b - b_hat) . k, with
+ * estimate order 2 used by the step controller.
+ *
+ * The order conditions and A-stability are checked in the unit tests from the
+ * coefficients, not assumed here.
+ */
+inline constexpr Tableau<3> sdirk_3_2{
+    .order = 3,
+    .embedded_order = 2,
+    .c = {kSdirk32Gamma, 0.7179332607542297, 1.0},
+    .a = {{
+        {kSdirk32Gamma, 0.0, 0.0},
+        {0.28206673924577064, kSdirk32Gamma, 0.0},
+        {1.2084966491760099, -0.6443631706844689, kSdirk32Gamma},
+    }},
+    .b = {1.2084966491760099, -0.6443631706844689, kSdirk32Gamma},
+    .b_hat = {0.7726301276675513, 0.22736987233244865, 0.0},
+};
+
+/**
+ * @brief Explicit Euler method. Order 1, fixed step.
+ */
+inline constexpr Tableau<1> euler{
+    .order = 1,
+    .embedded_order = 0,
+    .c = {0.0},
+    .a = {{{0.0}}},
+    .b = {1.0},
+    .b_hat = {0.0},
+};
+
+/**
+ * @brief Explicit midpoint method. Order 2, fixed step.
+ */
+inline constexpr Tableau<2> midpoint{
+    .order = 2,
+    .embedded_order = 0,
+    .c = {0.0, 0.5},
+    .a = {{
+        {0.0, 0.0},
+        {0.5, 0.0},
+    }},
+    .b = {0.0, 1.0},
+    .b_hat = {0.0, 0.0},
+};
+
+/**
+ * @brief Heun's method (explicit trapezoidal rule). Order 2, fixed step.
+ */
+inline constexpr Tableau<2> heun{
+    .order = 2,
+    .embedded_order = 0,
+    .c = {0.0, 1.0},
+    .a = {{
+        {0.0, 0.0},
+        {1.0, 0.0},
+    }},
+    .b = {0.5, 0.5},
+    .b_hat = {0.0, 0.0},
+};
+
+/**
+ * @brief Kutta's third-order method. Order 3, fixed step.
+ */
+inline constexpr Tableau<3> kutta3{
+    .order = 3,
+    .embedded_order = 0,
+    .c = {0.0, 0.5, 1.0},
+    .a = {{
+        {0.0, 0.0, 0.0},
+        {0.5, 0.0, 0.0},
+        {-1.0, 2.0, 0.0},
+    }},
+    .b = {1.0 / 6.0, 2.0 / 3.0, 1.0 / 6.0},
+    .b_hat = {0.0, 0.0, 0.0},
+};
+
+/**
+ * @brief Heun-Euler pair, order 2 with an embedded order-1 solution (explicit Euler).
+ *
+ * Two stages. The error estimate is of order 1, the lowest of the pairs here,
+ * so it is the cheapest adaptive method and the least efficient at tight tolerances.
+ */
+inline constexpr Tableau<2> heun_euler_2_1{
+    .order = 2,
+    .embedded_order = 1,
+    .c = {0.0, 1.0},
+    .a = {{
+        {0.0, 0.0},
+        {1.0, 0.0},
+    }},
+    .b = {0.5, 0.5},
+    .b_hat = {1.0, 0.0},
+};
+
+/**
+ * @brief Bogacki-Shampine 3(2) pair. Order 3 with an embedded order-2 solution.
+ *
+ * Four stages, FSAL (the last stage equals the first stage of the next step, and
+ * b equals the last row of a). The driver here does not reuse that stage.
+ */
+inline constexpr Tableau<4> bogacki_shampine_3_2{
+    .order = 3,
+    .embedded_order = 2,
+    .c = {0.0, 0.5, 0.75, 1.0},
+    .a = {{
+        {0.0, 0.0, 0.0, 0.0},
+        {0.5, 0.0, 0.0, 0.0},
+        {0.0, 0.75, 0.0, 0.0},
+        {2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0},
+    }},
+    .b = {2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0},
+    .b_hat = {7.0 / 24.0, 1.0 / 4.0, 1.0 / 3.0, 1.0 / 8.0},
 };
 
 }  // namespace numina::ode

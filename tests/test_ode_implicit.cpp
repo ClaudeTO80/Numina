@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <complex>
 #include <cstdio>
 #include <limits>
 #include <span>
@@ -72,6 +73,100 @@ void test_tableau() {
     const double z = 1e-3;
     const double lead = (stability(z) - 1.0 - z) / (z * z);
     check(std::abs(lead - 0.5) < 1e-2, "tableau: order 2 in the stability function");
+}
+
+// Stability function of a general S-stage method: R(z) = 1 + z b^T (I - z A)^{-1} 1,
+// with the linear system solved by Gaussian elimination with partial pivoting.
+template <std::size_t S>
+std::complex<double> stability_general(const numina::ode::Tableau<S>& tab, std::complex<double> z) {
+    std::array<std::array<std::complex<double>, S + 1>, S> m{};
+    for (std::size_t i = 0; i < S; ++i) {
+        for (std::size_t j = 0; j < S; ++j) {
+            m[i][j] = (i == j ? 1.0 : 0.0) - z * tab.a[i][j];
+        }
+        m[i][S] = 1.0;
+    }
+    for (std::size_t col = 0; col < S; ++col) {
+        std::size_t piv = col;
+        for (std::size_t r = col + 1; r < S; ++r) {
+            if (std::abs(m[r][col]) > std::abs(m[piv][col])) piv = r;
+        }
+        std::swap(m[col], m[piv]);
+        for (std::size_t r = col + 1; r < S; ++r) {
+            const std::complex<double> factor = m[r][col] / m[col][col];
+            for (std::size_t j = col; j <= S; ++j) m[r][j] -= factor * m[col][j];
+        }
+    }
+    std::array<std::complex<double>, S> x{};
+    for (std::size_t i = S; i-- > 0;) {
+        std::complex<double> acc = m[i][S];
+        for (std::size_t j = i + 1; j < S; ++j) acc -= m[i][j] * x[j];
+        x[i] = acc / m[i][i];
+    }
+    std::complex<double> bx = 0.0;
+    for (std::size_t i = 0; i < S; ++i) bx += tab.b[i] * x[i];
+    return 1.0 + z * bx;
+}
+
+// ---------------------------------------------------------------------------
+// 1b. Three-stage SDIRK pair of order 3 with embedded order 2 (sdirk_3_2).
+
+void test_sdirk32_tableau() {
+    using namespace numina::ode;
+    const auto& t = sdirk_3_2;
+    check(t.order == 3 && t.embedded_order == 2, "sdirk32: orders are 3 and 2");
+
+    // The stage-interior and output constants: diagonal gamma, row sums c, and c_3 = 1.
+    check(std::abs(t.a[0][0] - kSdirk32Gamma) < 1e-15 && std::abs(t.a[1][1] - kSdirk32Gamma) < 1e-15 &&
+              std::abs(t.a[2][2] - kSdirk32Gamma) < 1e-15,
+          "sdirk32: constant diagonal gamma");
+    const double g = kSdirk32Gamma;
+    check(std::abs(6.0 * g * g * g - 18.0 * g * g + 9.0 * g - 1.0) < 1e-13,
+          "sdirk32: gamma is a root of 6g^3 - 18g^2 + 9g - 1");
+    for (std::size_t i = 0; i < 3; ++i) {
+        double rowsum = 0.0;
+        for (std::size_t j = 0; j < 3; ++j) rowsum += t.a[i][j];
+        check(std::abs(rowsum - t.c[i]) < 1e-14, "sdirk32: row sums equal c");
+    }
+    check(std::abs(t.c[2] - 1.0) < 1e-14, "sdirk32: c_3 = 1");
+
+    // Order 1, 2, 3 conditions of the propagated solution.
+    double sb = 0.0, sbc = 0.0, sbc2 = 0.0, sbac = 0.0;
+    for (std::size_t i = 0; i < 3; ++i) {
+        sb += t.b[i];
+        sbc += t.b[i] * t.c[i];
+        sbc2 += t.b[i] * t.c[i] * t.c[i];
+        for (std::size_t j = 0; j < 3; ++j) sbac += t.b[i] * t.a[i][j] * t.c[j];
+    }
+    check(std::abs(sb - 1.0) < 1e-14, "sdirk32: order 1, sum b = 1");
+    check(std::abs(sbc - 0.5) < 1e-14, "sdirk32: order 2, sum b c = 1/2");
+    check(std::abs(sbc2 - 1.0 / 3.0) < 1e-14, "sdirk32: order 3, sum b c^2 = 1/3");
+    check(std::abs(sbac - 1.0 / 6.0) < 1e-14, "sdirk32: order 3, sum b a c = 1/6");
+
+    // Embedded solution: order 1 and order 2 only, and genuinely different from b.
+    double hb = 0.0, hbc = 0.0;
+    for (std::size_t i = 0; i < 3; ++i) {
+        hb += t.b_hat[i];
+        hbc += t.b_hat[i] * t.c[i];
+    }
+    check(std::abs(hb - 1.0) < 1e-14, "sdirk32: embedded sum b_hat = 1");
+    check(std::abs(hbc - 0.5) < 1e-14, "sdirk32: embedded order 2, sum b_hat c = 1/2");
+    check(std::abs(t.b_hat[0] - t.b[0]) > 1e-3, "sdirk32: b_hat differs from b");
+
+    // Stiffly accurate: the step value is the last stage, b = last row of a.
+    check(t.b[0] == t.a[2][0] && t.b[1] == t.a[2][1] && t.b[2] == t.a[2][2],
+          "sdirk32: stiffly accurate (b = last row of a)");
+
+    // A-stability on the imaginary axis (|R(i w)| <= 1) and L-stability (R(-inf) -> 0).
+    double worst = 0.0;
+    for (int k = 0; k <= 4000; ++k) {
+        const double w = std::pow(10.0, -4.0 + 8.0 * k / 4000.0);
+        worst = std::max(worst, std::abs(stability_general(t, std::complex<double>(0.0, w))));
+    }
+    std::printf("sdirk32: max |R(i w)| over w in [1e-4, 1e4] = %.12f\n", worst);
+    check(worst <= 1.0 + 1e-10, "sdirk32: A-stable, |R(i w)| <= 1");
+    check(std::abs(stability_general(t, std::complex<double>(-1e8, 0.0))) < 1e-6,
+          "sdirk32: L-stable, R(-1e8) ~ 0");
 }
 
 // ---------------------------------------------------------------------------
@@ -211,6 +306,71 @@ void test_backward() {
     }
 }
 
+void test_sdirk32_integrator() {
+    using namespace numina::ode;
+    // The order-3 pair on the same three problems as the order-2 driver, with the
+    // same tolerances. The step counts of the two are printed side by side.
+    Options opt;
+    opt.rtol = 1e-6;
+    opt.atol = 1e-10;
+
+    // Linear decay.
+    const double y0[1] = {1.0};
+    auto decay = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
+    auto lin3 = integrate_implicit(sdirk_3_2, decay, 0.0, 1.0, y0, opt);
+    auto lin2 = integrate_implicit(alexander_sdirk2, decay, 0.0, 1.0, y0, opt);
+    check(lin3.has_value(), "sdirk32 linear: run succeeds");
+    if (lin3 && lin2) {
+        const double err3 = std::abs(lin3->y.back() - std::exp(-1.0));
+        const double err2 = std::abs(lin2->y.back() - std::exp(-1.0));
+        std::printf("sdirk32 linear: accepted=%zu error=%.3e | alexander2 accepted=%zu error=%.3e\n",
+                    lin3->stats.accepted, err3, lin2->stats.accepted, err2);
+        check(err3 < 1e-5, "sdirk32 linear: error within 1e-5 at rtol 1e-6");
+        check(lin3->t.back() == 1.0, "sdirk32 linear: last time is tf exactly");
+    }
+
+    // Stiff scalar problem with a slow exact solution y = cos t.
+    auto stiff = [](double t, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -1000.0 * (y[0] - std::cos(t)) - std::sin(t);
+    };
+    Options stiff_opt;
+    stiff_opt.rtol = 1e-4;
+    stiff_opt.atol = 1e-6;
+    auto st3 = integrate_implicit(sdirk_3_2, stiff, 0.0, 10.0, y0, stiff_opt);
+    auto st2 = integrate_implicit(alexander_sdirk2, stiff, 0.0, 10.0, y0, stiff_opt);
+    check(st3.has_value(), "sdirk32 stiff scalar: run succeeds");
+    if (st3 && st2) {
+        const double err3 = std::abs(st3->y.back() - std::cos(10.0));
+        std::printf("sdirk32 stiff scalar: accepted=%zu rejected=%zu error=%.3e | alexander2 accepted=%zu\n",
+                    st3->stats.accepted, st3->stats.rejected, err3, st2->stats.accepted);
+        check(err3 < 1e-3, "sdirk32 stiff scalar: error below 1e-3 on the slow solution");
+        check(st3->stats.factorizations == st3->stats.accepted + st3->stats.rejected,
+              "sdirk32 stats: one factorization per attempted step");
+    }
+
+    // Robertson at t = 40, against the same reference values as the order-2 test.
+    const double rob0[3] = {1.0, 0.0, 0.0};
+    auto rob = [](double, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -0.04 * y[0] + 1e4 * y[1] * y[2];
+        dy[1] = 0.04 * y[0] - 1e4 * y[1] * y[2] - 3e7 * y[1] * y[1];
+        dy[2] = 3e7 * y[1] * y[1];
+    };
+    Options rob_opt;
+    rob_opt.rtol = 1e-6;
+    rob_opt.atol = 1e-12;
+    auto r3 = integrate_implicit(sdirk_3_2, rob, 0.0, 40.0, rob0, rob_opt);
+    check(r3.has_value(), "sdirk32 robertson: run succeeds");
+    if (r3) {
+        const auto y = r3->state(r3->t.size() - 1);
+        std::printf("sdirk32 robertson at t=40: y1=%.10f y2=%.6e y3=%.10f (accepted=%zu)\n", y[0], y[1],
+                    y[2], r3->stats.accepted);
+        check(std::abs(y[0] - 0.7158270687) < 1e-4, "sdirk32 robertson: y1 matches the reference");
+        check(std::abs(y[2] - 0.2841637457) < 1e-4, "sdirk32 robertson: y3 matches the reference");
+        check(std::abs(y[1] - 9.185534764e-6) < 1e-7, "sdirk32 robertson: y2 matches the reference");
+        check(std::abs(y[0] + y[1] + y[2] - 1.0) < 1e-8, "sdirk32 robertson: mass is conserved");
+    }
+}
+
 void test_errors() {
     using namespace numina::ode;
     auto f = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
@@ -264,10 +424,12 @@ void test_errors() {
 
 int main() {
     test_tableau();
+    test_sdirk32_tableau();
     test_lu();
     test_linear_accuracy();
     test_stiff_scalar();
     test_robertson();
+    test_sdirk32_integrator();
     test_backward();
     test_errors();
     std::printf("%d/%d checks passed\n", g_checks - g_failures, g_checks);
