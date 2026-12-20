@@ -577,6 +577,17 @@ within a step.
 - **Expressions.** A text equation and the lambda with the same arithmetic give
   bit-identical solutions in the tests. Parameters change through `set_parameter`
   without recompiling.
+- **Radau IIA** (order 5, `integrate_radau5`). Robertson at t = 40 within 1e-4 of
+  the reference values; stiff y' = -1e6 (y - cos t) with 18 accepted steps, against
+  a budget of 5000 steps that the explicit driver does not meet. Order and stage
+  order 3 are checked on the coefficients. 39/39 checks with g++ 13, ASan and UBSan
+  clean. Each step rebuilds the Jacobian and refactors the 3n x 3n Newton matrix.
+- **SDIRK 3(2)** (`sdirk_3_2`). Order 3, embedded order 2, A-stable and stiffly
+  accurate. Robertson at t = 40 takes 789 accepted steps, against 3050 for the
+  two-stage Alexander method.
+- **Events and dense output.** Cubic Hermite interpolant on the accepted points,
+  with sign-change events located by bisection on it. 25/25 checks, ASan and UBSan
+  clean. The limits are listed in the Doxygen mainpage.
 - **Dense LU.** Solves a 4x4 system that needs pivoting to 1e-12 against a known
   solution; a singular matrix is reported as `singular_matrix`.
 - **Sparse UMFPACK factorization** of the Newton matrix, with the symbolic
