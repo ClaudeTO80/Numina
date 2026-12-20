@@ -158,6 +158,12 @@ if(NUMINA_BUILD_TESTS)
     target_compile_options(numina_ode_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_ode COMMAND numina_ode_tests)
 
+    # Adaptive SDIRK integrator and dense LU for stiff problems (numina/ode). No external dependencies.
+    add_executable(numina_ode_implicit_tests tests/test_ode_implicit.cpp)
+    target_link_libraries(numina_ode_implicit_tests PRIVATE numina)
+    target_compile_options(numina_ode_implicit_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_ode_implicit COMMAND numina_ode_implicit_tests)
+
     # Text-equation right-hand sides for the ODE drivers (ExprTk, 3rdParty/exprtk).
     # Only built when NUMINA_EXPRTK is on, so the default build stays dependency-free.
     if(NUMINA_EXPRTK)

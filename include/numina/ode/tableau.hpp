@@ -85,6 +85,33 @@ inline constexpr Tableau<7> dormand_prince_5_4{
               -92097.0 / 339200.0, 187.0 / 2100.0, 1.0 / 40.0},
 };
 
+/// gamma = 1 - sqrt(2)/2 for the two-stage SDIRK below.
+inline constexpr double kAlexanderGamma = 1.0 - 0.70710678118654752440084436210485;
+
+/**
+ * @brief Two-stage SDIRK of order 2 (Alexander), L-stable and stiffly accurate.
+ *
+ * Diagonally implicit: every stage has the same diagonal entry gamma, so one
+ * Newton matrix I - h*gamma*J serves all stages. Stiffly accurate means b equals
+ * the last row of a, so the step solution is the last stage value. The embedded
+ * weights b_hat = (1, 0) give a first-order estimate; the local error is
+ * h * (b - b_hat) . k = h * gamma * (k_2 - k_1).
+ *
+ * The order-2 and L-stability claims are checked in the unit tests (order
+ * conditions and the stability function at z -> -infinity), not assumed here.
+ */
+inline constexpr Tableau<2> alexander_sdirk2{
+    .order = 2,
+    .embedded_order = 1,
+    .c = {kAlexanderGamma, 1.0},
+    .a = {{
+        {kAlexanderGamma, 0.0},
+        {1.0 - kAlexanderGamma, kAlexanderGamma},
+    }},
+    .b = {1.0 - kAlexanderGamma, kAlexanderGamma},
+    .b_hat = {1.0, 0.0},
+};
+
 }  // namespace numina::ode
 
 #endif  // NUMINA_ODE_TABLEAU_HPP

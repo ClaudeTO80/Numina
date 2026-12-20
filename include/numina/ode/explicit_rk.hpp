@@ -64,6 +64,10 @@ struct Stats {
     std::size_t rejected = 0;
     /// Calls to the right-hand side.
     std::size_t evaluations = 0;
+    /// Implicit solver only: Newton iterations that did not converge (step retried smaller).
+    std::size_t newton_failures = 0;
+    /// Implicit solver only: LU factorizations of the Newton matrix.
+    std::size_t factorizations = 0;
 };
 
 /**
