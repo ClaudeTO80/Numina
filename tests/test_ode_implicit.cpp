@@ -249,8 +249,9 @@ void test_stiff_scalar() {
                     sol->stats.accepted, sol->stats.rejected, sol->stats.newton_failures, err);
         check(err < 1e-3, "stiff scalar: error below 1e-3 on the slow solution");
         check(sol->stats.accepted < 2000, "stiff scalar: step count bounded by accuracy, not stability");
-        check(sol->stats.factorizations == sol->stats.accepted + sol->stats.rejected,
-              "stats: one factorization per attempted step");
+        check(sol->stats.factorizations >= sol->stats.accepted + sol->stats.rejected &&
+                  sol->stats.factorizations <= sol->stats.accepted + sol->stats.rejected + sol->stats.jacobian_refreshes,
+              "stats: one factorization per attempt, plus one per in-step Jacobian refresh");
     }
 
     // The explicit driver on the same problem. Its step is limited by stability,
@@ -344,8 +345,9 @@ void test_sdirk32_integrator() {
         std::printf("sdirk32 stiff scalar: accepted=%zu rejected=%zu error=%.3e | alexander2 accepted=%zu\n",
                     st3->stats.accepted, st3->stats.rejected, err3, st2->stats.accepted);
         check(err3 < 1e-3, "sdirk32 stiff scalar: error below 1e-3 on the slow solution");
-        check(st3->stats.factorizations == st3->stats.accepted + st3->stats.rejected,
-              "sdirk32 stats: one factorization per attempted step");
+        check(st3->stats.factorizations >= st3->stats.accepted + st3->stats.rejected &&
+                  st3->stats.factorizations <= st3->stats.accepted + st3->stats.rejected + st3->stats.jacobian_refreshes,
+              "sdirk32 stats: one factorization per attempt, plus one per in-step Jacobian refresh");
     }
 
     // Robertson at t = 40, against the same reference values as the order-2 test.
@@ -409,8 +411,9 @@ void test_jacobian_reuse() {
         const std::size_t attempts = st->stats.accepted + st->stats.rejected;
         std::printf("jacobian reuse, stiff: attempts=%zu jacobians=%zu evaluations=%zu\n", attempts,
                     st->stats.jacobians, st->stats.evaluations);
-        check(st->stats.jacobians <= attempts / max_age + st->stats.newton_failures + 1,
-              "jacobian reuse: stiff rebuilds only at refresh or after a failed attempt");
+        check(st->stats.jacobians <= attempts / max_age + st->stats.newton_failures +
+                                       st->stats.jacobian_refreshes + 1,
+              "jacobian reuse: stiff rebuilds only at refresh, after a failed attempt or on slow Newton");
         check(std::abs(st->y.back() - std::cos(10.0)) < 1e-3,
               "jacobian reuse: stiff error still below 1e-3");
     }
@@ -433,6 +436,7 @@ void test_jacobian_reuse() {
         std::printf("jacobian reuse, robertson: attempts=%zu jacobians=%zu newton_failures=%zu\n",
                     attempts, r->stats.jacobians, r->stats.newton_failures);
         check(r->stats.jacobians < attempts, "jacobian reuse: robertson saves Jacobians");
+        check(r->stats.jacobian_refreshes >= 1, "jacobian reuse: slow Newton triggers an in-step refresh");
         const auto y = r->state(r->t.size() - 1);
         check(std::abs(y[0] - 0.7158270687) < 1e-4 && std::abs(y[2] - 0.2841637457) < 1e-4,
               "jacobian reuse: robertson still matches the reference");

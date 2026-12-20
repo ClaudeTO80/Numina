@@ -5,8 +5,10 @@
  * Each step solves the stage equations by simplified Newton iteration:
  *  - the Jacobian J = df/dy is estimated by forward differences, one column per
  *    component (n extra evaluations of f). It is reused across steps: it is
- *    rebuilt only when missing, when it is older than kJacobianMaxAge steps, or
- *    when a step fails with a Jacobian built before the step;
+ *    rebuilt only when missing, when it is older than kJacobianMaxAge steps, when
+ *    a step fails with a Jacobian built before the step, or when the Newton
+ *    correction of a stage shrinks by less than kNewtonSlowRate (then it is
+ *    rebuilt at the step start, at most once per attempt);
  *  - the Newton matrix M = I - h*gamma*J depends on h, so it is formed and
  *    factored once per step with the dense LU of dense_lu.hpp, and reused by
  *    every stage and iteration;
@@ -51,6 +53,8 @@ inline constexpr int kMaxNewton = 10;
 inline constexpr double kNewtonTol = 0.05;
 /// Attempted steps after which a reused Jacobian is rebuilt, whether or not a step failed.
 inline constexpr std::size_t kJacobianMaxAge = 20;
+/// A Newton correction larger than this fraction of the previous one counts as slow convergence.
+inline constexpr double kNewtonSlowRate = 0.5;
 
 }  // namespace detail
 
@@ -124,10 +128,36 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
     std::vector<std::size_t> piv(n);
     double t = t0;
     // The Jacobian in jac is valid when jac_valid; jac_age counts attempts since its
-    // last rebuild, and jac_fresh says whether this attempt rebuilt it.
+    // last rebuild, and jac_fresh says whether it was built at (t, y) for this attempt.
     bool jac_valid = false;
     bool jac_fresh = false;
     std::size_t jac_age = 0;
+
+    // Jacobian at (t, y) by forward differences, one column per component.
+    auto rebuild_jacobian = [&]() {
+        for (std::size_t j = 0; j < n; ++j) {
+            yp = y;
+            const double d = sqrt_eps * std::max(std::abs(y[j]), 1.0);
+            yp[j] = y[j] + d;
+            const double dj = yp[j] - y[j];  // exact increment after rounding
+            fc(t, yp, fcol);
+            for (std::size_t i = 0; i < n; ++i) {
+                jac[i * n + j] = (fcol[i] - f0[i]) / dj;
+            }
+        }
+        ++sol.stats.jacobians;
+    };
+
+    // Newton matrix M = I - h*gamma*J, factored. Returns false when M is singular.
+    auto factor_newton = [&](double hh) {
+        for (std::size_t i = 0; i < n; ++i) {
+            for (std::size_t j = 0; j < n; ++j) {
+                m[i * n + j] = (i == j ? 1.0 : 0.0) - hh * gamma * jac[i * n + j];
+            }
+        }
+        ++sol.stats.factorizations;
+        return detail::lu_factor(m, piv, n).has_value();
+    };
 
     while (dir * (tf - t) > 0.0) {
         if (sol.stats.accepted >= opt.max_steps) {
@@ -142,31 +172,13 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
         fc(t, y, f0);
         jac_fresh = !jac_valid || jac_age >= detail::kJacobianMaxAge;
         if (jac_fresh) {
-            // Jacobian at (t, y) by forward differences, one column per component.
-            for (std::size_t j = 0; j < n; ++j) {
-                yp = y;
-                const double d = sqrt_eps * std::max(std::abs(y[j]), 1.0);
-                yp[j] = y[j] + d;
-                const double dj = yp[j] - y[j];  // exact increment after rounding
-                fc(t, yp, fcol);
-                for (std::size_t i = 0; i < n; ++i) {
-                    jac[i * n + j] = (fcol[i] - f0[i]) / dj;
-                }
-            }
+            rebuild_jacobian();
             jac_valid = true;
             jac_age = 0;
-            ++sol.stats.jacobians;
         }
         ++jac_age;
 
-        // Newton matrix M = I - h*gamma*J, factored once for this step.
-        for (std::size_t i = 0; i < n; ++i) {
-            for (std::size_t j = 0; j < n; ++j) {
-                m[i * n + j] = (i == j ? 1.0 : 0.0) - h * gamma * jac[i * n + j];
-            }
-        }
-        ++sol.stats.factorizations;
-        bool step_ok = detail::lu_factor(m, piv, n).has_value();
+        bool step_ok = factor_newton(h);
 
         // Stages: k_i solves k_i = f(t + c_i h, y + h * sum_{j<i} a_ij k_j + h*gamma*k_i).
         for (std::size_t s = 0; step_ok && s < S; ++s) {
@@ -180,6 +192,7 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
             std::span<double> ks(k.data() + s * n, n);
             std::copy(f0.begin(), f0.end(), ks.begin());  // initial guess: f at the step start
             bool converged = false;
+            double prev_corr = 0.0;
             for (int it = 0; it < detail::kMaxNewton && !converged; ++it) {
                 for (std::size_t i = 0; i < n; ++i) {
                     yst[i] = base[i] + h * gamma * ks[i];
@@ -199,6 +212,20 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
                 }
                 const double corr = detail::scaled_error_norm(delta, y, y, opt.rtol, opt.atol);
                 converged = corr <= detail::kNewtonTol;
+                // Slow convergence with a Jacobian from an earlier point: rebuild it at
+                // (t, y) once per attempt and refactor M. A fresh Jacobian is not rebuilt,
+                // because it would be the same matrix.
+                if (!converged && !jac_fresh && it > 0 && corr > detail::kNewtonSlowRate * prev_corr) {
+                    rebuild_jacobian();
+                    ++sol.stats.jacobian_refreshes;
+                    jac_valid = true;
+                    jac_age = 0;
+                    jac_fresh = true;
+                    if (!factor_newton(h)) {
+                        break;
+                    }
+                }
+                prev_corr = corr;
             }
             step_ok = converged;
         }

@@ -70,6 +70,8 @@ struct Stats {
     std::size_t factorizations = 0;
     /// Implicit solver only: Jacobian estimates by forward differences (n + 1 evaluations each).
     std::size_t jacobians = 0;
+    /// Implicit solver only: Jacobians rebuilt inside a step because Newton converged slowly.
+    std::size_t jacobian_refreshes = 0;
 };
 
 /**
