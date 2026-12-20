@@ -146,7 +146,9 @@ stage order 3, and it is stiffly accurate and L-stable. The stage derivatives
 \f[
   M = I_{3n} - h\,(A\otimes J),
 \f]
-factored once per attempt with `detail::lu_factor`. A stage is converged when its
+factored with `detail::lu_factor` at every step of the attempt: an attempt is three
+steps (one of size h, two of size h/2), and each one rebuilds its own Jacobian and
+factorization. A stage is converged when its
 correction is at most \f$10^{-3}\,(\mathrm{atol}+\mathrm{rtol}\max|y_i|)\f$.
 
 Error control is step doubling. One step of size \f$h\f$ gives \f$y_{h}\f$, and two

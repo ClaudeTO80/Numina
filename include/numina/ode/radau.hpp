@@ -9,7 +9,8 @@
  *
  * Per step:
  *  - the Jacobian J = df/dy at the step start, by forward differences (n evaluations);
- *  - the Newton matrix M = I_3n - h (A (x) J), factored once per attempt with dense LU;
+ *  - the Newton matrix M = I_3n - h (A (x) J), factored once per step with dense LU
+ *    (an attempt is three steps: one of size h and two of size h/2);
  *  - simplified Newton on the stage derivatives K_i with the frozen J. A stage
  *    value Y_i = y + h sum_j a_ij K_j is converged when its largest correction
  *    is at most the given absolute tolerance.
