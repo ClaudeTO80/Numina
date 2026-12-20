@@ -21,9 +21,9 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="test__spectra_8cpp.html" target="_top" xlink:title="Tests of the Spectra partial&#45;eigenproblem entry points.">
-<polygon fill="white" stroke="#666666" points="142,-30 15,-30 15,0 142,0 142,-30"/>
-<text text-anchor="start" x="23" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/home/claude/numina</text>
-<text text-anchor="middle" x="78.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/tests/test_spectra.cpp</text>
+<polygon fill="white" stroke="#666666" points="143,-30 14,-30 14,0 143,0 143,-30"/>
+<text text-anchor="start" x="22" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/tmp/Numina/tests/test</text>
+<text text-anchor="middle" x="78.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_spectra.cpp</text>
 </a>
 </g>
 </g>

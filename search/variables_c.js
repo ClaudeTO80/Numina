@@ -1,10 +1,19 @@
 var searchData=
 [
-  ['n_0',['n',['../structnumina_1_1matrix_1_1BlasMatrix.html#a283f2c1379161808e22296006bae3cf4',1,'numina::matrix::BlasMatrix::n'],['../structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html#adeca1701a7d5285d65f307b99e464476',1,'numina::spectrum::RealFFTPlan::Impl::n']]],
-  ['ncv_1',['ncv',['../structnumina_1_1linalg_1_1PartialEigenOptions.html#a4c707c0c492336a4f8b569bd859955c6',1,'numina::linalg::PartialEigenOptions']]],
-  ['newtoninterpolator_3c_20double_2c_20double_20_3e_2',['NewtonInterpolator&lt; double, double &gt;',['../instantiations_8cpp.html#aa8ece4c99874143ae2c78cecac67a9e1',1,'numina::approxima']]],
-  ['nnz_3',['nnz',['../structnumina_1_1matrix_1_1CompressedView.html#a0a4be542b45f28e6e7c89b665840fda8',1,'numina::matrix::CompressedView']]],
-  ['nodes_4',['nodes',['../structnumina_1_1quadrature_1_1GaussLegendreRule.html#ab50b495f933fdee61df933a56b843195',1,'numina::quadrature::GaussLegendreRule']]],
-  ['normalization_5',['normalization',['../structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#a17e8cb8e9be14cf1f3ead6b671dd440a',1,'numina::spectrum::FFTPlan::Impl::normalization'],['../structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#a368b758d1fb349757e6def4e9a8467eb',1,'numina::spectrum::FFTPlanND::Impl::normalization'],['../structnumina_1_1spectrum_1_1RealFFTPlanND_1_1Impl.html#a83bb7cf4b35cdf70de24f19b260082f2',1,'numina::spectrum::RealFFTPlanND::Impl::normalization'],['../structnumina_1_1spectrum_1_1RealFFTPlan_1_1Impl.html#aac840d922b94fb16745c53564c4f22ac',1,'numina::spectrum::RealFFTPlan::Impl::normalization']]],
-  ['numina_5fqp_5fcurrent_6',['numina_qp_current',['../numina__qp_8c.html#ac753dacd636a972adbc539e70e87504f',1,'numina_qp.c']]]
+  ['m_0',['m',['../structnumina_1_1matrix_1_1BlasMatrix.html#aeff600cd8608ac316d6a1c132c6336b8',1,'numina::matrix::BlasMatrix']]],
+  ['major_1',['major',['../classnumina_1_1matrix_1_1CompressedMatrix.html#ade85c78537d21687c6947c225b20d51b',1,'numina::matrix::CompressedMatrix']]],
+  ['major_5fptr_2',['major_ptr',['../structnumina_1_1matrix_1_1CompressedView.html#a3913bd27b8667667d4539190b529a7c2',1,'numina::matrix::CompressedView']]],
+  ['max_5fiterations_3',['max_iterations',['../structnumina_1_1approxima_1_1MinimaxControl.html#ae5f7bb23aa47ca89f3bb49f472bfb42c',1,'numina::approxima::MinimaxControl::max_iterations'],['../structnumina_1_1approxima_1_1RationalControl.html#a3ac9ba1be37cb18d5bd26df8b53e1ff4',1,'numina::approxima::RationalControl::max_iterations']]],
+  ['max_5fiters_4',['max_iters',['../structnumina_1_1linalg_1_1KrylovOptions.html#ad0f5f9fc1fd60735425094c5ed833c8f',1,'numina::linalg::KrylovOptions::max_iters'],['../structnumina_1_1linalg_1_1PartialEigenOptions.html#afe2f0dffa7bbacf437947028a7e18dda',1,'numina::linalg::PartialEigenOptions::max_iters']]],
+  ['max_5flevel_5',['max_level',['../structnumina_1_1quadrature_1_1TanhSinhOptions.html#a65b1eb40428e7134037dc73e212288b2',1,'numina::quadrature::TanhSinhOptions']]],
+  ['max_5frounding_5festimate_6',['max_rounding_estimate',['../classnumina_1_1approxima_1_1BarycentricLagrange.html#a26929a2e808d4751ef5d9b6383a8e4fd',1,'numina::approxima::BarycentricLagrange']]],
+  ['max_5fsteps_7',['max_steps',['../structnumina_1_1ode_1_1Options.html#a3544ad2b2fee6f17cf5919040dc1604e',1,'numina::ode::Options']]],
+  ['max_5fsubdivisions_8',['max_subdivisions',['../structnumina_1_1quadrature_1_1Options.html#a196a991f16c699c3c8cdf89fca23fe5e',1,'numina::quadrature::Options']]],
+  ['message_9',['message',['../structnumina_1_1approxima_1_1Error.html#aa0793c45ccd8d8efd19b93249d41f86f',1,'numina::approxima::Error']]],
+  ['method_10',['method',['../structnumina_1_1linalg_1_1SparseDirectOptions.html#a9937c87cecde8d4df0935b17cdc26c3e',1,'numina::linalg::SparseDirectOptions']]],
+  ['midpoint_11',['midpoint',['../tableau_8hpp.html#affe4a61fff7aba5064ce107bd53abf8d',1,'numina::ode']]],
+  ['minor_5fidx_12',['minor_idx',['../structnumina_1_1matrix_1_1CompressedView.html#af9d070949960f8a1773e3dc30cabdb99',1,'numina::matrix::CompressedView']]],
+  ['mixed_5ftw_13',['mixed_tw',['../structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#a7b26844a7b6eacade0e75977840ef995',1,'numina::spectrum::FFTPlan::Impl']]],
+  ['multilinearinterpolator_3c_20double_2c_202_2c_20double_20_3e_14',['MultilinearInterpolator&lt; double, 2, double &gt;',['../instantiations_8cpp.html#a9c53fdaf0798a6f96543a32f0afc82c4',1,'numina::approxima']]],
+  ['multilinearinterpolator_3c_20double_2c_203_2c_20double_20_3e_15',['MultilinearInterpolator&lt; double, 3, double &gt;',['../instantiations_8cpp.html#a06be8116626b0ed90d8756ab8c687db8',1,'numina::approxima']]]
 ];

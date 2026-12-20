@@ -118,7 +118,7 @@ Include dependency graph for error.hpp:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="error_8hpp__dep__incl.svg" width="4438" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="error_8hpp__dep__incl.svg" width="4998" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="error_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -158,6 +158,11 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510">integral_divergent</a>
 , <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b">unordered_values</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a9ae4e64d7f01a1eb9df10b8fe9738de2">non_finite_state</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab8b6ffcaea4da4f2f38edc6b6fae5000">step_underflow</a>
+, <br />
+&#160;&#160;<a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab8297dbb9ed997ef9ac0c9f461681191">max_steps_reached</a>
+, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ac0b2894415facf9abcadce10eb1f067d">expression_error</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a98a7cd1752b695ebf0c718468a03b904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of storage-level error conditions.  <a href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">More...</a><br /></td></tr>
@@ -249,6 +254,14 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b" name="a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b"></a>unordered_values&#160;</td><td class="fielddoc"><p>A comparison met a NaN entry: the ordering of that element is undefined, so no -1/0/1 value or 0/1 mask is produced for the operation. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904a9ae4e64d7f01a1eb9df10b8fe9738de2" name="a98a7cd1752b695ebf0c718468a03b904a9ae4e64d7f01a1eb9df10b8fe9738de2"></a>non_finite_state&#160;</td><td class="fielddoc"><p>An ODE initial state has a NaN or infinite entry. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ab8b6ffcaea4da4f2f38edc6b6fae5000" name="a98a7cd1752b695ebf0c718468a03b904ab8b6ffcaea4da4f2f38edc6b6fae5000"></a>step_underflow&#160;</td><td class="fielddoc"><p>An adaptive ODE step shrank below the rounding floor of the time variable without meeting the tolerance (typically a singularity or a stiff problem). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ab8297dbb9ed997ef9ac0c9f461681191" name="a98a7cd1752b695ebf0c718468a03b904ab8297dbb9ed997ef9ac0c9f461681191"></a>max_steps_reached&#160;</td><td class="fielddoc"><p>An adaptive ODE integration needed more accepted steps than allowed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a98a7cd1752b695ebf0c718468a03b904ac0b2894415facf9abcadce10eb1f067d" name="a98a7cd1752b695ebf0c718468a03b904ac0b2894415facf9abcadce10eb1f067d"></a>expression_error&#160;</td><td class="fielddoc"><p>A text equation of an ODE system does not parse, or uses an unknown symbol. </p>
+</td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00021">21</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
@@ -289,11 +302,11 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A string view with static storage duration. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00093">93</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="error_8hpp_source.html#l00102">102</a> of file <a class="el" href="error_8hpp_source.html">error.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="error_8hpp_source.html#l00093">numina::to_string()</a>.</p>
+<p class="reference">References <a class="el" href="error_8hpp_source.html#l00102">numina::to_string()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="error_8hpp_source.html#l00093">numina::to_string()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="error_8hpp_source.html#l00102">numina::to_string()</a>.</p>
 
 </div>
 </div>

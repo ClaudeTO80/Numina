@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/frequency.hpp" name="/home/claude/numina/modules/spectral/include/fft/frequency.hpp">
-<area shape="rect" id="Node000001" title="Frequency axes of the DFT bins, from the number of samples and either the sampling rate or the durati..." alt="" coords="215,5,405,60"/>
+<map id="/tmp/Numina/modules/spectral/include/fft/frequency.hpp" name="/tmp/Numina/modules/spectral/include/fft/frequency.hpp">
+<area shape="rect" id="Node000001" title="Frequency axes of the DFT bins, from the number of samples and either the sampling rate or the durati..." alt="" coords="227,5,393,60"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,108,68,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,63,82,108,80,103,226,58"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="92,108,163,133"/>

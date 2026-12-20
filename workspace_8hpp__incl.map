@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/workspace.hpp" name="/home/claude/numina/modules/spectral/include/fft/workspace.hpp">
-<area shape="rect" id="Node000001" title="Caller&#45;owned scratch memory for plan execution." alt="" coords="154,5,343,60"/>
+<map id="/tmp/Numina/modules/spectral/include/fft/workspace.hpp" name="/tmp/Numina/modules/spectral/include/fft/workspace.hpp">
+<area shape="rect" id="Node000001" title="Caller&#45;owned scratch memory for plan execution." alt="" coords="165,5,332,60"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,108,84,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,63,86,105,84,100,185,58"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="108,108,179,133"/>

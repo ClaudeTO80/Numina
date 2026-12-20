@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/kernels/barycentric.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/kernels/barycentric.hpp">
-<area shape="rect" id="Node000001" title="Compiled double&#45;precision kernels for barycentric Lagrange interpolation." alt="" coords="60,5,259,75"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,123,172,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,77,112,113,108,109,133,74"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="196,130,267,155"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,74,217,117,213,120,182,77"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/kernels/barycentric.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/kernels/barycentric.hpp">
+<area shape="rect" id="Node000001" title="Compiled double&#45;precision kernels for barycentric Lagrange interpolation." alt="" coords="33,5,285,60"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,108,172,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,62,113,99,109,96,137,59"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="196,115,267,141"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,59,216,103,212,106,178,62"/>
 </map>

@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/multidimensional/multilinear.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/multidimensional/multilinear.hpp">
-<area shape="rect" id="Node000001" title="Multilinear interpolation on a regular N&#45;dimensional grid." alt="" coords="663,5,929,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/multidimensional/multilinear.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/multidimensional/multilinear.hpp">
+<area shape="rect" id="Node000001" title="Multilinear interpolation on a regular N&#45;dimensional grid." alt="" coords="689,5,903,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,269,88,295"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="663,44,537,55,465,65,390,80,315,100,240,126,169,158,103,198,76,226,58,258,54,255,72,223,100,194,167,153,238,121,313,95,389,75,464,60,536,49,663,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,43,561,52,486,62,408,76,328,96,249,122,173,156,103,198,76,226,58,258,54,255,72,223,100,194,171,151,247,117,327,91,407,71,485,56,560,47,688,38"/>
 <area shape="rect" id="Node000003" href="$approxima_2data_2grid__nd_8hpp.html" title="Regular N&#45;dimensional grid of values with one coordinate axis per dimension." alt="" coords="485,123,627,148"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="710,77,600,120,598,115,708,72"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="695,269,758,295"/>

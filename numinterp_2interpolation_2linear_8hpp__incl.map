@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/linear.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/linear.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima linear interpolator." alt="" coords="647,5,877,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/linear.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/linear.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima linear interpolator." alt="" coords="672,5,852,75"/>
 <area shape="rect" id="Node000002" href="$approxima_2interpolation_2linear_8hpp.html" title="Piecewise linear interpolation over an ordered set of samples." alt="" coords="673,123,851,163"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="765,75,765,108,759,108,759,75"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="173,357,255,383"/>

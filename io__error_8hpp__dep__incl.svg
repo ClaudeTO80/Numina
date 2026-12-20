@@ -121,9 +121,9 @@
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="test__io_8cpp.html" target="_top" xlink:title="Tests for the Matrix Market and Harwell&#45;Boeing readers and writers.">
-<polygon fill="white" stroke="#666666" points="192,-96 70,-96 70,-66 192,-66 192,-96"/>
-<text text-anchor="start" x="78" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">/home/claude/numina</text>
-<text text-anchor="middle" x="131" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/tests/test_io.cpp</text>
+<polygon fill="white" stroke="#666666" points="193.5,-96 64.5,-96 64.5,-66 193.5,-66 193.5,-96"/>
+<text text-anchor="start" x="72.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">/tmp/Numina/tests/test</text>
+<text text-anchor="middle" x="129" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">_io.cpp</text>
 </a>
 </g>
 </g>
@@ -131,8 +131,8 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M95.69,-124.15C103.08,-115.34 112.1,-104.56 119.18,-96.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="92.97,-121.95 89.23,-131.87 98.33,-126.45 92.97,-121.95"/>
+<path fill="none" stroke="#63b8ff" d="M95.35,-123.88C102.39,-115.11 110.94,-104.48 117.66,-96.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="92.47,-121.88 88.94,-131.87 97.93,-126.26 92.47,-121.88"/>
 </a>
 </g>
 </g>
@@ -140,8 +140,8 @@
 <g id="edge5_Node000005_Node000004" class="edge">
 <title>Node5&#45;&gt;Node4</title>
 <g id="a_edge5_Node000005_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M234.41,-127.83C213.29,-118.47 184.56,-105.74 162.73,-96.06"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="233.25,-131.14 243.81,-131.99 236.08,-124.74 233.25,-131.14"/>
+<path fill="none" stroke="#63b8ff" d="M234.26,-127.95C212.8,-118.59 183.47,-105.78 161.22,-96.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="232.95,-131.2 243.52,-131.99 235.75,-124.78 232.95,-131.2"/>
 </a>
 </g>
 </g>
@@ -149,9 +149,9 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="test__io__dense_8cpp.html" target="_top" xlink:title="Tests for the dense Matrix Market array reader and writer.">
-<polygon fill="white" stroke="#666666" points="384,-30 250,-30 250,0 384,0 384,-30"/>
-<text text-anchor="start" x="258" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/home/claude/numina</text>
-<text text-anchor="middle" x="317" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/tests/test_io_dense.cpp</text>
+<polygon fill="white" stroke="#666666" points="381.5,-30 252.5,-30 252.5,0 381.5,0 381.5,-30"/>
+<text text-anchor="start" x="260.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/tmp/Numina/tests/test</text>
+<text text-anchor="middle" x="317" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_io_dense.cpp</text>
 </a>
 </g>
 </g>

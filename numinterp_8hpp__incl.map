@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/numinterp.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/numinterp.hpp">
-<area shape="rect" id="Node000001" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="2159,5,2402,60"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/numinterp.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/numinterp.hpp">
+<area shape="rect" id="Node000001" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="2184,5,2376,60"/>
 <area shape="rect" id="Node000002" href="$approxima_8hpp.html" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="2183,108,2378,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2283,60,2283,94,2278,94,2278,60"/>
 <area shape="rect" id="Node000003" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="4530,350,4649,375"/>

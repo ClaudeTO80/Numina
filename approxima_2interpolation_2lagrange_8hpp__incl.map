@@ -1,17 +1,17 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/interpolation/lagrange.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/interpolation/lagrange.hpp">
-<area shape="rect" id="Node000001" title="Barycentric Lagrange polynomial interpolation." alt="" coords="577,5,812,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/interpolation/lagrange.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/interpolation/lagrange.hpp">
+<area shape="rect" id="Node000001" title="Barycentric Lagrange polynomial interpolation." alt="" coords="603,5,786,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,284,88,309"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="577,44,464,55,401,65,336,80,270,99,206,125,146,158,91,198,77,214,66,233,53,272,48,270,61,231,72,211,88,194,143,153,204,121,268,94,334,74,400,60,464,49,577,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="603,43,489,51,423,61,353,75,283,95,215,122,150,156,91,198,77,214,66,233,53,272,48,270,61,231,72,211,88,194,147,151,212,117,282,90,352,70,422,56,488,46,603,38"/>
 <area shape="rect" id="Node000003" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="436,123,607,148"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="633,77,556,118,554,114,631,72"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="695,284,758,309"/>
-<area shape="poly" id="edge22_Node000001_Node000010" title=" " alt="" coords="813,46,897,56,982,70,1055,92,1082,105,1101,121,1114,142,1119,162,1116,181,1106,197,1090,212,1069,226,1015,248,952,266,886,279,772,294,771,289,885,273,951,260,1014,243,1066,221,1086,208,1102,194,1111,179,1114,162,1109,144,1097,124,1079,110,1053,97,981,76,896,61,812,51"/>
+<area shape="poly" id="edge22_Node000001_Node000010" title=" " alt="" coords="787,44,875,53,969,67,1049,90,1080,104,1101,121,1114,142,1119,162,1116,181,1106,197,1090,212,1069,226,1015,248,952,266,886,279,772,294,771,289,885,273,951,260,1014,243,1066,221,1086,208,1102,194,1111,179,1114,162,1109,144,1097,124,1077,108,1048,95,967,73,874,58,786,49"/>
 <area shape="rect" id="Node000014" title=" " alt="" coords="755,203,826,229"/>
 <area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="700,74,708,111,722,147,742,172,764,193,761,197,738,176,718,149,703,112,695,75"/>
 <area shape="rect" id="Node000015" title=" " alt="" coords="669,203,731,229"/>
 <area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="685,75,678,110,679,148,692,190,687,191,673,148,673,110,680,74"/>
 <area shape="rect" id="Node000016" href="$approxima_2core_2policies_8hpp.html" title="Policies for extrapolation and spline end conditions." alt="" coords="943,123,1087,148"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="811,72,963,116,961,121,809,77"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="787,65,963,116,961,121,786,70"/>
 <area shape="rect" id="Node000017" href="$approxima_2kernels_2barycentric_8hpp.html" title="Compiled double&#45;precision kernels for barycentric Lagrange interpolation." alt="" coords="732,123,919,148"/>
 <area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="743,73,799,112,796,117,740,77"/>
 <area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="436,146,273,166,198,181,145,198,120,214,98,234,64,275,60,271,94,231,117,210,143,194,196,176,272,161,435,141"/>

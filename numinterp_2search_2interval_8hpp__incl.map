@@ -1,11 +1,11 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/search/interval.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/search/interval.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima interval search." alt="" coords="51,5,242,75"/>
-<area shape="rect" id="Node000002" href="$approxima_2search_2interval_8hpp.html" title="Binary search for the interval that contains a query point." alt="" coords="36,123,257,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,75,149,109,144,109,144,75"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,196,91,221"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="132,150,77,190,74,186,129,146"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="115,196,178,221"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="149,148,149,182,144,182,144,148"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="202,196,273,221"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="163,146,213,185,210,189,160,150"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/search/interval.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/search/interval.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima interval search." alt="" coords="35,5,258,60"/>
+<area shape="rect" id="Node000002" href="$approxima_2search_2interval_8hpp.html" title="Binary search for the interval that contains a query point." alt="" coords="36,108,257,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,60,149,94,144,94,144,60"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,181,91,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="132,136,77,175,74,171,129,131"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="115,181,178,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="149,134,149,168,144,168,144,134"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="202,181,273,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="163,131,213,170,210,175,160,135"/>
 </map>

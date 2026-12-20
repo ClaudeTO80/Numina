@@ -1,9 +1,9 @@
 <map id="numina/quadrature/dispatch.hpp" name="numina/quadrature/dispatch.hpp">
-<area shape="rect" id="Node000001" title="Public 1D quadrature API: chooses QUADPACK when it is linked." alt="" coords="86,5,319,31"/>
-<area shape="rect" id="Node000002" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="115,79,290,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,44,205,79,200,79,200,44"/>
-<area shape="rect" id="Node000003" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="5,152,189,192"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,114,124,154,121,150,175,110"/>
-<area shape="rect" id="Node000004" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="213,152,405,192"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="231,110,285,150,282,154,228,114"/>
+<area shape="rect" id="Node000001" title="Public 1D quadrature API: chooses QUADPACK when it is linked." alt="" coords="72,5,305,31"/>
+<area shape="rect" id="Node000002" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="101,79,276,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,44,191,79,186,79,186,44"/>
+<area shape="rect" id="Node000003" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="5,152,177,192"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="165,115,116,154,113,150,162,111"/>
+<area shape="rect" id="Node000004" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="201,152,373,192"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="216,111,265,150,262,154,212,115"/>
 </map>

@@ -1,9 +1,9 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/data/sample_set.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/data/sample_set.hpp">
-<area shape="rect" id="Node000001" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="509,5,689,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/data/sample_set.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/data/sample_set.hpp">
+<area shape="rect" id="Node000001" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="508,5,689,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,196,88,221"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,43,425,49,328,62,226,86,177,104,131,125,93,154,64,187,60,183,89,150,128,120,175,99,225,81,327,56,424,43,508,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,43,424,49,327,62,226,86,177,104,131,125,93,154,64,187,60,183,89,150,128,120,175,99,225,81,326,56,424,43,508,38"/>
 <area shape="rect" id="Node000003" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="141,123,272,148"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="509,65,269,122,267,117,508,60"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="508,65,269,122,267,117,507,60"/>
 <area shape="rect" id="Node000006" href="$approxima_2core_2concepts_8hpp.html" title="Concepts describing coordinate and ordinate types accepted by Approxima." alt="" coords="409,123,561,148"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="559,77,512,116,509,111,556,73"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="695,196,758,221"/>
@@ -13,7 +13,7 @@
 <area shape="rect" id="Node000013" title=" " alt="" coords="746,123,817,148"/>
 <area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="666,72,748,114,745,119,663,77"/>
 <area shape="rect" id="Node000014" title=" " alt="" coords="841,123,903,148"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="690,69,828,116,827,121,688,74"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="691,70,828,116,826,121,689,75"/>
 <area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="182,150,86,193,84,188,180,146"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="112,196,171,221"/>
 <area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="198,150,163,188,159,184,194,147"/>

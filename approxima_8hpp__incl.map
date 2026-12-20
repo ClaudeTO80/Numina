@@ -1,41 +1,41 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/approxima.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/approxima.hpp">
-<area shape="rect" id="Node000001" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="2156,5,2405,60"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/approxima.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/approxima.hpp">
+<area shape="rect" id="Node000001" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="2181,5,2380,60"/>
 <area shape="rect" id="Node000002" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="4530,277,4649,302"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2405,33,2864,39,3498,53,4134,74,4400,88,4601,105,4672,109,4738,107,4852,99,4904,103,4954,117,5003,146,5052,194,5058,207,5056,218,5047,229,5032,237,4988,252,4929,264,4791,280,4663,288,4663,283,4790,275,4928,259,4986,247,5030,233,5043,224,5051,216,5053,207,5048,198,5000,150,4952,122,4904,108,4852,104,4738,112,4672,115,4600,111,4399,94,4134,79,3498,58,2864,45,2405,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2380,32,2828,39,3470,52,4122,74,4395,88,4601,105,4672,109,4738,107,4852,99,4904,103,4954,117,5003,146,5052,194,5058,207,5056,218,5047,229,5032,237,4988,252,4929,264,4791,280,4663,288,4663,283,4790,275,4928,259,4986,247,5030,233,5043,224,5051,216,5053,207,5048,198,5000,150,4952,122,4904,108,4852,104,4738,112,4672,115,4600,111,4394,93,4122,79,3470,57,2828,44,2380,38"/>
 <area shape="rect" id="Node000006" href="$approxima_2core_2concepts_8hpp.html" title="Concepts describing coordinate and ordinate types accepted by Approxima." alt="" coords="172,277,312,302"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="2156,38,1700,45,1092,59,528,81,323,95,202,111,142,123,93,133,73,142,53,155,34,173,16,197,9,216,12,232,24,245,43,256,97,272,158,281,158,286,96,277,41,261,20,249,7,234,3,216,11,195,30,169,50,150,70,137,92,128,141,117,201,105,323,89,528,76,1092,54,1700,40,2156,33"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="2181,38,1735,45,1118,59,538,80,327,94,202,111,142,123,93,133,73,142,53,155,34,173,16,197,9,216,12,232,24,245,43,256,97,272,158,281,158,286,96,277,41,261,20,249,7,234,3,216,11,195,30,169,50,150,70,137,92,128,141,117,201,105,326,89,538,75,1118,53,1735,39,2181,33"/>
 <area shape="rect" id="Node000012" href="$approxima_2core_2policies_8hpp.html" title="Policies for extrapolation and spline end conditions." alt="" coords="1700,277,1832,302"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="2156,37,1753,42,1237,54,992,63,784,75,636,91,590,100,569,110,561,124,561,140,566,158,576,176,599,205,614,219,635,227,670,235,769,246,896,254,1039,259,1475,267,1686,280,1686,285,1475,272,1039,264,896,259,768,251,669,240,634,232,611,224,595,209,571,179,561,160,555,141,556,123,565,106,589,95,635,86,784,70,992,58,1237,48,1752,37,2156,32"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="2181,37,1786,41,1261,53,1008,62,793,75,638,91,591,100,569,110,561,124,561,140,566,158,576,176,599,205,614,219,635,227,670,235,769,246,896,254,1039,259,1475,267,1686,280,1686,285,1475,272,1039,264,896,259,768,251,669,240,634,232,611,224,595,209,571,179,561,160,555,141,556,123,565,106,590,95,637,86,792,70,1008,57,1261,48,1786,36,2181,32"/>
 <area shape="rect" id="Node000013" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="2542,196,2701,221"/>
 <area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="2333,58,2588,187,2586,192,2331,63"/>
 <area shape="rect" id="Node000017" href="$approxima_2data_2grid__nd_8hpp.html" title="Regular N&#45;dimensional grid of values with one coordinate axis per dimension." alt="" coords="374,196,504,221"/>
-<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="2155,36,1762,37,1252,46,1004,56,787,69,620,87,562,98,524,110,502,125,482,145,454,185,449,182,478,141,498,121,522,106,561,93,619,82,786,64,1004,50,1252,41,1762,32,2155,31"/>
+<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="2181,36,1795,37,1277,46,1021,55,796,68,623,86,563,98,524,110,502,125,482,145,454,185,449,182,478,141,498,121,522,106,562,93,622,81,795,63,1021,50,1276,40,1795,32,2181,31"/>
 <area shape="rect" id="Node000020" href="$approxima_2interpolation_2interface_8hpp.html" title="Concepts and free&#45;function entry points shared by all interpolators." alt="" coords="4680,196,4875,221"/>
-<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="2405,33,2816,39,3373,53,3928,74,4159,89,4334,105,4444,123,4553,146,4726,190,4725,195,4552,151,4443,128,4333,111,4158,94,3928,80,3373,58,2816,45,2405,38"/>
+<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="2380,32,2782,39,3347,52,3917,74,4154,88,4334,105,4444,123,4553,146,4726,190,4725,195,4552,151,4443,128,4333,111,4154,93,3916,79,3347,57,2782,44,2380,38"/>
 <area shape="rect" id="Node000021" href="$approxima_2interpolation_2linear_8hpp.html" title="Piecewise linear interpolation over an ordered set of samples." alt="" coords="1980,115,2154,141"/>
 <area shape="poly" id="edge32_Node000001_Node000021" title=" " alt="" coords="2221,63,2107,112,2104,108,2219,58"/>
 <area shape="rect" id="Node000023" href="$approxima_2interpolation_2lagrange_8hpp.html" title="Barycentric Lagrange polynomial interpolation." alt="" coords="1270,115,1464,141"/>
-<area shape="poly" id="edge42_Node000001_Node000023" title=" " alt="" coords="2156,49,1479,118,1478,113,2155,44"/>
+<area shape="poly" id="edge42_Node000001_Node000023" title=" " alt="" coords="2181,47,1479,118,1478,113,2181,41"/>
 <area shape="rect" id="Node000026" href="$approxima_2interpolation_2newton_8hpp.html" title="Newton divided&#45;difference interpolating polynomial." alt="" coords="580,115,765,141"/>
-<area shape="poly" id="edge52_Node000001_Node000026" title=" " alt="" coords="2156,44,779,123,779,118,2155,39"/>
+<area shape="poly" id="edge52_Node000001_Node000026" title=" " alt="" coords="2181,42,779,123,779,118,2181,37"/>
 <area shape="rect" id="Node000027" href="$approxima_2interpolation_2spline_8hpp.html" title="Cubic spline interpolation with natural, clamped, not&#45;a&#45;knot or periodic boundaries." alt="" coords="1059,115,1235,141"/>
-<area shape="poly" id="edge58_Node000001_Node000027" title=" " alt="" coords="2156,42,1755,65,1507,85,1258,111,1222,116,1221,110,1257,105,1507,79,1755,60,2155,37"/>
+<area shape="poly" id="edge58_Node000001_Node000027" title=" " alt="" coords="2181,41,1777,64,1519,84,1258,111,1222,116,1221,110,1257,105,1518,78,1777,58,2181,35"/>
 <area shape="rect" id="Node000029" href="$approxima_2interpolation_2pchip_8hpp.html" title="Monotone piecewise cubic Hermite interpolation (PCHIP)." alt="" coords="1705,115,1877,141"/>
-<area shape="poly" id="edge69_Node000001_Node000029" title=" " alt="" coords="2156,60,1865,115,1864,110,2155,55"/>
+<area shape="poly" id="edge69_Node000001_Node000029" title=" " alt="" coords="2181,55,1865,115,1864,110,2180,50"/>
 <area shape="rect" id="Node000030" href="$approxima_2interpolation_2akima_8hpp.html" title="Akima cubic interpolation: C1 piecewise cubic that avoids overshoot near outliers." alt="" coords="2591,115,2770,141"/>
-<area shape="poly" id="edge79_Node000001_Node000030" title=" " alt="" coords="2393,57,2619,110,2618,115,2392,63"/>
+<area shape="poly" id="edge79_Node000001_Node000030" title=" " alt="" coords="2380,54,2619,110,2618,115,2379,60"/>
 <area shape="rect" id="Node000031" href="$approxima_2multidimensional_2multilinear_8hpp.html" title="Multilinear interpolation on a regular N&#45;dimensional grid." alt="" coords="214,115,453,141"/>
-<area shape="poly" id="edge89_Node000001_Node000031" title=" " alt="" coords="2155,38,1857,43,1440,55,960,76,714,92,473,111,422,116,421,111,472,105,713,86,960,71,1440,50,1857,38,2155,32"/>
+<area shape="poly" id="edge89_Node000001_Node000031" title=" " alt="" coords="2181,37,1890,42,1468,54,975,76,721,91,473,111,422,116,421,111,472,105,721,86,975,70,1468,49,1890,37,2181,32"/>
 <area shape="rect" id="Node000032" href="$least__squares_8hpp.html" title="Polynomial least&#45;squares approximation of sample sets." alt="" coords="2966,108,3120,148"/>
-<area shape="poly" id="edge96_Node000001_Node000032" title=" " alt="" coords="2406,47,2953,113,2952,118,2405,52"/>
+<area shape="poly" id="edge96_Node000001_Node000032" title=" " alt="" coords="2380,43,2953,113,2953,118,2380,49"/>
 <area shape="rect" id="Node000034" href="$minimax_8hpp.html" title="Discrete uniform (minimax) polynomial approximation by the Remez exchange algorithm." alt="" coords="3568,115,3774,141"/>
-<area shape="poly" id="edge116_Node000001_Node000034" title=" " alt="" coords="2406,37,2889,62,3197,81,3507,105,3566,111,3565,116,3507,111,3196,87,2889,67,2405,42"/>
+<area shape="poly" id="edge116_Node000001_Node000034" title=" " alt="" coords="2380,36,2865,60,3184,80,3507,105,3566,111,3565,116,3507,111,3184,86,2865,66,2380,41"/>
 <area shape="rect" id="Node000035" href="$orthogonal_8hpp.html" title="Least&#45;squares approximation in a basis of discrete orthogonal polynomials." alt="" coords="4103,115,4322,141"/>
-<area shape="poly" id="edge128_Node000001_Node000035" title=" " alt="" coords="2405,37,4089,118,4089,123,2405,43"/>
+<area shape="poly" id="edge128_Node000001_Node000035" title=" " alt="" coords="2380,36,4089,118,4089,123,2380,41"/>
 <area shape="rect" id="Node000037" href="$rational_8hpp.html" title="Rational approximation R(x) = P(x) / Q(x) of a sample set, with Lawson reweighting." alt="" coords="3296,115,3494,141"/>
-<area shape="poly" id="edge142_Node000001_Node000037" title=" " alt="" coords="2406,42,3282,115,3282,120,2405,47"/>
+<area shape="poly" id="edge142_Node000001_Node000037" title=" " alt="" coords="2380,40,3283,115,3282,120,2380,45"/>
 <area shape="rect" id="Node000038" href="$batch_8hpp.html" title="Evaluation of one interpolator at many query points." alt="" coords="4950,196,5037,221"/>
-<area shape="poly" id="edge154_Node000001_Node000038" title=" " alt="" coords="2405,33,2838,41,3430,55,4023,76,4269,90,4457,105,4593,124,4727,147,4938,191,4937,197,4726,152,4592,129,4456,111,4269,95,4022,82,3430,60,2838,46,2405,38"/>
+<area shape="poly" id="edge154_Node000001_Node000038" title=" " alt="" coords="2380,33,2802,40,3403,54,4011,76,4265,90,4457,105,4593,124,4727,147,4938,191,4937,197,4726,152,4592,129,4456,111,4264,95,4010,81,3403,60,2802,45,2380,38"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="2668,357,2751,383"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="4549,305,4510,312,4345,328,4127,340,3605,358,3100,367,2765,371,2765,366,3100,362,3605,353,4127,335,4345,322,4509,307,4548,299"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="4560,357,4619,383"/>

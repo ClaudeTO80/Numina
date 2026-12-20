@@ -1,13 +1,6 @@
 var searchData=
 [
-  ['kaiser_0',['Kaiser',['../stream__filter_8hpp.html#a126f790dc3f152b18f6e4fbd4e06b1f4aec0971fb900874b1c59179d9cd336878',1,'numina::spectrum']]],
-  ['kaiser_5fbeta_1',['kaiser_beta',['../classnumina_1_1spectrum_1_1StreamFilter.html#a14640f1c2e2c395428d0c18bc3f5a742',1,'numina::spectrum::StreamFilter']]],
-  ['kaiser_5ftaps_2',['kaiser_taps',['../classnumina_1_1spectrum_1_1StreamFilter.html#a4935d3434e8628dcd992d408a37792c0',1,'numina::spectrum::StreamFilter']]],
-  ['kalignment_3',['kAlignment',['../aligned__allocator_8hpp.html#a28f957a13c77fa03b4e6650877966774',1,'numina::matrix']]],
-  ['karenaalignment_4',['kArenaAlignment',['../arena_8hpp.html#a194a4e6ff5f79fc7cca0833fcf0fb62f',1,'numina::matrix']]],
-  ['kernel_5',['kernel',['../structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#aaf189a5d3df34fbf96daaa3833b4c7dd',1,'numina::spectrum::FFTPlan::Impl']]],
-  ['key_6',['key',['../structnumina_1_1io_1_1harwell__boeing_1_1WriteOptions.html#ab20e12356ba9c365e49fde32a63d725c',1,'numina::io::harwell_boeing::WriteOptions']]],
-  ['krylovmethod_7',['KrylovMethod',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487',1,'numina::linalg']]],
-  ['krylovoptions_8',['KrylovOptions',['../structnumina_1_1linalg_1_1KrylovOptions.html',1,'numina::linalg']]],
-  ['krylovreport_9',['KrylovReport',['../structnumina_1_1linalg_1_1KrylovReport.html',1,'numina::linalg']]]
+  ['jacobian_0',['Sparse Jacobian',['../index.html#autotoc_md8',1,'']]],
+  ['jacobian_5frefreshes_1',['jacobian_refreshes',['../structnumina_1_1ode_1_1Stats.html#a7f2fbf12f7a982323256a17dd5c3123c',1,'numina::ode::Stats']]],
+  ['jacobians_2',['jacobians',['../structnumina_1_1ode_1_1Stats.html#a09b4cdf2085cd0a4064eb6cc8143ad8d',1,'numina::ode::Stats']]]
 ];

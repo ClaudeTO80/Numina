@@ -1,4 +1,4 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima" name="/home/claude/numina/modules/interpolation/include/approxima">
+<map id="/tmp/Numina/modules/interpolation/include/approxima" name="/tmp/Numina/modules/interpolation/include/approxima">
 <area shape="rect" id="node2" href="dir_7c42a5368948889795294a0f3e699818.html" title="approximation" alt="" coords="352,136,469,161"/>
 <area shape="poly" id="edge5" href="dir_000000_000001.html" alt="" coords="285,86,375,128,372,132,283,90"/>
 <area shape="rect" id="edge5-headlabel" href="dir_000000_000001.html" title="4" alt="" coords="369,113,378,128"/>
@@ -28,8 +28,8 @@
 <area shape="poly" id="edge9" href="dir_000019_000022.html" alt="" coords="103,160,143,198,139,202,100,164"/>
 <area shape="rect" id="edge9-headlabel" href="dir_000019_000022.html" title="1" alt="" coords="139,183,148,198"/>
 <area shape="rect" id="node8" href="dir_9458792369044fc35e850202e2c91d78.html" title="search" alt="" coords="38,209,103,235"/>
-<area shape="poly" id="edge12" href="dir_000019_000033.html" alt="" coords="89,162,80,197,75,196,84,161"/>
-<area shape="rect" id="edge12-headlabel" href="dir_000019_000033.html" title="2" alt="" coords="82,187,91,201"/>
+<area shape="poly" id="edge12" href="dir_000019_000034.html" alt="" coords="89,162,80,197,75,196,84,161"/>
+<area shape="rect" id="edge12-headlabel" href="dir_000019_000034.html" title="2" alt="" coords="82,187,91,201"/>
 <area shape="poly" id="edge13" href="dir_000026_000005.html" alt="" coords="276,160,295,181,313,208,323,239,326,269,321,269,317,240,308,210,291,184,272,164"/>
 <area shape="rect" id="edge13-headlabel" href="dir_000026_000005.html" title="1" alt="" coords="327,257,337,271"/>
 <area shape="poly" id="edge14" href="dir_000026_000007.html" alt="" coords="265,161,271,195,266,196,260,162"/>

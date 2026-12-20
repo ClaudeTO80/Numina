@@ -1,25 +1,25 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/approximation/minimax.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/approximation/minimax.hpp">
-<area shape="rect" id="Node000001" title="Discrete uniform (minimax) polynomial approximation by the Remez exchange algorithm." alt="" coords="630,5,877,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/approximation/minimax.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/approximation/minimax.hpp">
+<area shape="rect" id="Node000001" title="Discrete uniform (minimax) polynomial approximation by the Remez exchange algorithm." alt="" coords="656,5,851,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="499,196,584,221"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="631,66,541,92,506,107,485,124,480,140,485,156,498,171,514,186,511,190,494,175,481,158,475,140,480,121,503,103,539,87,629,61"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="656,61,552,87,510,105,485,124,480,140,485,156,498,171,514,186,511,190,494,175,481,158,475,140,480,121,508,100,551,82,655,55"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="421,269,483,295"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="631,58,590,69,549,83,509,101,474,125,451,146,437,167,431,191,433,221,444,256,439,257,428,222,426,190,432,164,447,142,470,121,507,96,547,78,588,63,629,53"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="657,53,611,63,563,77,516,98,474,125,451,146,437,167,431,191,433,221,444,256,439,257,428,222,426,190,432,164,447,142,470,121,513,93,561,72,609,58,655,48"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="5,269,85,295"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="630,62,526,82,406,110,281,149,160,198,110,229,69,262,66,258,107,225,157,194,279,144,405,105,525,76,629,57"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="656,57,551,77,424,106,290,146,223,170,160,198,110,229,69,262,66,258,107,225,157,194,221,166,288,141,423,100,549,71,655,52"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="609,196,679,221"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="733,76,661,186,657,183,729,73"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="813,269,896,295"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="770,74,847,255,842,257,765,76"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="1148,196,1207,221"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="861,72,996,120,1143,187,1141,192,994,125,860,77"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="852,69,996,120,1143,187,1141,192,994,125,850,74"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="703,196,766,221"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="752,75,740,183,735,182,747,75"/>
 <area shape="rect" id="Node000009" href="$common_8hpp.html" title="Shared numerics for the polynomial and rational approximants." alt="" coords="847,123,953,148"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="808,73,872,113,869,117,805,77"/>
 <area shape="rect" id="Node000011" href="$approxima_2core_2policies_8hpp.html" title="Policies for extrapolation and spline end conditions." alt="" coords="1231,196,1375,221"/>
-<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="877,72,1043,120,1257,189,1255,194,1042,125,876,77"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="851,65,1043,120,1257,189,1255,194,1042,125,850,70"/>
 <area shape="rect" id="Node000012" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="943,196,1073,221"/>
-<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="878,69,925,91,967,121,990,151,1004,182,999,184,985,153,963,125,922,95,876,74"/>
+<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="852,60,912,84,941,101,967,121,990,151,1004,182,999,184,985,153,963,125,938,105,910,89,850,65"/>
 <area shape="rect" id="Node000014" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="495,123,665,148"/>
 <area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="692,77,615,118,612,114,689,72"/>
 <area shape="poly" id="edge9_Node000009_Node000002" title=" " alt="" coords="847,150,598,198,597,193,846,144"/>

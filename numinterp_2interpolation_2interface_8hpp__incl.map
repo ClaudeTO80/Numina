@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/interface.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/interface.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima interpolation interface." alt="" coords="205,5,435,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/interface.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/interface.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima interpolation interface." alt="" coords="230,5,410,75"/>
 <area shape="rect" id="Node000002" href="$approxima_2interpolation_2interface_8hpp.html" title="Concepts and free&#45;function entry points shared by all interpolators." alt="" coords="231,123,409,163"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="323,75,323,108,317,108,317,75"/>
 <area shape="rect" id="Node000003" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="115,211,245,236"/>

@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/pchip.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/interpolation/pchip.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima PCHIP interpolator." alt="" coords="537,5,767,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/pchip.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/interpolation/pchip.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima PCHIP interpolator." alt="" coords="562,5,742,75"/>
 <area shape="rect" id="Node000002" href="$approxima_2interpolation_2pchip_8hpp.html" title="Monotone piecewise cubic Hermite interpolation (PCHIP)." alt="" coords="563,123,741,163"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="655,75,655,108,649,108,649,75"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="96,357,179,383"/>

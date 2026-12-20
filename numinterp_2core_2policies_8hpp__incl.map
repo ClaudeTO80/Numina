@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/core/policies.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/core/policies.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima policies." alt="" coords="21,5,197,75"/>
-<area shape="rect" id="Node000002" href="$approxima_2core_2policies_8hpp.html" title="Policies for extrapolation and spline end conditions." alt="" coords="5,123,212,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,75,111,109,106,109,106,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/core/policies.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/core/policies.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima policies." alt="" coords="5,5,212,60"/>
+<area shape="rect" id="Node000002" href="$approxima_2core_2policies_8hpp.html" title="Policies for extrapolation and spline end conditions." alt="" coords="5,108,212,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,60,111,94,106,94,106,60"/>
 </map>

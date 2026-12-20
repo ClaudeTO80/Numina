@@ -1,132 +1,157 @@
 <map id="numina/error.hpp" name="numina/error.hpp">
-<area shape="rect" id="Node000001" title="Error codes shared by the Numina storage layer." alt="" coords="1547,5,1680,31"/>
-<area shape="rect" id="Node000002" href="$test__dense__ops_8cpp.html" title="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers." alt="" coords="261,255,451,295"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1533,21,1362,22,1130,30,865,48,730,62,598,81,545,87,498,89,416,90,379,96,345,109,311,132,278,168,273,179,272,190,282,212,302,234,326,252,323,256,299,238,278,215,267,191,268,178,274,165,308,128,342,104,378,91,415,85,498,83,545,82,597,76,729,57,864,43,1129,24,1362,17,1533,16"/>
-<area shape="rect" id="Node000003" href="$test__storage_8cpp.html" title="Unit tests for the dense storage layer (no external dependencies)." alt="" coords="288,167,459,207"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1533,23,1391,27,1205,36,995,54,784,81,687,100,590,124,432,169,431,164,589,119,686,95,784,76,995,48,1204,31,1391,22,1533,18"/>
-<area shape="rect" id="Node000004" href="$arena_8hpp.html" title="Fixed&#45;capacity linear arena with checkpoints, for temporary buffers." alt="" coords="1651,86,1791,111"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1642,37,1707,84,1704,88,1639,41"/>
-<area shape="rect" id="Node000007" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="1843,174,2039,199"/>
-<area shape="poly" id="edge86_Node000001_Node000007" title=" " alt="" coords="1681,32,1742,50,1804,76,1843,100,1879,126,1931,172,1928,176,1875,130,1840,104,1801,81,1740,55,1679,37"/>
-<area shape="rect" id="Node000012" href="$ginkgo_8hpp.html" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="1411,262,1616,287"/>
-<area shape="poly" id="edge45_Node000001_Node000012" title=" " alt="" coords="1617,45,1611,120,1601,165,1584,208,1559,240,1532,264,1529,260,1555,237,1579,205,1596,163,1605,119,1611,44"/>
-<area shape="rect" id="Node000013" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="1687,343,1865,383"/>
-<area shape="poly" id="edge46_Node000001_Node000013" title=" " alt="" coords="1600,44,1546,120,1516,167,1501,186,1479,209,1456,223,1435,230,1417,238,1401,256,1394,276,1395,284,1401,293,1419,307,1446,319,1519,338,1605,350,1687,356,1687,361,1605,355,1518,343,1444,325,1416,312,1397,296,1390,286,1388,275,1396,253,1414,234,1433,225,1454,218,1476,205,1497,183,1511,164,1542,117,1596,41"/>
-<area shape="rect" id="Node000014" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="2769,343,2945,383"/>
-<area shape="poly" id="edge51_Node000001_Node000014" title=" " alt="" coords="1694,26,1859,47,2050,76,2122,85,2191,90,2320,88,2438,79,2548,72,2600,72,2651,77,2701,86,2750,103,2798,126,2846,158,2894,200,2942,253,2949,265,2950,279,2938,303,2916,326,2891,345,2888,340,2913,322,2934,300,2945,278,2944,267,2938,256,2890,204,2843,162,2795,131,2748,107,2699,92,2650,82,2600,78,2548,77,2439,84,2321,93,2191,95,2122,91,2049,81,1858,53,1694,31"/>
-<area shape="rect" id="Node000016" href="$spectra_8hpp.html" title="Partial eigenproblems on Numina storage, computed by the Spectra library." alt="" coords="555,262,765,287"/>
-<area shape="poly" id="edge52_Node000001_Node000016" title=" " alt="" coords="1565,37,1430,81,1330,118,1253,150,1175,179,1073,209,732,265,731,259,1071,204,1173,174,1251,145,1328,113,1428,76,1563,32"/>
-<area shape="rect" id="Node000018" href="$suitesparse_8hpp.html" title="Sparse Cholesky solver on top of SuiteSparse CHOLMOD." alt="" coords="2669,262,2905,287"/>
-<area shape="poly" id="edge53_Node000001_Node000018" title=" " alt="" coords="1694,30,1939,76,2408,180,2741,259,2740,265,2406,185,1938,81,1693,36"/>
-<area shape="rect" id="Node000019" href="$umfpack_8hpp.html" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="2425,262,2644,287"/>
-<area shape="poly" id="edge54_Node000001_Node000019" title=" " alt="" coords="1675,31,1853,76,2228,181,2497,259,2496,264,2227,186,1851,81,1673,36"/>
-<area shape="rect" id="Node000025" href="$ordering_8hpp.html" title="Symmetric reordering of sparse matrices: reverse Cuthill&#45;McKee and minimum degree." alt="" coords="1179,262,1336,287"/>
-<area shape="poly" id="edge74_Node000001_Node000025" title=" " alt="" coords="1590,41,1546,81,1516,117,1495,148,1473,178,1438,209,1406,228,1372,243,1308,265,1307,259,1370,238,1404,223,1434,205,1469,174,1491,145,1511,113,1542,77,1586,37"/>
-<area shape="rect" id="Node000027" href="$sparse__compare_8hpp.html" title="Element&#45;wise comparisons of CompressedMatrix, as named functions." alt="" coords="3613,262,3824,287"/>
-<area shape="poly" id="edge85_Node000001_Node000027" title=" " alt="" coords="1694,16,1931,17,2275,25,2676,43,2883,57,3086,76,3232,86,3348,92,3403,100,3460,112,3523,133,3596,164,3632,186,3665,213,3711,260,3707,264,3662,217,3629,190,3593,169,3522,138,3459,118,3402,105,3348,98,3232,92,3085,81,2883,63,2676,48,2274,30,1930,23,1694,22"/>
-<area shape="rect" id="Node000029" href="$blas_8hpp.html" title="Dense BLAS level&#45;3, level&#45;2 and level&#45;1 operations on Numina storage, executed by CBLAS (BLIS)." alt="" coords="25,174,213,199"/>
-<area shape="poly" id="edge41_Node000001_Node000029" title=" " alt="" coords="1533,22,1229,25,823,33,623,41,447,51,311,64,264,72,233,81,199,101,169,127,128,176,124,172,165,123,196,97,231,76,263,67,311,59,447,46,623,35,823,28,1229,19,1533,17"/>
-<area shape="rect" id="Node000030" href="$dense__arith_8hpp.html" title="Arithmetic operators for matrix::DenseMatrix. Only the product uses BLIS." alt="" coords="29,262,208,287"/>
-<area shape="poly" id="edge57_Node000001_Node000030" title=" " alt="" coords="1533,23,1219,29,795,40,400,57,257,69,173,81,121,94,79,107,45,128,14,168,8,187,14,205,28,224,46,238,85,259,82,264,43,243,24,227,10,208,3,187,10,165,42,125,77,102,119,89,171,76,256,63,400,52,795,35,1219,24,1533,18"/>
-<area shape="rect" id="Node000032" href="$lapack_8hpp.html" title="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..." alt="" coords="585,174,789,199"/>
-<area shape="poly" id="edge47_Node000001_Node000032" title=" " alt="" coords="1533,24,1378,30,1188,41,1007,57,933,68,877,81,825,102,775,128,703,176,700,171,773,123,822,97,875,76,932,63,1006,52,1188,35,1378,25,1533,19"/>
-<area shape="rect" id="Node000033" href="$quadpack_8hpp.html" title="QUADPACK backend for 1D quadrature (optional, needs NUMINA_QUADPACK)." alt="" coords="3899,262,4123,287"/>
-<area shape="poly" id="edge50_Node000001_Node000033" title=" " alt="" coords="1694,17,2023,21,2487,31,2955,48,3150,61,3298,76,3401,94,3505,116,3704,169,3871,221,3981,259,3979,265,3869,226,3703,174,3504,121,3400,99,3297,81,3150,66,2955,53,2487,36,2023,26,1694,23"/>
-<area shape="rect" id="Node000034" href="$compare_8hpp.html" title="Element&#45;wise comparisons of DenseMatrix, as named functions." alt="" coords="1264,174,1424,199"/>
-<area shape="poly" id="edge55_Node000001_Node000034" title=" " alt="" coords="1576,39,1495,81,1418,132,1360,176,1357,172,1415,128,1492,76,1574,34"/>
-<area shape="rect" id="Node000036" href="$dense__matrix_8hpp.html" title="Move&#45;only, column&#45;major dense matrix with padded leading dimension." alt="" coords="888,86,1080,111"/>
-<area shape="poly" id="edge58_Node000001_Node000036" title=" " alt="" coords="1534,32,1076,89,1076,83,1533,27"/>
-<area shape="rect" id="Node000038" href="$detail_8hpp.html" title="Shared helpers for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="3181,174,3337,199"/>
-<area shape="poly" id="edge70_Node000001_Node000038" title=" " alt="" coords="1694,16,1973,17,2354,24,2551,32,2735,42,2892,57,3011,76,3079,96,3144,123,3240,171,3238,176,3142,128,3077,101,3010,81,2892,62,2734,48,2551,37,2354,30,1973,23,1694,22"/>
-<area shape="rect" id="Node000039" href="$adaptive_8hpp.html" title="Globally adaptive 1D quadrature, on finite and infinite intervals." alt="" coords="3899,174,4133,199"/>
-<area shape="poly" id="edge75_Node000001_Node000039" title=" " alt="" coords="1694,16,2205,17,2943,23,3308,30,3624,40,3854,56,3926,65,3964,76,3987,98,4002,125,4017,173,4012,175,3997,127,3982,101,3961,81,3925,70,3853,61,3623,46,3308,35,2943,28,2205,22,1694,22"/>
-<area shape="rect" id="Node000044" href="$tanh__sinh_8hpp.html" title="Tanh&#45;sinh (double exponential) quadrature on a finite interval." alt="" coords="3772,79,3951,119"/>
-<area shape="poly" id="edge82_Node000001_Node000044" title=" " alt="" coords="1694,18,2689,35,3294,52,3547,63,3739,76,3772,80,3771,85,3738,81,3547,68,3294,57,2689,40,1693,23"/>
-<area shape="rect" id="Node000005" href="$test__alloc_8cpp.html" title="Counts the heap allocations made by Numina&#39;s operations after warm&#45;up." alt="" coords="992,255,1155,295"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1684,119,1574,164,1437,209,1362,227,1303,237,1167,257,1155,260,1154,254,1166,252,1302,232,1361,222,1435,204,1572,159,1682,114"/>
-<area shape="rect" id="Node000006" href="$test__arena_8cpp.html" title="Tests for the fixed&#45;capacity arena and its use in sparse assembly." alt="" coords="1640,255,1803,295"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="1724,125,1724,255,1719,255,1719,125"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1765,114,1913,171,1911,176,1763,119"/>
-<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="1830,196,1530,217,1348,235,1167,257,1155,259,1154,254,1166,252,1348,230,1529,212,1830,191"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="1900,207,1771,257,1769,252,1898,202"/>
-<area shape="rect" id="Node000008" href="$test__backends_8cpp.html" title="Integration tests for the Ginkgo and CHOLMOD bindings." alt="" coords="2297,431,2479,471"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="2053,188,2142,195,2233,206,2312,225,2342,238,2363,253,2379,273,2389,296,2399,345,2399,393,2395,430,2389,430,2394,393,2394,346,2384,298,2374,276,2359,257,2339,242,2310,230,2232,212,2142,200,2053,194"/>
-<area shape="rect" id="Node000009" href="$test__ordering_8cpp.html" title="Unit tests for reverse Cuthill&#45;McKee, minimum degree, fill counting and symmetric permutation...." alt="" coords="1262,343,1437,383"/>
-<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="1917,210,1861,257,1840,279,1830,288,1816,297,1785,308,1745,318,1645,335,1437,358,1436,352,1644,330,1744,313,1784,303,1814,292,1827,284,1836,275,1857,253,1914,206"/>
-<area shape="rect" id="Node000010" href="$test__sparse_8cpp.html" title="Unit tests for CompressedMatrix (CSR/CSC). No external dependencies." alt="" coords="2186,255,2350,295"/>
-<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="1999,200,2197,252,2196,257,1997,205"/>
-<area shape="rect" id="Node000011" href="$test__sparse__arith_8cpp.html" title="Tests for the scalar operators of CompressedMatrix (no external dependencies)." alt="" coords="1943,343,2145,383"/>
-<area shape="poly" id="edge12_Node000007_Node000011" title=" " alt="" coords="1946,213,1953,252,1969,293,1991,320,2016,340,2012,345,1987,323,1964,296,1947,254,1940,214"/>
-<area shape="poly" id="edge13_Node000007_Node000012" title=" " alt="" coords="1871,205,1571,265,1570,259,1870,200"/>
-<area shape="poly" id="edge17_Node000007_Node000013" title=" " alt="" coords="1928,213,1898,253,1861,297,1804,345,1801,341,1857,293,1894,250,1924,209"/>
-<area shape="poly" id="edge18_Node000007_Node000014" title=" " alt="" coords="2053,185,2283,186,2554,195,2682,203,2791,215,2873,231,2901,241,2918,253,2925,264,2927,277,2920,301,2902,325,2882,344,2879,341,2898,321,2915,299,2922,276,2920,266,2914,257,2898,246,2872,237,2791,221,2682,209,2554,200,2282,192,2053,190"/>
-<area shape="poly" id="edge20_Node000007_Node000016" title=" " alt="" coords="1830,196,1285,223,992,240,778,257,724,265,723,259,777,252,991,235,1285,217,1829,190"/>
-<area shape="poly" id="edge22_Node000007_Node000018" title=" " alt="" coords="2054,194,2328,218,2656,252,2712,259,2711,265,2656,257,2328,223,2053,199"/>
-<area shape="poly" id="edge25_Node000007_Node000019" title=" " alt="" coords="2035,199,2407,252,2458,259,2457,265,2406,257,2034,204"/>
-<area shape="rect" id="Node000020" href="$harwell__boeing_8hpp.html" title="Read and write sparse matrices in the Harwell&#45;Boeing (compressed column) format." alt="" coords="3029,262,3248,287"/>
-<area shape="poly" id="edge28_Node000007_Node000020" title=" " alt="" coords="2053,191,2454,215,2960,252,3037,259,3036,265,2960,257,2453,220,2053,197"/>
-<area shape="rect" id="Node000022" href="$matrix__market_8hpp.html" title="Read and write sparse matrices in the NIST Matrix Market coordinate format." alt="" coords="3273,262,3487,287"/>
-<area shape="poly" id="edge30_Node000007_Node000022" title=" " alt="" coords="2053,187,2275,193,2575,204,2916,223,3260,252,3315,259,3314,265,3260,257,2915,228,2575,209,2275,198,2053,192"/>
-<area shape="poly" id="edge35_Node000007_Node000025" title=" " alt="" coords="1834,204,1399,257,1337,265,1336,260,1398,252,1833,198"/>
-<area shape="rect" id="Node000026" href="$sparse__arith_8hpp.html" title="Scalar operators for matrix::CompressedMatrix. No BLAS, no external dependency." alt="" coords="1979,262,2162,287"/>
-<area shape="poly" id="edge37_Node000007_Node000026" title=" " alt="" coords="1971,205,2055,260,2052,264,1968,209"/>
-<area shape="poly" id="edge39_Node000007_Node000027" title=" " alt="" coords="2053,189,2669,210,3080,229,3499,252,3613,261,3613,266,3499,257,3080,234,2668,215,2053,194"/>
-<area shape="poly" id="edge14_Node000012_Node000008" title=" " alt="" coords="1538,295,1598,340,1635,362,1676,380,1727,394,1796,406,1966,424,2145,437,2296,444,2296,449,2145,442,1965,430,1796,411,1726,399,1674,385,1633,367,1595,344,1535,299"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="1563,289,1719,340,1717,345,1561,294"/>
-<area shape="poly" id="edge16_Node000013_Node000008" title=" " alt="" coords="1879,376,2297,434,2296,439,1878,381"/>
-<area shape="rect" id="Node000015" href="$test__sparse__direct_8cpp.html" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="2753,431,2961,471"/>
-<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="2860,397,2860,430,2855,430,2855,397"/>
-<area shape="rect" id="Node000017" href="$test__spectra_8cpp.html" title="Tests of the Spectra partial&#45;eigenproblem entry points." alt="" coords="505,343,674,383"/>
-<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="644,300,607,344,603,340,640,296"/>
-<area shape="poly" id="edge23_Node000018_Node000008" title=" " alt="" coords="2749,295,2432,433,2430,428,2747,290"/>
-<area shape="poly" id="edge24_Node000018_Node000014" title=" " alt="" coords="2807,296,2844,340,2839,344,2803,300"/>
-<area shape="poly" id="edge26_Node000019_Node000008" title=" " alt="" coords="2518,299,2406,432,2402,429,2514,296"/>
-<area shape="poly" id="edge27_Node000019_Node000014" title=" " alt="" coords="2592,288,2787,340,2786,345,2590,293"/>
-<area shape="rect" id="Node000021" href="$test__io_8cpp.html" title="Tests for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="3119,343,3281,383"/>
-<area shape="poly" id="edge29_Node000020_Node000021" title=" " alt="" coords="3157,297,3188,341,3184,344,3153,300"/>
-<area shape="poly" id="edge31_Node000022_Node000021" title=" " alt="" coords="3345,296,3241,345,3239,340,3343,291"/>
-<area shape="rect" id="Node000023" href="$test__io__dense_8cpp.html" title="Tests for the dense Matrix Market array reader and writer." alt="" coords="3356,431,3535,471"/>
-<area shape="poly" id="edge32_Node000022_Node000023" title=" " alt="" coords="3386,300,3394,339,3408,382,3434,429,3429,432,3403,384,3389,341,3381,301"/>
-<area shape="rect" id="Node000024" href="$matrix__market__dense_8hpp.html" title="Read and write dense matrices in the Matrix Market array format." alt="" coords="3417,343,3604,383"/>
-<area shape="poly" id="edge33_Node000022_Node000024" title=" " alt="" coords="3411,293,3483,340,3480,345,3408,297"/>
-<area shape="poly" id="edge34_Node000024_Node000023" title=" " alt="" coords="3490,395,3462,432,3458,429,3486,392"/>
-<area shape="poly" id="edge36_Node000025_Node000009" title=" " alt="" coords="1282,295,1331,341,1327,344,1278,299"/>
-<area shape="poly" id="edge38_Node000026_Node000011" title=" " alt="" coords="2066,301,2053,343,2047,341,2060,300"/>
-<area shape="rect" id="Node000028" href="$test__sparse__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons of CompressedMatrix (sparse_compare.hpp)." alt="" coords="3629,343,3857,383"/>
-<area shape="poly" id="edge40_Node000027_Node000028" title=" " alt="" coords="3728,300,3740,341,3735,343,3723,301"/>
-<area shape="poly" id="edge42_Node000029_Node000002" title=" " alt="" coords="164,202,305,252,303,257,163,207"/>
-<area shape="poly" id="edge43_Node000029_Node000030" title=" " alt="" coords="121,213,121,261,116,261,116,213"/>
-<area shape="rect" id="Node000031" href="$test__dense__arith_8cpp.html" title="Unit tests for the DenseMatrix arithmetic operators (no external dependencies)." alt="" coords="20,343,217,383"/>
-<area shape="poly" id="edge44_Node000030_Node000031" title=" " alt="" coords="121,301,121,342,116,342,116,301"/>
-<area shape="poly" id="edge48_Node000032_Node000002" title=" " alt="" coords="630,205,429,257,428,252,629,200"/>
-<area shape="poly" id="edge49_Node000032_Node000017" title=" " alt="" coords="616,206,576,226,559,239,545,256,539,277,545,300,557,322,572,341,568,344,553,325,540,302,534,277,540,253,555,235,573,221,614,201"/>
-<area shape="rect" id="Node000035" href="$test__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons in compare.hpp (no external dependencies)." alt="" coords="789,255,968,295"/>
-<area shape="poly" id="edge56_Node000034_Node000035" title=" " alt="" coords="1269,204,980,257,969,259,968,254,980,252,1268,199"/>
-<area shape="poly" id="edge61_Node000036_Node000002" title=" " alt="" coords="875,107,805,114,728,126,649,144,573,169,556,178,544,188,516,209,462,236,409,257,407,252,459,231,513,204,541,183,553,174,571,164,648,139,727,121,805,109,874,102"/>
-<area shape="poly" id="edge62_Node000036_Node000003" title=" " alt="" coords="874,116,689,139,478,169,459,172,459,167,477,164,688,134,874,110"/>
-<area shape="poly" id="edge60_Node000036_Node000005" title=" " alt="" coords="1034,115,1068,135,1084,149,1096,165,1103,189,1101,213,1087,255,1082,253,1096,212,1097,189,1091,168,1080,152,1065,139,1031,119"/>
-<area shape="poly" id="edge64_Node000036_Node000012" title=" " alt="" coords="1023,115,1126,158,1253,204,1363,236,1461,259,1460,264,1362,241,1251,209,1124,163,1021,119"/>
-<area shape="poly" id="edge66_Node000036_Node000016" title=" " alt="" coords="1013,118,1034,137,1051,160,1060,184,1058,197,1051,209,730,265,729,259,1048,204,1053,195,1054,185,1047,163,1030,141,1009,122"/>
-<area shape="poly" id="edge69_Node000036_Node000024" title=" " alt="" coords="1094,100,1639,116,2495,125,3030,138,3230,149,3301,156,3349,164,3406,176,3453,188,3474,197,3493,210,3511,228,3529,253,3537,276,3536,301,3523,343,3518,342,3531,300,3532,277,3524,256,3507,232,3489,214,3471,202,3451,193,3405,181,3348,169,3300,161,3229,154,3030,143,2495,130,1639,121,1094,106"/>
-<area shape="poly" id="edge63_Node000036_Node000029" title=" " alt="" coords="874,112,276,169,212,177,211,171,276,164,874,107"/>
-<area shape="poly" id="edge68_Node000036_Node000030" title=" " alt="" coords="875,111,674,133,581,149,516,169,503,178,495,188,486,199,472,209,430,221,357,236,190,265,189,259,356,230,429,216,470,204,482,195,490,185,499,174,514,164,580,144,673,128,874,105"/>
-<area shape="poly" id="edge65_Node000036_Node000032" title=" " alt="" coords="932,118,727,176,726,171,930,113"/>
-<area shape="poly" id="edge67_Node000036_Node000034" title=" " alt="" coords="1046,112,1297,171,1296,177,1045,117"/>
-<area shape="rect" id="Node000037" href="$bench__gemm_8cpp.html" title="Measures the overhead of DenseMatrix storage against raw BLIS gemm." alt="" coords="813,167,1038,207"/>
-<area shape="poly" id="edge59_Node000036_Node000037" title=" " alt="" coords="971,124,941,168,936,165,966,121"/>
-<area shape="poly" id="edge71_Node000038_Node000020" title=" " alt="" coords="3233,210,3157,264,3153,260,3230,205"/>
-<area shape="poly" id="edge72_Node000038_Node000022" title=" " alt="" coords="3288,205,3365,260,3362,264,3285,210"/>
-<area shape="poly" id="edge73_Node000038_Node000024" title=" " alt="" coords="3347,199,3438,221,3476,236,3501,253,3513,274,3518,299,3517,342,3512,342,3513,299,3508,276,3497,256,3474,240,3437,226,3346,204"/>
-<area shape="poly" id="edge76_Node000039_Node000033" title=" " alt="" coords="4017,213,4014,262,4009,261,4012,213"/>
-<area shape="rect" id="Node000040" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="4073,350,4247,375"/>
-<area shape="poly" id="edge77_Node000039_Node000040" title=" " alt="" coords="4066,202,4104,223,4137,253,4150,278,4158,305,4163,350,4158,350,4153,306,4145,280,4133,256,4101,227,4064,207"/>
-<area shape="rect" id="Node000043" href="$dispatch_8hpp.html" title="Public 1D quadrature API: chooses QUADPACK when it is linked." alt="" coords="4198,262,4431,287"/>
-<area shape="poly" id="edge80_Node000039_Node000043" title=" " alt="" coords="4070,201,4275,259,4274,264,4069,206"/>
-<area shape="rect" id="Node000041" href="$test__quadpack_8cpp.html" title="Tests for the QUADPACK backend and the public dispatch. Built only with NUMINA_QUADPACK." alt="" coords="4173,431,4357,471"/>
-<area shape="poly" id="edge78_Node000040_Node000041" title=" " alt="" coords="4186,382,4244,428,4240,433,4183,386"/>
-<area shape="rect" id="Node000042" href="$test__quadrature_8cpp.html" title="Unit tests for the 1D quadrature module. No external dependencies." alt="" coords="3957,431,4149,471"/>
-<area shape="poly" id="edge79_Node000040_Node000042" title=" " alt="" coords="4137,386,4079,433,4075,428,4133,382"/>
-<area shape="poly" id="edge81_Node000043_Node000040" title=" " alt="" coords="4283,296,4182,352,4180,347,4281,292"/>
-<area shape="poly" id="edge84_Node000044_Node000039" title=" " alt="" coords="3909,123,3997,172,3994,176,3906,128"/>
-<area shape="poly" id="edge83_Node000044_Node000040" title=" " alt="" coords="3858,133,3855,170,3857,213,3867,256,3876,275,3889,293,3917,311,3963,327,4073,348,4072,353,3962,332,3915,316,3885,297,3871,278,3862,257,3851,213,3850,170,3853,132"/>
+<area shape="rect" id="Node000001" title="Error codes shared by the Numina storage layer." alt="" coords="2440,5,2573,31"/>
+<area shape="rect" id="Node000002" href="$test__dense__ops_8cpp.html" title="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers." alt="" coords="209,255,381,295"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2426,22,2054,22,1519,29,1238,36,974,47,747,62,576,81,485,89,410,93,377,99,345,112,315,134,285,168,276,188,276,211,288,254,283,255,270,212,271,187,280,165,311,130,343,108,375,94,409,87,485,84,576,76,747,56,974,42,1238,31,1518,24,2054,17,2426,16"/>
+<area shape="rect" id="Node000003" href="$test__storage_8cpp.html" title="Unit tests for the dense storage layer (no external dependencies)." alt="" coords="295,167,467,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="2426,22,2082,24,1595,32,1101,49,895,63,740,81,654,99,568,123,431,169,429,164,567,118,652,94,740,76,895,58,1101,44,1594,26,2082,18,2426,17"/>
+<area shape="rect" id="Node000004" href="$arena_8hpp.html" title="Fixed&#45;capacity linear arena with checkpoints, for temporary buffers." alt="" coords="1598,86,1738,111"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="2427,28,2158,50,1822,81,1738,91,1738,86,1821,76,2158,45,2426,23"/>
+<area shape="rect" id="Node000007" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="1629,174,1825,199"/>
+<area shape="poly" id="edge105_Node000001_Node000007" title=" " alt="" coords="2426,26,2148,44,2006,60,1948,70,1905,81,1856,102,1810,128,1742,176,1739,172,1807,124,1853,97,1903,76,1947,65,2005,55,2147,39,2426,20"/>
+<area shape="rect" id="Node000012" href="$ginkgo_8hpp.html" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="691,262,896,287"/>
+<area shape="poly" id="edge39_Node000001_Node000012" title=" " alt="" coords="2426,23,2203,27,1911,37,1625,55,1506,67,1417,81,1367,94,1326,109,1258,141,1191,175,1101,209,975,242,862,265,861,259,974,237,1099,204,1189,170,1256,136,1324,104,1365,89,1415,76,1505,61,1624,49,1911,32,2203,22,2426,18"/>
+<area shape="rect" id="Node000013" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="1266,343,1443,383"/>
+<area shape="poly" id="edge40_Node000001_Node000013" title=" " alt="" coords="2427,24,2217,30,1955,41,1719,58,1635,69,1587,81,1558,105,1526,144,1495,183,1465,209,1420,226,1377,229,1336,225,1297,218,1261,213,1225,214,1191,227,1158,256,1149,272,1149,285,1157,298,1172,309,1215,329,1267,343,1265,348,1213,334,1169,314,1153,301,1144,287,1144,270,1154,253,1189,223,1224,209,1261,208,1298,213,1337,220,1377,224,1419,220,1463,204,1491,179,1522,140,1554,101,1584,76,1634,64,1719,53,1955,36,2217,25,2426,18"/>
+<area shape="rect" id="Node000014" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="2149,343,2325,383"/>
+<area shape="poly" id="edge45_Node000001_Node000014" title=" " alt="" coords="2537,37,2598,84,2632,116,2663,150,2687,187,2701,224,2703,243,2701,261,2694,279,2682,297,2658,315,2623,329,2579,341,2530,349,2424,360,2326,364,2325,358,2423,354,2529,344,2578,335,2621,324,2655,310,2678,293,2689,277,2695,260,2697,243,2696,225,2682,189,2659,153,2628,119,2595,88,2534,41"/>
+<area shape="rect" id="Node000016" href="$spectra_8hpp.html" title="Partial eigenproblems on Numina storage, computed by the Spectra library." alt="" coords="457,262,666,287"/>
+<area shape="poly" id="edge46_Node000001_Node000016" title=" " alt="" coords="2426,22,2180,23,1852,30,1684,37,1528,48,1394,62,1294,81,1242,97,1204,115,1123,169,1101,190,1092,200,1077,209,1020,231,971,244,926,250,883,251,792,250,740,251,679,257,631,265,630,259,678,252,739,246,792,244,883,246,925,245,970,239,1019,226,1075,204,1089,196,1098,186,1120,165,1202,111,1240,92,1293,76,1394,57,1528,42,1684,32,1852,24,2180,17,2426,16"/>
+<area shape="rect" id="Node000018" href="$suitesparse_8hpp.html" title="Sparse Cholesky solver on top of SuiteSparse CHOLMOD." alt="" coords="1946,262,2182,287"/>
+<area shape="poly" id="edge47_Node000001_Node000018" title=" " alt="" coords="2476,40,2085,264,2082,260,2473,36"/>
+<area shape="rect" id="Node000019" href="$umfpack_8hpp.html" title="Sparse LU solver on top of SuiteSparse UMFPACK (non&#45;symmetric matrices)." alt="" coords="2207,262,2425,287"/>
+<area shape="poly" id="edge48_Node000001_Node000019" title=" " alt="" coords="2492,44,2327,263,2323,260,2488,40"/>
+<area shape="rect" id="Node000020" href="$implicit__sparse_8hpp.html" title="SDIRK integrator for stiff systems with a sparse Jacobian (UMFPACK linear algebra)." alt="" coords="3369,343,3521,383"/>
+<area shape="poly" id="edge93_Node000001_Node000020" title=" " alt="" coords="2587,19,3042,39,3270,55,3351,65,3399,76,3472,108,3526,141,3548,161,3569,186,3606,254,3613,275,3606,296,3589,315,3569,331,3523,351,3520,346,3566,326,3586,312,3602,293,3608,275,3602,256,3564,189,3544,165,3523,145,3469,112,3398,81,3351,70,3269,61,3042,44,2587,24"/>
+<area shape="rect" id="Node000027" href="$ordering_8hpp.html" title="Symmetric reordering of sparse matrices: reverse Cuthill&#45;McKee and minimum degree." alt="" coords="1764,262,1921,287"/>
+<area shape="poly" id="edge95_Node000001_Node000027" title=" " alt="" coords="2461,38,2338,81,2066,186,1871,264,1869,260,2064,181,2336,76,2459,33"/>
+<area shape="rect" id="Node000029" href="$sparse__compare_8hpp.html" title="Element&#45;wise comparisons of CompressedMatrix, as named functions." alt="" coords="3084,262,3295,287"/>
+<area shape="poly" id="edge104_Node000001_Node000029" title=" " alt="" coords="2588,30,2676,49,2769,76,2891,123,3007,176,3170,259,3167,264,3004,181,2888,128,2767,81,2674,55,2586,36"/>
+<area shape="rect" id="Node000031" href="$blas_8hpp.html" title="Dense BLAS level&#45;3, level&#45;2 and level&#45;1 operations on Numina storage, executed by CBLAS (BLIS)." alt="" coords="31,174,219,199"/>
+<area shape="poly" id="edge35_Node000001_Node000031" title=" " alt="" coords="2426,22,1934,27,1224,37,569,55,346,67,276,74,240,81,205,101,175,127,135,176,131,172,172,123,202,97,238,76,276,68,346,61,569,49,1224,32,1934,21,2426,17"/>
+<area shape="rect" id="Node000032" href="$dense__arith_8hpp.html" title="Arithmetic operators for matrix::DenseMatrix. Only the product uses BLIS." alt="" coords="5,262,184,287"/>
+<area shape="poly" id="edge51_Node000001_Node000032" title=" " alt="" coords="2426,22,1943,22,1240,29,885,36,569,47,323,62,236,71,179,81,127,94,86,107,52,128,21,168,15,186,21,206,32,223,45,237,75,260,72,264,42,241,27,226,16,208,10,186,16,165,48,124,84,102,126,89,178,76,236,66,322,56,568,41,885,31,1240,24,1943,17,2426,16"/>
+<area shape="rect" id="Node000034" href="$lapack_8hpp.html" title="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..." alt="" coords="594,174,798,199"/>
+<area shape="poly" id="edge41_Node000001_Node000034" title=" " alt="" coords="2426,23,1515,41,1035,58,873,69,822,75,796,81,765,101,739,127,704,175,700,172,735,124,761,97,794,76,821,70,873,64,1035,53,1515,36,2426,18"/>
+<area shape="rect" id="Node000035" href="$quadpack_8hpp.html" title="QUADPACK backend for 1D quadrature (optional, needs NUMINA_QUADPACK)." alt="" coords="4440,262,4664,287"/>
+<area shape="poly" id="edge44_Node000001_Node000035" title=" " alt="" coords="2587,17,2915,21,3377,30,3844,48,4039,60,4186,76,4240,82,4288,84,4371,87,4410,94,4447,107,4486,130,4526,165,4542,188,4551,215,4555,261,4550,262,4545,216,4537,191,4522,168,4483,134,4445,112,4408,99,4371,93,4288,89,4239,87,4185,81,4038,66,3844,53,3377,36,2915,26,2587,23"/>
+<area shape="rect" id="Node000036" href="$compare_8hpp.html" title="Element&#45;wise comparisons of DenseMatrix, as named functions." alt="" coords="1292,174,1452,199"/>
+<area shape="poly" id="edge49_Node000001_Node000036" title=" " alt="" coords="2427,23,2193,28,1895,39,1624,56,1527,67,1472,81,1441,101,1415,127,1381,176,1376,172,1411,124,1438,97,1470,76,1526,62,1624,50,1895,33,2193,23,2426,18"/>
+<area shape="rect" id="Node000038" href="$dense__matrix_8hpp.html" title="Move&#45;only, column&#45;major dense matrix with padded leading dimension." alt="" coords="807,86,999,111"/>
+<area shape="poly" id="edge52_Node000001_Node000038" title=" " alt="" coords="2426,24,1865,40,1479,57,1084,81,999,89,999,84,1084,76,1478,52,1865,35,2426,18"/>
+<area shape="rect" id="Node000040" href="$detail_8hpp.html" title="Shared helpers for the Matrix Market and Harwell&#45;Boeing readers and writers." alt="" coords="2758,174,2914,199"/>
+<area shape="poly" id="edge64_Node000001_Node000040" title=" " alt="" coords="2588,29,2657,47,2725,76,2758,99,2788,125,2829,172,2825,175,2784,129,2755,103,2723,81,2655,52,2586,34"/>
+<area shape="rect" id="Node000041" href="$dense__lu_8hpp.html" title="In&#45;place LU factorization with partial pivoting for small dense systems." alt="" coords="3167,86,3356,111"/>
+<area shape="poly" id="edge68_Node000001_Node000041" title=" " alt="" coords="2587,25,3167,85,3166,90,2587,30"/>
+<area shape="rect" id="Node000043" href="$implicit_8hpp.html" title="Adaptive diagonally implicit Runge&#45;Kutta (SDIRK) integrator for stiff y&#39; = f(t, y)." alt="" coords="3302,174,3482,199"/>
+<area shape="poly" id="edge92_Node000001_Node000043" title=" " alt="" coords="2587,17,2786,20,3032,28,3149,36,3250,46,3327,59,3353,67,3370,77,3386,99,3395,126,3396,174,3391,174,3389,127,3382,102,3366,81,3351,72,3325,64,3249,51,3148,41,3032,33,2786,25,2587,22"/>
+<area shape="rect" id="Node000044" href="$radau_8hpp.html" title="Radau IIA integrator (3 stages, order 5) for stiff y&#39; = f(t, y), dense linear algebra." alt="" coords="3823,262,3991,287"/>
+<area shape="poly" id="edge94_Node000001_Node000044" title=" " alt="" coords="2587,17,2887,20,3288,28,3486,36,3660,46,3794,59,3842,67,3873,76,3907,92,3932,109,3952,132,3969,166,3974,187,3969,208,3949,240,3924,264,3921,260,3945,237,3964,206,3969,187,3964,168,3947,135,3929,113,3905,97,3871,81,3840,72,3794,65,3660,51,3486,41,3288,34,2887,25,2587,22"/>
+<area shape="rect" id="Node000047" href="$events_8hpp.html" title="Dense output and event location for a finished integration." alt="" coords="4110,174,4285,199"/>
+<area shape="poly" id="edge78_Node000001_Node000047" title=" " alt="" coords="2587,17,2920,21,3373,30,3797,48,3950,61,4041,76,4086,96,4128,123,4187,172,4184,176,4125,127,4084,101,4039,81,3950,66,3796,53,3373,36,2920,26,2587,23"/>
+<area shape="rect" id="Node000048" href="$explicit__rk_8hpp.html" title="Explicit Runge&#45;Kutta integrators for y&#39; = f(t, y) on dense state vectors." alt="" coords="3710,79,3861,119"/>
+<area shape="poly" id="edge80_Node000001_Node000048" title=" " alt="" coords="2588,20,3016,40,3590,76,3710,87,3709,92,3589,81,3015,46,2587,25"/>
+<area shape="rect" id="Node000050" href="$expression_8hpp.html" title="Right&#45;hand sides of y&#39; = f(t, y) defined by text expressions (ExprTk)." alt="" coords="4309,174,4512,199"/>
+<area shape="poly" id="edge91_Node000001_Node000050" title=" " alt="" coords="2587,17,2900,18,3337,26,3563,33,3776,44,3959,58,4096,76,4181,96,4263,123,4386,171,4384,176,4262,128,4180,102,4096,81,3958,63,3775,49,3563,39,3336,31,2900,24,2587,22"/>
+<area shape="rect" id="Node000052" href="$adaptive_8hpp.html" title="Globally adaptive 1D quadrature, on finite and infinite intervals." alt="" coords="4587,174,4821,199"/>
+<area shape="poly" id="edge96_Node000001_Node000052" title=" " alt="" coords="2587,18,3681,36,4271,53,4471,64,4535,70,4569,76,4624,116,4692,172,4689,176,4621,120,4567,81,4534,75,4471,69,4270,58,3680,41,2587,23"/>
+<area shape="rect" id="Node000057" href="$tanh__sinh_8hpp.html" title="Tanh&#45;sinh (double exponential) quadrature on a finite interval." alt="" coords="4637,79,4816,119"/>
+<area shape="poly" id="edge101_Node000001_Node000057" title=" " alt="" coords="2587,17,2989,22,3577,33,4178,50,4429,62,4619,76,4638,78,4637,84,4618,81,4429,67,4177,56,3577,38,2989,28,2587,23"/>
+<area shape="rect" id="Node000005" href="$test__alloc_8cpp.html" title="Counts the heap allocations made by Numina&#39;s operations after warm&#45;up." alt="" coords="1169,255,1341,295"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1637,121,1560,169,1536,190,1509,209,1437,233,1342,257,1340,252,1436,228,1507,204,1532,186,1557,165,1634,116"/>
+<area shape="rect" id="Node000006" href="$test__arena_8cpp.html" title="Tests for the fixed&#45;capacity arena and its use in sparse assembly." alt="" coords="1365,255,1537,295"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="1651,123,1611,164,1560,209,1487,257,1484,252,1557,205,1607,161,1647,119"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1686,121,1721,172,1716,175,1681,124"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="1649,204,1352,257,1342,259,1341,254,1352,252,1648,199"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="1677,206,1512,257,1511,252,1676,201"/>
+<area shape="rect" id="Node000008" href="$test__backends_8cpp.html" title="Integration tests for the Ginkgo and CHOLMOD bindings." alt="" coords="1539,431,1711,471"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="1718,213,1700,256,1634,431,1629,429,1695,254,1713,211"/>
+<area shape="rect" id="Node000009" href="$test__ordering_8cpp.html" title="Unit tests for reverse Cuthill&#45;McKee, minimum degree, fill counting and symmetric permutation...." alt="" coords="1710,343,1882,383"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="1717,213,1705,252,1705,274,1710,293,1731,320,1759,340,1755,345,1728,324,1706,296,1699,274,1700,252,1712,211"/>
+<area shape="poly" id="edge11_Node000007_Node000012" title=" " alt="" coords="1615,199,1240,227,908,257,858,265,857,259,908,252,1240,222,1615,193"/>
+<area shape="poly" id="edge15_Node000007_Node000013" title=" " alt="" coords="1694,208,1608,257,1579,278,1549,297,1486,324,1424,345,1422,340,1484,319,1547,292,1576,273,1605,252,1692,203"/>
+<area shape="poly" id="edge16_Node000007_Node000014" title=" " alt="" coords="1728,213,1733,255,1741,275,1754,293,1781,310,1821,324,1870,335,1926,343,2043,354,2149,358,2149,363,2042,359,1925,349,1869,340,1820,329,1779,315,1750,297,1736,278,1727,256,1723,213"/>
+<area shape="poly" id="edge18_Node000007_Node000016" title=" " alt="" coords="1615,199,1464,209,1243,221,1071,228,899,237,679,257,626,265,625,259,678,252,899,232,1071,222,1243,216,1464,204,1614,194"/>
+<area shape="poly" id="edge20_Node000007_Node000018" title=" " alt="" coords="1786,200,2020,259,2018,265,1784,205"/>
+<area shape="poly" id="edge23_Node000007_Node000019" title=" " alt="" coords="1822,199,2194,252,2242,259,2242,265,2193,257,1821,204"/>
+<area shape="rect" id="Node000022" href="$harwell__boeing_8hpp.html" title="Read and write sparse matrices in the Harwell&#45;Boeing (compressed column) format." alt="" coords="2449,262,2668,287"/>
+<area shape="poly" id="edge28_Node000007_Node000022" title=" " alt="" coords="1839,194,2112,217,2438,252,2490,259,2489,265,2437,257,2111,223,1839,199"/>
+<area shape="rect" id="Node000024" href="$matrix__market_8hpp.html" title="Read and write sparse matrices in the NIST Matrix Market coordinate format." alt="" coords="2743,262,2958,287"/>
+<area shape="poly" id="edge29_Node000007_Node000024" title=" " alt="" coords="1839,192,2212,216,2680,252,2753,259,2753,265,2680,257,2212,221,1838,197"/>
+<area shape="poly" id="edge31_Node000007_Node000027" title=" " alt="" coords="1755,205,1828,260,1825,264,1752,210"/>
+<area shape="poly" id="edge33_Node000007_Node000029" title=" " alt="" coords="1839,190,2330,214,2970,252,3084,261,3083,266,2969,257,2330,219,1839,196"/>
+<area shape="poly" id="edge12_Node000012_Node000008" title=" " alt="" coords="853,288,1032,331,1254,380,1540,433,1539,438,1253,385,1031,336,852,293"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="876,287,908,292,1266,346,1265,351,908,297,875,292"/>
+<area shape="poly" id="edge14_Node000013_Node000008" title=" " alt="" coords="1428,384,1567,428,1565,433,1426,389"/>
+<area shape="rect" id="Node000015" href="$test__sparse__direct_8cpp.html" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="2151,431,2323,471"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="2240,397,2240,430,2235,430,2235,397"/>
+<area shape="rect" id="Node000017" href="$test__spectra_8cpp.html" title="Tests of the Spectra partial&#45;eigenproblem entry points." alt="" coords="403,343,575,383"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="545,300,508,344,503,340,541,296"/>
+<area shape="poly" id="edge21_Node000018_Node000008" title=" " alt="" coords="2040,298,1976,342,1936,365,1894,385,1801,417,1712,438,1711,432,1800,412,1892,380,1933,360,1973,337,2037,293"/>
+<area shape="poly" id="edge22_Node000018_Node000014" title=" " alt="" coords="2101,291,2200,340,2198,345,2098,296"/>
+<area shape="poly" id="edge24_Node000019_Node000008" title=" " alt="" coords="2268,294,2126,337,1950,385,1712,436,1711,431,1949,380,2124,332,2266,289"/>
+<area shape="poly" id="edge25_Node000019_Node000014" title=" " alt="" coords="2298,299,2257,344,2253,340,2294,296"/>
+<area shape="poly" id="edge26_Node000019_Node000020" title=" " alt="" coords="2396,287,2438,292,2677,311,2865,318,3052,324,3292,340,3369,348,3369,354,3292,345,3052,329,2864,324,2677,317,2437,297,2396,292"/>
+<area shape="rect" id="Node000021" href="$test__ode__implicit__sparse_8cpp.html" title="Tests of the sparse SDIRK driver (numina/ode/implicit_sparse.hpp) with UMFPACK." alt="" coords="3295,431,3481,471"/>
+<area shape="poly" id="edge27_Node000020_Node000021" title=" " alt="" coords="3427,396,3403,432,3398,429,3423,393"/>
+<area shape="rect" id="Node000026" href="$matrix__market__dense_8hpp.html" title="Read and write dense matrices in the Matrix Market array format." alt="" coords="2897,343,3084,383"/>
+<area shape="poly" id="edge30_Node000024_Node000026" title=" " alt="" coords="2883,293,2961,340,2958,345,2880,297"/>
+<area shape="poly" id="edge32_Node000027_Node000009" title=" " alt="" coords="1832,301,1809,343,1804,341,1827,298"/>
+<area shape="rect" id="Node000030" href="$test__sparse__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons of CompressedMatrix (sparse_compare.hpp)." alt="" coords="3109,343,3281,383"/>
+<area shape="poly" id="edge34_Node000029_Node000030" title=" " alt="" coords="3194,301,3196,342,3191,342,3188,301"/>
+<area shape="poly" id="edge36_Node000031_Node000002" title=" " alt="" coords="161,203,259,252,256,257,159,208"/>
+<area shape="poly" id="edge37_Node000031_Node000032" title=" " alt="" coords="119,213,101,262,96,261,114,211"/>
+<area shape="rect" id="Node000033" href="$test__dense__arith_8cpp.html" title="Unit tests for the DenseMatrix arithmetic operators (no external dependencies)." alt="" coords="9,343,181,383"/>
+<area shape="poly" id="edge38_Node000032_Node000033" title=" " alt="" coords="97,301,97,342,92,342,92,301"/>
+<area shape="poly" id="edge42_Node000034_Node000002" title=" " alt="" coords="630,205,381,258,380,252,629,200"/>
+<area shape="poly" id="edge43_Node000034_Node000017" title=" " alt="" coords="626,205,513,231,468,245,446,257,441,266,439,277,444,299,457,322,472,341,468,344,453,325,439,301,434,277,436,264,442,253,466,240,512,226,625,199"/>
+<area shape="rect" id="Node000037" href="$test__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons in compare.hpp (no external dependencies)." alt="" coords="921,255,1093,295"/>
+<area shape="poly" id="edge50_Node000036_Node000037" title=" " alt="" coords="1311,205,1087,257,1086,252,1310,200"/>
+<area shape="poly" id="edge55_Node000038_Node000002" title=" " alt="" coords="794,114,689,134,635,150,582,169,566,178,554,188,542,199,525,209,453,238,382,258,380,253,451,232,523,204,539,194,551,184,563,174,580,164,633,145,688,129,793,109"/>
+<area shape="poly" id="edge56_Node000038_Node000003" title=" " alt="" coords="816,116,487,169,468,173,467,167,486,164,815,111"/>
+<area shape="poly" id="edge54_Node000038_Node000005" title=" " alt="" coords="962,113,1030,134,1101,164,1175,209,1233,252,1230,257,1172,214,1099,169,1028,139,960,118"/>
+<area shape="poly" id="edge58_Node000038_Node000012" title=" " alt="" coords="972,112,1020,127,1062,148,1077,161,1086,175,1087,191,1078,209,1049,223,994,238,861,265,860,259,992,233,1047,218,1074,205,1082,190,1081,177,1073,164,1059,152,1018,132,970,117"/>
+<area shape="poly" id="edge60_Node000038_Node000016" title=" " alt="" coords="891,125,858,168,836,190,811,209,776,224,727,239,620,264,618,259,725,234,774,219,808,204,832,186,854,164,886,121"/>
+<area shape="poly" id="edge63_Node000038_Node000026" title=" " alt="" coords="1013,105,1836,164,2409,194,2781,221,2910,236,2950,244,2971,253,2986,273,2994,297,2996,343,2990,343,2989,298,2981,275,2968,257,2949,249,2909,242,2781,227,2408,199,1836,169,1012,110"/>
+<area shape="poly" id="edge57_Node000038_Node000031" title=" " alt="" coords="793,114,283,169,220,177,219,171,282,164,793,109"/>
+<area shape="poly" id="edge62_Node000038_Node000032" title=" " alt="" coords="793,106,730,113,662,125,592,143,525,169,512,178,503,188,494,199,480,209,440,226,404,237,342,246,277,248,196,257,156,265,155,259,196,252,277,243,341,240,403,232,438,221,477,204,491,195,499,185,508,174,523,164,590,138,660,120,730,108,793,101"/>
+<area shape="poly" id="edge59_Node000038_Node000034" title=" " alt="" coords="863,119,725,176,723,171,861,114"/>
+<area shape="poly" id="edge61_Node000038_Node000036" title=" " alt="" coords="981,111,1274,164,1313,171,1312,177,1273,169,980,116"/>
+<area shape="rect" id="Node000039" href="$bench__gemm_8cpp.html" title="Measures the overhead of DenseMatrix storage against raw BLIS gemm." alt="" coords="874,167,1065,207"/>
+<area shape="poly" id="edge53_Node000038_Node000039" title=" " alt="" coords="922,121,956,165,952,168,918,124"/>
+<area shape="poly" id="edge65_Node000040_Node000022" title=" " alt="" coords="2787,206,2597,264,2595,259,2785,201"/>
+<area shape="poly" id="edge66_Node000040_Node000024" title=" " alt="" coords="2843,212,2851,261,2846,262,2838,213"/>
+<area shape="poly" id="edge67_Node000040_Node000026" title=" " alt="" coords="2928,198,2977,218,2999,233,3017,253,3025,276,3023,300,3016,324,3006,343,3001,341,3011,322,3018,299,3020,277,3012,256,2995,237,2975,222,2926,203"/>
+<area shape="rect" id="Node000042" href="$test__ode__implicit_8cpp.html" title="Tests of the dense LU and of the adaptive SDIRK integrator (numina/ode/implicit.hpp)." alt="" coords="3421,255,3593,295"/>
+<area shape="poly" id="edge69_Node000041_Node000042" title=" " alt="" coords="3264,125,3271,166,3279,187,3291,205,3319,228,3352,245,3387,256,3421,264,3420,269,3385,262,3350,249,3316,232,3287,208,3274,189,3265,167,3259,126"/>
+<area shape="poly" id="edge70_Node000041_Node000043" title=" " alt="" coords="3292,117,3376,172,3373,176,3289,121"/>
+<area shape="poly" id="edge77_Node000041_Node000044" title=" " alt="" coords="3317,112,3865,259,3863,264,3316,117"/>
+<area shape="poly" id="edge73_Node000043_Node000020" title=" " alt="" coords="3396,213,3400,251,3411,294,3435,341,3430,344,3405,296,3395,252,3391,213"/>
+<area shape="poly" id="edge72_Node000043_Node000021" title=" " alt="" coords="3384,213,3372,247,3362,289,3356,336,3360,382,3368,407,3379,429,3374,431,3363,409,3355,383,3351,335,3356,288,3367,245,3379,211"/>
+<area shape="poly" id="edge71_Node000043_Node000042" title=" " alt="" coords="3420,205,3483,252,3480,257,3417,210"/>
+<area shape="poly" id="edge74_Node000043_Node000044" title=" " alt="" coords="3475,199,3839,259,3838,265,3474,204"/>
+<area shape="rect" id="Node000045" href="$test__ode__events_8cpp.html" title="Tests of dense output and event location (numina/ode/events.hpp)." alt="" coords="3986,343,4158,383"/>
+<area shape="poly" id="edge75_Node000044_Node000045" title=" " alt="" coords="3942,291,4037,340,4034,345,3940,296"/>
+<area shape="rect" id="Node000046" href="$test__ode__radau_8cpp.html" title="Tests of the Radau IIA integrator (numina/ode/radau.hpp)." alt="" coords="3723,343,3895,383"/>
+<area shape="poly" id="edge76_Node000044_Node000046" title=" " alt="" coords="3885,298,3833,345,3829,341,3882,294"/>
+<area shape="poly" id="edge79_Node000047_Node000045" title=" " alt="" coords="4183,212,4088,344,4083,341,4179,209"/>
+<area shape="poly" id="edge89_Node000048_Node000020" title=" " alt="" coords="3767,132,3651,297,3621,316,3588,331,3522,351,3521,346,3586,326,3618,311,3647,293,3762,129"/>
+<area shape="poly" id="edge83_Node000048_Node000042" title=" " alt="" coords="3733,127,3655,169,3587,215,3532,256,3529,252,3584,210,3652,164,3730,122"/>
+<area shape="poly" id="edge88_Node000048_Node000043" title=" " alt="" coords="3697,122,3445,177,3444,171,3696,117"/>
+<area shape="poly" id="edge90_Node000048_Node000044" title=" " alt="" coords="3875,115,3914,134,3932,148,3946,165,3952,178,3954,192,3947,219,3934,244,3919,264,3915,260,3929,241,3942,217,3948,192,3947,180,3942,168,3928,152,3912,139,3873,119"/>
+<area shape="poly" id="edge82_Node000048_Node000045" title=" " alt="" coords="3875,116,3924,136,3968,165,4007,208,4036,257,4057,305,4069,342,4064,343,4052,307,4031,260,4003,211,3965,169,3921,140,3873,121"/>
+<area shape="poly" id="edge84_Node000048_Node000046" title=" " alt="" coords="3767,131,3751,167,3748,187,3751,206,3761,245,3774,282,3802,341,3797,344,3769,284,3756,246,3745,207,3742,187,3745,166,3762,129"/>
+<area shape="poly" id="edge85_Node000048_Node000047" title=" " alt="" coords="3875,116,4143,171,4141,176,3874,121"/>
+<area shape="rect" id="Node000049" href="$test__ode_8cpp.html" title="Tests of the explicit Runge&#45;Kutta integrators (numina/ode)." alt="" coords="3761,167,3933,207"/>
+<area shape="poly" id="edge81_Node000048_Node000049" title=" " alt="" coords="3809,128,3835,165,3831,168,3805,132"/>
+<area shape="poly" id="edge86_Node000048_Node000050" title=" " alt="" coords="3874,108,4296,164,4343,171,4342,177,4296,169,3874,113"/>
+<area shape="rect" id="Node000051" href="$test__ode__expression_8cpp.html" title="Tests of text&#45;equation right&#45;hand sides (numina/ode/expression.hpp)." alt="" coords="4243,255,4415,295"/>
+<area shape="poly" id="edge87_Node000050_Node000051" title=" " alt="" coords="4392,211,4350,256,4346,252,4388,208"/>
+<area shape="poly" id="edge97_Node000052_Node000035" title=" " alt="" coords="4673,209,4574,264,4571,259,4670,204"/>
+<area shape="rect" id="Node000053" href="$quadrature_8hpp.html" title="Umbrella header for the Numina 1D quadrature module." alt="" coords="4769,350,4943,375"/>
+<area shape="poly" id="edge98_Node000052_Node000053" title=" " alt="" coords="4706,213,4712,253,4719,274,4730,293,4748,312,4770,327,4815,347,4813,352,4767,331,4745,316,4726,296,4714,276,4707,254,4701,213"/>
+<area shape="rect" id="Node000056" href="$dispatch_8hpp.html" title="Public 1D quadrature API: chooses QUADPACK when it is linked." alt="" coords="4739,262,4973,287"/>
+<area shape="poly" id="edge99_Node000052_Node000056" title=" " alt="" coords="4738,204,4837,259,4834,264,4735,209"/>
+<area shape="poly" id="edge100_Node000056_Node000053" title=" " alt="" coords="4859,301,4859,349,4853,349,4853,301"/>
+<area shape="poly" id="edge103_Node000057_Node000052" title=" " alt="" coords="4721,133,4710,174,4705,173,4716,131"/>
+<area shape="poly" id="edge102_Node000057_Node000053" title=" " alt="" coords="4807,121,4855,142,4906,170,4952,207,4971,229,4988,253,4995,275,4988,296,4971,316,4951,332,4906,352,4904,347,4948,327,4968,312,4983,293,4989,275,4983,256,4967,232,4948,211,4903,175,4853,146,4805,126"/>
 </map>

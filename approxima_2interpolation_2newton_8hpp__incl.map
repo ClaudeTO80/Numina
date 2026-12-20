@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/interpolation/newton.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/interpolation/newton.hpp">
-<area shape="rect" id="Node000001" title="Newton divided&#45;difference interpolating polynomial." alt="" coords="677,5,912,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/interpolation/newton.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/interpolation/newton.hpp">
+<area shape="rect" id="Node000001" title="Newton divided&#45;difference interpolating polynomial." alt="" coords="703,5,886,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,269,88,295"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="677,44,550,53,477,63,400,78,322,98,245,124,171,157,103,198,76,226,58,258,54,255,72,223,100,194,169,152,243,119,321,92,399,72,476,58,549,48,677,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="703,43,575,50,500,60,419,74,336,93,254,120,176,155,103,198,76,226,58,258,54,255,72,223,100,194,173,150,253,115,335,88,418,68,499,54,575,45,703,38"/>
 <area shape="rect" id="Node000003" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="476,123,647,148"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="711,77,604,120,602,115,709,72"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="695,269,758,295"/>

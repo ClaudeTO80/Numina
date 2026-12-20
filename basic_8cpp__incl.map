@@ -1,9 +1,9 @@
-<map id="/home/claude/numina/modules/interpolation/examples/basic.cpp" name="/home/claude/numina/modules/interpolation/examples/basic.cpp">
-<area shape="rect" id="Node000001" title="Minimal example: builds a linear interpolant from three samples and evaluates it." alt="" coords="2652,5,2822,60"/>
+<map id="/tmp/Numina/modules/interpolation/examples/basic.cpp" name="/tmp/Numina/modules/interpolation/examples/basic.cpp">
+<area shape="rect" id="Node000001" title="Minimal example: builds a linear interpolant from three samples and evaluates it." alt="" coords="2648,5,2826,60"/>
 <area shape="rect" id="Node000002" href="$approxima_8hpp.html" title="Umbrella header: includes the complete public API of Approxima." alt="" coords="2640,108,2834,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2740,60,2740,94,2734,94,2734,60"/>
 <area shape="rect" id="Node000017" title=" " alt="" coords="2312,350,2375,375"/>
-<area shape="poly" id="edge164_Node000001_Node000017" title=" " alt="" coords="2652,39,2128,55,1360,85,971,105,626,129,358,155,264,169,202,184,159,198,127,213,101,235,77,271,72,283,76,292,382,306,1071,326,2299,358,2299,363,1071,331,381,311,73,297,67,283,72,268,97,231,124,209,158,194,200,179,262,164,357,150,625,123,971,100,1360,80,2127,49,2652,34"/>
+<area shape="poly" id="edge164_Node000001_Node000017" title=" " alt="" coords="2649,39,2121,55,1355,85,968,105,624,129,357,155,263,169,202,184,159,198,127,213,101,235,77,271,72,283,76,292,382,306,1071,326,2299,358,2299,363,1071,331,381,311,73,297,67,283,72,268,97,231,124,209,158,194,200,179,262,164,356,150,623,123,968,100,1355,80,2121,50,2648,34"/>
 <area shape="rect" id="Node000041" title=" " alt="" coords="2858,108,2938,133"/>
 <area shape="poly" id="edge163_Node000001_Node000041" title=" " alt="" coords="2788,58,2866,99,2863,104,2785,62"/>
 <area shape="rect" id="Node000003" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="4651,350,4770,375"/>

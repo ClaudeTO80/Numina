@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp" name="/home/claude/numina/modules/spectral/include/fft/nd_plan.hpp">
-<area shape="rect" id="Node000001" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="508,5,697,60"/>
+<map id="/tmp/Numina/modules/spectral/include/fft/nd_plan.hpp" name="/tmp/Numina/modules/spectral/include/fft/nd_plan.hpp">
+<area shape="rect" id="Node000001" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="519,5,686,60"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="331,181,410,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="509,50,448,72,420,89,396,110,380,138,374,168,369,167,375,136,391,106,417,84,446,67,507,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,47,487,56,453,69,422,87,396,110,380,138,374,168,369,167,375,136,391,106,419,82,451,64,485,51,518,42"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="521,181,591,207"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="598,61,566,169,561,167,593,59"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="763,108,840,133"/>
@@ -9,9 +9,9 @@
 <area shape="rect" id="Node000005" title=" " alt="" coords="707,181,799,207"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="645,58,674,80,702,106,726,137,744,167,739,170,721,140,698,110,671,84,642,62"/>
 <area shape="rect" id="Node000006" href="$fft__export_8hpp.html" title="Export macro FFT_API for the shared library build and static builds." alt="" coords="865,108,978,133"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="698,57,866,102,865,107,697,62"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="687,54,866,102,865,107,686,59"/>
 <area shape="rect" id="Node000007" href="$shape_8hpp.html" title="Dimension descriptor for transforms of any rank." alt="" coords="145,108,234,133"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="509,56,248,110,247,105,507,51"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="520,54,249,110,248,105,519,49"/>
 <area shape="rect" id="Node000013" href="$types_8hpp.html" title="Enumerations shared by the public API." alt="" coords="601,108,687,133"/>
 <area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="618,59,635,94,630,97,613,61"/>
 <area shape="rect" id="Node000015" href="$workspace_8hpp.html" title="Caller&#45;owned scratch memory for plan execution." alt="" coords="405,108,525,133"/>

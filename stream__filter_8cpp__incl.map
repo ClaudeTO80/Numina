@@ -1,17 +1,17 @@
-<map id="/home/claude/numina/modules/spectral/examples/stream_filter.cpp" name="/home/claude/numina/modules/spectral/examples/stream_filter.cpp">
-<area shape="rect" id="Node000001" title="Example: low&#45;pass FIR filtering of a long signal in streaming blocks." alt="" coords="1866,5,2073,60"/>
+<map id="/tmp/Numina/modules/spectral/examples/stream_filter.cpp" name="/tmp/Numina/modules/spectral/examples/stream_filter.cpp">
+<area shape="rect" id="Node000001" title="Example: low&#45;pass FIR filtering of a long signal in streaming blocks." alt="" coords="1871,5,2067,60"/>
 <area shape="rect" id="Node000002" href="$fft_8hpp.html" title="Umbrella header: includes the whole public API of the spectrum module." alt="" coords="1500,108,1583,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1866,57,1597,111,1596,106,1865,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1872,56,1596,111,1595,106,1871,51"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="2166,548,2229,573"/>
-<area shape="poly" id="edge118_Node000001_Node000008" title=" " alt="" coords="2073,36,2232,50,2320,61,2406,77,2483,97,2546,122,2571,137,2589,154,2601,172,2605,192,2605,269,2602,301,2594,331,2581,359,2563,385,2518,430,2463,468,2404,498,2344,522,2243,552,2241,547,2342,517,2401,494,2461,463,2515,426,2559,382,2576,356,2589,329,2597,300,2600,269,2600,193,2596,174,2585,157,2568,141,2544,127,2482,102,2405,82,2319,66,2231,55,2073,41"/>
+<area shape="poly" id="edge118_Node000001_Node000008" title=" " alt="" coords="2068,36,2227,49,2315,60,2402,76,2481,96,2545,122,2570,137,2589,153,2601,172,2605,192,2605,269,2602,301,2594,331,2581,359,2563,385,2518,430,2463,468,2404,498,2344,522,2243,552,2241,547,2342,517,2401,494,2461,463,2515,426,2559,382,2576,356,2589,329,2597,300,2600,269,2600,193,2596,174,2585,157,2567,141,2543,126,2479,101,2401,81,2315,66,2226,54,2067,41"/>
 <area shape="rect" id="Node000026" title=" " alt="" coords="739,328,824,353"/>
-<area shape="poly" id="edge114_Node000001_Node000026" title=" " alt="" coords="1866,48,1689,72,1489,111,1358,144,1258,177,1032,257,828,326,827,321,1030,252,1256,172,1357,139,1487,105,1688,67,1865,43"/>
+<area shape="poly" id="edge114_Node000001_Node000026" title=" " alt="" coords="1872,47,1693,72,1590,89,1489,111,1358,144,1258,177,1032,257,828,326,827,321,1030,252,1256,172,1357,139,1487,105,1589,84,1692,67,1871,42"/>
 <area shape="rect" id="Node000027" title=" " alt="" coords="651,401,714,427"/>
-<area shape="poly" id="edge115_Node000001_Node000027" title=" " alt="" coords="1866,44,1644,68,1514,87,1386,111,1268,129,1161,137,1064,140,975,146,891,161,852,174,813,192,775,215,737,246,700,283,662,329,657,343,657,358,669,389,664,391,652,359,651,342,658,327,696,280,733,242,772,211,810,187,850,169,890,155,974,140,1064,135,1161,131,1268,124,1385,105,1514,81,1643,63,1865,39"/>
+<area shape="poly" id="edge115_Node000001_Node000027" title=" " alt="" coords="1871,44,1648,68,1516,86,1386,111,1268,129,1161,137,1064,140,975,146,891,161,852,174,813,192,775,215,737,246,700,283,662,329,657,343,657,358,669,389,664,391,652,359,651,342,658,327,696,280,733,242,772,211,810,187,850,169,890,155,974,140,1064,135,1161,131,1268,124,1385,105,1515,81,1647,62,1871,39"/>
 <area shape="rect" id="Node000029" title=" " alt="" coords="2131,328,2210,353"/>
 <area shape="poly" id="edge117_Node000001_Node000029" title=" " alt="" coords="1989,59,2158,315,2153,318,1984,62"/>
 <area shape="rect" id="Node000034" title=" " alt="" coords="2640,108,2701,133"/>
-<area shape="poly" id="edge116_Node000001_Node000034" title=" " alt="" coords="2073,39,2324,64,2473,83,2622,105,2627,106,2626,112,2621,111,2472,88,2323,69,2073,45"/>
+<area shape="poly" id="edge116_Node000001_Node000034" title=" " alt="" coords="2068,39,2320,64,2471,82,2622,105,2627,106,2626,112,2621,111,2470,88,2319,69,2067,44"/>
 <area shape="rect" id="Node000003" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="1657,328,1751,353"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1583,120,1665,123,1763,132,1853,149,1887,163,1910,180,1926,205,1931,230,1926,255,1910,282,1887,298,1851,312,1766,332,1764,327,1849,307,1885,294,1906,278,1921,254,1926,230,1921,207,1906,183,1884,167,1851,154,1762,137,1664,128,1583,125"/>
 <area shape="rect" id="Node000009" href="$fft__plan_8hpp.html" title="Complex one&#45;dimensional FFT plan with a fixed length." alt="" coords="1360,401,1459,427"/>

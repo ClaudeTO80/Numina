@@ -65,6 +65,17 @@ var annotated_dup =
         [ "Topology", "classnumina_1_1matrix_1_1Topology.html", "classnumina_1_1matrix_1_1Topology" ],
         [ "Triplet", "structnumina_1_1matrix_1_1Triplet.html", "structnumina_1_1matrix_1_1Triplet" ]
       ] ],
+      [ "ode", null, [
+        [ "DenseOutput", "structnumina_1_1ode_1_1DenseOutput.html", "structnumina_1_1ode_1_1DenseOutput" ],
+        [ "Event", "structnumina_1_1ode_1_1Event.html", "structnumina_1_1ode_1_1Event" ],
+        [ "EventResult", "structnumina_1_1ode_1_1EventResult.html", "structnumina_1_1ode_1_1EventResult" ],
+        [ "ExpressionSystem", "classnumina_1_1ode_1_1ExpressionSystem.html", "classnumina_1_1ode_1_1ExpressionSystem" ],
+        [ "Options", "structnumina_1_1ode_1_1Options.html", "structnumina_1_1ode_1_1Options" ],
+        [ "RadauIIA5", "structnumina_1_1ode_1_1RadauIIA5.html", "structnumina_1_1ode_1_1RadauIIA5" ],
+        [ "Solution", "structnumina_1_1ode_1_1Solution.html", "structnumina_1_1ode_1_1Solution" ],
+        [ "Stats", "structnumina_1_1ode_1_1Stats.html", "structnumina_1_1ode_1_1Stats" ],
+        [ "Tableau", "structnumina_1_1ode_1_1Tableau.html", "structnumina_1_1ode_1_1Tableau" ]
+      ] ],
       [ "quadrature", null, [
         [ "GaussLegendreRule", "structnumina_1_1quadrature_1_1GaussLegendreRule.html", "structnumina_1_1quadrature_1_1GaussLegendreRule" ],
         [ "Options", "structnumina_1_1quadrature_1_1Options.html", "structnumina_1_1quadrature_1_1Options" ],

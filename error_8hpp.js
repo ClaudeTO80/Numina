@@ -26,7 +26,11 @@ var error_8hpp =
       [ "roundoff_detected", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a039846e139480d8b6a3a80c40a3d9cf6", null ],
       [ "ill_behaved_integrand", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a15d2cdc6ffc9e58a5244b5da0d7c3e2b", null ],
       [ "integral_divergent", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904aef1a99089a13f722578b2a859259b510", null ],
-      [ "unordered_values", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b", null ]
+      [ "unordered_values", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a0926acb029af9aea7463795134ea114b", null ],
+      [ "non_finite_state", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a9ae4e64d7f01a1eb9df10b8fe9738de2", null ],
+      [ "step_underflow", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab8b6ffcaea4da4f2f38edc6b6fae5000", null ],
+      [ "max_steps_reached", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ab8297dbb9ed997ef9ac0c9f461681191", null ],
+      [ "expression_error", "error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904ac0b2894415facf9abcadce10eb1f067d", null ]
     ] ],
     [ "to_string", "error_8hpp.html#a2bee5af2274bcb5617a7de904ca02d65", null ]
 ];

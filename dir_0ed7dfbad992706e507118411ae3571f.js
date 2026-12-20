@@ -2,6 +2,7 @@ var dir_0ed7dfbad992706e507118411ae3571f =
 [
     [ "backend", "dir_de026aeb2712e56e95518c9bba10d265.html", "dir_de026aeb2712e56e95518c9bba10d265" ],
     [ "io", "dir_7ca9fbd6cdb40843c3dbd6c266c6dba0.html", "dir_7ca9fbd6cdb40843c3dbd6c266c6dba0" ],
+    [ "ode", "dir_3e3c31883df8a5bae6de5df3eb63b2c8.html", "dir_3e3c31883df8a5bae6de5df3eb63b2c8" ],
     [ "quadrature", "dir_e8467bf8fa0eda2b3adc232029621dde.html", "dir_e8467bf8fa0eda2b3adc232029621dde" ],
     [ "aligned_allocator.hpp", "aligned__allocator_8hpp.html", "aligned__allocator_8hpp" ],
     [ "arena.hpp", "arena_8hpp.html", "arena_8hpp" ],

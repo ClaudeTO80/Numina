@@ -1,5 +1,5 @@
 <map id="numina/sparse_compare.hpp" name="numina/sparse_compare.hpp">
-<area shape="rect" id="Node000001" title="Element&#45;wise comparisons of CompressedMatrix, as named functions." alt="" coords="14,5,225,31"/>
-<area shape="rect" id="Node000002" href="$test__sparse__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons of CompressedMatrix (sparse_compare.hpp)." alt="" coords="5,79,233,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,44,122,79,117,79,117,44"/>
+<area shape="rect" id="Node000001" title="Element&#45;wise comparisons of CompressedMatrix, as named functions." alt="" coords="5,5,216,31"/>
+<area shape="rect" id="Node000002" href="$test__sparse__compare_8cpp.html" title="Unit tests for the element&#45;wise comparisons of CompressedMatrix (sparse_compare.hpp)." alt="" coords="25,79,197,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,44,113,79,108,79,108,44"/>
 </map>

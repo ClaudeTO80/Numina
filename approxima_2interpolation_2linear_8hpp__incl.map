@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/interpolation/linear.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/interpolation/linear.hpp">
-<area shape="rect" id="Node000001" title="Piecewise linear interpolation over an ordered set of samples." alt="" coords="645,5,879,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/interpolation/linear.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/interpolation/linear.hpp">
+<area shape="rect" id="Node000001" title="Piecewise linear interpolation over an ordered set of samples." alt="" coords="671,5,853,75"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="173,269,255,295"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="645,57,559,74,463,101,416,120,369,142,325,168,284,198,254,228,231,259,227,256,250,225,280,194,322,163,366,137,413,115,462,96,557,69,644,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="671,53,582,68,480,96,428,115,377,138,328,166,284,198,254,228,231,259,227,256,250,225,280,194,325,161,374,133,426,110,478,91,581,63,670,48"/>
 <area shape="rect" id="Node000003" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="429,123,599,148"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="673,77,559,120,557,115,672,72"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="695,269,757,295"/>

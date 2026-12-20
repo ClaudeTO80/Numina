@@ -1,0 +1,30 @@
+<map id="numina/ode/explicit_rk.hpp" name="numina/ode/explicit_rk.hpp">
+<area shape="rect" id="Node000001" title="Explicit Runge&#45;Kutta integrators for y&#39; = f(t, y) on dense state vectors." alt="" coords="354,5,505,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,91,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,45,105,96,104,90,353,39"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="115,93,178,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="362,48,192,95,191,90,361,43"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="419,167,490,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="354,39,304,50,261,67,246,77,237,89,236,102,243,117,269,134,310,149,406,169,405,174,309,154,266,139,239,120,231,103,232,87,242,74,258,62,302,45,353,34"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="253,93,336,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="398,48,328,89,325,84,396,43"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="360,93,419,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="422,47,404,82,399,80,417,44"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="443,93,496,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="441,44,460,80,455,82,437,47"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="521,93,581,119"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="460,43,523,84,520,88,457,48"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="605,93,667,119"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="480,43,594,86,592,91,478,48"/>
+<area shape="rect" id="Node000010" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="896,93,1029,119"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="506,35,883,90,882,96,505,40"/>
+<area shape="rect" id="Node000013" href="$tableau_8hpp.html" title="Butcher tableaux of the Runge&#45;Kutta methods used by Numina: explicit (euler, midpoint,..." alt="" coords="691,93,871,119"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="505,41,717,88,716,93,504,46"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="881,167,948,192"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="957,121,932,157,928,154,953,118"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="973,167,1070,192"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="974,117,1005,155,1001,158,970,121"/>
+<area shape="poly" id="edge14_Node000013_Node000004" title=" " alt="" coords="729,121,504,170,503,165,728,116"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="753,167,809,192"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="784,119,784,153,779,153,779,119"/>
+</map>

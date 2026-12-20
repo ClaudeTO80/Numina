@@ -1,13 +1,13 @@
-<map id="/home/claude/numina/modules/spectral/src/fft_internal.hpp" name="/home/claude/numina/modules/spectral/src/fft_internal.hpp">
-<area shape="rect" id="Node000001" title="Helpers shared by the library&#39;s translation units. Not part of the public API." alt="" coords="69,5,231,60"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,108,68,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,62,65,102,62,97,114,58"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="113,181,184,207"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,61,135,95,134,133,142,168,137,169,129,134,130,94,138,59"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="230,181,297,207"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="211,58,239,79,262,107,271,138,270,168,265,168,265,138,257,109,235,83,208,62"/>
-<area shape="rect" id="Node000005" href="$types_8hpp.html" title="Enumerations shared by the public API." alt="" coords="143,108,247,133"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="166,59,185,95,181,97,161,61"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="190,135,166,171,162,168,185,132"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="208,132,245,169,241,173,205,136"/>
+<map id="/tmp/Numina/modules/spectral/src/fft_internal.hpp" name="/tmp/Numina/modules/spectral/src/fft_internal.hpp">
+<area shape="rect" id="Node000001" title="Helpers shared by the library&#39;s translation units. Not part of the public API." alt="" coords="48,5,252,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,68,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,48,66,87,63,83,121,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="113,167,184,192"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,46,136,80,134,118,142,153,137,154,129,119,130,79,140,45"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="230,167,297,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="204,43,236,63,262,92,271,123,271,153,265,153,266,124,257,95,232,67,201,48"/>
+<area shape="rect" id="Node000005" href="$types_8hpp.html" title="Enumerations shared by the public API." alt="" coords="143,93,247,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="163,44,184,80,179,83,159,47"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="190,120,166,157,162,154,185,118"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="208,117,245,155,241,158,205,121"/>
 </map>

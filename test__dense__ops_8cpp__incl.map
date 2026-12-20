@@ -1,7 +1,7 @@
-<map id="/home/claude/numina/tests/test_dense_ops.cpp" name="/home/claude/numina/tests/test_dense_ops.cpp">
-<area shape="rect" id="Node000001" title="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers." alt="" coords="328,5,518,45"/>
+<map id="/tmp/Numina/tests/test_dense_ops.cpp" name="/tmp/Numina/tests/test_dense_ops.cpp">
+<area shape="rect" id="Node000001" title="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers." alt="" coords="337,5,509,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="38,167,123,192"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="328,34,254,42,179,53,116,71,92,82,77,95,70,108,68,123,73,154,68,154,63,123,65,106,73,92,90,78,114,66,178,48,253,36,327,29"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,34,262,41,184,52,118,70,93,82,77,95,70,108,68,123,73,154,68,154,63,123,65,106,73,92,90,77,116,65,183,47,261,35,336,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="148,167,210,192"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="424,46,415,84,406,103,393,121,369,132,325,145,224,170,223,165,324,140,367,127,389,117,402,101,410,82,419,45"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="87,93,148,119"/>
@@ -13,17 +13,17 @@
 <area shape="rect" id="Node000007" title=" " alt="" coords="1066,167,1119,192"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="510,43,1048,164,1053,165,1051,170,1046,169,509,48"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="245,313,337,339"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="328,39,177,61,109,77,63,96,43,110,30,125,12,167,9,185,9,200,20,229,43,252,75,272,113,287,154,300,232,315,231,320,153,305,112,293,73,277,40,256,16,232,4,202,3,184,7,166,25,122,39,107,60,91,108,72,176,56,327,33"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="337,38,182,60,111,76,63,96,43,110,30,125,12,167,9,185,9,200,20,229,43,252,75,272,113,287,154,300,232,315,231,320,153,305,112,293,73,277,40,256,16,232,4,202,3,184,7,166,25,122,39,107,60,91,110,71,181,55,336,32"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="1244,240,1304,265"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="518,27,971,48,1214,66,1314,78,1390,91,1450,100,1499,107,1521,113,1542,124,1562,141,1581,165,1587,180,1581,194,1563,208,1536,220,1465,237,1386,247,1317,252,1317,247,1385,242,1464,231,1534,215,1560,203,1577,190,1581,180,1577,168,1558,145,1539,129,1519,118,1498,112,1449,105,1389,96,1313,83,1213,72,971,53,518,32"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="509,27,964,47,1211,66,1313,78,1390,91,1450,100,1499,107,1521,113,1542,124,1562,141,1581,165,1587,180,1581,194,1563,208,1536,220,1465,237,1386,247,1317,252,1317,247,1385,242,1464,231,1534,215,1560,203,1577,190,1581,180,1577,168,1558,145,1539,129,1519,118,1498,112,1449,105,1389,96,1312,83,1210,71,963,53,509,32"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="234,240,297,265"/>
 <area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="415,47,389,85,370,105,348,121,301,139,257,143,214,139,174,131,135,125,98,126,63,138,45,151,28,168,17,189,18,197,23,205,42,218,71,229,147,242,220,248,220,253,146,247,70,234,39,223,19,208,13,199,12,188,23,165,42,147,60,134,97,120,136,119,175,126,215,134,257,138,300,134,346,116,367,101,385,82,411,44"/>
 <area shape="rect" id="Node000011" href="$blas_8hpp.html" title="Dense BLAS level&#45;3, level&#45;2 and level&#45;1 operations on Numina storage, executed by CBLAS (BLIS)." alt="" coords="1189,93,1377,119"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="519,33,1175,92,1175,98,518,38"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="509,32,1175,92,1175,98,509,37"/>
 <area shape="rect" id="Node000017" href="$dense__matrix_8hpp.html" title="Move&#45;only, column&#45;major dense matrix with padded leading dimension." alt="" coords="698,167,890,192"/>
-<area shape="poly" id="edge53_Node000001_Node000017" title=" " alt="" coords="519,40,598,61,679,91,731,122,772,155,769,159,727,127,676,96,597,66,518,45"/>
+<area shape="poly" id="edge53_Node000001_Node000017" title=" " alt="" coords="510,38,593,59,679,91,731,122,772,155,769,159,727,127,676,96,592,64,509,44"/>
 <area shape="rect" id="Node000024" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="1447,240,1580,265"/>
-<area shape="poly" id="edge54_Node000001_Node000024" title=" " alt="" coords="518,24,738,28,1014,38,1154,46,1283,58,1393,72,1476,91,1516,102,1549,114,1577,132,1601,166,1605,187,1595,206,1577,223,1555,236,1552,231,1573,218,1591,203,1600,186,1596,168,1573,136,1547,119,1515,107,1474,96,1392,78,1282,63,1153,52,1014,43,737,33,518,30"/>
+<area shape="poly" id="edge54_Node000001_Node000024" title=" " alt="" coords="509,24,727,28,1006,37,1148,46,1279,57,1391,72,1476,91,1516,102,1549,114,1577,132,1601,166,1605,187,1595,206,1577,223,1555,236,1552,231,1573,218,1591,203,1600,186,1596,168,1573,136,1547,119,1515,107,1474,96,1390,77,1279,63,1148,51,1006,43,726,33,509,30"/>
 <area shape="rect" id="Node000026" href="$lapack_8hpp.html" title="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..." alt="" coords="461,93,665,119"/>
 <area shape="poly" id="edge38_Node000001_Node000026" title=" " alt="" coords="458,43,531,84,529,89,455,48"/>
 <area shape="poly" id="edge16_Node000011_Node000007" title=" " alt="" coords="1253,121,1133,166,1131,161,1251,116"/>

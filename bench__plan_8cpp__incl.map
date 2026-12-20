@@ -1,11 +1,11 @@
-<map id="/home/claude/numina/modules/spectral/benchmarks/bench_plan.cpp" name="/home/claude/numina/modules/spectral/benchmarks/bench_plan.cpp">
-<area shape="rect" id="Node000001" title="Times the forward transform of one plan length." alt="" coords="2327,5,2550,60"/>
+<map id="/tmp/Numina/modules/spectral/benchmarks/bench_plan.cpp" name="/tmp/Numina/modules/spectral/benchmarks/bench_plan.cpp">
+<area shape="rect" id="Node000001" title="Times the forward transform of one plan length." alt="" coords="2355,5,2522,60"/>
 <area shape="rect" id="Node000002" href="$fft_8hpp.html" title="Umbrella header: includes the whole public API of the spectrum module." alt="" coords="1799,108,1881,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2327,53,1896,114,1895,109,2327,47"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2355,49,1895,114,1894,109,2354,43"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="2146,548,2225,573"/>
 <area shape="poly" id="edge116_Node000001_Node000004" title=" " alt="" coords="2441,60,2441,193,2441,342,2435,381,2419,416,2395,447,2365,474,2332,498,2297,517,2234,546,2232,541,2295,512,2329,493,2362,470,2391,443,2415,413,2430,379,2436,342,2436,193,2436,60"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="873,548,935,573"/>
-<area shape="poly" id="edge119_Node000001_Node000008" title=" " alt="" coords="2327,38,1962,49,1725,62,1474,82,1226,110,999,147,899,170,810,196,734,225,675,257,653,274,636,291,625,310,617,330,614,351,615,374,629,426,646,457,670,482,699,503,731,520,799,542,860,553,859,558,798,547,729,525,696,508,666,486,642,460,624,428,610,375,609,351,612,329,620,308,632,288,649,270,672,252,732,220,808,191,897,165,998,142,1226,105,1473,77,1724,57,1962,44,2327,33"/>
+<area shape="poly" id="edge119_Node000001_Node000008" title=" " alt="" coords="2355,37,2001,48,1761,60,1504,79,1248,107,1126,125,1012,145,907,168,815,194,736,224,675,257,653,274,636,291,625,310,617,330,614,351,615,374,629,426,646,457,670,482,699,503,731,520,799,542,860,553,859,558,798,547,729,525,696,508,666,486,642,460,624,428,610,375,609,351,612,329,620,308,632,288,649,270,672,252,734,219,813,189,906,163,1011,140,1125,119,1247,102,1503,74,1761,55,2001,42,2355,32"/>
 <area shape="rect" id="Node000026" title=" " alt="" coords="1799,328,1884,353"/>
 <area shape="poly" id="edge114_Node000001_Node000026" title=" " alt="" coords="2411,62,2323,133,2266,173,2207,209,2125,248,2041,281,1898,327,1897,322,2039,276,2123,243,2204,204,2263,169,2319,129,2408,58"/>
 <area shape="rect" id="Node000034" title=" " alt="" coords="2476,108,2543,133"/>

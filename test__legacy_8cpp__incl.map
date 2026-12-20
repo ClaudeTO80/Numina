@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/tests/test_legacy.cpp" name="/home/claude/numina/modules/interpolation/tests/test_legacy.cpp">
-<area shape="rect" id="Node000001" title="Checks that the deprecated numinterp/ headers and names still work." alt="" coords="37,5,206,60"/>
+<map id="/tmp/Numina/modules/interpolation/tests/test_legacy.cpp" name="/tmp/Numina/modules/interpolation/tests/test_legacy.cpp">
+<area shape="rect" id="Node000001" title="Checks that the deprecated numinterp/ headers and names still work." alt="" coords="38,5,205,60"/>
 <area shape="rect" id="Node000002" href="$numinterp_8hpp.html" title="DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;." alt="" coords="94,108,282,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,58,173,95,169,99,140,62"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="525,504,617,529"/>

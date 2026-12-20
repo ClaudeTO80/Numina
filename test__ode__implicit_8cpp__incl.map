@@ -1,0 +1,64 @@
+<map id="/tmp/Numina/tests/test_ode_implicit.cpp" name="/tmp/Numina/tests/test_ode_implicit.cpp">
+<area shape="rect" id="Node000001" title="Tests of the dense LU and of the adaptive SDIRK integrator (numina/ode/implicit.hpp)." alt="" coords="451,5,623,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,255,91,280"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="451,42,363,62,316,77,272,96,211,131,154,172,71,247,67,243,151,168,208,127,269,91,314,72,361,57,450,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="1036,328,1092,353"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="624,32,716,47,824,72,938,110,993,135,1044,164,1106,200,1129,221,1149,254,1152,275,1142,294,1124,311,1104,324,1101,319,1121,306,1137,291,1146,274,1144,256,1125,224,1103,204,1041,169,990,140,936,115,823,77,715,52,623,38"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="201,255,263,280"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="452,45,395,65,367,78,342,95,307,130,279,170,258,209,243,243,239,240,253,207,275,167,303,126,338,91,364,74,393,60,450,40"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="1210,93,1289,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="624,30,879,53,1035,70,1191,91,1196,92,1196,97,1190,96,1034,75,878,58,624,36"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="1313,93,1375,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="624,27,753,33,920,45,1108,63,1300,91,1299,96,1107,69,920,50,753,38,624,32"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="117,255,176,280"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="452,43,380,63,345,78,311,96,264,130,223,171,164,245,160,242,219,168,261,126,308,91,342,73,379,58,450,38"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="288,255,341,280"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="474,48,429,66,383,92,341,126,323,146,309,168,303,186,302,205,308,241,303,242,296,205,298,185,304,166,319,142,337,122,380,87,427,61,472,43"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1071,255,1134,280"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="624,38,707,55,804,81,905,117,1001,164,1050,202,1087,242,1083,246,1047,206,999,169,903,122,802,86,706,60,623,43"/>
+<area shape="rect" id="Node000010" href="$dense__lu_8hpp.html" title="In&#45;place LU factorization with partial pivoting for small dense systems." alt="" coords="565,174,755,199"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="582,43,614,64,641,92,656,126,662,160,657,161,651,127,636,95,610,68,579,48"/>
+<area shape="rect" id="Node000017" href="$explicit__rk_8hpp.html" title="Explicit Runge&#45;Kutta integrators for y&#39; = f(t, y) on dense state vectors." alt="" coords="339,167,490,207"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="495,48,463,68,437,95,424,123,418,154,413,153,419,122,432,92,460,64,492,43"/>
+<area shape="rect" id="Node000019" href="$implicit_8hpp.html" title="Adaptive diagonally implicit Runge&#45;Kutta (SDIRK) integrator for stiff y&#39; = f(t, y)." alt="" coords="447,93,627,119"/>
+<area shape="poly" id="edge31_Node000001_Node000019" title=" " alt="" coords="540,46,540,79,535,79,535,46"/>
+<area shape="poly" id="edge10_Node000010_Node000004" title=" " alt="" coords="584,202,446,225,277,257,276,252,445,220,583,197"/>
+<area shape="poly" id="edge13_Node000010_Node000008" title=" " alt="" coords="610,202,355,260,354,254,609,197"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="769,328,839,353"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="682,197,718,221,755,253,778,284,796,314,791,317,774,287,751,256,715,225,679,202"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="573,255,656,280"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="656,201,631,244,626,241,651,198"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="681,255,741,280"/>
+<area shape="poly" id="edge14_Node000010_Node000013" title=" " alt="" coords="670,198,698,242,693,244,665,201"/>
+<area shape="rect" id="Node000014" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="416,255,549,280"/>
+<area shape="poly" id="edge15_Node000010_Node000014" title=" " alt="" coords="635,202,522,252,520,247,633,197"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="396,328,463,353"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="476,282,448,319,444,316,472,279"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="487,328,585,353"/>
+<area shape="poly" id="edge17_Node000014_Node000016" title=" " alt="" coords="494,279,521,316,517,319,489,282"/>
+<area shape="poly" id="edge19_Node000017_Node000002" title=" " alt="" coords="340,207,105,257,103,251,339,201"/>
+<area shape="poly" id="edge20_Node000017_Node000004" title=" " alt="" coords="372,209,273,252,271,247,370,204"/>
+<area shape="poly" id="edge23_Node000017_Node000007" title=" " alt="" coords="351,209,190,256,189,251,350,204"/>
+<area shape="poly" id="edge24_Node000017_Node000008" title=" " alt="" coords="392,209,342,248,339,244,389,205"/>
+<area shape="poly" id="edge26_Node000017_Node000009" title=" " alt="" coords="490,196,554,204,694,217,805,223,916,232,1058,252,1058,257,916,237,805,228,694,222,553,209,490,201"/>
+<area shape="poly" id="edge21_Node000017_Node000011" title=" " alt="" coords="408,208,397,244,398,262,406,278,422,287,455,296,550,312,755,333,755,338,550,317,454,301,420,292,402,282,393,264,392,243,402,206"/>
+<area shape="poly" id="edge22_Node000017_Node000012" title=" " alt="" coords="464,204,574,247,572,252,462,209"/>
+<area shape="poly" id="edge25_Node000017_Node000013" title=" " alt="" coords="487,204,668,252,667,257,486,209"/>
+<area shape="poly" id="edge27_Node000017_Node000014" title=" " alt="" coords="433,205,466,242,462,246,429,209"/>
+<area shape="rect" id="Node000018" href="$tableau_8hpp.html" title="Butcher tableaux of the Runge&#45;Kutta methods used by Numina: explicit (euler, midpoint,..." alt="" coords="867,255,1047,280"/>
+<area shape="poly" id="edge28_Node000017_Node000018" title=" " alt="" coords="491,196,865,250,864,255,490,201"/>
+<area shape="poly" id="edge29_Node000018_Node000003" title=" " alt="" coords="976,278,1037,318,1034,323,973,282"/>
+<area shape="poly" id="edge30_Node000018_Node000011" title=" " alt="" coords="934,282,842,325,840,320,932,278"/>
+<area shape="poly" id="edge32_Node000019_Node000002" title=" " alt="" coords="447,116,330,134,266,149,205,169,168,187,132,207,74,248,71,244,129,203,165,182,203,164,265,144,329,129,447,111"/>
+<area shape="poly" id="edge33_Node000019_Node000004" title=" " alt="" coords="448,119,376,137,341,151,308,169,288,185,271,205,246,244,241,241,267,202,285,181,305,164,339,146,375,131,447,114"/>
+<area shape="poly" id="edge36_Node000019_Node000007" title=" " alt="" coords="447,118,357,136,310,150,265,169,237,186,210,206,168,246,164,242,207,202,234,182,263,164,308,145,356,131,446,113"/>
+<area shape="poly" id="edge37_Node000019_Node000008" title=" " alt="" coords="448,113,415,120,383,130,354,146,329,168,319,185,314,204,313,241,308,241,309,203,314,183,325,165,350,142,381,126,414,114,447,108"/>
+<area shape="poly" id="edge39_Node000019_Node000009" title=" " alt="" coords="628,107,698,113,779,123,863,140,945,164,984,181,1021,203,1080,244,1077,248,1018,207,981,186,943,169,862,145,778,128,698,118,627,113"/>
+<area shape="poly" id="edge41_Node000019_Node000010" title=" " alt="" coords="557,117,632,164,629,169,554,121"/>
+<area shape="poly" id="edge34_Node000019_Node000011" title=" " alt="" coords="628,112,737,131,782,145,799,154,811,165,822,183,829,202,832,243,826,283,816,316,811,314,821,282,826,243,824,203,817,185,807,168,796,159,780,150,736,136,627,118"/>
+<area shape="poly" id="edge35_Node000019_Node000012" title=" " alt="" coords="625,116,711,135,746,149,769,165,777,186,769,208,754,221,729,234,670,254,669,249,727,229,751,217,764,205,772,186,765,168,744,153,710,140,624,121"/>
+<area shape="poly" id="edge38_Node000019_Node000013" title=" " alt="" coords="628,114,725,133,765,147,790,165,796,176,798,186,790,208,772,232,749,250,746,246,768,228,786,205,792,186,791,177,786,168,762,152,723,138,627,120"/>
+<area shape="poly" id="edge40_Node000019_Node000014" title=" " alt="" coords="536,120,494,243,489,241,531,118"/>
+<area shape="poly" id="edge42_Node000019_Node000017" title=" " alt="" coords="521,121,457,161,454,157,518,117"/>
+<area shape="poly" id="edge43_Node000019_Node000018" title=" " alt="" coords="628,109,707,116,790,127,863,143,892,153,914,165,930,181,942,201,955,240,950,242,937,203,926,184,910,169,890,158,862,148,789,132,706,121,627,115"/>
+</map>

@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/tests/test_sparse_direct.cpp" name="/home/claude/numina/tests/test_sparse_direct.cpp">
-<area shape="rect" id="Node000001" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="835,5,1043,45"/>
+<map id="/tmp/Numina/tests/test_sparse_direct.cpp" name="/tmp/Numina/tests/test_sparse_direct.cpp">
+<area shape="rect" id="Node000001" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="853,5,1025,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="733,101,795,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="901,48,800,97,798,92,899,43"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="820,101,881,126"/>
@@ -7,7 +7,7 @@
 <area shape="rect" id="Node000004" title=" " alt="" coords="906,101,971,126"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="941,46,941,87,936,87,936,46"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="1482,328,1545,353"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1032,43,1114,64,1210,93,1311,131,1406,179,1460,209,1480,226,1500,253,1511,284,1516,313,1510,314,1506,285,1495,256,1476,230,1457,213,1404,184,1309,136,1209,98,1113,69,1030,48"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1025,41,1109,62,1206,92,1309,130,1406,179,1460,209,1480,226,1500,253,1511,284,1516,313,1510,314,1506,285,1495,256,1476,230,1457,213,1404,184,1307,135,1204,97,1107,67,1024,47"/>
 <area shape="rect" id="Node000006" href="$sparse__direct_8hpp.html" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="996,93,1172,133"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="972,43,1042,84,1039,89,969,48"/>
 <area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="1173,122,1245,137,1324,162,1403,200,1439,224,1471,253,1493,283,1507,313,1502,316,1488,285,1467,256,1436,228,1400,204,1322,167,1243,142,1172,127"/>

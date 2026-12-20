@@ -1,11 +1,11 @@
-<map id="/home/claude/numina/tests/test_storage.cpp" name="/home/claude/numina/tests/test_storage.cpp">
-<area shape="rect" id="Node000001" title="Unit tests for the dense storage layer (no external dependencies)." alt="" coords="359,5,529,45"/>
+<map id="/tmp/Numina/tests/test_storage.cpp" name="/tmp/Numina/tests/test_storage.cpp">
+<area shape="rect" id="Node000001" title="Unit tests for the dense storage layer (no external dependencies)." alt="" coords="358,5,530,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="144,240,211,265"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,48,341,67,291,93,244,127,204,168,189,197,182,227,177,226,184,195,199,165,240,123,289,88,339,62,384,43"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="683,93,744,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="509,43,670,89,669,94,508,48"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="769,93,834,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="530,42,755,91,754,96,529,47"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="531,42,755,91,754,96,530,47"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="213,167,272,192"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="421,48,271,160,268,156,417,43"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="297,167,357,192"/>
@@ -15,7 +15,7 @@
 <area shape="rect" id="Node000012" href="$dense__matrix_8hpp.html" title="Move&#45;only, column&#45;major dense matrix with padded leading dimension." alt="" coords="416,93,608,119"/>
 <area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="462,44,495,81,491,84,458,47"/>
 <area shape="rect" id="Node000018" href="$error_8hpp.html" title="Error codes shared by the Numina storage layer." alt="" coords="5,167,139,192"/>
-<area shape="poly" id="edge26_Node000001_Node000018" title=" " alt="" coords="359,37,259,56,208,73,159,96,120,125,91,157,87,153,117,121,156,91,206,68,258,51,358,32"/>
+<area shape="poly" id="edge26_Node000001_Node000018" title=" " alt="" coords="358,37,259,57,207,73,159,96,120,125,91,157,87,153,117,121,156,91,205,68,258,51,357,32"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="1054,240,1093,265"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1105,194,1087,229,1083,226,1100,191"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="655,240,726,265"/>

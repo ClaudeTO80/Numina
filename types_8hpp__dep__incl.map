@@ -1,78 +1,78 @@
-<map id="/home/claude/numina/modules/spectral/include/fft/types.hpp" name="/home/claude/numina/modules/spectral/include/fft/types.hpp">
-<area shape="rect" id="Node000001" title="Enumerations shared by the public API." alt="" coords="1174,5,1363,60"/>
-<area shape="rect" id="Node000002" href="$fft_8hpp.html" title="Umbrella header: includes the whole public API of the spectrum module." alt="" coords="1183,519,1373,573"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1161,44,1061,61,1010,76,961,95,919,121,885,152,863,191,857,213,855,237,855,342,858,368,864,391,875,412,889,431,926,463,972,489,1024,508,1079,522,1183,538,1183,543,1078,527,1023,513,970,494,923,468,885,434,870,415,859,393,852,369,850,342,850,237,852,212,858,189,881,149,916,116,959,90,1008,71,1060,56,1160,38"/>
-<area shape="rect" id="Node000014" href="$fft__plan_8hpp.html" title="Complex one&#45;dimensional FFT plan with a fixed length." alt="" coords="1766,108,1955,163"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1377,48,1721,105,1766,113,1765,119,1720,111,1376,54"/>
-<area shape="rect" id="Node000015" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="1245,211,1434,265"/>
-<area shape="poly" id="edge44_Node000001_Node000015" title=" " alt="" coords="1275,73,1283,117,1296,162,1322,209,1318,212,1292,164,1278,118,1270,74"/>
-<area shape="rect" id="Node000016" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="991,313,1181,368"/>
-<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="1161,42,1125,51,1089,64,1058,83,1032,110,1020,134,1015,160,1016,188,1022,216,1044,269,1069,312,1065,314,1039,272,1017,218,1011,189,1009,160,1015,132,1028,106,1055,79,1087,59,1123,46,1159,37"/>
-<area shape="rect" id="Node000017" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="1118,416,1307,471"/>
-<area shape="poly" id="edge45_Node000001_Node000017" title=" " alt="" coords="1161,55,1068,78,1031,93,1008,110,990,134,980,157,975,180,975,202,980,252,982,314,976,343,976,354,982,366,1009,394,1043,414,1080,427,1118,435,1117,440,1079,432,1041,418,1006,398,977,370,970,355,971,342,977,313,975,252,970,202,970,179,975,156,986,132,1004,106,1029,89,1067,73,1160,49"/>
-<area shape="rect" id="Node000023" href="$nd__plan_8hpp.html" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="1519,108,1709,163"/>
-<area shape="poly" id="edge28_Node000001_Node000023" title=" " alt="" coords="1373,61,1525,105,1523,111,1371,66"/>
-<area shape="rect" id="Node000024" href="$real__nd__plan_8hpp.html" title="Plan for real&#45;to&#45;complex and complex&#45;to&#45;real transforms of grids of rank Rank." alt="" coords="1042,108,1231,163"/>
-<area shape="poly" id="edge32_Node000001_Node000024" title=" " alt="" coords="1225,70,1173,110,1170,106,1222,66"/>
-<area shape="rect" id="Node000025" href="$real__plan_8hpp.html" title="Plan for transforms of real&#45;valued sequences (real&#45;to&#45;complex and back)." alt="" coords="1306,108,1495,163"/>
-<area shape="poly" id="edge37_Node000001_Node000025" title=" " alt="" coords="1315,66,1368,106,1364,110,1312,70"/>
-<area shape="rect" id="Node000026" href="$fft__internal_8hpp.html" title="Helpers shared by the library&#39;s translation units. Not part of the public API." alt="" coords="2135,108,2298,163"/>
-<area shape="poly" id="edge46_Node000001_Node000026" title=" " alt="" coords="1377,43,2135,123,2135,128,1377,48"/>
-<area shape="rect" id="Node000003" href="$bench__plan_8cpp.html" title="Times the forward transform of one plan length." alt="" coords="5,621,228,676"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1169,553,991,560,760,573,500,594,240,624,229,626,228,620,239,619,500,588,759,568,991,554,1169,547"/>
-<area shape="rect" id="Node000004" href="$advanced__example_8cpp.html" title="Advanced example: explicit FFT plan with orthonormal normalization." alt="" coords="252,621,459,676"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1169,555,855,578,663,598,470,624,459,626,459,621,470,619,662,593,854,573,1169,550"/>
-<area shape="rect" id="Node000005" href="$core__example_8cpp.html" title="Basic example: forward transform and inverse of a short complex sequence." alt="" coords="483,621,689,676"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1170,561,953,586,701,624,690,626,689,621,700,619,952,581,1169,555"/>
-<area shape="rect" id="Node000006" href="$filter__edges_8cpp.html" title="Example: measures the error that the edge handling introduces near the ends of a filtered signal." alt="" coords="713,621,920,676"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="1170,573,933,624,921,627,920,621,932,619,1169,568"/>
-<area shape="rect" id="Node000007" href="$image__clean_8cpp.html" title="Example command&#45;line tool: low&#45;, high&#45;, band&#45;pass or band&#45;stop filtering of an image." alt="" coords="944,621,1151,676"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="1207,581,1108,624,1106,619,1205,576"/>
-<area shape="rect" id="Node000008" href="$stream__filter_8cpp.html" title="Example: low&#45;pass FIR filtering of a long signal in streaming blocks." alt="" coords="1175,621,1381,676"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="1281,587,1281,621,1275,621,1275,587"/>
-<area shape="rect" id="Node000009" href="$test__core_8cpp.html" title="Tests the core FFT API: transforms, normalization and plan behaviour." alt="" coords="1405,621,1580,676"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="1347,577,1438,619,1436,624,1345,581"/>
-<area shape="rect" id="Node000010" href="$test__extensions_8cpp.html" title="Tests the extensions of the spectrum module: Kaiser windows and batch transforms." alt="" coords="1604,621,1779,676"/>
-<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="1387,569,1593,619,1604,622,1603,627,1592,624,1385,575"/>
-<area shape="rect" id="Node000011" href="$test__filter__stress_8cpp.html" title="Stress tests of the frequency&#45;domain filters on dense, large&#45;N signals." alt="" coords="1803,621,1977,676"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="1387,557,1576,582,1792,619,1803,621,1802,626,1791,624,1576,587,1386,562"/>
-<area shape="rect" id="Node000012" href="$test__image_8cpp.html" title="Tests the image filtering path on synthetic images." alt="" coords="2001,621,2176,676"/>
-<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="1387,551,1662,574,1826,593,1990,619,2002,621,2001,626,1990,624,1826,598,1661,579,1387,556"/>
-<area shape="rect" id="Node000013" href="$test__stress_8cpp.html" title="Large&#45;input stress tests for 1D, real&#45;input and multidimensional transforms." alt="" coords="2200,621,2375,676"/>
-<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="1387,547,1544,554,1745,567,1967,588,2189,619,2200,621,2199,626,2188,624,1966,593,1744,572,1544,559,1387,553"/>
-<area shape="poly" id="edge14_Node000014_Node000002" title=" " alt="" coords="1890,172,1915,216,1936,267,1941,294,1941,320,1936,346,1923,370,1907,386,1886,401,1831,430,1762,455,1683,477,1518,512,1373,535,1372,530,1517,507,1682,472,1760,450,1829,425,1883,397,1904,382,1919,366,1931,344,1936,320,1936,294,1930,268,1910,218,1886,175"/>
-<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1753,160,1435,221,1434,216,1752,155"/>
-<area shape="rect" id="Node000018" href="$fft__plan_8cpp.html" title="Implementation of the complex one&#45;dimensional FFT plan and its algorithms." alt="" coords="2135,211,2298,265"/>
-<area shape="poly" id="edge21_Node000014_Node000018" title=" " alt="" coords="1967,164,2136,211,2134,216,1966,169"/>
-<area shape="rect" id="Node000019" href="$nd__internal_8hpp.html" title="Per&#45;axis transforms of a row&#45;major grid, shared by FFTPlanND and RealFFTPlanND. Not part of the publi..." alt="" coords="1661,211,1823,265"/>
-<area shape="poly" id="edge22_Node000014_Node000019" title=" " alt="" coords="1821,174,1775,213,1771,209,1818,169"/>
-<area shape="rect" id="Node000020" href="$nd__plan_8cpp.html" title="Implementation of FFTPlanND: separable transforms, one axis at a time." alt="" coords="1746,313,1909,368"/>
-<area shape="poly" id="edge25_Node000014_Node000020" title=" " alt="" coords="1857,176,1834,313,1829,312,1852,176"/>
-<area shape="rect" id="Node000022" href="$real__plan_8cpp.html" title="Implementation of RealFFTPlan: packed even&#45;length and direct odd&#45;length real&#45;to&#45;complex and complex&#45;t..." alt="" coords="1949,211,2111,265"/>
-<area shape="poly" id="edge26_Node000014_Node000022" title=" " alt="" coords="1918,168,1987,208,1984,213,1915,172"/>
-<area shape="poly" id="edge16_Node000015_Node000002" title=" " alt="" coords="1344,279,1341,368,1334,420,1322,471,1311,497,1299,520,1294,517,1307,495,1317,470,1329,419,1335,368,1338,279"/>
-<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="1262,273,1153,316,1151,311,1260,268"/>
-<area shape="poly" id="edge18_Node000016_Node000002" title=" " alt="" coords="1085,381,1090,427,1097,449,1108,469,1124,486,1142,500,1184,521,1182,526,1140,504,1120,490,1104,472,1092,451,1084,428,1080,382"/>
-<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="1132,375,1181,414,1178,418,1129,379"/>
-<area shape="poly" id="edge20_Node000017_Node000002" title=" " alt="" coords="1239,481,1263,517,1259,520,1235,484"/>
-<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="1775,274,1807,312,1803,315,1771,278"/>
-<area shape="rect" id="Node000021" href="$real__nd__plan_8cpp.html" title="Implementation of RealFFTPlanND." alt="" coords="1559,313,1722,368"/>
-<area shape="poly" id="edge24_Node000019_Node000021" title=" " alt="" coords="1707,277,1669,315,1665,311,1704,273"/>
-<area shape="poly" id="edge29_Node000023_Node000002" title=" " alt="" coords="1595,176,1559,237,1509,313,1449,395,1381,473,1352,499,1321,521,1318,517,1349,494,1377,469,1445,392,1505,310,1555,234,1591,173"/>
-<area shape="poly" id="edge30_Node000023_Node000015" title=" " alt="" coords="1531,170,1412,213,1410,208,1529,165"/>
-<area shape="poly" id="edge31_Node000023_Node000020" title=" " alt="" coords="1618,176,1628,221,1637,244,1651,264,1665,275,1688,288,1747,311,1745,316,1686,292,1663,280,1647,267,1633,246,1623,223,1613,177"/>
-<area shape="poly" id="edge33_Node000024_Node000002" title=" " alt="" coords="1087,173,1042,211,1001,258,987,284,977,311,975,339,982,367,997,396,1017,422,1041,445,1068,465,1126,497,1184,519,1182,524,1124,502,1065,469,1037,449,1013,426,993,399,977,369,970,339,972,310,982,282,997,255,1039,207,1084,169"/>
-<area shape="poly" id="edge35_Node000024_Node000015" title=" " alt="" coords="1203,166,1288,208,1285,213,1200,171"/>
-<area shape="poly" id="edge34_Node000024_Node000016" title=" " alt="" coords="1108,175,1090,212,1084,238,1082,265,1085,313,1079,313,1077,265,1079,237,1085,210,1103,173"/>
-<area shape="poly" id="edge36_Node000024_Node000021" title=" " alt="" coords="1157,174,1189,222,1210,244,1234,263,1259,275,1292,286,1378,304,1560,329,1559,334,1377,309,1291,291,1257,280,1231,268,1206,248,1185,225,1153,177"/>
-<area shape="poly" id="edge38_Node000025_Node000002" title=" " alt="" coords="1432,173,1449,210,1453,238,1449,266,1431,328,1410,375,1345,472,1306,520,1302,517,1341,469,1405,372,1426,326,1443,265,1448,238,1443,211,1427,175"/>
-<area shape="poly" id="edge40_Node000025_Node000015" title=" " alt="" coords="1380,176,1358,212,1353,209,1375,173"/>
-<area shape="poly" id="edge39_Node000025_Node000016" title=" " alt="" coords="1293,160,1202,184,1164,198,1140,213,1121,235,1107,262,1092,314,1087,312,1102,260,1116,232,1136,209,1162,193,1200,179,1292,155"/>
-<area shape="poly" id="edge41_Node000025_Node000017" title=" " alt="" coords="1295,166,1262,186,1235,212,1221,237,1211,263,1203,319,1204,373,1210,415,1204,416,1199,373,1197,319,1206,262,1216,234,1231,209,1258,181,1292,161"/>
-<area shape="poly" id="edge42_Node000025_Node000021" title=" " alt="" coords="1445,170,1492,209,1612,311,1608,315,1488,213,1441,174"/>
-<area shape="poly" id="edge43_Node000025_Node000022" title=" " alt="" coords="1509,160,1949,223,1948,228,1508,165"/>
-<area shape="poly" id="edge47_Node000026_Node000018" title=" " alt="" coords="2219,176,2219,211,2214,211,2214,176"/>
-<area shape="poly" id="edge48_Node000026_Node000020" title=" " alt="" coords="2311,167,2336,185,2356,209,2364,225,2367,239,2365,253,2356,267,2325,290,2280,307,2224,320,2161,330,2027,340,1909,343,1909,338,2027,335,2160,324,2223,315,2279,302,2323,285,2352,264,2360,251,2362,239,2359,226,2352,212,2333,189,2308,171"/>
-<area shape="poly" id="edge49_Node000026_Node000021" title=" " alt="" coords="2278,169,2297,187,2312,209,2323,239,2321,253,2312,267,2298,276,2276,283,2211,294,2030,305,1845,310,1734,316,1723,318,1722,313,1734,311,1844,305,2029,300,2210,289,2275,278,2296,271,2308,263,2316,251,2317,240,2308,212,2293,191,2275,173"/>
-<area shape="poly" id="edge50_Node000026_Node000022" title=" " alt="" coords="2157,171,2080,213,2078,208,2155,167"/>
+<map id="/tmp/Numina/modules/spectral/include/fft/types.hpp" name="/tmp/Numina/modules/spectral/include/fft/types.hpp">
+<area shape="rect" id="Node000001" title="Enumerations shared by the public API." alt="" coords="1056,5,1223,60"/>
+<area shape="rect" id="Node000002" href="$fft_8hpp.html" title="Umbrella header: includes the whole public API of the spectrum module." alt="" coords="1071,519,1237,573"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1043,45,947,63,898,78,851,98,810,123,777,154,755,192,749,213,747,237,747,342,750,367,756,390,767,411,781,430,818,462,864,488,915,507,969,521,1071,537,1070,542,968,527,914,512,861,493,815,467,777,434,762,414,751,392,744,368,742,342,742,237,744,212,750,190,773,151,806,118,848,93,896,73,946,58,1042,39"/>
+<area shape="rect" id="Node000014" href="$fft__plan_8hpp.html" title="Complex one&#45;dimensional FFT plan with a fixed length." alt="" coords="1693,108,1860,163"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1237,47,1693,118,1693,124,1236,52"/>
+<area shape="rect" id="Node000015" href="$simple_8hpp.html" title="Basic API: one&#45;call forward and inverse transforms." alt="" coords="1137,211,1304,265"/>
+<area shape="poly" id="edge44_Node000001_Node000015" title=" " alt="" coords="1146,73,1154,117,1168,162,1182,186,1199,209,1195,212,1178,189,1164,164,1149,118,1140,74"/>
+<area shape="rect" id="Node000016" href="$filter_8hpp.html" title="Frequency&#45;domain filtering of real signals and real 2D planes (for example grayscale images): forward..." alt="" coords="884,313,1051,368"/>
+<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="1043,45,1010,54,978,67,949,85,926,110,913,134,908,160,908,188,913,216,931,269,953,312,948,314,926,271,907,217,903,189,902,160,908,132,921,106,946,81,975,62,1008,48,1042,40"/>
+<area shape="rect" id="Node000017" href="$stream__filter_8hpp.html" title="Block&#45;wise (streaming) filtering of a real signal with a causal FIR filter applied by overlap&#45;add." alt="" coords="1005,416,1172,471"/>
+<area shape="poly" id="edge45_Node000001_Node000017" title=" " alt="" coords="1043,42,1005,50,966,64,931,83,901,110,884,135,874,158,869,180,869,203,874,252,875,314,869,343,869,354,875,366,901,393,934,412,969,426,1006,434,1004,439,968,431,931,417,898,397,870,370,864,355,864,342,870,313,868,253,863,203,864,179,868,156,879,132,897,106,928,79,964,59,1003,45,1042,37"/>
+<area shape="rect" id="Node000023" href="$nd__plan_8hpp.html" title="Plan for multidimensional complex transforms of rank 1, 2 and 3 (and others)." alt="" coords="1368,108,1535,163"/>
+<area shape="poly" id="edge28_Node000001_Node000023" title=" " alt="" coords="1235,62,1371,105,1369,110,1233,67"/>
+<area shape="rect" id="Node000024" href="$real__nd__plan_8hpp.html" title="Plan for real&#45;to&#45;complex and complex&#45;to&#45;real transforms of grids of rank Rank." alt="" coords="935,108,1101,163"/>
+<area shape="poly" id="edge32_Node000001_Node000024" title=" " alt="" coords="1099,71,1051,110,1048,106,1095,67"/>
+<area shape="rect" id="Node000025" href="$real__plan_8hpp.html" title="Plan for transforms of real&#45;valued sequences (real&#45;to&#45;complex and back)." alt="" coords="1177,108,1344,163"/>
+<area shape="poly" id="edge37_Node000001_Node000025" title=" " alt="" coords="1183,67,1231,106,1227,110,1180,71"/>
+<area shape="rect" id="Node000026" href="$fft__internal_8hpp.html" title="Helpers shared by the library&#39;s translation units. Not part of the public API." alt="" coords="2069,115,2273,155"/>
+<area shape="poly" id="edge46_Node000001_Node000026" title=" " alt="" coords="1237,41,2070,121,2069,127,1236,46"/>
+<area shape="rect" id="Node000003" href="$bench__plan_8cpp.html" title="Times the forward transform of one plan length." alt="" coords="5,621,172,676"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1057,551,891,557,673,569,430,590,306,605,185,624,173,626,172,621,184,619,305,600,429,585,673,563,891,551,1056,546"/>
+<area shape="rect" id="Node000004" href="$advanced__example_8cpp.html" title="Advanced example: explicit FFT plan with orthonormal normalization." alt="" coords="197,621,410,676"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1057,556,771,580,597,600,422,624,411,626,410,621,422,619,596,594,771,575,1056,551"/>
+<area shape="rect" id="Node000005" href="$core__example_8cpp.html" title="Basic example: forward transform and inverse of a short complex sequence." alt="" coords="434,621,613,676"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1058,560,858,585,625,624,613,626,612,621,624,619,857,580,1057,555"/>
+<area shape="rect" id="Node000006" href="$filter__edges_8cpp.html" title="Example: measures the error that the edge handling introduces near the ends of a filtered signal." alt="" coords="637,621,817,676"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="1058,571,829,624,818,627,817,622,828,619,1057,566"/>
+<area shape="rect" id="Node000007" href="$image__clean_8cpp.html" title="Example command&#45;line tool: low&#45;, high&#45;, band&#45;pass or band&#45;stop filtering of an image." alt="" coords="841,621,1032,676"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="1086,581,994,624,992,619,1084,577"/>
+<area shape="rect" id="Node000008" href="$stream__filter_8cpp.html" title="Example: low&#45;pass FIR filtering of a long signal in streaming blocks." alt="" coords="1056,621,1252,676"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="1157,587,1157,621,1151,621,1151,587"/>
+<area shape="rect" id="Node000009" href="$test__core_8cpp.html" title="Tests the core FFT API: transforms, normalization and plan behaviour." alt="" coords="1276,621,1443,676"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="1221,577,1307,619,1305,624,1218,582"/>
+<area shape="rect" id="Node000010" href="$test__extensions_8cpp.html" title="Tests the extensions of the spectrum module: Kaiser windows and batch transforms." alt="" coords="1467,621,1633,676"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="1252,568,1456,619,1467,622,1466,627,1455,624,1250,573"/>
+<area shape="rect" id="Node000011" href="$test__filter__stress_8cpp.html" title="Stress tests of the frequency&#45;domain filters on dense, large&#45;N signals." alt="" coords="1657,621,1824,676"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="1252,556,1436,581,1647,619,1658,621,1657,626,1645,624,1435,586,1251,561"/>
+<area shape="rect" id="Node000012" href="$test__image_8cpp.html" title="Tests the image filtering path on synthetic images." alt="" coords="1848,621,2015,676"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="1252,550,1517,573,1677,593,1837,619,1848,621,1847,626,1836,624,1676,598,1516,578,1251,556"/>
+<area shape="rect" id="Node000013" href="$test__stress_8cpp.html" title="Large&#45;input stress tests for 1D, real&#45;input and multidimensional transforms." alt="" coords="2039,621,2205,676"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="1252,547,1402,554,1596,566,1812,587,2028,619,2039,621,2038,626,2027,624,1811,593,1595,572,1402,559,1251,552"/>
+<area shape="poly" id="edge14_Node000014_Node000002" title=" " alt="" coords="1802,174,1822,217,1837,268,1840,295,1839,321,1832,347,1819,370,1802,387,1780,403,1720,432,1646,458,1562,481,1387,516,1238,538,1237,532,1386,510,1561,476,1644,453,1718,427,1777,398,1799,383,1815,366,1827,345,1833,321,1835,295,1832,269,1817,219,1797,176"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1680,157,1305,224,1304,219,1679,152"/>
+<area shape="rect" id="Node000018" href="$fft__plan_8cpp.html" title="Implementation of the complex one&#45;dimensional FFT plan and its algorithms." alt="" coords="2081,218,2262,258"/>
+<area shape="poly" id="edge21_Node000014_Node000018" title=" " alt="" coords="1874,159,2098,215,2096,220,1873,164"/>
+<area shape="rect" id="Node000019" href="$nd__internal_8hpp.html" title="Per&#45;axis transforms of a row&#45;major grid, shared by FFTPlanND and RealFFTPlanND. Not part of the publi..." alt="" coords="1532,218,1739,258"/>
+<area shape="poly" id="edge22_Node000014_Node000019" title=" " alt="" coords="1730,173,1664,220,1661,216,1727,168"/>
+<area shape="rect" id="Node000020" href="$nd__plan_8cpp.html" title="Implementation of FFTPlanND: separable transforms, one axis at a time." alt="" coords="1621,321,1804,361"/>
+<area shape="poly" id="edge25_Node000014_Node000020" title=" " alt="" coords="1774,177,1767,220,1754,266,1727,322,1722,319,1749,264,1761,219,1769,176"/>
+<area shape="rect" id="Node000022" href="$real__plan_8cpp.html" title="Implementation of RealFFTPlan: packed even&#45;length and direct odd&#45;length real&#45;to&#45;complex and complex&#45;t..." alt="" coords="1865,218,2057,258"/>
+<area shape="poly" id="edge26_Node000014_Node000022" title=" " alt="" coords="1838,167,1927,215,1925,220,1835,171"/>
+<area shape="poly" id="edge16_Node000015_Node000002" title=" " alt="" coords="1220,279,1209,368,1187,471,1169,519,1164,518,1182,470,1204,367,1215,278"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="1143,273,1034,316,1032,311,1141,268"/>
+<area shape="poly" id="edge18_Node000016_Node000002" title=" " alt="" coords="969,381,976,426,984,449,996,469,1012,486,1030,499,1072,521,1069,525,1028,504,1008,490,992,472,979,451,971,428,964,382"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="1011,375,1059,414,1055,418,1008,379"/>
+<area shape="poly" id="edge20_Node000017_Node000002" title=" " alt="" coords="1115,481,1139,517,1135,520,1111,484"/>
+<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="1660,267,1700,319,1696,322,1656,271"/>
+<area shape="rect" id="Node000021" href="$real__nd__plan_8cpp.html" title="Implementation of RealFFTPlanND." alt="" coords="1431,313,1597,368"/>
+<area shape="poly" id="edge24_Node000019_Node000021" title=" " alt="" coords="1604,269,1548,315,1544,311,1600,265"/>
+<area shape="poly" id="edge29_Node000023_Node000002" title=" " alt="" coords="1437,176,1407,236,1365,313,1312,395,1252,472,1225,498,1196,521,1193,516,1221,494,1248,469,1308,392,1360,310,1402,234,1432,174"/>
+<area shape="poly" id="edge30_Node000023_Node000015" title=" " alt="" coords="1380,170,1282,213,1280,208,1378,166"/>
+<area shape="poly" id="edge31_Node000023_Node000020" title=" " alt="" coords="1466,174,1489,221,1504,243,1522,263,1544,277,1576,291,1651,318,1650,323,1574,296,1541,282,1519,267,1500,247,1484,223,1462,177"/>
+<area shape="poly" id="edge33_Node000024_Node000002" title=" " alt="" coords="972,174,931,212,893,259,879,285,871,312,869,340,875,367,890,396,909,422,932,445,958,465,1015,497,1072,520,1070,525,1013,502,956,469,929,449,905,425,885,399,870,369,864,340,866,311,874,283,889,256,927,208,969,170"/>
+<area shape="poly" id="edge35_Node000024_Node000015" title=" " alt="" coords="1084,166,1169,208,1167,213,1082,171"/>
+<area shape="poly" id="edge34_Node000024_Node000016" title=" " alt="" coords="997,176,982,211,972,265,970,313,964,313,967,265,977,210,992,174"/>
+<area shape="poly" id="edge36_Node000024_Node000021" title=" " alt="" coords="1042,173,1078,221,1101,244,1127,263,1164,282,1203,297,1283,319,1362,331,1431,337,1430,342,1361,337,1282,324,1201,302,1162,287,1125,268,1098,248,1074,225,1038,176"/>
+<area shape="poly" id="edge38_Node000025_Node000002" title=" " alt="" coords="1298,172,1319,210,1324,238,1319,266,1292,343,1254,414,1213,475,1178,520,1174,517,1209,472,1249,412,1287,341,1314,265,1319,238,1314,212,1294,175"/>
+<area shape="poly" id="edge40_Node000025_Node000015" title=" " alt="" coords="1248,177,1234,212,1229,210,1243,175"/>
+<area shape="poly" id="edge39_Node000025_Node000016" title=" " alt="" coords="1165,152,1095,174,1062,191,1032,213,1011,236,996,262,976,314,971,312,991,260,1007,232,1028,209,1059,187,1093,169,1163,147"/>
+<area shape="poly" id="edge41_Node000025_Node000017" title=" " alt="" coords="1175,171,1149,190,1128,212,1114,237,1103,264,1091,320,1087,373,1089,416,1083,416,1082,373,1085,319,1098,262,1109,234,1124,209,1146,185,1172,167"/>
+<area shape="poly" id="edge42_Node000025_Node000021" title=" " alt="" coords="1310,169,1362,209,1486,311,1482,315,1359,213,1307,173"/>
+<area shape="poly" id="edge43_Node000025_Node000022" title=" " alt="" coords="1358,160,1469,179,1556,189,1752,208,1865,222,1864,227,1751,213,1556,194,1468,184,1357,165"/>
+<area shape="poly" id="edge47_Node000026_Node000018" title=" " alt="" coords="2174,169,2174,218,2169,218,2169,169"/>
+<area shape="poly" id="edge48_Node000026_Node000020" title=" " alt="" coords="2258,158,2293,179,2320,209,2328,224,2331,239,2329,253,2320,267,2294,281,2247,293,2109,313,1948,328,1804,337,1804,332,1947,323,2108,308,2246,288,2292,276,2316,263,2324,251,2326,239,2323,226,2316,212,2289,183,2255,163"/>
+<area shape="poly" id="edge49_Node000026_Node000021" title=" " alt="" coords="2227,160,2255,181,2276,209,2287,239,2285,253,2276,267,2260,277,2235,285,2160,297,2061,304,1951,308,1738,311,1610,316,1598,318,1597,313,1610,311,1737,306,1950,302,2061,298,2159,291,2233,280,2258,272,2272,263,2280,251,2282,240,2272,212,2251,185,2224,164"/>
+<area shape="poly" id="edge50_Node000026_Node000022" title=" " alt="" coords="2120,164,2001,220,1999,216,2118,159"/>
 </map>

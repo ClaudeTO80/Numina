@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['7_20normalization_20and_20round_20trip_0',['7. Normalization and round trip',['../algorithms.html#autotoc_md32',1,'']]]
+  ['7_20normalization_20and_20round_20trip_0',['7. Normalization and round trip',['../algorithms.html#autotoc_md41',1,'']]]
 ];

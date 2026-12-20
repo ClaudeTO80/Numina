@@ -21,9 +21,9 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="test__io_8cpp.html" target="_top" xlink:title="Tests for the Matrix Market and Harwell&#45;Boeing readers and writers.">
-<polygon fill="white" stroke="#666666" points="143,-30 21,-30 21,0 143,0 143,-30"/>
-<text text-anchor="start" x="29" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/home/claude/numina</text>
-<text text-anchor="middle" x="82" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/tests/test_io.cpp</text>
+<polygon fill="white" stroke="#666666" points="146.5,-30 17.5,-30 17.5,0 146.5,0 146.5,-30"/>
+<text text-anchor="start" x="25.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">/tmp/Numina/tests/test</text>
+<text text-anchor="middle" x="82" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_io.cpp</text>
 </a>
 </g>
 </g>

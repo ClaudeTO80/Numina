@@ -1,5 +1,5 @@
 <map id="numina/io/matrix_market_dense.hpp" name="numina/io/matrix_market_dense.hpp">
 <area shape="rect" id="Node000001" title="Read and write dense matrices in the Matrix Market array format." alt="" coords="5,5,192,45"/>
-<area shape="rect" id="Node000002" href="$test__io__dense_8cpp.html" title="Tests for the dense Matrix Market array reader and writer." alt="" coords="9,93,188,133"/>
+<area shape="rect" id="Node000002" href="$test__io__dense_8cpp.html" title="Tests for the dense Matrix Market array reader and writer." alt="" coords="13,93,185,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,59,101,93,96,93,96,59"/>
 </map>

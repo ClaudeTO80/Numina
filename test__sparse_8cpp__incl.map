@@ -1,19 +1,19 @@
-<map id="/home/claude/numina/tests/test_sparse.cpp" name="/home/claude/numina/tests/test_sparse.cpp">
-<area shape="rect" id="Node000001" title="Unit tests for CompressedMatrix (CSR/CSC). No external dependencies." alt="" coords="176,5,340,45"/>
+<map id="/tmp/Numina/tests/test_sparse.cpp" name="/tmp/Numina/tests/test_sparse.cpp">
+<area shape="rect" id="Node000001" title="Unit tests for CompressedMatrix (CSR/CSC). No external dependencies." alt="" coords="172,5,344,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,93,68,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,48,82,92,80,87,204,43"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="1213,313,1279,339"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,48,185,76,145,113,131,132,124,152,124,171,133,190,154,205,189,219,299,244,446,266,615,283,956,308,1199,320,1199,326,956,313,614,289,445,271,298,249,188,224,151,210,129,194,119,173,118,151,127,130,141,109,181,72,223,43"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="850,93,911,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="340,30,561,51,697,68,837,91,836,96,696,73,560,56,340,35"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="344,30,564,51,698,68,836,91,836,96,698,73,563,56,344,35"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="936,93,1001,119"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="341,28,597,48,757,66,922,91,922,96,757,72,596,54,340,34"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="344,29,600,49,759,67,923,91,922,96,758,72,599,54,344,34"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="143,167,202,192"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="250,47,188,156,184,153,245,45"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="227,167,289,192"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="261,46,261,153,255,153,255,46"/>
 <area shape="rect" id="Node000008" href="$sparse__matrix_8hpp.html" title="Compressed sparse matrices (CSR and CSC) with 64&#45;byte aligned storage." alt="" coords="629,93,825,119"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="341,38,646,88,645,94,340,43"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="345,38,646,88,645,94,344,44"/>
 <area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="826,116,1057,144,1194,164,1220,195,1236,231,1244,268,1248,299,1243,300,1239,269,1231,233,1215,198,1191,169,1057,149,826,121"/>
 <area shape="poly" id="edge12_Node000008_Node000006" title=" " alt="" coords="629,117,441,135,330,150,216,169,215,164,329,145,441,130,629,112"/>
 <area shape="poly" id="edge18_Node000008_Node000007" title=" " alt="" coords="630,120,480,140,303,169,303,164,479,135,629,115"/>

@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/interpolation/interface.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/interpolation/interface.hpp">
-<area shape="rect" id="Node000001" title="Concepts and free&#45;function entry points shared by all interpolators." alt="" coords="203,5,437,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/interpolation/interface.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/interpolation/interface.hpp">
+<area shape="rect" id="Node000001" title="Concepts and free&#45;function entry points shared by all interpolators." alt="" coords="229,5,411,75"/>
 <area shape="rect" id="Node000002" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="115,123,245,148"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,77,210,117,207,113,268,73"/>
 <area shape="rect" id="Node000006" href="$approxima_2core_2concepts_8hpp.html" title="Concepts describing coordinate and ordinate types accepted by Approxima." alt="" coords="407,123,559,148"/>

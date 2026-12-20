@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/approxima/batch.hpp" name="/home/claude/numina/modules/interpolation/include/approxima/batch.hpp">
-<area shape="rect" id="Node000001" title="Evaluation of one interpolator at many query points." alt="" coords="294,5,509,60"/>
+<map id="/tmp/Numina/modules/interpolation/include/approxima/batch.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/batch.hpp">
+<area shape="rect" id="Node000001" title="Evaluation of one interpolator at many query points." alt="" coords="318,5,485,60"/>
 <area shape="rect" id="Node000002" href="$approxima_2core_2result_8hpp.html" title="Error type and result alias used by every fallible Approxima operation." alt="" coords="78,108,197,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,63,186,106,185,101,320,58"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="202,181,262,207"/>

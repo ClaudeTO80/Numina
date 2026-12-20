@@ -1,5 +1,5 @@
-<map id="/home/claude/numina/modules/interpolation/include/numinterp/data/sample_set.hpp" name="/home/claude/numina/modules/interpolation/include/numinterp/data/sample_set.hpp">
-<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima sample set." alt="" coords="510,5,687,75"/>
+<map id="/tmp/Numina/modules/interpolation/include/numinterp/data/sample_set.hpp" name="/tmp/Numina/modules/interpolation/include/numinterp/data/sample_set.hpp">
+<area shape="rect" id="Node000001" title="Deprecated forwarding header for the approxima sample set." alt="" coords="509,5,688,75"/>
 <area shape="rect" id="Node000002" href="$approxima_2data_2sample__set_8hpp.html" title="Validated, sorted set of (x, y) samples used as the input of every interpolator." alt="" coords="510,123,687,163"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="601,75,601,108,596,108,596,75"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,284,88,309"/>
