@@ -572,6 +572,8 @@ Newton failures and LU factorizations.
 - **ODE: dense state and dense Jacobian only.** There is no sparse Jacobian and no LAPACK LU for the Newton matrix; each step costs O(n^3) in the factorization.
 - **ODE: no event detection and no dense output** beyond the accepted points. Dormand-Prince does not reuse the last stage (FSAL): seven evaluations per step, six would suffice.
 - **ODE: expression systems copy the state** into their storage at each evaluation.
+- **ODE: no multistep methods** (BDF, Adams) and **no differential-algebraic solvers**. Both are planned in `TODO.md`, section 0c.
+- **ODE: no spatial discretization.** PDEs in one, two or three spatial dimensions are not supported. The planned route is the method of lines on a grid with sparse operators, see `TODO.md`, section 0d. Nothing there is implemented.
 - **ODE: Windows (MSVC) is not verified.** The ODE tests were built with clang and g++ on Linux only.
 
 - **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
