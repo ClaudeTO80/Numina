@@ -371,6 +371,74 @@ void test_sdirk32_integrator() {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 3b. Jacobian reuse across steps.
+
+void test_jacobian_reuse() {
+    using namespace numina::ode;
+    const std::size_t max_age = numina::ode::detail::kJacobianMaxAge;
+
+    // Linear decay: the Jacobian is constant, so reuse is exact and the only
+    // refresh is the periodic one. Attempts are accepted + rejected.
+    const double y0[1] = {1.0};
+    auto decay = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
+    Options opt;
+    opt.rtol = 1e-6;
+    opt.atol = 1e-10;
+    auto lin = integrate_implicit(decay, 0.0, 1.0, y0, opt);
+    check(lin.has_value(), "jacobian reuse: linear run succeeds");
+    if (lin) {
+        const std::size_t attempts = lin->stats.accepted + lin->stats.rejected;
+        std::printf("jacobian reuse, linear: attempts=%zu jacobians=%zu\n", attempts, lin->stats.jacobians);
+        check(lin->stats.jacobians >= 1, "jacobian reuse: the first attempt builds a Jacobian");
+        check(lin->stats.jacobians <= attempts / max_age + 1,
+              "jacobian reuse: linear problem rebuilds only at the periodic refresh");
+        check(lin->stats.jacobians < attempts, "jacobian reuse: fewer Jacobians than attempts");
+    }
+
+    // Stiff scalar: the Jacobian is -1000 everywhere, so the reuse is exact here too.
+    auto stiff = [](double t, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -1000.0 * (y[0] - std::cos(t)) - std::sin(t);
+    };
+    Options stiff_opt;
+    stiff_opt.rtol = 1e-4;
+    stiff_opt.atol = 1e-6;
+    auto st = integrate_implicit(stiff, 0.0, 10.0, y0, stiff_opt);
+    check(st.has_value(), "jacobian reuse: stiff run succeeds");
+    if (st) {
+        const std::size_t attempts = st->stats.accepted + st->stats.rejected;
+        std::printf("jacobian reuse, stiff: attempts=%zu jacobians=%zu evaluations=%zu\n", attempts,
+                    st->stats.jacobians, st->stats.evaluations);
+        check(st->stats.jacobians <= attempts / max_age + st->stats.newton_failures + 1,
+              "jacobian reuse: stiff rebuilds only at refresh or after a failed attempt");
+        check(std::abs(st->y.back() - std::cos(10.0)) < 1e-3,
+              "jacobian reuse: stiff error still below 1e-3");
+    }
+
+    // Robertson: the Jacobian changes strongly along the trajectory. Reuse must not
+    // change the answer beyond the tolerance, and must save Jacobians.
+    const double rob0[3] = {1.0, 0.0, 0.0};
+    auto rob = [](double, std::span<const double> y, std::span<double> dy) {
+        dy[0] = -0.04 * y[0] + 1e4 * y[1] * y[2];
+        dy[1] = 0.04 * y[0] - 1e4 * y[1] * y[2] - 3e7 * y[1] * y[1];
+        dy[2] = 3e7 * y[1] * y[1];
+    };
+    Options rob_opt;
+    rob_opt.rtol = 1e-6;
+    rob_opt.atol = 1e-12;
+    auto r = integrate_implicit(rob, 0.0, 40.0, rob0, rob_opt);
+    check(r.has_value(), "jacobian reuse: robertson run succeeds");
+    if (r) {
+        const std::size_t attempts = r->stats.accepted + r->stats.rejected;
+        std::printf("jacobian reuse, robertson: attempts=%zu jacobians=%zu newton_failures=%zu\n",
+                    attempts, r->stats.jacobians, r->stats.newton_failures);
+        check(r->stats.jacobians < attempts, "jacobian reuse: robertson saves Jacobians");
+        const auto y = r->state(r->t.size() - 1);
+        check(std::abs(y[0] - 0.7158270687) < 1e-4 && std::abs(y[2] - 0.2841637457) < 1e-4,
+              "jacobian reuse: robertson still matches the reference");
+    }
+}
+
 void test_errors() {
     using namespace numina::ode;
     auto f = [](double, std::span<const double> y, std::span<double> dy) { dy[0] = -y[0]; };
@@ -431,6 +499,7 @@ int main() {
     test_robertson();
     test_sdirk32_integrator();
     test_backward();
+    test_jacobian_reuse();
     test_errors();
     std::printf("%d/%d checks passed\n", g_checks - g_failures, g_checks);
     return g_failures == 0 ? 0 : 1;

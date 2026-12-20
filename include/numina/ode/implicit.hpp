@@ -3,10 +3,13 @@
  * @brief Adaptive diagonally implicit Runge-Kutta (SDIRK) integrator for stiff y' = f(t, y).
  *
  * Each step solves the stage equations by simplified Newton iteration:
- *  - the Jacobian J = df/dy is estimated at the start of the step by forward
- *    differences, one column per component (n extra evaluations of f);
- *  - the Newton matrix M = I - h*gamma*J is factored once per step with the
- *    dense LU of dense_lu.hpp, and reused by every stage and iteration;
+ *  - the Jacobian J = df/dy is estimated by forward differences, one column per
+ *    component (n extra evaluations of f). It is reused across steps: it is
+ *    rebuilt only when missing, when it is older than kJacobianMaxAge steps, or
+ *    when a step fails with a Jacobian built before the step;
+ *  - the Newton matrix M = I - h*gamma*J depends on h, so it is formed and
+ *    factored once per step with the dense LU of dense_lu.hpp, and reused by
+ *    every stage and iteration;
  *  - a stage converges when the scaled correction h*gamma*dk is at most
  *    kNewtonTol in units of the local tolerance.
  *
@@ -16,9 +19,10 @@
  * the same as in explicit_rk.hpp.
  *
  * The tableau must be diagonally implicit: lower triangular a, constant
- * diagonal gamma > 0. alexander_sdirk2 satisfies this. Each stage Jacobian is
- * the one at the start of the step, so the method is not exact in the
- * implicit equations; the stiff accuracy tests measure what this costs.
+ * diagonal gamma > 0. alexander_sdirk2 satisfies this. Each stage uses the
+ * Jacobian of the last refresh, which may be from an earlier point than the
+ * step start, so the method is not exact in the implicit equations; the stiff
+ * accuracy tests measure what this costs.
  */
 #ifndef NUMINA_ODE_IMPLICIT_HPP
 #define NUMINA_ODE_IMPLICIT_HPP
@@ -45,6 +49,8 @@ namespace detail {
 inline constexpr int kMaxNewton = 10;
 /// Convergence: scaled size of the Newton correction, in units of the local tolerance.
 inline constexpr double kNewtonTol = 0.05;
+/// Attempted steps after which a reused Jacobian is rebuilt, whether or not a step failed.
+inline constexpr std::size_t kJacobianMaxAge = 20;
 
 }  // namespace detail
 
@@ -117,6 +123,11 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
     std::vector<double> k(S * n), jac(n * n), m(n * n), delta(n), rhs(n);
     std::vector<std::size_t> piv(n);
     double t = t0;
+    // The Jacobian in jac is valid when jac_valid; jac_age counts attempts since its
+    // last rebuild, and jac_fresh says whether this attempt rebuilt it.
+    bool jac_valid = false;
+    bool jac_fresh = false;
+    std::size_t jac_age = 0;
 
     while (dir * (tf - t) > 0.0) {
         if (sol.stats.accepted >= opt.max_steps) {
@@ -127,18 +138,26 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
         const double step_mag = last ? remaining : h_mag;
         const double h = dir * step_mag;
 
-        // Jacobian at (t, y) by forward differences, one column per component.
+        // f(t, y) is the stage guess in every attempt.
         fc(t, y, f0);
-        for (std::size_t j = 0; j < n; ++j) {
-            yp = y;
-            const double d = sqrt_eps * std::max(std::abs(y[j]), 1.0);
-            yp[j] = y[j] + d;
-            const double dj = yp[j] - y[j];  // exact increment after rounding
-            fc(t, yp, fcol);
-            for (std::size_t i = 0; i < n; ++i) {
-                jac[i * n + j] = (fcol[i] - f0[i]) / dj;
+        jac_fresh = !jac_valid || jac_age >= detail::kJacobianMaxAge;
+        if (jac_fresh) {
+            // Jacobian at (t, y) by forward differences, one column per component.
+            for (std::size_t j = 0; j < n; ++j) {
+                yp = y;
+                const double d = sqrt_eps * std::max(std::abs(y[j]), 1.0);
+                yp[j] = y[j] + d;
+                const double dj = yp[j] - y[j];  // exact increment after rounding
+                fc(t, yp, fcol);
+                for (std::size_t i = 0; i < n; ++i) {
+                    jac[i * n + j] = (fcol[i] - f0[i]) / dj;
+                }
             }
+            jac_valid = true;
+            jac_age = 0;
+            ++sol.stats.jacobians;
         }
+        ++jac_age;
 
         // Newton matrix M = I - h*gamma*J, factored once for this step.
         for (std::size_t i = 0; i < n; ++i) {
@@ -187,6 +206,12 @@ integrate_implicit(const Tableau<S>& tab, F&& f, double t0, double tf,
         if (!step_ok) {
             ++sol.stats.newton_failures;
             ++sol.stats.rejected;
+            if (!jac_fresh) {
+                // The reused Jacobian may be the cause: rebuild it and retry the same size.
+                // A failure with a fresh Jacobian shrinks the step as before.
+                jac_valid = false;
+                continue;
+            }
             h_mag = step_mag * 0.25;
             if (h_mag < floor_mag) {
                 return std::unexpected(Error::step_underflow);
