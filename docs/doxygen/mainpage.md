@@ -23,6 +23,7 @@ Namespaces
 | `numina::linalg` | Bindings to external solvers: BLAS, LAPACK, sparse direct, Ginkgo | `include/numina/backend/*.hpp` |
 | `numina::approxima` | Interpolation and approximation (module) | `modules/interpolation/include/approxima/` |
 | `numina::spectrum` | FFT and filters (module) | `modules/spectral/include/fft/` |
+| `numina::ode` | Explicit and implicit Runge-Kutta integrators, text right-hand sides (ExprTk) | `include/numina/ode/*.hpp` |
 
 Application
 ===========
@@ -45,6 +46,26 @@ What the library provides
 - **Solvers**: dense LU, Cholesky, least squares with QR, symmetric and
   nonsymmetric eigenproblems, SVD (linalg, `lapack.hpp`); sparse Cholesky and
   LU (`suitesparse.hpp`, `umfpack.hpp`); Krylov solvers (`ginkgo_solvers.hpp`).
+
+ODE integrators
+---------------
+
+- **Adaptive explicit integration** (`numina::ode::integrate`) with the
+  Dormand-Prince 5(4) pair. The scaled local error is
+  \f[
+    \mathrm{err} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}
+      \left(\frac{e_i}{\mathrm{atol} + \mathrm{rtol}\,\max(|y_i|,\,|y_i^{\mathrm{new}}|)}\right)^{2}}
+  \f]
+  where \f$e_i\f$ is the difference between the fifth- and fourth-order solutions.
+  A step is accepted when \f$\mathrm{err}\le 1\f$. The next step size is
+  \f$h\cdot\operatorname{clamp}\!\left(0.9\,\mathrm{err}^{-1/(q+1)},\,0.2,\,5\right)\f$,
+  with \f$q\f$ the lower of the two orders.
+- **Stiff integration** (`numina::ode::integrate_implicit`). The two-stage SDIRK
+  with \f$\gamma = 1-\sqrt{2}/2\f$ has stability function
+  \f[ R(z) = 1 + z\,b^{T}(I - zA)^{-1}\mathbf{1}, \f]
+  and \f$R(z)\to 0\f$ as \f$z\to-\infty\f$, so the method is L-stable. Each step
+  solves the stages with the Newton matrix \f$I - h\gamma J\f$, where \f$J\f$ is
+  the Jacobian at the start of the step.
 
 Storage formulas
 ----------------

@@ -25,6 +25,22 @@ References `§` point to the design document `design_storage_array_high_performa
 - [ ] Heap del driver nativo su `arena` per un regime senza allocazioni
 - [ ] Decisione di API per integrandi vettoriali (`std::span`)
 
+## 0c. Solutori ODE (`include/numina/ode/`)
+
+- [x] Driver esplicito adattivo su stato denso (`integrate`), RK4 a passo fisso (`integrate_fixed`) e Dormand-Prince 5(4) come default; errori via `std::expected`. Verificato: ordine 4 misurato per RK4, condizioni d'ordine dei tableau controllate sui coefficienti, 44/44 check, ASan/UBSan, clang 20 + libc++ 20
+- [x] Equazioni testuali con ExprTk (`expression.hpp`): `ExpressionSystem` richiamabile come un lambda, parametri modificabili senza ricompilare, `integrate_expression`. Opzione `NUMINA_EXPRTK`, ExprTk fissata a `1e4a80b5`. 31/31 check, risultati identici bit a bit al lambda
+- [x] Solutore implicito SDIRK a 2 stadi (`integrate_implicit`, `alexander_sdirk2`), Jacobiana per differenze finite, LU densa senza dipendenze. 34/34 check; Robertson a t = 40 entro 3e-8 dei riferimenti
+- [ ] Coppia embedded di ordine 2 o 3 per l'SDIRK: oggi la stima è di ordine 1 e il controllore usa più passi del necessario (506 passi per il decadimento lineare a 6e-8)
+- [ ] Riuso della Jacobiana tra passi con una strategia di aggiornamento (oggi n+1 valutazioni a ogni tentativo)
+- [ ] Newton con Jacobiana aggiornata quando la convergenza rallenta, al posto del Newton semplificato a Jacobiana fissa
+- [ ] Jacobiana sparsa e fattorizzazione via backend LAPACK o UMFPACK per sistemi grandi
+- [ ] Metodi completamente impliciti (Radau IIA) per problemi stiff di ordine alto
+- [ ] FSAL nel Dormand-Prince (sei valutazioni per passo invece di sette)
+- [ ] Rilevamento di eventi e output denso oltre ai punti accettati
+- [ ] Tolleranza e iterazioni di Newton del driver implicito nelle `Options`, invece di costanti interne
+- [ ] Verifica su MSVC e Windows dei moduli ODE
+- [ ] Confronto con una libreria di riferimento (SUNDIALS o Boost.Odeint) su problemi comuni, con errore e numero di valutazioni
+
 ## 1. Dense storage
 
 - [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)

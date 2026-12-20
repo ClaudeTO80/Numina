@@ -56,6 +56,11 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
 | `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
 | `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
+| `include/numina/ode/tableau.hpp` | Butcher tableaux: `rk4`, `dormand_prince_5_4` (embedded 5(4)), `alexander_sdirk2` (two-stage SDIRK, order 2, L-stable) |
+| `include/numina/ode/explicit_rk.hpp` | `integrate` (adaptive explicit RK, RMS error control) and `integrate_fixed` (fixed step), `Solution`, `Stats`, `Options` |
+| `include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, Jacobian by forward differences, one Newton matrix per step |
+| `include/numina/ode/dense_lu.hpp` | LU with partial pivoting for the Newton matrix, no dependencies |
+| `include/numina/ode/expression.hpp` | `ExpressionSystem` (text equations, parameters changeable without recompiling) and `integrate_expression`. Needs `NUMINA_EXPRTK` |
 | `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
 | `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
@@ -368,6 +373,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 
 ## Using it as a library
 
@@ -527,7 +533,46 @@ if (r && r->converged) { /* x holds the solution */ }
 `r->converged` tells whether the tolerance was reached. If `max_iters` is hit, the
 call still returns a value, with `converged == false`.
 
+## ODE solvers
+
+`include/numina/ode/` integrates initial value problems `y' = f(t, y)` on dense
+state vectors. The right-hand side is a callable: a lambda, or a set of text
+equations compiled with ExprTk. Both have the same signature, so the same
+driver call accepts either.
+
+Every driver returns `std::expected<Solution, Error>`. `Solution` holds the
+accepted points, and `Stats` counts accepted and rejected steps, evaluations,
+Newton failures and LU factorizations.
+
+### Verified status
+
+- **Explicit.** The order conditions of the tableaux are checked from their
+  coefficients. RK4 at fixed step: measured order 4.0075 and 4.0041 between
+  80, 160 and 320 steps. Dormand-Prince adaptive on the harmonic oscillator
+  over ten periods with `rtol = 1e-9`: error 7.6e-9 in 1259 accepted steps.
+- **Implicit.** Order 2 and L-stability checked from the stability function
+  (R(-1e8) below 1e-6). Robertson problem at t = 40: y1 and y3 within about
+  3e-8 of the Hairer and Wanner reference values, mass conserved to 1e-8. Stiff
+  problem with decay rate 1000: 588 accepted steps, against 3021 for the explicit
+  driver on the same problem.
+- **Expressions.** A text equation and the lambda with the same arithmetic give
+  bit-identical solutions in the tests. Parameters change through `set_parameter`
+  without recompiling.
+- **Dense LU.** Solves a 4x4 system that needs pivoting to 1e-12 against a known
+  solution; a singular matrix is reported as `singular_matrix`.
+- **Toolchain.** clang 20 with libc++ 20, `-Werror`, AddressSanitizer and
+  UndefinedBehaviorSanitizer clean: 44 checks (explicit), 34 (implicit), 31
+  (expressions). g++ 13 also builds the explicit and implicit tests.
+
 ## Known limitations
+
+- **ODE: the step controller of `alexander_sdirk2` uses a first-order estimate.** The error estimate is of order 1 for a second-order method, so the controller takes more steps than needed: 506 steps for linear decay to 6e-8. A second- or third-order embedded pair is the fix; not implemented yet.
+- **ODE: the Jacobian is recomputed at every step** with n+1 evaluations of the right-hand side, and the Newton iteration is simplified (the matrix is fixed at the start of the step). No reuse across steps yet.
+- **ODE: only diagonally implicit (SDIRK) tableaux.** Fully implicit methods such as Radau IIA are not implemented; `integrate_implicit` rejects them.
+- **ODE: dense state and dense Jacobian only.** There is no sparse Jacobian and no LAPACK LU for the Newton matrix; each step costs O(n^3) in the factorization.
+- **ODE: no event detection and no dense output** beyond the accepted points. Dormand-Prince does not reuse the last stage (FSAL): seven evaluations per step, six would suffice.
+- **ODE: expression systems copy the state** into their storage at each evaluation.
+- **ODE: Windows (MSVC) is not verified.** The ODE tests were built with clang and g++ on Linux only.
 
 - **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
 - **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
