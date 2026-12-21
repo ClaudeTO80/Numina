@@ -32,6 +32,15 @@
   border-bottom: 3px solid var(--numina-cyan);
   padding: 8px 0;
 }
+#projectlogo a {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 4px;
+}
+#projectlogo a:focus-visible {
+  outline: 2px solid var(--numina-cyan);
+  outline-offset: 2px;
+}
 #projectlogo img {
   max-height: 40px;
   width: auto;

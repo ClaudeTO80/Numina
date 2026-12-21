@@ -1,5 +1,11 @@
 <p align="center">
-  <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library" width="480">
+  <a href="https://claudeto80.github.io/Numina/">
+    <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library, documentation home page" width="480">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://claudeto80.github.io/Numina/"><strong>Documentation: https://claudeto80.github.io/Numina/</strong></a>
 </p>
 
 # Numina

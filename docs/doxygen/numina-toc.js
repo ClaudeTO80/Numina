@@ -104,7 +104,26 @@
     if (tree) { tree.style.height = (available - 32) + 'px'; }
   }
 
+  /*
+   * The logo in the title bar links to the home page of the documentation. Doxygen
+   * writes it as a plain image, so it is wrapped here. The site is flat (every page
+   * sits next to index.html), so a relative link is correct both on GitHub Pages and
+   * when the files are opened locally.
+   */
+  function linkLogo() {
+    var logo = document.querySelector('#projectlogo');
+    if (!logo || logo.querySelector('a')) { return; }
+    var img = logo.querySelector('img');
+    if (!img) { return; }
+    var link = document.createElement('a');
+    link.href = 'index.html';
+    link.title = 'Numina documentation: home page';
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+  }
+
   function start() {
+    linkLogo();
     buildToc();
     fitLayout();
     window.addEventListener('resize', fitLayout);
