@@ -26,6 +26,17 @@ if(NUMINA_QUADRATURE_BUILD_TESTS)
     target_link_libraries(numina_quadrature_tests PRIVATE numina_quadrature)
     target_compile_options(numina_quadrature_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_quadrature COMMAND numina_quadrature_tests)
+
+    # QUADPACK backend tests (numina/quadrature/... through numina/backend/quadpack.hpp).
+    # The backend itself is built by the storage module when NUMINA_QUADPACK is on.
+    if(NUMINA_QUADPACK)
+        add_executable(numina_quadpack_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_quadpack.cpp)
+        target_link_libraries(numina_quadpack_tests PRIVATE numina_quadrature)
+        if(NOT MSVC)
+            target_compile_options(numina_quadpack_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        endif()
+        add_test(NAME numina_quadpack COMMAND numina_quadpack_tests)
+    endif()
 endif()
 
 install(TARGETS numina_quadrature EXPORT NuminaTargets INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

@@ -19,7 +19,6 @@ endif()
 
 option(NUMINA_BUILD_TESTS "Build the Numina unit tests" ON)
 option(NUMINA_BLAS_ILP64  "Use 64-bit integers in the BLAS/LAPACK ABI" OFF)
-option(NUMINA_EXPRTK "Build the ODE text-expression tests with ExprTk (3rdParty/exprtk)" OFF)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -38,7 +37,7 @@ target_compile_features(numina INTERFACE cxx_std_23)
 # Optional QUADPACK backend (Fortran). Off by default so the default build keeps
 # its header-only, dependency-free nature. When on, QUADPACK becomes the primary
 # 1D quadrature backend; the native driver stays available as numina::quadrature::native.
-option(NUMINA_QUADPACK "Use QUADPACK (fetched to 3rdParty/quadpack) as the primary 1D quadrature backend. Needs gfortran and a C compiler" OFF)
+option(NUMINA_QUADPACK "Use QUADPACK (fetched to the root 3rdParty/quadpack) as the primary 1D quadrature backend. Needs gfortran and a C compiler" OFF)
 if(NUMINA_QUADPACK)
     # The Clang toolchain passes -stdlib=libc++ to every language. GCC's cc rejects
     # it, so with Clang the C compiler is taken from the matching clang driver.
@@ -53,9 +52,10 @@ if(NUMINA_QUADPACK)
         set(CMAKE_Fortran_COMPILER "${NUMINA_GFORTRAN}")
     endif()
     enable_language(C Fortran)
-    set(NUMINA_QUADPACK_SRC ${CMAKE_CURRENT_SOURCE_DIR}/3rdParty/quadpack/src)
+    # 3rdParty/ sits at the repository root and is shared by every module.
+    set(NUMINA_QUADPACK_SRC ${CMAKE_CURRENT_SOURCE_DIR}/../../3rdParty/quadpack/src)
     if(NOT EXISTS ${NUMINA_QUADPACK_SRC}/quadpack_double.F90)
-        message(FATAL_ERROR "QUADPACK sources not found in 3rdParty/quadpack. Run scripts/fetch-3rdparty.sh")
+        message(FATAL_ERROR "QUADPACK sources not found in 3rdParty/quadpack. Run scripts/fetch-3rdparty.sh from the repository root")
     endif()
     add_library(numina_quadpack STATIC
         ${NUMINA_QUADPACK_SRC}/quadpack_double.F90
@@ -152,15 +152,6 @@ if(NUMINA_BUILD_TESTS)
         target_compile_options(numina_sparse_arith_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
     add_test(NAME numina_sparse_arith COMMAND numina_sparse_arith_tests)
-
-    if(NUMINA_QUADPACK)
-        add_executable(numina_quadpack_tests tests/test_quadpack.cpp)
-        target_link_libraries(numina_quadpack_tests PRIVATE numina)
-        if(NOT MSVC)
-            target_compile_options(numina_quadpack_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-        endif()
-        add_test(NAME numina_quadpack COMMAND numina_quadpack_tests)
-    endif()
 endif()
 
 option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)

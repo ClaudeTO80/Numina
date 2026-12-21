@@ -78,7 +78,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/linalg/include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
 | `modules/linalg/include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
 | `modules/linalg/include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
-| `modules/linalg/include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `modules/storage/3rdParty/`) |
+| `modules/linalg/include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `3rdParty/`) |
 | `modules/linalg/include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `modules/linalg/include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
@@ -91,8 +91,8 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/storage/tests/` | Tests of the storage module: dense and sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, dense and sparse comparisons, Spectra, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense). The ODE and quadrature tests live in `modules/ode/tests/` and `modules/quadrature/tests/` |
 | `modules/storage/benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `modules/linalg/prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
-| `modules/storage/scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
-| `modules/storage/3rdParty/versions.txt` | URLs and commits of the external dependencies |
+| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
+| `3rdParty/versions.txt` | URLs and commits of the external dependencies |
 | `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
 | `.github/workflows/ci.yml` | Build and test workflow, see [Continuous integration](#continuous-integration) |
 
@@ -200,7 +200,7 @@ repeated for 0.1.0.
   and a deliberately broken conjugate-pair unpacking makes the checks fail. The
   eigenvalue checks compare the values-only path with both drivers, and the QR
   driver's vectors with `A v = λ v` and `VᵀV = I`.
-  Re-run 2026-12-16 with the `modules/storage/3rdParty/` build of BLIS and LAPACK 3.12.1 (see below),
+  Re-run 2026-12-16 with the `3rdParty/` build of BLIS and LAPACK 3.12.1 (see below),
   with clang 18 and libc++ 18, and `-Werror`. Re-run again 2026-12-16 with Clang 20 + libc++ 20, OpenBLAS and the system LAPACKE
   3.12.0: 510/510, and 36/36 for the allocation test. The same suite also passed with OpenBLAS
   and the system LAPACKE, under ASan and UBSan. `gemm`, `gemv` and `axpy` compared with a hand-written reference,
@@ -215,15 +215,15 @@ repeated for 0.1.0.
 - **Generic sparse direct** (`factorize_sparse`, re-run 2026-12-16 with SuiteSparse 7.6.1 from
   the Ubuntu 24.04 packages and Clang 20 + libc++ 20): 33/33 checks, clean under ASan and UBSan
   with leak detection. Not in CI yet.
-- **Build from `modules/storage/3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
-  LAPACK 3.12.1 built from the commits in `modules/storage/3rdParty/versions.txt` with the README
+- **Build from `3rdParty/`** (re-run 2026-12-16, Ubuntu 24.04, 2 cores): BLIS and
+  LAPACK 3.12.1 built from the commits in `3rdParty/versions.txt` with the README
   recipes, with the default GCC 13 and gfortran 13. The dense operations tests
   (510/510 and 34/34) were built and run against this build with clang 18 and libc++ 18.
   Backends (Ginkgo, SuiteSparse) were not built. Earlier run, not repeated: arena
   153/153, backends 47/47.
 - **Sanitizers** (re-run 2026-12-16): all six test executables pass under ASan, with
   leak detection, and UBSan, with clang 18 and libc++ 18 and OpenBLAS standing in for
-  BLIS. Not yet run against the `modules/storage/3rdParty/` build or with clang 20. The generic sparse direct
+  BLIS. Not yet run against the `3rdParty/` build or with clang 20. The generic sparse direct
   tests (`factorize_sparse`, SuiteSparse 7.6.1) also pass under ASan and UBSan with Clang 20
   (33/33). Ginkgo and the specific backends under sanitizers are not verified yet.
 - **Benchmark** (`bench_gemm`, one earlier run on 2 vCPU): storage overhead against direct
@@ -288,13 +288,13 @@ cmake --build build-asan && ctest --test-dir build-asan --output-on-failure
 ### External dependencies
 
 Dependencies are downloaded with the script, at the versions in
-`modules/storage/3rdParty/versions.txt`:
+`3rdParty/versions.txt`:
 
 ```bash
 scripts/fetch-3rdparty.sh
 ```
 
-Then they are built into `modules/storage/3rdParty/install/`. The recipes below are the ones that
+Then they are built into `3rdParty/install/`. The recipes below are the ones that
 worked on Ubuntu 24.04 with 2 cores. Each deviation from a recipe produced real
 errors, documented below.
 
@@ -322,7 +322,7 @@ cmake --build 3rdParty/lapack/build -j2 && cmake --install 3rdParty/lapack/build
 
 Requires `gfortran`.
 
-At run time, put `modules/storage/3rdParty/install/lib` first in `LD_LIBRARY_PATH`
+At run time, put `3rdParty/install/lib` first in `LD_LIBRARY_PATH`
 (`export LD_LIBRARY_PATH=$PWD/3rdParty/install/lib`). Without it, the dynamic loader
 finds the system `liblapacke.so.3`, which is linked to the system OpenBLAS, and the
 programs run against a different BLAS than the one verified here.
@@ -395,7 +395,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | LinAlg: generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | LinAlg: Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
-| `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `modules/storage/3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
+| `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
 | `NUMINA_BUILD_DENSE_ARITH_TESTS` | `OFF` | Arithmetic operators of `DenseMatrix` (storage module), executed by BLIS `gemm`. Requires `NUMINA_BLIS_DIR` |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | LinAlg module: tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR), plus the allocation test of the dense wrappers. Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 | `NUMINA_BUILD_ODE` | `ON` | ODE module (`modules/ode`): exposes `Numina::ode` and builds its tests |
@@ -403,7 +403,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, in `modules/ode`, requires `NUMINA_SUITESPARSE_DIR`) |
-| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `modules/storage/3rdParty/exprtk` by `modules/storage/scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
+| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 
 ## Using it as a library
 
@@ -441,7 +441,7 @@ image build, so the exact OS image can change over time.
 > it runs when a pull request is opened or the branch is merged to `main`.
 
 The backend integration tests and the dense operations tests are not in the
-workflow. They need the dependencies built in `modules/storage/3rdParty/`.
+workflow. They need the dependencies built in `3rdParty/`.
 
 The workflow configures the whole repository, so the numerical modules are built
 and tested in every job as well: the interpolation module (`NUMINA_BUILD_INTERPOLATION`)
@@ -509,7 +509,7 @@ eigenvalues with negative (`lhp_first`) or positive (`rhp_first`) real part to t
 are the only sorting criteria offered, because LAPACK's sorting callback takes no user data.
 
 A complete program using
-these three was compiled with `-Werror` and run against the `modules/storage/3rdParty/` build; the
+these three was compiled with `-Werror` and run against the `3rdParty/` build; the
 snippet above is an excerpt.
 
 QR is a Householder factorization of a matrix of any shape.
