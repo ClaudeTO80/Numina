@@ -22,22 +22,28 @@ STRIP_FROM_PATH        = include/
 # --- Input ------------------------------------------------------------------
 # The main page, the two module pages, and the headers of the core and the two
 # numerical modules. Each module keeps its own sources and namespaces:
-#   numina::matrix, numina::linalg   core storage and bindings (include/numina)
+#   numina::matrix, numina::linalg   storage and bindings (modules/storage/include/numina)
 #   numina::approxima                interpolation module (modules/interpolation)
 #   numina::spectrum                 spectral module (modules/spectral)
+#   numina::ode, numina::quadrature  ODE and quadrature modules (modules/ode, modules/quadrature)
 # The module pages are the entry points into the module APIs.
 INPUT                  = docs/doxygen/mainpage.md \
                          docs/doxygen/modules/approxima.md \
                          docs/doxygen/modules/spectrum.md \
                          docs/doxygen/modules/ode.md \
+                         docs/doxygen/modules/quadrature.md \
                          modules/spectral/docs/doxygen/algorithms.md \
-                         include/numina \
+                         modules/storage/include/numina \
                          modules/interpolation/include \
                          modules/spectral/include \
-                         src \
-                         tests \
-                         benchmarks \
-                         prototypes \
+                         modules/storage/src \
+                         modules/storage/tests \
+                         modules/ode/include/numina \
+                         modules/ode/tests \
+                         modules/quadrature/include/numina \
+                         modules/quadrature/tests \
+                         modules/storage/benchmarks \
+                         modules/storage/prototypes \
                          modules/interpolation/src \
                          modules/interpolation/tests \
                          modules/interpolation/examples \

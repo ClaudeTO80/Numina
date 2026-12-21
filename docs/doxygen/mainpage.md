@@ -16,7 +16,7 @@ owns the memory once, in a layout that external numerical libraries can read
 without copying it: BLIS and LAPACK for dense algebra, SuiteSparse (CHOLMOD and
 UMFPACK) and Ginkgo for sparse algebra. Version 0.1.0.
 
-The repository also contains three numerical modules. Each has its own page: see
+The repository also contains four numerical modules. Each has its own page: see
 the list under **Modules** below.
 
 This site has two readers in mind. The first part, **Application**, says what
@@ -33,6 +33,7 @@ Namespaces
 | `numina::approxima` | Interpolation and approximation (module) | `modules/interpolation/include/approxima/` |
 | `numina::spectrum` | FFT and filters (module) | `modules/spectral/include/fft/` |
 | `numina::ode` | Explicit, SDIRK (dense and sparse) and Radau IIA integrators, dense output and events, text right-hand sides (ExprTk) | `include/numina/ode/*.hpp` |
+| `numina::quadrature` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals, optional QUADPACK | `include/numina/quadrature/*.hpp` |
 
 Modules
 -------
@@ -40,6 +41,7 @@ Modules
 - \ref approxima_module "Approxima" for interpolation and approximation (`numina::approxima`).
 - \ref spectrum_module "Spectrum++" for FFT and filters (`numina::spectrum`).
 - \ref ode_module "ODE integrators" (`numina::ode`).
+- \ref quadrature_module "1D quadrature" (`numina::quadrature`).
 
 Application
 ===========
