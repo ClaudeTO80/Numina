@@ -22,7 +22,7 @@ target_link_libraries(numina_quadrature INTERFACE numina)
 
 if(NUMINA_QUADRATURE_BUILD_TESTS)
     include(CTest)
-    add_executable(numina_quadrature_tests ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/test_quadrature.cpp)
+    add_executable(numina_quadrature_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_quadrature.cpp)
     target_link_libraries(numina_quadrature_tests PRIVATE numina_quadrature)
     target_compile_options(numina_quadrature_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_quadrature COMMAND numina_quadrature_tests)
