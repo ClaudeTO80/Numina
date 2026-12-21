@@ -29,6 +29,8 @@ STRIP_FROM_PATH        = include/
 #   numina::ode, numina::quadrature  ODE and quadrature modules (modules/ode, modules/quadrature)
 # The module pages are the entry points into the module APIs.
 INPUT                  = docs/doxygen/mainpage.md \
+                         docs/doxygen/modules/matrix.md \
+                         docs/doxygen/modules/linalg.md \
                          docs/doxygen/modules/approxima.md \
                          docs/doxygen/modules/spectrum.md \
                          docs/doxygen/modules/ode.md \
