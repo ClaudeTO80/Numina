@@ -122,7 +122,19 @@
     link.appendChild(img);
   }
 
+  // Doxygen 1.9 has no PROJECT_ICON tag, so the favicon is attached here. The file is
+  // copied next to the pages through HTML_EXTRA_FILES. Skipped when a page already has one.
+  function addFavicon() {
+    if (document.querySelector('link[rel~="icon"]')) { return; }
+    var icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.type = 'image/png';
+    icon.href = 'numina-favicon.png';
+    document.head.appendChild(icon);
+  }
+
   function start() {
+    addFavicon();
     linkLogo();
     buildToc();
     fitLayout();

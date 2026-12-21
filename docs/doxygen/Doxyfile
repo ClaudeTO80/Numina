@@ -12,7 +12,7 @@
 PROJECT_NAME           = "Numina"
 PROJECT_NUMBER         = 0.1.0
 PROJECT_BRIEF          = "C++23 storage layer for dense and sparse matrices"
-PROJECT_LOGO           = docs/img/numina-logo.jpg
+PROJECT_LOGO           = docs/img/numina-icon.png
 OUTPUT_DIRECTORY       = docs/doxygen
 OUTPUT_LANGUAGE        = English
 INPUT_ENCODING         = UTF-8
@@ -116,4 +116,5 @@ GENERATE_MAN           = NO
 IMAGE_PATH             = docs/img
 HTML_EXTRA_STYLESHEET  = docs/doxygen/numina.css
 HTML_FOOTER            = docs/doxygen/footer.html
-HTML_EXTRA_FILES       = docs/doxygen/numina-toc.js
+HTML_EXTRA_FILES       = docs/doxygen/numina-toc.js \
+                         docs/img/numina-favicon.png
