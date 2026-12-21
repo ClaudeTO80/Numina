@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -113,7 +113,7 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 </div>
 </p>
 <p>Numina is a C++23 storage layer for dense and sparse vectors and matrices. It owns the memory once, in a layout that external numerical libraries can read without copying it: BLIS and LAPACK for dense algebra, SuiteSparse (CHOLMOD and UMFPACK) and Ginkgo for sparse algebra. Version 0.1.0.</p>
-<p>The repository also contains three numerical modules. Each has its own page: see the list under <b>Modules</b> below.</p>
+<p>The repository also contains four numerical modules. Each has its own page: see the list under <b>Modules</b> below.</p>
 <p>This site has two readers in mind. The first part, <b>Application</b>, says what the library does and gives the formulas it relies on. The second part, <b>Technical</b>, is for those who build, test and extend it.</p>
 <h1><a class="anchor" id="autotoc_md0"></a>
 Namespaces</h1>
@@ -121,22 +121,27 @@ Namespaces</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Namespace   </th><th class="markdownTableHeadNone">Contents   </th><th class="markdownTableHeadNone">Headers    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>numina::matrix</code>   </td><td class="markdownTableBodyNone">Storage: <code>DenseMatrix</code>, <code>CompressedMatrix</code>, <code>Arena</code>, <code>Topology</code>, reordering   </td><td class="markdownTableBodyNone"><code>include/numina/*.hpp</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>numina::matrix</code>   </td><td class="markdownTableBodyNone">Storage: <code>DenseMatrix</code>, <code>CompressedMatrix</code>, <code>Arena</code>, <code>Topology</code>, reordering   </td><td class="markdownTableBodyNone"><code>modules/storage/include/numina/*.hpp</code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>numina::linalg</code>   </td><td class="markdownTableBodyNone">Bindings to external solvers: BLAS, LAPACK, sparse direct, Ginkgo   </td><td class="markdownTableBodyNone"><code>include/numina/backend/*.hpp</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>numina::linalg</code>   </td><td class="markdownTableBodyNone">Bindings to external solvers: LAPACK, sparse direct (SuiteSparse, UMFPACK), Ginkgo, Spectra   </td><td class="markdownTableBodyNone"><code>modules/linalg/include/numina/backend/*.hpp</code>    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>numina::approxima</code>   </td><td class="markdownTableBodyNone">Interpolation and approximation (module)   </td><td class="markdownTableBodyNone"><code>modules/interpolation/include/approxima/</code>    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>numina::spectrum</code>   </td><td class="markdownTableBodyNone">FFT and filters (module)   </td><td class="markdownTableBodyNone"><code>modules/spectral/include/fft/</code>    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>numina::ode</code>   </td><td class="markdownTableBodyNone">Explicit, SDIRK (dense and sparse) and Radau IIA integrators, dense output and events, text right-hand sides (ExprTk)   </td><td class="markdownTableBodyNone"><code>include/numina/ode/*.hpp</code>   </td></tr>
+<td class="markdownTableBodyNone"><code>numina::ode</code>   </td><td class="markdownTableBodyNone">Explicit, SDIRK (dense and sparse) and Radau IIA integrators, dense output and events, text right-hand sides (ExprTk)   </td><td class="markdownTableBodyNone"><code>modules/ode/include/numina/ode/*.hpp</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>numina::quadrature</code>   </td><td class="markdownTableBodyNone">1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals, optional QUADPACK   </td><td class="markdownTableBodyNone"><code>modules/quadrature/include/numina/quadrature/*.hpp</code>   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md1"></a>
 Modules</h1>
 <ul>
+<li><a class="el" href="matrix_module.html">Storage</a> for dense and sparse matrices, orderings and I/O (<code>numina::matrix</code>).</li>
+<li><a class="el" href="linalg_module.html">Linear algebra backends</a> for LAPACK, SuiteSparse, UMFPACK, Ginkgo and Spectra (<code>numina::linalg</code>).</li>
 <li><a class="el" href="approxima_module.html">Approxima</a> for interpolation and approximation (<code>numina::approxima</code>).</li>
 <li><a class="el" href="spectrum_module.html">Spectrum++</a> for FFT and filters (<code>numina::spectrum</code>).</li>
 <li><a class="el" href="ode_module.html">ODE integrators</a> (<code>numina::ode</code>).</li>
+<li><a class="el" href="quadrature_module.html">1D quadrature</a> (<code>numina::quadrature</code>).</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md2"></a>
 Application</h1>
@@ -234,7 +239,7 @@ Documentation conventions</h2>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

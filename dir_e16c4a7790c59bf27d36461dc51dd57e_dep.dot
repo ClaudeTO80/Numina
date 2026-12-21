@@ -1,0 +1,19 @@
+digraph "/home/runner/work/Numina/Numina/modules/quadrature/include/numina"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_3690cd2f8f10d7a53b68534d2d250461 {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="include", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_3690cd2f8f10d7a53b68534d2d250461.html",tooltip=""]
+  subgraph clusterdir_e16c4a7790c59bf27d36461dc51dd57e {
+    graph [ bgcolor="#edf0f7", pencolor="grey25", label="", fontname=Helvetica,fontsize=10 style="filled,bold", URL="dir_e16c4a7790c59bf27d36461dc51dd57e.html",tooltip=""]
+    dir_e16c4a7790c59bf27d36461dc51dd57e [shape=plaintext, label="numina"];
+  dir_e575e9c6d65c3442feaec9f65354e139 [label="quadrature", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_e575e9c6d65c3442feaec9f65354e139.html",tooltip=""];
+  }
+  }
+  dir_ee3fa9c2eb3e7bd9923fc2a377761243 [label="storage", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_ee3fa9c2eb3e7bd9923fc2a377761243.html",tooltip=""];
+  dir_e16c4a7790c59bf27d36461dc51dd57e->dir_e575e9c6d65c3442feaec9f65354e139 [headlabel="5", labeldistance=1.5 headhref="dir_000039_000047.html" href="dir_000039_000047.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_e575e9c6d65c3442feaec9f65354e139->dir_ee3fa9c2eb3e7bd9923fc2a377761243 [headlabel="2", labeldistance=1.5 headhref="dir_000047_000055.html" href="dir_000047_000055.html" color="steelblue1" fontcolor="steelblue1"];
+}

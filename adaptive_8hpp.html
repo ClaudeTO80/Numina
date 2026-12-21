@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: numina/quadrature/adaptive.hpp File Reference</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/quadrature/include/numina/quadrature/adaptive.hpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -126,12 +126,12 @@ $(document).ready(function(){initNavTree('adaptive_8hpp.html',''); initResizable
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for adaptive.hpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="adaptive_8hpp__incl.svg" width="1238" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><!-- SVG 0 --></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="adaptive_8hpp__dep__incl.svg" width="544" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><!-- SVG 1 --></div>
 </div>
 </div>
 <p><a href="adaptive_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -155,24 +155,24 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a78aab2935418ce882d57ad8d37ec5748" id="r_a78aab2935418ce882d57ad8d37ec5748"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; <br />
-requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, double&gt;</td></tr>
-<tr class="memitem:a78aab2935418ce882d57ad8d37ec5748"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a78aab2935418ce882d57ad8d37ec5748">numina::quadrature::native::integrate</a> (F &amp;&amp;f, double a, double b, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt={})</td></tr>
+<tr class="memitem:a78aab2935418ce882d57ad8d37ec5748" id="r_a78aab2935418ce882d57ad8d37ec5748"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">typename</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &gt; <br />
+requires std::convertible_to&lt;std::invoke_result_t&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;</td></tr>
+<tr class="memitem:a78aab2935418ce882d57ad8d37ec5748"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a78aab2935418ce882d57ad8d37ec5748">numina::quadrature::native::integrate</a> (<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a> a, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a> b, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">opt</a>={})</td></tr>
 <tr class="memdesc:a78aab2935418ce882d57ad8d37ec5748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrates f over the finite interval [a, b].  <br /></td></tr>
 <tr class="separator:a78aab2935418ce882d57ad8d37ec5748"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b0342dfe4952a4aaab2e88d14dbe32a" id="r_a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; <br />
-requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, double&gt;</td></tr>
-<tr class="memitem:a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a9b0342dfe4952a4aaab2e88d14dbe32a">numina::quadrature::native::integrate_to_infinity</a> (F &amp;&amp;f, double a, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt={})</td></tr>
+<tr class="memitem:a9b0342dfe4952a4aaab2e88d14dbe32a" id="r_a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">typename</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &gt; <br />
+requires std::convertible_to&lt;std::invoke_result_t&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;</td></tr>
+<tr class="memitem:a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a9b0342dfe4952a4aaab2e88d14dbe32a">numina::quadrature::native::integrate_to_infinity</a> (<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a> a, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">opt</a>={})</td></tr>
 <tr class="memdesc:a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrates f over the half-line [a, +inf).  <br /></td></tr>
 <tr class="separator:a9b0342dfe4952a4aaab2e88d14dbe32a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a81ce8a09ab6d319869a2c6f3c8cc2656" id="r_a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; <br />
-requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, double&gt;</td></tr>
-<tr class="memitem:a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a81ce8a09ab6d319869a2c6f3c8cc2656">numina::quadrature::native::integrate_from_infinity</a> (F &amp;&amp;f, double b, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt={})</td></tr>
+<tr class="memitem:a81ce8a09ab6d319869a2c6f3c8cc2656" id="r_a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">typename</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &gt; <br />
+requires std::convertible_to&lt;std::invoke_result_t&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;</td></tr>
+<tr class="memitem:a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#a81ce8a09ab6d319869a2c6f3c8cc2656">numina::quadrature::native::integrate_from_infinity</a> (<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a> b, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">opt</a>={})</td></tr>
 <tr class="memdesc:a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrates f over the half-line (-inf, b].  <br /></td></tr>
 <tr class="separator:a81ce8a09ab6d319869a2c6f3c8cc2656"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa73300726457698662aba565318f7663" id="r_aa73300726457698662aba565318f7663"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; <br />
-requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, double&gt;</td></tr>
-<tr class="memitem:aa73300726457698662aba565318f7663"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#aa73300726457698662aba565318f7663">numina::quadrature::native::integrate_whole_line</a> (F &amp;&amp;f, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt={})</td></tr>
+<tr class="memitem:aa73300726457698662aba565318f7663" id="r_aa73300726457698662aba565318f7663"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">typename</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &gt; <br />
+requires std::convertible_to&lt;std::invoke_result_t&lt;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;, <a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&gt;</td></tr>
+<tr class="memitem:aa73300726457698662aba565318f7663"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1quadrature_1_1Result.html">Result</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="adaptive_8hpp.html#aa73300726457698662aba565318f7663">numina::quadrature::native::integrate_whole_line</a> (<a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;<a class="el" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <a class="el" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="el" href="structnumina_1_1quadrature_1_1Result.html">opt</a>={})</td></tr>
 <tr class="memdesc:aa73300726457698662aba565318f7663"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrates f over the whole real line (-inf, +inf).  <br /></td></tr>
 <tr class="separator:aa73300726457698662aba565318f7663"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -232,19 +232,19 @@ requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, doub
         <tr>
           <td class="memname">std::expected&lt; Result, Error &gt; numina::quadrature::native::integrate </td>
           <td>(</td>
-          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;&#160;</td>
           <td class="paramname"><em>f</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&#160;</td>
           <td class="paramname"><em>a</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&#160;</td>
           <td class="paramname"><em>b</em>, </td>
         </tr>
         <tr>
@@ -306,13 +306,13 @@ requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, doub
         <tr>
           <td class="memname">std::expected&lt; Result, Error &gt; numina::quadrature::native::integrate_from_infinity </td>
           <td>(</td>
-          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;&#160;</td>
           <td class="paramname"><em>f</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&#160;</td>
           <td class="paramname"><em>b</em>, </td>
         </tr>
         <tr>
@@ -363,13 +363,13 @@ requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, doub
         <tr>
           <td class="memname">std::expected&lt; Result, Error &gt; numina::quadrature::native::integrate_to_infinity </td>
           <td>(</td>
-          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;&#160;</td>
           <td class="paramname"><em>f</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">double</a>&#160;</td>
           <td class="paramname"><em>a</em>, </td>
         </tr>
         <tr>
@@ -420,7 +420,7 @@ requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, doub
         <tr>
           <td class="memname">std::expected&lt; Result, Error &gt; numina::quadrature::native::integrate_whole_line </td>
           <td>(</td>
-          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="structnumina_1_1quadrature_1_1Result.html">F</a> &amp;&amp;&#160;</td>
           <td class="paramname"><em>f</em>, </td>
         </tr>
         <tr>
@@ -469,7 +469,7 @@ requires std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, doub
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

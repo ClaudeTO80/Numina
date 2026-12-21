@@ -1,0 +1,9 @@
+digraph "Graphical Class Hierarchy"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node0 [id="Node000000",label="numina::spectrum::Filter\lPlan2D\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1FilterPlan2D.html",tooltip="Reusable 2D filter for row-major real planes, with a radial mask in cycles per pixel...."];
+}

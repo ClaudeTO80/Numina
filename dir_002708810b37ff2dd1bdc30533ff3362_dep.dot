@@ -1,0 +1,14 @@
+digraph "/home/runner/work/Numina/Numina/modules/interpolation/include/numinterp/interpolation"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_fd523d13d13931c74b8bfbe3b64d5cdb {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="numinterp", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_fd523d13d13931c74b8bfbe3b64d5cdb.html",tooltip=""]
+  dir_002708810b37ff2dd1bdc30533ff3362 [label="interpolation", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_002708810b37ff2dd1bdc30533ff3362.html",tooltip=""];
+  }
+  dir_518af501a89a9981bb87cd3cdf65c433 [label="approxima", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_518af501a89a9981bb87cd3cdf65c433.html",tooltip=""];
+  dir_002708810b37ff2dd1bdc30533ff3362->dir_518af501a89a9981bb87cd3cdf65c433 [headlabel="7", labeldistance=1.5 headhref="dir_000026_000000.html" href="dir_000026_000000.html" color="steelblue1" fontcolor="steelblue1"];
+}

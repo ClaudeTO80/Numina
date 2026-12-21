@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="https://claudeto80.github.io/Numina/">
+    <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library, documentation home page" width="480">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://claudeto80.github.io/Numina/"><strong>Documentation: https://claudeto80.github.io/Numina/</strong></a>
+</p>
+
 # Numina
 
 [![CI](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ClaudeTO80/Numina/actions/workflows/ci.yml)
@@ -42,54 +52,69 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | Path | Contents |
 |---|---|
 | `docs/doxygen/` | Doxygen configuration (`Doxyfile`), the main page (`mainpage.md`) and the module pages (`modules/`) |
-| `include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
-| `include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
-| `include/numina/dense_arith.hpp` | Operators of `DenseMatrix` (`+`, `-`, unary `-`, scalar `*` and `/`, matrix `*` through BLIS `gemm` for float and double, compound forms), plus `hadamard`, `approx_equal` and `block` views. Requires CBLAS |
-| `include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern, `scale_values` |
-| `include/numina/sparse_arith.hpp` | Scalar operators of `CompressedMatrix` (`*`, `*=`), which keep the sparsity pattern shared. No BLAS |
-| `include/numina/compare.hpp` | Element-wise comparisons of `DenseMatrix` as named functions (`compare_three_way`, `less`, `less_equal`, `greater`, `greater_equal`, `equal`), not overloaded operators. `compare_three_way` gives -1, 0, 1; the others 0/1 masks. `std::expected<DenseMatrix<int>, Error>`. No BLAS |
-| `include/numina/sparse_compare.hpp` | Same comparisons for `CompressedMatrix`, result in `CompressedMatrix<int, I, M>`. Relations that are zero on two zeros keep the result sparse; `less_equal`, `greater_equal` and `equal` store every position. No BLAS |
-| `include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
-| `include/numina/io/matrix_market.hpp` | Matrix Market `coordinate` format for `CompressedMatrix` (real, integer, pattern; general, symmetric, skew-symmetric): `read` and `write` for CSR and CSC. Header-only, no mdspan |
-| `include/numina/io/matrix_market_dense.hpp` | Matrix Market `array` format for `DenseMatrix` (real, integer; general, symmetric, skew-symmetric): `read_dense` and `write_dense`. Needs `DenseMatrix`, hence `std::mdspan` |
-| `include/numina/io/harwell_boeing.hpp` | Harwell-Boeing for `CompressedMatrix` in CSC (RUA, RSA, RZA): `read` and `write`, with Fortran fixed-width descriptors (`Iw`, `Ew.d`, `Dw.d`, `Fw.d`). Right-hand sides are not read |
-| `include/numina/io/io_error.hpp`, `include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
-| `include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
-| `include/numina/error.hpp` | `Error` enum, used with `std::expected` |
-| `include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
-| `include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
-| `include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
-| `include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
-| `include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
-| `include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `3rdParty/`) |
-| `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
-| `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
+| `modules/storage/include/numina/aligned_allocator.hpp` | Allocator aligned to 64 bytes, constant `kAlignment` |
+| `modules/storage/include/numina/dense_matrix.hpp` | `DenseMatrix<T>`: column-major, padded `lda`, `std::mdspan` views, `to_blas()` |
+| `modules/storage/include/numina/dense_arith.hpp` | Operators of `DenseMatrix` (`+`, `-`, unary `-`, scalar `*` and `/`, matrix `*` through BLIS `gemm` for float and double, compound forms), plus `hadamard`, `approx_equal` and `block` views. Requires CBLAS |
+| `modules/storage/include/numina/sparse_matrix.hpp` | `CompressedMatrix<T,I,Major>`, aliases `SparseMatrixCSR` and `SparseMatrixCSC`, `Triplet<T>`, the shared `Topology` / `TopologyHandle` pattern, `scale_values` |
+| `modules/storage/include/numina/sparse_arith.hpp` | Scalar operators of `CompressedMatrix` (`*`, `*=`), which keep the sparsity pattern shared. No BLAS |
+| `modules/storage/include/numina/compare.hpp` | Element-wise comparisons of `DenseMatrix` as named functions (`compare_three_way`, `less`, `less_equal`, `greater`, `greater_equal`, `equal`), not overloaded operators. `compare_three_way` gives -1, 0, 1; the others 0/1 masks. `std::expected<DenseMatrix<int>, Error>`. No BLAS |
+| `modules/storage/include/numina/sparse_compare.hpp` | Same comparisons for `CompressedMatrix`, result in `CompressedMatrix<int, I, M>`. Relations that are zero on two zeros keep the result sparse; `less_equal`, `greater_equal` and `equal` store every position. No BLAS |
+| `modules/storage/include/numina/ordering.hpp` | Reordering: symmetric (`reverse_cuthill_mckee`, `approximate_minimum_degree_order`, `minimum_degree_order`, `permute_symmetric`) and column (`colamd_order`, `permute_columns`, `column_fill`), plus `elimination_fill` |
+| `modules/storage/include/numina/io/matrix_market.hpp` | Matrix Market `coordinate` format for `CompressedMatrix` (real, integer, pattern; general, symmetric, skew-symmetric): `read` and `write` for CSR and CSC. Header-only, no mdspan |
+| `modules/storage/include/numina/io/matrix_market_dense.hpp` | Matrix Market `array` format for `DenseMatrix` (real, integer; general, symmetric, skew-symmetric): `read_dense` and `write_dense`. Needs `DenseMatrix`, hence `std::mdspan` |
+| `modules/storage/include/numina/io/harwell_boeing.hpp` | Harwell-Boeing for `CompressedMatrix` in CSC (RUA, RSA, RZA): `read` and `write`, with Fortran fixed-width descriptors (`Iw`, `Ew.d`, `Dw.d`, `Fw.d`). Right-hand sides are not read |
+| `modules/storage/include/numina/io/io_error.hpp`, `modules/storage/include/numina/io/detail.hpp` | `IoError` codes and `ParseError` (with the 1-based line number), and internal parsing helpers |
+| `modules/storage/include/numina/sparse_matrix.hpp` (`from_compressed`) | Builds a matrix from raw pointer, index and value arrays, copied and validated, for the readers |
+| `modules/storage/include/numina/error.hpp` | `Error` enum, used with `std::expected` |
+| `modules/ode/include/numina/ode/tableau.hpp` | Butcher tableaux. Explicit, fixed step: `euler` (1), `midpoint` and `heun` (2), `kutta3` (3), `rk4` (4). Explicit, embedded: `heun_euler_2_1` (2(1)), `bogacki_shampine_3_2` (3(2)), `dormand_prince_5_4` (5(4)). Diagonally implicit: `alexander_sdirk2` (two-stage, order 2, L-stable), `sdirk_3_2` (three-stage, order 3, embedded 2, L-stable) |
+| `modules/ode/include/numina/ode/explicit_rk.hpp` | `integrate` (adaptive explicit RK, RMS error control) and `integrate_fixed` (fixed step), `Solution`, `Stats`, `Options` |
+| `modules/ode/include/numina/ode/implicit.hpp` | `integrate_implicit`: adaptive SDIRK for stiff problems, dense. Jacobian by forward differences, reused across steps and rebuilt when Newton converges slowly; one Newton matrix per attempt. The step loop is `detail::sdirk_run`, shared with the sparse driver |
+| `modules/ode/include/numina/ode/implicit_sparse.hpp` | `integrate_implicit_sparse`: the same SDIRK for a sparse Jacobian. Colored forward differences over the given pattern, Newton matrix factored by UMFPACK with `refactor()`. Needs SuiteSparse, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
+| `modules/ode/include/numina/ode/dense_lu.hpp` | LU with partial pivoting for the Newton matrix, no dependencies |
+| `modules/ode/include/numina/ode/expression.hpp` | `ExpressionSystem` (text equations, parameters changeable without recompiling) and `integrate_expression`. Needs `NUMINA_EXPRTK` |
+| `modules/storage/include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
+| `modules/storage/include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
+| `modules/linalg/include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `modules/linalg/include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
+| `modules/linalg/include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
+| `modules/linalg/include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
+| `modules/linalg/include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `3rdParty/`) |
+| `modules/linalg/include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
+| `modules/linalg/include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
+| `modules/ode/` | ODE module: explicit and implicit Runge-Kutta, Radau IIA, dense output and events (namespace `numina::ode`, headers in `modules/ode/include/numina/ode/`, interface target `Numina::ode`, CMake option `NUMINA_BUILD_ODE`). See [Numerical modules](#numerical-modules) |
+| `modules/quadrature/` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals (namespace `numina::quadrature`, headers in `modules/quadrature/include/numina/quadrature/`, interface target `Numina::quadrature`, CMake option `NUMINA_BUILD_QUADRATURE`). See [Numerical modules](#numerical-modules) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
-| `include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
-| `include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
-| `src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
-| `tests/` | Tests for dense storage, 1D quadrature, sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense) |
-| `benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
-| `prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
-| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
-| `3rdParty/versions.txt` | URLs and commits of the external dependencies |
+| `modules/quadrature/include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
+| `modules/storage/include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
+| `modules/storage/src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
+| `modules/storage/tests/` | Tests of the storage module: dense and sparse storage, arena, sparse ordering, allocations after warm-up, dense and sparse comparisons, I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense), and the BLIS arithmetic of `DenseMatrix` (`test_dense_arith.cpp`, `NUMINA_BUILD_DENSE_ARITH_TESTS`). The ODE and quadrature tests live in `modules/ode/tests/` and `modules/quadrature/tests/` |
+| `modules/linalg/` | LinAlg module: bindings to LAPACKE, SuiteSparse (CHOLMOD, UMFPACK), the generic sparse direct entry point, Ginkgo and Spectra (namespace `numina::linalg`, interface target `Numina::linalg`, CMake option `NUMINA_BUILD_LINALG`). The BLAS wrappers stay in storage, because `DenseMatrix` arithmetic calls them |
+| `modules/linalg/tests/` | Tests of the LinAlg module: dense operations (BLIS and LAPACKE), allocations of the dense wrappers (the source is `modules/storage/tests/test_alloc.cpp`), sparse direct, Spectra and backend integration |
+| `modules/storage/benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
+| `modules/linalg/prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
+| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions into `3rdParty/` |
+| `3rdParty/versions.txt` | URLs and commits of the external dependencies. The sources fetched into `3rdParty/` are ignored by git, and `3rdParty/` at the root is shared by every module |
 | `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
 | `.github/workflows/ci.yml` | Build and test workflow, see [Continuous integration](#continuous-integration) |
 
 ## Numerical modules
 
-The repository is a set of numerical modules. The storage layer and the
-solver bindings are in `include/numina/` (headers only). The modules below are
-separate CMake projects under `modules/`, each with its own sources, tests and
-install rules. They were merged from the standalone repositories Approxima and
+The repository is a set of numerical modules. Each one is a separate CMake project
+under `modules/`, with its own headers, sources, tests and install rules, so it can be
+developed, tested and deployed on its own. The storage module (`modules/storage/`)
+is the base: every other module links to its `numina` target. The interpolation and
+spectral modules were merged from the standalone repositories Approxima and
 Spectrum++, whose history is not carried over into this repository.
 
 | Module | Namespace or headers | Target | Standard | Options |
 |---|---|---|---|---|
 | Interpolation and approximation | `numina::approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
 | Spectral (FFT) | `numina::spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
+| Storage | `numina::matrix::`, `numina/` | `numina` (interface, base of every module) | C++23 with `std::expected` | `NUMINA_BUILD_STORAGE`, `NUMINA_BUILD_TESTS`, `NUMINA_BLAS_ILP64`, `NUMINA_QUADPACK`, `NUMINA_BUILD_DENSE_ARITH_TESTS`, `NUMINA_BUILD_BENCHMARKS` |
+| LinAlg | `numina::linalg::`, `numina/backend/` | `Numina::linalg` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_LINALG`, `NUMINA_BUILD_DENSE_OPS_TESTS`, `NUMINA_BUILD_SPECTRA_TESTS`, `NUMINA_BUILD_SPARSE_DIRECT_TESTS`, `NUMINA_BUILD_BACKEND_TESTS`, `NUMINA_BUILD_PROTOTYPES` |
+| ODE | `numina::ode::`, `numina/ode/` | `Numina::ode` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_ODE`, `NUMINA_ODE_BUILD_TESTS`, `NUMINA_EXPRTK`, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
+| Quadrature | `numina::quadrature::`, `numina/quadrature/` | `Numina::quadrature` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_QUADRATURE`, `NUMINA_QUADRATURE_BUILD_TESTS`, `NUMINA_QUADPACK` |
 
 Namespaces: everything is under `numina`. The storage module is `numina::matrix`
 (`DenseMatrix`, `CompressedMatrix`, `Arena`, `numina::matrix::ordering`), the linear
@@ -98,7 +123,18 @@ interpolation module is `numina::approxima` and the spectral module is
 `numina::spectrum`. The former `numina::backend` and `numina::ordering` names are gone,
 and `numinterp` is a deprecated alias of `numina::approxima`.
 
-The top-level `CMakeLists.txt` adds both modules with `add_subdirectory`, so a
+The ODE, quadrature and LinAlg modules are header-only interface targets. Each exposes the
+headers of its own directory (`modules/ode/include/numina/ode/`,
+`modules/quadrature/include/numina/quadrature/`, `modules/linalg/include/numina/backend/`)
+and links to `numina` for `numina/error.hpp`. Each module builds its own tests, so the test
+names (`numina_ode`, `numina_quadrature`, `numina_dense_ops`, ...) are unchanged.
+The optional backends keep their options: QUADPACK (`NUMINA_QUADPACK`, built by the storage
+module, with its test in the quadrature module), ExprTk (`NUMINA_EXPRTK`, ODE), UMFPACK
+and SuiteSparse (LinAlg, and the ODE sparse driver) and Ginkgo (LinAlg). The third-party
+sources are in `3rdParty/` at the repository root, shared by every module, and are fetched
+by `scripts/fetch-3rdparty.sh`.
+
+The top-level `CMakeLists.txt` adds the modules with `add_subdirectory`, so a
 single configure and build covers all of them. The top-level minimum CMake
 version is 3.25, required by the spectral module. Each module's public headers
 keep their original paths, so existing code that includes `approxima/...` or
@@ -209,12 +245,12 @@ Public API: `numina::quadrature::integrate` and the infinite-interval variants. 
 
 **QUADPACK backend** (`NUMINA_QUADPACK=ON`, Clang 20 + libc++ 20, gfortran 13, Debug):
 - Configure, build and install OK. Full CTest suite (`numina_quadpack` and `numina_quadrature`) passes. An external project using `find_package(Numina)` builds and runs against the installed library.
-- `tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
+- `modules/quadrature/tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
 - Covers: accuracy at 1e-6 and 1e-10 on finite, singular and infinite cases; nested integrals (Ein(1)); exceptions from the integrand reaching the caller, also through a nested call; eight concurrent threads; non-finite values; invalid input; subdivision limit.
 - Accuracy against closed forms: QUADPACK meets every requested tolerance on all the cases tested, and its declared error is above the true error in each one measured.
 
 **Native driver** (`numina::quadrature::native`, always available):
-- `tests/test_quadrature.cpp`: **560/560** checks with Clang 20 + libc++ 20, under ASan and UBSan, and with g++ 13 (no sanitizers).
+- `modules/quadrature/tests/test_quadrature.cpp`: **560/560** checks with Clang 20 + libc++ 20, under ASan and UBSan, and with g++ 13 (no sanitizers).
 - **A subdivided result is cross-checked with `tanh_sinh`.** The Gauss-Kronrod estimate is not a bound near an endpoint singularity: on `x^-0.9` over [0, 1] it was 5 times below the true error and the driver reported success. Now the result is returned only when `tanh_sinh` agrees within tolerance; otherwise the driver returns `Error::ill_behaved_integrand`. Measured on exponents 0.5 to 0.95, tolerances 1e-6 to 1e-10: exponent 0.5 is accepted and within tolerance; exponents 0.7 to 0.95 are refused. `x^-1.5` on [1, inf) at 1e-8 is within tolerance; at 2e-10 it is refused. No measured case returns a value outside tolerance as success. This is an empirical check, not a proof: `tanh_sinh` is an independent rule, not a guarantee.
 - Refused cases are not integrated by the native driver. Use `tanh_sinh` for one-sided endpoint singularities (it integrates `x^-0.9` at 1e-10 with 95 evaluations); QUADPACK was not re-measured here.
 - A smooth integrand on one interval takes 15 evaluations. A subdivided one also pays the `tanh_sinh` cross-check: `sin(20x)` on [0, 1] takes 546 evaluations (165 before the check), `4/(1+x^2)` on [0, 1] takes 236 (45 before). QUADPACK uses 21 for `exp` and 63 for `sin(20x)`.
@@ -362,12 +398,20 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 |---|---|---|
 | `NUMINA_BUILD_TESTS` | `ON` | Dense and sparse storage tests, arena, and allocations after warm-up |
 | `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` as 64 bit. Must match the BLIS and LAPACK build. Not supported by the CHOLMOD and UMFPACK bindings, which use `int32` |
-| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
-| `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | Generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_LINALG` | `ON` | LinAlg module (`modules/linalg`): exposes `Numina::linalg` with the LAPACK, SuiteSparse, UMFPACK, Ginkgo and Spectra bindings |
+| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | LinAlg: Ginkgo and CHOLMOD integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | LinAlg: generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
-| `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
+| `NUMINA_BUILD_PROTOTYPES` | `OFF` | LinAlg: Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_DENSE_ARITH_TESTS` | `OFF` | Arithmetic operators of `DenseMatrix` (storage module), executed by BLIS `gemm`. Requires `NUMINA_BLIS_DIR` |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | LinAlg module: tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR), plus the allocation test of the dense wrappers. Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_ODE` | `ON` | ODE module (`modules/ode`): exposes `Numina::ode` and builds its tests |
+| `NUMINA_BUILD_QUADRATURE` | `ON` | Quadrature module (`modules/quadrature`): exposes `Numina::quadrature` and builds its tests |
+| `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
+| `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
+| `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, in `modules/ode`, requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 
 ## Using it as a library
 
@@ -527,7 +571,77 @@ if (r && r->converged) { /* x holds the solution */ }
 `r->converged` tells whether the tolerance was reached. If `max_iters` is hit, the
 call still returns a value, with `converged == false`.
 
+## ODE solvers
+
+`modules/ode/include/numina/ode/` integrates initial value problems `y' = f(t, y)` on dense
+state vectors. The right-hand side is a callable: a lambda, or a set of text
+equations compiled with ExprTk. Both have the same signature, so the same
+driver call accepts either.
+
+Every driver returns `std::expected<Solution, Error>`. `Solution` holds the
+accepted points, and `Stats` counts accepted and rejected steps, evaluations,
+Newton failures, LU factorizations, Jacobian estimates and the Jacobians rebuilt
+within a step.
+
+### Verified status
+
+- **Explicit.** The order conditions of the tableaux are checked from their
+  coefficients. RK4 at fixed step: measured order 4.0075 and 4.0041 between
+  80, 160 and 320 steps. Dormand-Prince adaptive on the harmonic oscillator
+  over ten periods with `rtol = 1e-9`: error 7.6e-9 in 1259 accepted steps.
+- **Implicit.** Order 2 and L-stability checked from the stability function
+  (R(-1e8) below 1e-6). Robertson problem at t = 40: y1 and y3 within about
+  3e-8 of the Hairer and Wanner reference values, mass conserved to 1e-8. Stiff
+  problem with decay rate 1000: 588 accepted steps, against 3021 for the explicit
+  driver on the same problem.
+- **Jacobian reuse.** The implicit driver keeps its Jacobian across steps. It
+  rebuilds it when missing, after 20 attempts, after a failed attempt that used
+  an older one, or when Newton's correction shrinks by less than half in one
+  iteration. On Robertson at t = 40 the evaluations drop from 24516 (rebuilt at
+  every step, as on `main` before this change) to 15823, with the same 3050
+  accepted steps. Linear decay and the stiff scalar problem keep their step
+  counts, and their evaluations fall by 16% and 19%.
+- **Sparse implicit.** On a banded nonlinear problem with n = 120 the sparse
+  driver agrees with the dense one to 1e-15 and needs 27332 evaluations against
+  58454 for the dense one. A 1D heat equation with a stiff mode (n = 200)
+  matches the exact modal solution to 3e-10. A 12x12 five-point grid agrees
+  with the dense driver to 3e-20.
+- **Expressions.** A text equation and the lambda with the same arithmetic give
+  bit-identical solutions in the tests. Parameters change through `set_parameter`
+  without recompiling.
+- **Radau IIA** (order 5, `integrate_radau5`). Robertson at t = 40 within 1e-4 of
+  the reference values; stiff y' = -1e6 (y - cos t) with 18 accepted steps, against
+  a budget of 5000 steps that the explicit driver does not meet. Order and stage
+  order 3 are checked on the coefficients. 39/39 checks with g++ 13, ASan and UBSan
+  clean. Each step rebuilds the Jacobian and refactors the 3n x 3n Newton matrix.
+- **SDIRK 3(2)** (`sdirk_3_2`). Order 3, embedded order 2, A-stable and stiffly
+  accurate. Robertson at t = 40 takes 789 accepted steps, against 3050 for the
+  two-stage Alexander method.
+- **Events and dense output.** Cubic Hermite interpolant on the accepted points,
+  with sign-change events located by bisection on it. 25/25 checks, ASan and UBSan
+  clean. The limits are listed in the Doxygen mainpage.
+- **Dense LU.** Solves a 4x4 system that needs pivoting to 1e-12 against a known
+  solution; a singular matrix is reported as `singular_matrix`.
+- **Sparse UMFPACK factorization** of the Newton matrix, with the symbolic
+  analysis reused when the step size changes.
+- **Toolchain.** clang 20 with libc++ 20, `-Werror`, AddressSanitizer and
+  UndefinedBehaviorSanitizer clean: 44 checks (explicit), 34 (implicit), 31
+  (expressions). The implicit driver's later changes (Jacobian reuse, slow-
+  convergence refresh, sparse driver) were verified with g++ 13 and SuiteSparse
+  7.6.1 under AddressSanitizer and UBSan: 73 (implicit), 13 (sparse) and 66
+  (explicit) checks. clang 20 with libc++ 20 has not been rerun on those changes.
+
 ## Known limitations
+
+- **ODE: `alexander_sdirk2` uses a first-order error estimate.** Its embedded weights give an estimate of order 1 for a second-order method, so the controller takes more steps than needed: 506 steps for linear decay at rtol 1e-6. The order-3 pair `sdirk_3_2` (embedded order 2) is the better choice: 50 steps on the same problem, 789 instead of 3050 on Robertson at t = 40.
+- **ODE: the Newton iteration is simplified.** The matrix is fixed within an attempt, and the Jacobian may come from an earlier point (reused across steps, rebuilt only when needed). Each stage costs at least one Newton evaluation of f.
+- **ODE: only diagonally implicit (SDIRK) tableaux.** Fully implicit methods such as Radau IIA are not implemented; `integrate_implicit` rejects them.
+- **ODE: the dense driver is O(n^3) per factorization, and it has no LAPACK LU.** For large sparse systems use `integrate_implicit_sparse`, which needs SuiteSparse. The sparse driver allocates the solution vector inside the UMFPACK binding at each Newton iteration, and it trusts the caller's pattern: entries missing from it are silently dropped from the Jacobian.
+- **ODE: no event detection and no dense output** beyond the accepted points. Dormand-Prince does not reuse the last stage (FSAL): seven evaluations per step, six would suffice.
+- **ODE: expression systems copy the state** into their storage at each evaluation.
+- **ODE: no multistep methods** (BDF, Adams) and **no differential-algebraic solvers**. Both are planned in `TODO.md`, section 0c.
+- **ODE: no spatial discretization.** PDEs in one, two or three spatial dimensions are not supported. The planned route is the method of lines on a grid with sparse operators, see `TODO.md`, section 0d. Nothing there is implemented.
+- **ODE: Windows (MSVC) is not verified.** The ODE tests were built with clang and g++ on Linux only.
 
 - **1D quadrature on infinite intervals is a change of variable and can lose a tail silently.** `integrate_to_infinity`, `integrate_from_infinity` and `integrate_whole_line` resolve the transformed interval only to floating-point precision near infinity. A non-integrable tail (such as `1/x` on [1, inf)) can return a finite value without an error: the caller must know that the integral converges. Oscillatory tails (such as `sin(x)/x`) stop at `max_subdivisions_reached`.
 - **Endpoint singularities below floating-point resolution are refused, not integrated.** `tanh_sinh` cannot count the mass of a singularity whose endpoint rounds onto the abscissa grid (for example `1/sqrt(x(1-x))` at `x = 1`): it returns `subdivision_underflow`. Passing the distance to the endpoint in the integrand would remove the limit; it is not implemented.
@@ -582,3 +696,11 @@ call still returns a value, with `converged == false`.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://github.com/ClaudeTO80/Numina">Repository on GitHub</a> ·
+  <a href="LICENSE">License (MIT)</a> ·
+  <a href="https://claudeto80.github.io/Numina/">Documentation</a>
+</p>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: numina/quadrature/tanh_sinh.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/quadrature/include/numina/quadrature/tanh_sinh.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -129,8 +129,8 @@ $(document).ready(function(){initNavTree('tanh__sinh_8hpp_source.html',''); init
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
 <div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html">TanhSinhOptions</a> {</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#af74eb49969209b5ea4f90c1ad9ece4e6">   44</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#af74eb49969209b5ea4f90c1ad9ece4e6">abs_tol</a> = 1e-10;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a8d2dd7d14c47d8c22c4c3973dba9a352">   46</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a8d2dd7d14c47d8c22c4c3973dba9a352">rel_tol</a> = 1e-10;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#af74eb49969209b5ea4f90c1ad9ece4e6">   44</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#af74eb49969209b5ea4f90c1ad9ece4e6">abs_tol</a> = 1<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">e</a>-10;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a8d2dd7d14c47d8c22c4c3973dba9a352">   46</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a8d2dd7d14c47d8c22c4c3973dba9a352">rel_tol</a> = 1<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">e</a>-10;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a65b1eb40428e7134037dc73e212288b2">   48</a></span>    std::size_t <a class="code hl_variable" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a65b1eb40428e7134037dc73e212288b2">max_level</a> = 10;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
 </div>
@@ -148,12 +148,12 @@ $(document).ready(function(){initNavTree('tanh__sinh_8hpp_source.html',''); init
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keywordtype">double</span> kTsCutoff = 300.0;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">inline</span> <span class="keywordtype">void</span> ts_node(<span class="keywordtype">double</span> t, <span class="keywordtype">double</span>&amp; frac_left, <span class="keywordtype">double</span>&amp; frac_right, <span class="keywordtype">double</span>&amp; weight) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> u = 0.5 * std::numbers::pi * std::sinh(t);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    frac_left = 1.0 / (1.0 + std::exp(-2.0 * u));</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    frac_right = 1.0 / (1.0 + std::exp(2.0 * u));</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> cu = std::cosh(u);</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    weight = 0.5 * std::numbers::pi * std::cosh(t) / (cu * cu);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">inline</span> <span class="keywordtype">void</span> ts_node(<span class="keywordtype">double</span> t, <span class="keywordtype">double</span>&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">frac_left</a>, <span class="keywordtype">double</span>&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">frac_right</a>, <span class="keywordtype">double</span>&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">weight</a>) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">u</a> = 0.5 * std::numbers::pi * std::sinh(t);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">frac_left</a> = 1.0 / (1.0 + std::exp(-2.0 * <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">u</a>));</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">frac_right</a> = 1.0 / (1.0 + std::exp(2.0 * <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">u</a>));</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">cu</a> = std::cosh(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">u</a>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">weight</a> = 0.5 * std::numbers::pi * std::cosh(t) / (<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">cu</a> * <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">cu</a>);</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>}</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">struct </span>TsSum {</div>
@@ -195,8 +195,8 @@ $(document).ready(function(){initNavTree('tanh__sinh_8hpp_source.html',''); init
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keyword">requires</span> std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, <span class="keywordtype">double</span>&gt;</div>
 <div class="foldopen" id="foldopen00164" data-start="{" data-end="}">
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="tanh__sinh_8hpp.html#a7090501348342d8de339648acd4ba200">  164</a></span>[[nodiscard]] std::expected&lt;TanhSinhResult, Error&gt; <a class="code hl_function" href="tanh__sinh_8hpp.html#a7090501348342d8de339648acd4ba200">tanh_sinh</a>(F&amp;&amp; f, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b,</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                                                             <a class="code hl_struct" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html">TanhSinhOptions</a> opt = {}) {</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="tanh__sinh_8hpp.html#a7090501348342d8de339648acd4ba200">  164</a></span>[[<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">nodiscard</a>]] std::expected&lt;TanhSinhResult, Error&gt; <a class="code hl_function" href="tanh__sinh_8hpp.html#a7090501348342d8de339648acd4ba200">tanh_sinh</a>(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b,</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                                                             <a class="code hl_struct" href="structnumina_1_1quadrature_1_1TanhSinhOptions.html">TanhSinhOptions</a> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">opt</a> = {}) {</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">if</span> (!std::isfinite(a) || !std::isfinite(b)) {</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <span class="keywordflow">return</span> std::unexpected(Error::invalid_interval);</div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    }</div>
@@ -277,6 +277,7 @@ $(document).ready(function(){initNavTree('tanh__sinh_8hpp_source.html',''); init
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="preprocessor">#endif </span><span class="comment">// NUMINA_QUADRATURE_TANH_SINH_HPP</span></div>
 <div class="ttc" id="aerror_8hpp_html"><div class="ttname"><a href="error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
+<div class="ttc" id="astructnumina_1_1quadrature_1_1Result_html"><div class="ttname"><a href="structnumina_1_1quadrature_1_1Result.html">numina::quadrature::Result</a></div><div class="ttdoc">Result of a successful adaptive integration.</div><div class="ttdef"><b>Definition</b> <a href="adaptive_8hpp_source.html#l00065">adaptive.hpp:65</a></div></div>
 <div class="ttc" id="astructnumina_1_1quadrature_1_1TanhSinhOptions_html"><div class="ttname"><a href="structnumina_1_1quadrature_1_1TanhSinhOptions.html">numina::quadrature::TanhSinhOptions</a></div><div class="ttdoc">Tolerances and level limit for tanh-sinh integration.</div><div class="ttdef"><b>Definition</b> <a href="tanh__sinh_8hpp_source.html#l00042">tanh_sinh.hpp:42</a></div></div>
 <div class="ttc" id="astructnumina_1_1quadrature_1_1TanhSinhOptions_html_a65b1eb40428e7134037dc73e212288b2"><div class="ttname"><a href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a65b1eb40428e7134037dc73e212288b2">numina::quadrature::TanhSinhOptions::max_level</a></div><div class="ttdeci">std::size_t max_level</div><div class="ttdoc">Largest level, must be &gt;= 1. Level k costs about 7 * 2^k evaluations.</div><div class="ttdef"><b>Definition</b> <a href="tanh__sinh_8hpp_source.html#l00048">tanh_sinh.hpp:48</a></div></div>
 <div class="ttc" id="astructnumina_1_1quadrature_1_1TanhSinhOptions_html_a8d2dd7d14c47d8c22c4c3973dba9a352"><div class="ttname"><a href="structnumina_1_1quadrature_1_1TanhSinhOptions.html#a8d2dd7d14c47d8c22c4c3973dba9a352">numina::quadrature::TanhSinhOptions::rel_tol</a></div><div class="ttdeci">double rel_tol</div><div class="ttdoc">Relative error tolerance, must be &gt;= 0.</div><div class="ttdef"><b>Definition</b> <a href="tanh__sinh_8hpp_source.html#l00046">tanh_sinh.hpp:46</a></div></div>
@@ -298,7 +299,7 @@ $(document).ready(function(){initNavTree('tanh__sinh_8hpp_source.html',''); init
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

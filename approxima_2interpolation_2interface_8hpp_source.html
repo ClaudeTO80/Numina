@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: /tmp/Numina/modules/interpolation/include/approxima/interpolation/interface.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/interpolation/include/approxima/interpolation/interface.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -159,38 +159,40 @@ $(document).ready(function(){initNavTree('approxima_2interpolation_2interface_8h
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> T, <span class="keyword">class</span> X&gt;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">requires</span> <span class="keyword">requires</span>(<span class="keyword">const</span> T&amp; value, X coordinate) { value.evaluate(coordinate); }</div>
 <div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#ae4fd90d9f07fc0887909d2627b255f36">   44</a></span>[[nodiscard]] <span class="keyword">auto</span> interpolate(<span class="keyword">const</span> T&amp; interpolator, X x) {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> interpolator.evaluate(x);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#ae4fd90d9f07fc0887909d2627b255f36">   44</a></span>[[<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">nodiscard</a>]] <span class="keyword">auto</span> <a class="code hl_function" href="approxima_2interpolation_2interface_8hpp.html#ae4fd90d9f07fc0887909d2627b255f36">interpolate</a>(<span class="keyword">const</span> T&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>, X x) {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>.evaluate(x);</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> T, <span class="keyword">class</span> X&gt;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">requires</span> DifferentiableInterpolator&lt;T, X&gt;</div>
 <div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#adce434b82672a5786e75078f7e61dc39">   51</a></span>[[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="approxima_2interpolation_2interface_8hpp.html#adce434b82672a5786e75078f7e61dc39">differentiate</a>(<span class="keyword">const</span> T&amp; interpolator, X x) {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">return</span> interpolator.derivative(x);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#adce434b82672a5786e75078f7e61dc39">   51</a></span>[[<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">nodiscard</a>]] <span class="keyword">auto</span> <a class="code hl_function" href="approxima_2interpolation_2interface_8hpp.html#adce434b82672a5786e75078f7e61dc39">differentiate</a>(<span class="keyword">const</span> T&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>, X x) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>.derivative(x);</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
 </div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> T, <span class="keyword">class</span> X&gt;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">requires</span> IntegrableInterpolator&lt;T, X&gt;</div>
 <div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#a15464954e65b87d6ecdc8d3c77cdc696">   58</a></span>[[nodiscard]] <span class="keyword">auto</span> integrate(<span class="keyword">const</span> T&amp; interpolator, X a, X b) {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">return</span> interpolator.integral(a, b);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#a15464954e65b87d6ecdc8d3c77cdc696">   58</a></span>[[<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">nodiscard</a>]] <span class="keyword">auto</span> integrate(<span class="keyword">const</span> T&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>, X a, X b) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>.integral(a, b);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
 </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> T, <span class="keyword">class</span> X&gt;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">requires</span> TwiceDifferentiableInterpolator&lt;T, X&gt;</div>
 <div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#a2e626a3b56667774bdd04129307616bc">   65</a></span>[[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="approxima_2interpolation_2interface_8hpp.html#a2e626a3b56667774bdd04129307616bc">differentiate_twice</a>(<span class="keyword">const</span> T&amp; interpolator, X x) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span> interpolator.second_derivative(x);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="approxima_2interpolation_2interface_8hpp.html#a2e626a3b56667774bdd04129307616bc">   65</a></span>[[<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">nodiscard</a>]] <span class="keyword">auto</span> <a class="code hl_function" href="approxima_2interpolation_2interface_8hpp.html#a2e626a3b56667774bdd04129307616bc">differentiate_twice</a>(<span class="keyword">const</span> T&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>, X x) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">interpolator</a>.second_derivative(x);</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
 </div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>} <span class="comment">// namespace numina::approxima</span></div>
+<div class="ttc" id="aapproxima_2core_2result_8hpp_html_a8bfeba0efd0d3cd7533f8ad26ae501b8"><div class="ttname"><a href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numina::approxima::Result</a></div><div class="ttdeci">std::expected&lt; T, Error &gt; Result</div><div class="ttdoc">Value or Error. Equivalent to std::expected&lt;T, Error&gt;.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00039">result.hpp:39</a></div></div>
 <div class="ttc" id="aapproxima_2interpolation_2interface_8hpp_html_a2e626a3b56667774bdd04129307616bc"><div class="ttname"><a href="approxima_2interpolation_2interface_8hpp.html#a2e626a3b56667774bdd04129307616bc">numina::approxima::differentiate_twice</a></div><div class="ttdeci">auto differentiate_twice(const T &amp;interpolator, X x)</div><div class="ttdoc">Evaluates the second derivative of an interpolator at x.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2interface_8hpp_source.html#l00065">interface.hpp:65</a></div></div>
 <div class="ttc" id="aapproxima_2interpolation_2interface_8hpp_html_adce434b82672a5786e75078f7e61dc39"><div class="ttname"><a href="approxima_2interpolation_2interface_8hpp.html#adce434b82672a5786e75078f7e61dc39">numina::approxima::differentiate</a></div><div class="ttdeci">auto differentiate(const T &amp;interpolator, X x)</div><div class="ttdoc">Evaluates the first derivative of an interpolator at x.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2interface_8hpp_source.html#l00051">interface.hpp:51</a></div></div>
+<div class="ttc" id="aapproxima_2interpolation_2interface_8hpp_html_ae4fd90d9f07fc0887909d2627b255f36"><div class="ttname"><a href="approxima_2interpolation_2interface_8hpp.html#ae4fd90d9f07fc0887909d2627b255f36">numina::approxima::interpolate</a></div><div class="ttdeci">auto interpolate(const T &amp;interpolator, X x)</div><div class="ttdoc">Evaluates an interpolator at x through the free-function entry point.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2interface_8hpp_source.html#l00044">interface.hpp:44</a></div></div>
 <div class="ttc" id="aconceptnumina_1_1approxima_1_1Coordinate_html"><div class="ttname"><a href="conceptnumina_1_1approxima_1_1Coordinate.html">numina::approxima::Coordinate</a></div><div class="ttdoc">A coordinate type: any arithmetic type.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2concepts_8hpp_source.html#l00043">concepts.hpp:43</a></div></div>
 <div class="ttc" id="aconceptnumina_1_1approxima_1_1DataBackedInterpolator_html"><div class="ttname"><a href="conceptnumina_1_1approxima_1_1DataBackedInterpolator.html">numina::approxima::DataBackedInterpolator</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2interface_8hpp_source.html#l00036">interface.hpp:36</a></div></div>
 <div class="ttc" id="aconceptnumina_1_1approxima_1_1DifferentiableInterpolator_html"><div class="ttname"><a href="conceptnumina_1_1approxima_1_1DifferentiableInterpolator.html">numina::approxima::DifferentiableInterpolator</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2interface_8hpp_source.html#l00021">interface.hpp:21</a></div></div>
@@ -208,7 +210,7 @@ $(document).ready(function(){initNavTree('approxima_2interpolation_2interface_8h
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

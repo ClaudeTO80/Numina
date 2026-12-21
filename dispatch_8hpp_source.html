@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: numina/quadrature/dispatch.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/quadrature/include/numina/quadrature/dispatch.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -130,14 +130,14 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">namespace </span>impl = <a class="code hl_enumvalue" href="adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152ace9aaea1b7f9baf6a5ab2c7af9e6e813">quadpack</a>;</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#else</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#aaa87a413aeb54423594d29be8259a207">   34</a></span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152">Backend</a> <a class="code hl_variable" href="dispatch_8hpp.html#aaa87a413aeb54423594d29be8259a207">default_backend</a> = Backend::native;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">namespace </span>impl = <a class="code hl_enumvalue" href="adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152a8e5f3adee38c8fccc13c1f3be0143796">native</a>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">namespace </span><a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">impl</a> = <a class="code hl_enumvalue" href="adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152a8e5f3adee38c8fccc13c1f3be0143796">native</a>;</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">requires</span> std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, <span class="keywordtype">double</span>&gt;</div>
 <div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#a83e08865c92ccd655b41c0313bd063cb">   41</a></span>[[nodiscard]] std::expected&lt;Result, Error&gt; integrate(F&amp;&amp; f, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                                                     <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt = {}) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#a83e08865c92ccd655b41c0313bd063cb">   41</a></span>[[<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">nodiscard</a>]] std::expected&lt;Result, Error&gt; integrate(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                                                     <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">opt</a> = {}) {</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> impl::integrate(std::forward&lt;F&gt;(f), a, b, opt);</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
 </div>
@@ -145,8 +145,8 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">requires</span> std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, <span class="keywordtype">double</span>&gt;</div>
 <div class="foldopen" id="foldopen00049" data-start="{" data-end="}">
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#a47bc298aee8044d213928f5aa569bba9">   49</a></span>[[nodiscard]] std::expected&lt;Result, Error&gt; integrate_to_infinity(F&amp;&amp; f, <span class="keywordtype">double</span> a,</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                                                                 <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt = {}) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#a47bc298aee8044d213928f5aa569bba9">   49</a></span>[[<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">nodiscard</a>]] std::expected&lt;Result, Error&gt; integrate_to_infinity(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <span class="keywordtype">double</span> a,</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                                                                 <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">opt</a> = {}) {</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> impl::integrate_to_infinity(std::forward&lt;F&gt;(f), a, opt);</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
 </div>
@@ -154,8 +154,8 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">requires</span> std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, <span class="keywordtype">double</span>&gt;</div>
 <div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#ab9427b1611899e5d8bbf12b02cdd85b7">   57</a></span>[[nodiscard]] std::expected&lt;Result, Error&gt; integrate_from_infinity(F&amp;&amp; f, <span class="keywordtype">double</span> b,</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                                                                   <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt = {}) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#ab9427b1611899e5d8bbf12b02cdd85b7">   57</a></span>[[<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">nodiscard</a>]] std::expected&lt;Result, Error&gt; integrate_from_infinity(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <span class="keywordtype">double</span> b,</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                                                                   <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">opt</a> = {}) {</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">return</span> impl::integrate_from_infinity(std::forward&lt;F&gt;(f), b, opt);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
 </div>
@@ -163,7 +163,7 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">requires</span> std::convertible_to&lt;std::invoke_result_t&lt;F&amp;, double&gt;, <span class="keywordtype">double</span>&gt;</div>
 <div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#ae5b3d56c47825a744a9209e8839aa87f">   65</a></span>[[nodiscard]] std::expected&lt;Result, Error&gt; integrate_whole_line(F&amp;&amp; f, <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> opt = {}) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="dispatch_8hpp.html#ae5b3d56c47825a744a9209e8839aa87f">   65</a></span>[[<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">nodiscard</a>]] std::expected&lt;Result, Error&gt; integrate_whole_line(<a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">F</a>&amp;&amp; <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">f</a>, <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Options.html">Options</a> <a class="code hl_struct" href="structnumina_1_1quadrature_1_1Result.html">opt</a> = {}) {</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span> impl::integrate_whole_line(std::forward&lt;F&gt;(f), opt);</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
 </div>
@@ -178,6 +178,7 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
 <div class="ttc" id="adispatch_8hpp_html_aaa87a413aeb54423594d29be8259a207"><div class="ttname"><a href="dispatch_8hpp.html#aaa87a413aeb54423594d29be8259a207">numina::quadrature::default_backend</a></div><div class="ttdeci">constexpr Backend default_backend</div><div class="ttdoc">Backend used by the public functions in this build.</div><div class="ttdef"><b>Definition</b> <a href="dispatch_8hpp_source.html#l00034">dispatch.hpp:34</a></div></div>
 <div class="ttc" id="aquadpack_8hpp_html"><div class="ttname"><a href="quadpack_8hpp.html">quadpack.hpp</a></div><div class="ttdoc">QUADPACK backend for 1D quadrature (optional, needs NUMINA_QUADPACK).</div></div>
 <div class="ttc" id="astructnumina_1_1quadrature_1_1Options_html"><div class="ttname"><a href="structnumina_1_1quadrature_1_1Options.html">numina::quadrature::Options</a></div><div class="ttdoc">Tolerances and limits for adaptive integration.</div><div class="ttdef"><b>Definition</b> <a href="adaptive_8hpp_source.html#l00043">adaptive.hpp:43</a></div></div>
+<div class="ttc" id="astructnumina_1_1quadrature_1_1Result_html"><div class="ttname"><a href="structnumina_1_1quadrature_1_1Result.html">numina::quadrature::Result</a></div><div class="ttdoc">Result of a successful adaptive integration.</div><div class="ttdef"><b>Definition</b> <a href="adaptive_8hpp_source.html#l00065">adaptive.hpp:65</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- Numina footer: repository and licence links. Generated by Doxygen from HTML_FOOTER. -->
@@ -189,7 +190,7 @@ $(document).ready(function(){initNavTree('dispatch_8hpp_source.html',''); initRe
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

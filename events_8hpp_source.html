@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: numina/ode/events.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/ode/include/numina/ode/events.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -194,7 +194,7 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}  <span class="comment">// namespace detail</span></div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
 <div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">  122</a></span>[[nodiscard]] <span class="keyword">inline</span> std::expected&lt;void, Error&gt; <a class="code hl_function" href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">interpolate</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a>&amp; d, <span class="keywordtype">double</span> t,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">  122</a></span>[[nodiscard]] <span class="keyword">inline</span> std::expected&lt;void, Error&gt; interpolate(<span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a>&amp; d, <span class="keywordtype">double</span> t,</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                                                            std::span&lt;double&gt; out) {</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1ode_1_1Solution.html">Solution</a>&amp; sol = d.<a class="code hl_variable" href="structnumina_1_1ode_1_1DenseOutput.html#a2fb0fe7f28d2293c8b6f0b8397e579f5">sol</a>;</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordflow">if</span> (out.size() != sol.<a class="code hl_variable" href="structnumina_1_1ode_1_1Solution.html#aa59694e991c52d1d76088a76852e3068">dimension</a>) {</div>
@@ -317,7 +317,6 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
 <div class="ttc" id="aerror_8hpp_html"><div class="ttname"><a href="error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="aevents_8hpp_html_a5d9df3325fcaf985dd743c4fccdd3602"><div class="ttname"><a href="events_8hpp.html#a5d9df3325fcaf985dd743c4fccdd3602">numina::ode::make_dense_output</a></div><div class="ttdeci">std::expected&lt; DenseOutput, Error &gt; make_dense_output(Solution sol, F &amp;&amp;f)</div><div class="ttdoc">Builds dense output for sol by evaluating f at each accepted point.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00058">events.hpp:58</a></div></div>
 <div class="ttc" id="aevents_8hpp_html_a70e4e00651bd92e8c60da23f08e3e710"><div class="ttname"><a href="events_8hpp.html#a70e4e00651bd92e8c60da23f08e3e710">numina::ode::find_events</a></div><div class="ttdeci">std::expected&lt; EventResult, Error &gt; find_events(Solution sol, F &amp;&amp;f, G &amp;&amp;g)</div><div class="ttdoc">Finds the sign changes of g(t, y) along a finished integration.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00179">events.hpp:179</a></div></div>
-<div class="ttc" id="aevents_8hpp_html_a9103c02322474c695421f5770c18ffb1"><div class="ttname"><a href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">numina::ode::interpolate</a></div><div class="ttdeci">std::expected&lt; void, Error &gt; interpolate(const DenseOutput &amp;d, double t, std::span&lt; double &gt; out)</div><div class="ttdoc">Evaluates the solution at time t, between the first and last accepted points.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00122">events.hpp:122</a></div></div>
 <div class="ttc" id="aexplicit__rk_8hpp_html"><div class="ttname"><a href="explicit__rk_8hpp.html">explicit_rk.hpp</a></div><div class="ttdoc">Explicit Runge-Kutta integrators for y' = f(t, y) on dense state vectors.</div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1DenseOutput_html"><div class="ttname"><a href="structnumina_1_1ode_1_1DenseOutput.html">numina::ode::DenseOutput</a></div><div class="ttdoc">A Solution together with the derivatives at its accepted points.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00042">events.hpp:42</a></div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1DenseOutput_html_a2fb0fe7f28d2293c8b6f0b8397e579f5"><div class="ttname"><a href="structnumina_1_1ode_1_1DenseOutput.html#a2fb0fe7f28d2293c8b6f0b8397e579f5">numina::ode::DenseOutput::sol</a></div><div class="ttdeci">Solution sol</div><div class="ttdoc">The integration this output refers to.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00044">events.hpp:44</a></div></div>
@@ -347,7 +346,7 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

@@ -1,0 +1,45 @@
+digraph "/home/runner/work/Numina/Numina/modules/interpolation/include/numinterp/interpolation/newton.hpp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/include/numinterp/interpolation\l/newton.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Deprecated forwarding header for the approxima Newton interpolator."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="approxima/interpolation\l/newton.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_2interpolation_2newton_8hpp.html",tooltip="Newton divided-difference interpolating polynomial."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="expected",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="../data/sample_set.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_2data_2sample__set_8hpp.html",tooltip="Validated, sorted set of (x, y) samples used as the input of every interpolator."];
+  Node4 -> Node3 [id="edge4_Node000004_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node4 -> Node5 [id="edge5_Node000004_Node000005",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="../core/result.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_2core_2result_8hpp.html",tooltip="Error type and result alias used by every fallible Approxima operation."];
+  Node5 -> Node3 [id="edge6_Node000005_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node5 -> Node6 [id="edge7_Node000005_Node000006",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="string",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node5 -> Node7 [id="edge8_Node000005_Node000007",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="utility",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node4 -> Node8 [id="edge9_Node000004_Node000008",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="../core/concepts.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_2core_2concepts_8hpp.html",tooltip="Concepts describing coordinate and ordinate types accepted by Approxima."];
+  Node8 -> Node9 [id="edge10_Node000008_Node000009",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="concepts",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node8 -> Node10 [id="edge11_Node000008_Node000010",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="type_traits",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node8 -> Node11 [id="edge12_Node000008_Node000011",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="cmath",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node8 -> Node12 [id="edge13_Node000008_Node000012",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="complex",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node8 -> Node13 [id="edge14_Node000008_Node000013",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="ranges",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node4 -> Node14 [id="edge15_Node000004_Node000014",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="algorithm",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node4 -> Node11 [id="edge16_Node000004_Node000011",color="steelblue1",style="solid",tooltip=" "];
+  Node4 -> Node15 [id="edge17_Node000004_Node000015",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="cstddef",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node4 -> Node16 [id="edge18_Node000004_Node000016",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="vector",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node2 -> Node17 [id="edge19_Node000002_Node000017",color="steelblue1",style="solid",tooltip=" "];
+  Node17 [id="Node000017",label="../core/policies.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_2core_2policies_8hpp.html",tooltip="Policies for extrapolation and spline end conditions."];
+  Node2 -> Node11 [id="edge20_Node000002_Node000011",color="steelblue1",style="solid",tooltip=" "];
+  Node2 -> Node16 [id="edge21_Node000002_Node000016",color="steelblue1",style="solid",tooltip=" "];
+}

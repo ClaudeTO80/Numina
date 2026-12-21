@@ -1,5 +1,0 @@
-<map id="numina/backend/sparse_direct.hpp" name="numina/backend/sparse_direct.hpp">
-<area shape="rect" id="Node000001" title="Generic entry point for sparse direct factorization: analysis and dispatch." alt="" coords="5,5,181,45"/>
-<area shape="rect" id="Node000002" href="$test__sparse__direct_8cpp.html" title="Tests of the generic sparse direct entry point: routing, fallback and handle." alt="" coords="7,93,179,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,59,96,93,91,93,91,59"/>
-</map>

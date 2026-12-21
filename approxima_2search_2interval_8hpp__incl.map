@@ -1,9 +1,0 @@
-<map id="/tmp/Numina/modules/interpolation/include/approxima/search/interval.hpp" name="/tmp/Numina/modules/interpolation/include/approxima/search/interval.hpp">
-<area shape="rect" id="Node000001" title="Binary search for the interval that contains a query point." alt="" coords="34,5,259,60"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,108,91,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,62,74,101,70,97,115,58"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="115,108,178,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,60,149,94,144,94,144,60"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="202,108,273,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,58,217,96,213,100,173,62"/>
-</map>

@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -106,10 +106,10 @@ $(document).ready(function(){initNavTree('approxima_module.html',''); initResiza
 <div class="contents">
 <div class="textblock"><p>Approxima is the interpolation and approximation module of Numina, in the namespace <code>numina::approxima</code>. It was the standalone library NumInterp. The interpolators are templates in headers, and a few compiled double-precision kernels are built as a static or shared library.</p>
 <p>Version 0.11.0. The module source is in <code>modules/interpolation/</code>; the build and test instructions are in its <a href="https://github.com/ClaudeTO80/Numina/blob/main/modules/interpolation/README.md">README</a>, and the history of changes in its <a href="https://github.com/ClaudeTO80/Numina/blob/main/modules/interpolation/CHANGELOG.md">CHANGELOG</a>.</p>
-<h1><a class="anchor" id="autotoc_md16"></a>
+<h1><a class="anchor" id="autotoc_md25"></a>
 Problem and notation</h1>
 <p>Given samples \(\{(x_i,y_i)\}_{i=0}^{n-1}\) with \(x_0&lt;x_1&lt;\cdots&lt;x_{n-1}\), and \(h_i=x_{i+1}-x_i\), \(\delta_i=(y_{i+1}-y_i)/h_i\), an interpolant \(f\) satisfies \(f(x_i)=y_i\). The methods differ in how they fill the cells between the samples. Each one is a class with the same shape: <code>evaluate</code>, <code>derivative</code>, and (where it applies) <code>second_derivative</code> and <code>integral</code>, all returning <code>Result&lt;...&gt;</code>.</p>
-<h1><a class="anchor" id="autotoc_md17"></a>
+<h1><a class="anchor" id="autotoc_md26"></a>
 Methods</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -135,7 +135,7 @@ Methods</h1>
 <li><b>Akima</b>: nodal slope \(m_i=\dfrac{|\delta_{i+1}-\delta_i|\,\delta_{i-1}+|\delta_{i-1}-\delta_{i-2}|\,\delta_i}{|\delta_{i+1}-\delta_i|+|\delta_{i-1}-\delta_{i-2}|}\).</li>
 <li><b>Multilinear</b>: the tensor product of the linear weights over the \(2^N\) corners of a cell.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md18"></a>
+<h1><a class="anchor" id="autotoc_md27"></a>
 Out-of-domain policy</h1>
 <p>Every method takes an <code>EvaluationOptions</code> with one of three policies for a query outside \([x_0,x_{n-1}]\):</p>
 <ul>
@@ -143,10 +143,10 @@ Out-of-domain policy</h1>
 <li><code>Extrapolation::clamp</code>: returns the boundary value; the derivative is zero there.</li>
 <li><code>Extrapolation::linear</code>: extends the boundary behaviour. The exact rule depends on the method; the class page states it.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md19"></a>
+<h1><a class="anchor" id="autotoc_md28"></a>
 Validated input and errors</h1>
 <p><code>SampleSet::create</code> checks the input once: equal lengths, finite values, strictly increasing abscissae, and spacings and secant slopes that do not overflow <code>double</code>. Every interpolator then relies on those invariants. Failures are reported as <code>Error</code> values, with an <code>ErrorCode</code> such as <code>invalid_input</code>, <code>out_of_range</code>, <code>singular_system</code> or <code>numerical_instability</code>. Nothing throws on a bad query.</p>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<h1><a class="anchor" id="autotoc_md29"></a>
 Example</h1>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="approxima_8hpp.html">approxima/approxima.hpp</a>&quot;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
@@ -159,14 +159,14 @@ Example</h1>
 <div class="line">    <span class="keywordflow">if</span> (!samples) <span class="keywordflow">return</span> 1;</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Piecewise linear, rejecting queries outside [0, 2].</span></div>
-<div class="line">    <a class="code hl_class" href="classnumina_1_1approxima_1_1LinearInterpolator.html">LinearInterpolator&lt;double, double&gt;</a> lin(*samples);</div>
-<div class="line">    <span class="keyword">auto</span> v = lin.evaluate(0.5);      <span class="comment">// 0.5, the mean of the two nodes</span></div>
-<div class="line">    <span class="keyword">auto</span> d = lin.derivative(1.5);    <span class="comment">// slope of the cell [1, 2]: 3.0</span></div>
-<div class="line">    <span class="keyword">auto</span> I = lin.integral(0.0, 2.0); <span class="comment">// exact: 0.5 + 2.5 = 3.0</span></div>
-<div class="line">    <span class="keywordflow">return</span> (v &amp;&amp; d &amp;&amp; I) ? 0 : 1;</div>
+<div class="line">    <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">LinearInterpolator&lt;double, double&gt;</a> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">lin</a>(*samples);</div>
+<div class="line">    <span class="keyword">auto</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">v</a> = <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">lin</a>.evaluate(0.5);      <span class="comment">// 0.5, the mean of the two nodes</span></div>
+<div class="line">    <span class="keyword">auto</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">d</a> = <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">lin</a>.derivative(1.5);    <span class="comment">// slope of the cell [1, 2]: 3.0</span></div>
+<div class="line">    <span class="keyword">auto</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">I</a> = <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">lin</a>.integral(0.0, 2.0); <span class="comment">// exact: 0.5 + 2.5 = 3.0</span></div>
+<div class="line">    <span class="keywordflow">return</span> (<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">v</a> &amp;&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">d</a> &amp;&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">I</a>) ? 0 : 1;</div>
 <div class="line">}</div>
+<div class="ttc" id="aapproxima_2core_2result_8hpp_html_a8bfeba0efd0d3cd7533f8ad26ae501b8"><div class="ttname"><a href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numina::approxima::Result</a></div><div class="ttdeci">std::expected&lt; T, Error &gt; Result</div><div class="ttdoc">Value or Error. Equivalent to std::expected&lt;T, Error&gt;.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00039">result.hpp:39</a></div></div>
 <div class="ttc" id="aapproxima_8hpp_html"><div class="ttname"><a href="approxima_8hpp.html">approxima.hpp</a></div><div class="ttdoc">Umbrella header: includes the complete public API of Approxima.</div></div>
-<div class="ttc" id="aclassnumina_1_1approxima_1_1LinearInterpolator_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1LinearInterpolator.html">numina::approxima::LinearInterpolator</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2linear_8hpp_source.html#l00024">linear.hpp:24</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1SampleSet_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1SampleSet.html">numina::approxima::SampleSet</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2data_2sample__set_8hpp_source.html#l00031">sample_set.hpp:31</a></div></div>
 <div class="ttc" id="atest__alloc_8cpp_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="test__alloc_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdoc">Entry point: runs the allocation test cases of this file.</div><div class="ttdef"><b>Definition</b> <a href="test__alloc_8cpp_source.html#l00503">test_alloc.cpp:503</a></div></div>
 </div><!-- fragment --><p>Each method is documented on its class page, with its formula and its error codes. </p>
@@ -182,7 +182,7 @@ Example</h1>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

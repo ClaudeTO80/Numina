@@ -1,0 +1,14 @@
+digraph "/home/runner/work/Numina/Numina/modules/spectral/tests"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_0327244adae8907303976fb7f6c1848c {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="spectral", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_0327244adae8907303976fb7f6c1848c.html",tooltip=""]
+  dir_dba091c35bd34a69db9cf37dca752b8e [label="include", fillcolor="#a2b4d6", color="red", style="filled", URL="dir_dba091c35bd34a69db9cf37dca752b8e.html",tooltip=""];
+  dir_ca2095997248d96ac2f8dd01a8576158 [label="tests", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_ca2095997248d96ac2f8dd01a8576158.html",tooltip=""];
+  }
+  dir_ca2095997248d96ac2f8dd01a8576158->dir_dba091c35bd34a69db9cf37dca752b8e [headlabel="5", labeldistance=1.5 headhref="dir_000060_000022.html" href="dir_000060_000022.html" color="steelblue1" fontcolor="steelblue1"];
+}

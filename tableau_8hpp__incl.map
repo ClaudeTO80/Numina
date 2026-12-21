@@ -1,7 +1,0 @@
-<map id="numina/ode/tableau.hpp" name="numina/ode/tableau.hpp">
-<area shape="rect" id="Node000001" title="Butcher tableaux of the Runge&#45;Kutta methods used by Numina: explicit (euler, midpoint,..." alt="" coords="5,5,185,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="23,79,79,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,32,68,68,63,66,86,30"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="104,79,175,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="105,30,127,66,123,68,100,32"/>
-</map>

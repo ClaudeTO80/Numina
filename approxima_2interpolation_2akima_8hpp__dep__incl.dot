@@ -1,0 +1,36 @@
+digraph "/home/runner/work/Numina/Numina/modules/interpolation/include/approxima/interpolation/akima.hpp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/include/approxima/interpolation\l/akima.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Akima cubic interpolation: C1 piecewise cubic that avoids overshoot near outliers."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/include/approxima/approxima.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$approxima_8hpp.html",tooltip="Umbrella header: includes the complete public API of Approxima."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/examples/basic.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$basic_8cpp.html",tooltip="Minimal example: builds a linear interpolant from three samples and evaluates it."];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/include/numinterp/numinterp.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$numinterp_8hpp.html",tooltip="DEPRECATED compatibility header. Use <approxima/approxima.hpp>."];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_legacy.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__legacy_8cpp.html",tooltip="Checks that the deprecated numinterp/ headers and names still work."];
+  Node2 -> Node6 [id="edge5_Node000002_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/src/instantiations.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$instantiations_8cpp.html",tooltip="Explicit instantiations of the common double-precision interpolators."];
+  Node2 -> Node7 [id="edge6_Node000002_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_accuracy.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__accuracy_8cpp.html",tooltip="Deterministic accuracy tests for the interpolators, with recorded baselines."];
+  Node2 -> Node8 [id="edge7_Node000002_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_approximation.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__approximation_8cpp.html",tooltip="Tests for minimax, orthogonal and rational approximation."];
+  Node2 -> Node9 [id="edge8_Node000002_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_batch.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__batch_8cpp.html",tooltip="Checks that batch evaluation matches serial evaluation, with and without OpenMP."];
+  Node2 -> Node10 [id="edge9_Node000002_Node000010",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_input_robustness.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__input__robustness_8cpp.html",tooltip="Tests that invalid inputs (NaN, infinity, unsorted or mismatched samples) are rejected."];
+  Node2 -> Node11 [id="edge10_Node000002_Node000011",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_least_squares.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__least__squares_8cpp.html",tooltip="Tests for LeastSquaresPolynomial: closed-form fits, exact recovery, derivatives, rank and input error..."];
+  Node2 -> Node12 [id="edge11_Node000002_Node000012",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_numerical_quality.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__numerical__quality_8cpp.html",tooltip="Tests the numerical quality of derivatives and integrals against analytic references."];
+  Node2 -> Node13 [id="edge12_Node000002_Node000013",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_numinterp.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__numinterp_8cpp.html",tooltip="Tests the deprecated numinterp names, checking they still resolve to the approxima API."];
+  Node2 -> Node14 [id="edge13_Node000002_Node000014",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/tests/test_regressions.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__regressions_8cpp.html",tooltip="Regression tests for the defects listed in TODO.md, items 1-4."];
+  Node1 -> Node15 [id="edge14_Node000001_Node000015",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="/home/runner/work/Numina\l/Numina/modules/interpolation\l/include/numinterp/interpolation\l/akima.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$numinterp_2interpolation_2akima_8hpp.html",tooltip="Deprecated forwarding header for the approxima Akima interpolator."];
+}

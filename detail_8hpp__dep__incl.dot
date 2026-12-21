@@ -1,0 +1,21 @@
+digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/io/detail.hpp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/io/detail.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Shared helpers for the Matrix Market and Harwell-Boeing readers and writers."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/io/harwell\l_boeing.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$harwell__boeing_8hpp.html",tooltip="Read and write sparse matrices in the Harwell-Boeing (compressed column) format."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_io.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__io_8cpp.html",tooltip="Tests for the Matrix Market and Harwell-Boeing readers and writers."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/io/matrix\l_market.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$matrix__market_8hpp.html",tooltip="Read and write sparse matrices in the NIST Matrix Market coordinate format."];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/io/matrix\l_market_dense.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$matrix__market__dense_8hpp.html",tooltip="Read and write dense matrices in the Matrix Market array format."];
+  Node5 -> Node6 [id="edge5_Node000005_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_io_dense.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__io__dense_8cpp.html",tooltip="Tests for the dense Matrix Market array reader and writer."];
+  Node4 -> Node3 [id="edge6_Node000004_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 -> Node6 [id="edge7_Node000004_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node5 [id="edge8_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+}

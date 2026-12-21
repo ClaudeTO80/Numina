@@ -7,5 +7,6 @@ var searchData=
   ['quadpack_4',['quadpack',['../adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152ace9aaea1b7f9baf6a5ab2c7af9e6e813',1,'numina::quadrature']]],
   ['quadpack_2ehpp_5',['quadpack.hpp',['../quadpack_8hpp.html',1,'']]],
   ['quadrature_2ehpp_6',['quadrature.hpp',['../quadrature_8hpp.html',1,'']]],
-  ['quotient_5fminimum_5fdegree_7',['quotient_minimum_degree',['../ordering_8hpp.html#ae4c4a21946afa10b17a0195f81784c6b',1,'numina::matrix::ordering']]]
+  ['quadrature_3a_20numerical_20integration_7',['1D quadrature: Numerical Integration',['../quadrature_module.html',1,'']]],
+  ['quotient_5fminimum_5fdegree_8',['quotient_minimum_degree',['../ordering_8hpp.html#ae4c4a21946afa10b17a0195f81784c6b',1,'numina::matrix::ordering']]]
 ];

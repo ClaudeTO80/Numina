@@ -1,0 +1,10 @@
+digraph "/home/runner/work/Numina/Numina/modules/ode/include/numina/ode/expression.hpp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/ode/include\l/numina/ode/expression.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Right-hand sides of y' = f(t, y) defined by text expressions (ExprTk)."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/ode/tests\l/test_ode_expression.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__ode__expression_8cpp.html",tooltip="Tests of text-equation right-hand sides (numina/ode/expression.hpp)."];
+}

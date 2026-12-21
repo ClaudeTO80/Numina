@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['fft_20and_20filters_0',['Spectrum++ Module (FFT and Filters)',['../spectrum_module.html',1,'']]],
-  ['filters_1',['Spectrum++ Module (FFT and Filters)',['../spectrum_module.html',1,'']]]
+  ['backends_0',['Linear Algebra Backends',['../linalg_module.html',1,'']]]
 ];

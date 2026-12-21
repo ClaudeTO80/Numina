@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: /tmp/Numina/modules/interpolation/include/approxima/batch.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/interpolation/include/approxima/batch.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -124,27 +124,28 @@ $(document).ready(function(){initNavTree('batch_8hpp_source.html',''); initResiz
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">template</span>&lt;<span class="keyword">class</span> Model, <span class="keyword">class</span> X&gt;</div>
 <div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="batch_8hpp.html#a9b70c6619237c0695875f0e16394b23f">   32</a></span>[[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="batch_8hpp.html#a9b70c6619237c0695875f0e16394b23f">evaluate_all</a>(<span class="keyword">const</span> Model&amp; model, std::span&lt;const X&gt; queries) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">using </span>Value_result = <span class="keyword">decltype</span>(model.evaluate(std::declval&lt;X&gt;()));</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="batch_8hpp.html#a9b70c6619237c0695875f0e16394b23f">   32</a></span>[[<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">nodiscard</a>]] <span class="keyword">auto</span> <a class="code hl_function" href="batch_8hpp.html#a9b70c6619237c0695875f0e16394b23f">evaluate_all</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">Model</a>&amp; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">model</a>, std::span&lt;const X&gt; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">queries</a>) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">using </span><a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">Value_result</a> = <span class="keyword">decltype</span>(<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">model</a>.evaluate(std::declval&lt;X&gt;()));</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> std::size_t count = queries.size();</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    assert(count &lt;= <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(std::numeric_limits&lt;int&gt;::max()));</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> std::size_t count = <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">queries</a>.size();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">assert</a>(count &lt;= <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(std::numeric_limits&lt;int&gt;::max()));</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">// The placeholder is needed because the element type is not default-constructible in</span></div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">// general. Every slot is overwritten below.</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    std::vector&lt;Value_result&gt; results(</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        count, Value_result(std::unexpected(<a class="code hl_struct" href="structnumina_1_1approxima_1_1Error.html">Error</a>{ErrorCode::invalid_input, <span class="stringliteral">&quot;not evaluated&quot;</span>})));</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    std::vector&lt;Value_result&gt; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">results</a>(</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        count, <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">Value_result</a>(std::unexpected(<a class="code hl_struct" href="structnumina_1_1approxima_1_1Error.html">Error</a>{ErrorCode::invalid_input, <span class="stringliteral">&quot;not evaluated&quot;</span>})));</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> signed_count = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(count);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">signed_count</a> = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(count);</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#ifdef _OPENMP</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#pragma omp parallel for</span></div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; signed_count; ++i)</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        results[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(i)] = model.evaluate(queries[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(i)]);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> results;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">i</a> = 0; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">i</a> &lt; <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">signed_count</a>; ++<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">i</a>)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">results</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">i</a>)] = <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">model</a>.evaluate(<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">queries</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">i</a>)]);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">results</a>;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
 </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>} <span class="comment">// namespace numina::approxima</span></div>
+<div class="ttc" id="aapproxima_2core_2result_8hpp_html_a8bfeba0efd0d3cd7533f8ad26ae501b8"><div class="ttname"><a href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numina::approxima::Result</a></div><div class="ttdeci">std::expected&lt; T, Error &gt; Result</div><div class="ttdoc">Value or Error. Equivalent to std::expected&lt;T, Error&gt;.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00039">result.hpp:39</a></div></div>
 <div class="ttc" id="abatch_8hpp_html_a9b70c6619237c0695875f0e16394b23f"><div class="ttname"><a href="batch_8hpp.html#a9b70c6619237c0695875f0e16394b23f">numina::approxima::evaluate_all</a></div><div class="ttdeci">auto evaluate_all(const Model &amp;model, std::span&lt; const X &gt; queries)</div><div class="ttdoc">Evaluates model at every query point.</div><div class="ttdef"><b>Definition</b> <a href="batch_8hpp_source.html#l00032">batch.hpp:32</a></div></div>
 <div class="ttc" id="astructnumina_1_1approxima_1_1Error_html"><div class="ttname"><a href="structnumina_1_1approxima_1_1Error.html">numina::approxima::Error</a></div><div class="ttdoc">Description of a failed operation.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00029">result.hpp:29</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -158,7 +159,7 @@ $(document).ready(function(){initNavTree('batch_8hpp_source.html',''); initResiz
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

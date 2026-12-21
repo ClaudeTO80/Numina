@@ -1,7 +1,0 @@
-<map id="/tmp/Numina/modules/spectral/src/nd_internal.hpp" name="/tmp/Numina/modules/spectral/src/nd_internal.hpp">
-<area shape="rect" id="Node000001" title="Per&#45;axis transforms of a row&#45;major grid, shared by FFTPlanND and RealFFTPlanND. Not part of the publi..." alt="" coords="92,5,299,45"/>
-<area shape="rect" id="Node000002" href="$nd__plan_8cpp.html" title="Implementation of FFTPlanND: separable transforms, one axis at a time." alt="" coords="5,101,188,141"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,57,118,103,115,99,164,53"/>
-<area shape="rect" id="Node000003" href="$real__nd__plan_8cpp.html" title="Implementation of RealFFTPlanND." alt="" coords="212,93,379,148"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,53,269,91,265,95,224,57"/>
-</map>

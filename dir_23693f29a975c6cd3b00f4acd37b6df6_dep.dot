@@ -1,0 +1,22 @@
+digraph "/home/runner/work/Numina/Numina/modules/interpolation"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  subgraph clusterdir_6a3003761cbb264748794fb987e05a9e {
+    graph [ bgcolor="#edf0f7", pencolor="grey50", label="modules", fontname=Helvetica,fontsize=10 style="filled,dashed", URL="dir_6a3003761cbb264748794fb987e05a9e.html",tooltip=""]
+  subgraph clusterdir_23693f29a975c6cd3b00f4acd37b6df6 {
+    graph [ bgcolor="#edf0f7", pencolor="grey25", label="", fontname=Helvetica,fontsize=10 style="filled,bold", URL="dir_23693f29a975c6cd3b00f4acd37b6df6.html",tooltip=""]
+    dir_23693f29a975c6cd3b00f4acd37b6df6 [shape=plaintext, label="interpolation"];
+  dir_a7a8167687d8dddb8ba14593a1629172 [label="examples", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_a7a8167687d8dddb8ba14593a1629172.html",tooltip=""];
+  dir_85cf3f7aec6e631af2e47def53275d0f [label="include", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_85cf3f7aec6e631af2e47def53275d0f.html",tooltip=""];
+  dir_019a056d22ab3f2f9477c3e806f97fb2 [label="src", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_019a056d22ab3f2f9477c3e806f97fb2.html",tooltip=""];
+  dir_618dad707920420cc786045217945ea1 [label="tests", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_618dad707920420cc786045217945ea1.html",tooltip=""];
+  }
+  }
+  dir_a7a8167687d8dddb8ba14593a1629172->dir_85cf3f7aec6e631af2e47def53275d0f [headlabel="1", labeldistance=1.5 headhref="dir_000014_000018.html" href="dir_000014_000018.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_019a056d22ab3f2f9477c3e806f97fb2->dir_85cf3f7aec6e631af2e47def53275d0f [headlabel="2", labeldistance=1.5 headhref="dir_000052_000018.html" href="dir_000052_000018.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_618dad707920420cc786045217945ea1->dir_85cf3f7aec6e631af2e47def53275d0f [headlabel="9", labeldistance=1.5 headhref="dir_000056_000018.html" href="dir_000056_000018.html" color="steelblue1" fontcolor="steelblue1"];
+}

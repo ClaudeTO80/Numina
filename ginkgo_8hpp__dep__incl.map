@@ -1,8 +1,0 @@
-<map id="numina/backend/ginkgo.hpp" name="numina/backend/ginkgo.hpp">
-<area shape="rect" id="Node000001" title="Zero&#45;copy binding of Numina storage to Ginkgo." alt="" coords="5,5,211,31"/>
-<area shape="rect" id="Node000002" href="$test__backends_8cpp.html" title="Integration tests for the Ginkgo and CHOLMOD bindings." alt="" coords="22,167,194,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,43,81,60,73,79,70,99,73,118,83,143,96,165,92,168,78,146,68,119,64,99,68,78,76,58,87,40"/>
-<area shape="rect" id="Node000003" href="$ginkgo__solvers_8hpp.html" title="Krylov solvers on Numina storage, executed by Ginkgo." alt="" coords="83,79,261,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,40,159,77,154,80,124,43"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="152,132,124,168,120,165,147,128"/>
-</map>

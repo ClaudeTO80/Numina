@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -105,7 +105,7 @@ $(document).ready(function(){initNavTree('algorithms.html',''); initResizable();
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>This page describes what each plan computes and how the library picks an algorithm. The entry points are <a class="el" href="classnumina_1_1spectrum_1_1FFTPlan.html">numina::spectrum::FFTPlan</a> (complex, one dimension), <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a> (real input), <a class="el" href="classnumina_1_1spectrum_1_1FFTPlanND.html">numina::spectrum::FFTPlanND</a> (grids) and <a class="el" href="classnumina_1_1spectrum_1_1FilterPlan.html">numina::spectrum::FilterPlan</a> (filters). The sign and scaling conventions are those of <a class="el" href="types_8hpp.html#aae83efa412d70a6d7c4c195b3c2bb181">numina::spectrum::Direction</a> and <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08">numina::spectrum::Normalization</a>.</p>
-<h1><a class="anchor" id="autotoc_md35"></a>
+<h1><a class="anchor" id="autotoc_md50"></a>
 1. The definition</h1>
 <p>For a length \(N\), the DFT is a matrix-vector product with the matrix \(W_N = e^{-2\pi i/N}\):</p>
 <p class="formulaDsp">
@@ -114,11 +114,11 @@ X_k = \sum_{n=0}^{N-1} x_n W_N^{kn}.
 \]
 </p>
 <p>Evaluated directly, it costs \(N^2\) complex multiplications. Every fast algorithm below rewrites the same sum with fewer operations, so the output is the same (up to rounding).</p>
-<h1><a class="anchor" id="autotoc_md36"></a>
+<h1><a class="anchor" id="autotoc_md51"></a>
 2. Algorithm selection</h1>
 <p>The plan chooses the algorithm from the length alone, in the order shown. The selection is fixed at construction and reported by <a class="el" href="classnumina_1_1spectrum_1_1FFTPlan.html#a570e37459ef30a63750a5d3241ea7355">numina::spectrum::FFTPlan::algorithm</a>.</p>
 <div class="dotgraph">
-<iframe scrolling="no" frameborder="0" src="dot_inline_dotgraph_2.svg" width="808" height="626"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <p>The cost of each path, with \(N\) the length and \(p\) the largest prime factor:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -135,7 +135,7 @@ X_k = \sum_{n=0}^{N-1} x_n W_N^{kn}.
 <td class="markdownTableBodyNone">DirectDFT   </td><td class="markdownTableBodyNone">\(O(N^2)\)   </td><td class="markdownTableBodyNone">small primes \(p \le 64\)   </td></tr>
 </table>
 <p>The threshold of 64 is the constant <code>kBluesteinThreshold</code> in <code><a class="el" href="fft__plan_8cpp.html" title="Implementation of the complex one-dimensional FFT plan and its algorithms.">src/fft_plan.cpp</a></code>. Primes up to that size use the direct sum. For composite lengths, a largest prime factor above the same threshold selects Bluestein. The code comment records that Rader's convolution, with \(p-1\) a power of two, was measured 3 to 4 times faster than Bluestein on the primes tried, while a composite \(p-1\) was 4 to 5 times slower, because the mixed-radix kernel is generic. That is why Rader is restricted to \(p-1\) a power of two.</p>
-<h1><a class="anchor" id="autotoc_md37"></a>
+<h1><a class="anchor" id="autotoc_md52"></a>
 3. Cooley-Tukey (Radix2, Radix4, MixedRadix)</h1>
 <p>For \(N = N_1 N_2\), split the index as \(n = N_2 n_1 + n_2\) and \(k = k_1 + N_1 k_2\). The DFT becomes</p>
 <p class="formulaDsp">
@@ -150,7 +150,7 @@ X_{k_1 + N_1 k_2} = \sum_{n_2=0}^{N_2-1} \left[ W_N^{n_2 k_1} \left( \sum_{n_1=0
 <li><b>MixedRadix</b> handles any composite length by one split per prime factor. It is recursive (the recursion is intended; see the note in <code>todo.md</code>). Its workspace is \(N\) elements, see <a class="el" href="classnumina_1_1spectrum_1_1FFTPlan.html#a36686ff46b685a8685a41d67a91c5baf">numina::spectrum::FFTPlan::workspace_size</a>.</li>
 </ul>
 <p>Reference: Cooley and Tukey (1965), see the <a class="el" href="spectrum_module.html">module page</a> references.</p>
-<h1><a class="anchor" id="autotoc_md38"></a>
+<h1><a class="anchor" id="autotoc_md53"></a>
 4. Rader's algorithm (prime length)</h1>
 <p>For a prime \(p\), the indices \(n\) and \(k\) can be written as powers of a primitive root \(g\) modulo \(p\). The sum for \(X_k\) with \(k \neq 0\) becomes a cyclic convolution of length \(p-1\):</p>
 <p class="formulaDsp">
@@ -159,7 +159,7 @@ X_{g^{-m}} - x_0 = \sum_{q=0}^{p-2} x_{g^{q}} \, W_p^{g^{q-m}}.
 \]
 </p>
 <p>When \(p-1\) is a power of two, the convolution is computed with a radix-2 transform of the same length, so the whole method is \(O(p \log p)\). Rader is used only in that case; other primes go to Bluestein.</p>
-<h1><a class="anchor" id="autotoc_md39"></a>
+<h1><a class="anchor" id="autotoc_md54"></a>
 5. Bluestein (chirp-z)</h1>
 <p>Since \(2nk = (n+k)^2 - n^2 - k^2\), the kernel factorizes with the chirp \(c_m = e^{-\pi i m^2/N}\):</p>
 <p class="formulaDsp">
@@ -175,10 +175,10 @@ X_k = c_k \sum_{n=0}^{N-1} \left( x_n c_n \right) \overline{c_{k-n}}.
 </p>
 <p>The convolution is computed with a power-of-two transform of length \(M \ge 2N-1\), so the cost is \(O(M \log M)\) for any \(N\). The workspace holds two buffers of length \(M\), which is what <a class="el" href="classnumina_1_1spectrum_1_1FFTPlan.html#a36686ff46b685a8685a41d67a91c5baf">numina::spectrum::FFTPlan::workspace_size</a> reports.</p>
 <p>Reference: Bluestein (1970), see the <a class="el" href="spectrum_module.html">module page</a> references.</p>
-<h1><a class="anchor" id="autotoc_md40"></a>
+<h1><a class="anchor" id="autotoc_md55"></a>
 6. Real input</h1>
 <p>A real sequence has a Hermitian spectrum, \(X_{N-k} = \overline{X_k}\). For even \(N\), <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlan.html">numina::spectrum::RealFFTPlan</a> packs the input as \(z_j = x_{2j} + i\, x_{2j+1}\), transforms the complex sequence of length \(N/2\), and unpacks the \(N/2 + 1\) independent bins. The work is about half that of the complex transform. For odd \(N\) there is no packing: the plan runs a complex transform of length \(N\) directly. <a class="el" href="classnumina_1_1spectrum_1_1RealFFTPlanND.html">numina::spectrum::RealFFTPlanND</a> applies the same idea to the last axis of a grid.</p>
-<h1><a class="anchor" id="autotoc_md41"></a>
+<h1><a class="anchor" id="autotoc_md56"></a>
 7. Normalization and round trip</h1>
 <p>For the default <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a9f87f02f2da8f99c571b2a1c2a96132b">numina::spectrum::Normalization::Inverse</a>, the inverse divides by \(N\), so that</p>
 <p class="formulaDsp">
@@ -187,7 +187,7 @@ x_n = \frac{1}{N} \sum_{k=0}^{N-1} X_k \, e^{+2\pi i \, k n / N}.
 \]
 </p>
 <p>Forward followed by inverse returns the input. With <a class="el" href="types_8hpp.html#aea86363de99a4eada7cc06093f123e08a170d5dfdfd387d456a0749b4a8e1524f">numina::spectrum::Normalization::Ortho</a> both directions carry \(1/\sqrt{N}\), and the transform is unitary: \(\sum |X_k|^2 = \sum |x_n|^2\) (Parseval).</p>
-<h1><a class="anchor" id="autotoc_md42"></a>
+<h1><a class="anchor" id="autotoc_md57"></a>
 8. Filtering in the frequency domain</h1>
 <p>A bin \(k\) of an \(M\)-sample record sampled at rate \(f_s\) has frequency</p>
 <p class="formulaDsp">
@@ -207,18 +207,18 @@ G(f) = 1 - \tfrac{1}{2}\left[1 - \cos\!\left(\pi\, \mathrm{clamp}\!\left(\tfrac{
 <li><b>Leakage.</b> A sinusoid whose frequency is not an integer number of bins is not a single bin in the transform. Its energy spreads over neighbouring bins, and a sharp mask removes part of it. The fix is a longer record or a wider transition band.</li>
 <li><b>Ringing.</b> A step in the mask produces an overshoot in the time (or space) domain. The overshoot measured in the test suite is about 8% for a transition of 40 Hz and about 0.4% for 200 Hz, for both Hann and Kaiser windows at equal taps. The width of the transition controls it; the window matters less. See <a href="https://github.com/ClaudeTO80/Numina/blob/main/modules/spectral/docs/roadmap.md">roadmap</a>, item 10.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md43"></a>
+<h1><a class="anchor" id="autotoc_md58"></a>
 9. The seam (edge modes)</h1>
 <p>The discrete transform treats the record as periodic. If the first and last samples differ, the wrap-around creates a jump that leaks into every bin. <a class="el" href="filter_8hpp.html#a3bce0c41e4f34b4768ba84638730490a">numina::spectrum::EdgeMode</a> selects how to fill the padding of \(N/2\) samples on each side:</p>
 <div class="dotgraph">
-<iframe scrolling="no" frameborder="0" src="dot_inline_dotgraph_3.svg" width="703" height="66"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <ul>
 <li><b>Periodic</b> is exact for signals with an integer number of cycles. It is the default and it costs no extra samples.</li>
 <li><b>Zero</b> removes the seam, but a non-zero edge becomes a step.</li>
 <li><b>Reflect</b> keeps the signal continuous at the seam. In the test suite it reduces the edge error of a ramp by about 400 times compared with Periodic, and it is the best choice for a trend or an offset. For an oscillating signal the gain is smaller.</li>
 </ul>
 <p>The band-pass error at the edges is not reduced by a shorter pad: the leakage is at the band edges, not at the record edge, so the \(N/2\) default is kept.</p>
-<h1><a class="anchor" id="autotoc_md44"></a>
+<h1><a class="anchor" id="autotoc_md59"></a>
 10. Images (FilterPlan2D)</h1>
 <p>For a \(R \times C\) plane, bin \((k_y, k_x)\) has radial frequency in cycles per pixel</p>
 <p class="formulaDsp">
@@ -227,7 +227,7 @@ f_r = \sqrt{f_x^2 + f_y^2}, \qquad f_x = \frac{\min(k_x, C-k_x)}{C}, \qquad f_y 
 \]
 </p>
 <p>The mask is the same radial function, with cutoffs in \([0, \sqrt{1/2}]\), the largest radial frequency of the grid. <a class="el" href="classnumina_1_1spectrum_1_1FilterPlan2D.html">numina::spectrum::FilterPlan2D</a> applies it to row-major planes; <a class="el" href="filter_8hpp.html#a990ba08c6890d48051641c06a42b7cab">numina::spectrum::filter_real_2d</a> is the one-shot form.</p>
-<h1><a class="anchor" id="autotoc_md45"></a>
+<h1><a class="anchor" id="autotoc_md60"></a>
 11. Costs and reuse</h1>
 <p>Building a plan computes the transform tables and the mask. Executing it does not modify the plan. Reuse is therefore the main lever for speed: in the measurements in the roadmap, a reused plan with N = 4096 takes about 46 microseconds against about 110 microseconds for a one-shot call that builds the plan each time. <a class="el" href="classnumina_1_1spectrum_1_1FilterPlan.html#a8477d567ed5421f5548dacd970a8190e">numina::spectrum::FilterPlan::execute_batch</a> with a thread count distributes records over threads with one workspace per thread, which gave a 1.95 speed-up on two cores. </p>
 </div></div><!-- contents -->
@@ -242,7 +242,7 @@ f_r = \sqrt{f_x^2 + f_y^2}, \qquad f_x = \frac{\min(k_x, C-k_x)}{C}, \qquad f_y 
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

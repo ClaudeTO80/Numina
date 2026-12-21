@@ -44,43 +44,64 @@ var NAVTREE =
       [ "Build and test", "index.html#autotoc_md14", null ],
       [ "Documentation conventions", "index.html#autotoc_md15", null ]
     ] ],
+    [ "Storage: Dense and Sparse Matrices", "matrix_module.html", [
+      [ "Dense matrices", "matrix_module.html#autotoc_md16", null ],
+      [ "Sparse matrices", "matrix_module.html#autotoc_md17", null ],
+      [ "Temporaries", "matrix_module.html#autotoc_md18", null ],
+      [ "Orderings", "matrix_module.html#autotoc_md19", null ],
+      [ "Arithmetic and comparisons", "matrix_module.html#autotoc_md20", null ],
+      [ "Input and output", "matrix_module.html#autotoc_md21", null ],
+      [ "Source files and tests", "matrix_module.html#autotoc_md22", null ]
+    ] ],
+    [ "Linear Algebra Backends", "linalg_module.html", [
+      [ "Build options", "linalg_module.html#autotoc_md23", null ],
+      [ "Source files and tests", "linalg_module.html#autotoc_md24", null ]
+    ] ],
     [ "Approxima: Interpolation and Approximation", "approxima_module.html", [
-      [ "Problem and notation", "approxima_module.html#autotoc_md16", null ],
-      [ "Methods", "approxima_module.html#autotoc_md17", null ],
-      [ "Out-of-domain policy", "approxima_module.html#autotoc_md18", null ],
-      [ "Validated input and errors", "approxima_module.html#autotoc_md19", null ],
-      [ "Example", "approxima_module.html#autotoc_md20", null ]
+      [ "Problem and notation", "approxima_module.html#autotoc_md25", null ],
+      [ "Methods", "approxima_module.html#autotoc_md26", null ],
+      [ "Out-of-domain policy", "approxima_module.html#autotoc_md27", null ],
+      [ "Validated input and errors", "approxima_module.html#autotoc_md28", null ],
+      [ "Example", "approxima_module.html#autotoc_md29", null ]
     ] ],
     [ "Spectrum++ Module (FFT and Filters)", "spectrum_module.html", [
-      [ "Where to start", "spectrum_module.html#autotoc_md21", null ],
-      [ "What the library computes", "spectrum_module.html#autotoc_md22", null ],
-      [ "How a filter works", "spectrum_module.html#autotoc_md23", null ],
-      [ "Building and testing", "spectrum_module.html#autotoc_md24", null ],
-      [ "Repository layout", "spectrum_module.html#autotoc_md25", null ],
-      [ "External references", "spectrum_module.html#autotoc_md26", null ],
+      [ "Where to start", "spectrum_module.html#autotoc_md30", null ],
+      [ "What the library computes", "spectrum_module.html#autotoc_md31", null ],
+      [ "How a filter works", "spectrum_module.html#autotoc_md32", null ],
+      [ "Building and testing", "spectrum_module.html#autotoc_md33", null ],
+      [ "Repository layout", "spectrum_module.html#autotoc_md34", null ],
+      [ "External references", "spectrum_module.html#autotoc_md35", null ],
       [ "Algorithms and Their Cost", "algorithms.html", [
-        [ "1. The definition", "algorithms.html#autotoc_md35", null ],
-        [ "2. Algorithm selection", "algorithms.html#autotoc_md36", null ],
-        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md37", null ],
-        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md38", null ],
-        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md39", null ],
-        [ "6. Real input", "algorithms.html#autotoc_md40", null ],
-        [ "7. Normalization and round trip", "algorithms.html#autotoc_md41", null ],
-        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md42", null ],
-        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md43", null ],
-        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md44", null ],
-        [ "11. Costs and reuse", "algorithms.html#autotoc_md45", null ]
+        [ "1. The definition", "algorithms.html#autotoc_md50", null ],
+        [ "2. Algorithm selection", "algorithms.html#autotoc_md51", null ],
+        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md52", null ],
+        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md53", null ],
+        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md54", null ],
+        [ "6. Real input", "algorithms.html#autotoc_md55", null ],
+        [ "7. Normalization and round trip", "algorithms.html#autotoc_md56", null ],
+        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md57", null ],
+        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md58", null ],
+        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md59", null ],
+        [ "11. Costs and reuse", "algorithms.html#autotoc_md60", null ]
       ] ]
     ] ],
     [ "ODE integrators: Numerical Solvers", "ode_module.html", [
-      [ "Explicit error control", "ode_module.html#autotoc_md27", null ],
-      [ "Stiff integration: SDIRK", "ode_module.html#autotoc_md28", null ],
-      [ "Stiff integration: Radau IIA", "ode_module.html#autotoc_md29", null ],
-      [ "Dense output and event location", "ode_module.html#autotoc_md30", null ],
-      [ "Sparse Jacobian", "ode_module.html#autotoc_md31", null ],
-      [ "Text right-hand sides", "ode_module.html#autotoc_md32", null ],
-      [ "Limits", "ode_module.html#autotoc_md33", null ],
-      [ "References", "ode_module.html#autotoc_md34", null ]
+      [ "Explicit error control", "ode_module.html#autotoc_md36", null ],
+      [ "Stiff integration: SDIRK", "ode_module.html#autotoc_md37", null ],
+      [ "Stiff integration: Radau IIA", "ode_module.html#autotoc_md38", null ],
+      [ "Dense output and event location", "ode_module.html#autotoc_md39", null ],
+      [ "Sparse Jacobian", "ode_module.html#autotoc_md40", null ],
+      [ "Text right-hand sides", "ode_module.html#autotoc_md41", null ],
+      [ "Limits", "ode_module.html#autotoc_md42", null ],
+      [ "References", "ode_module.html#autotoc_md43", null ]
+    ] ],
+    [ "1D quadrature: Numerical Integration", "quadrature_module.html", [
+      [ "Native adaptive driver", "quadrature_module.html#autotoc_md44", null ],
+      [ "Fixed-node rules", "quadrature_module.html#autotoc_md45", null ],
+      [ "Endpoint singularities: tanh-sinh", "quadrature_module.html#autotoc_md46", null ],
+      [ "Infinite intervals", "quadrature_module.html#autotoc_md47", null ],
+      [ "Backends and accuracy", "quadrature_module.html#autotoc_md48", null ],
+      [ "Limits", "quadrature_module.html#autotoc_md49", null ]
     ] ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
@@ -113,10 +134,10 @@ var NAVTREEINDEX =
 "adaptive_8hpp.html",
 "classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f",
 "compare_8hpp.html#a8f1884128ab3ee25ed933187358d182c",
-"globals.html",
-"simple_8hpp.html#a8ace076137a06271d3fb6cf1cc206533",
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html",
-"test__ordering_8cpp.html#ae68ee7e101219414b441f31ce50ea38f"
+"gauss__legendre_8hpp.html",
+"quadpack_8hpp.html#ad618f15ac64e70073051c613afc08d49",
+"structnumina_1_1ode_1_1Stats.html#a09b4cdf2085cd0a4064eb6cc8143ad8d",
+"test__least__squares_8cpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

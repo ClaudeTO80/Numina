@@ -1,0 +1,10 @@
+digraph "/home/runner/work/Numina/Numina/modules/ode/include/numina/ode/events.hpp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/ode/include\l/numina/ode/events.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Dense output and event location for a finished integration."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/ode/tests\l/test_ode_events.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__ode__events_8cpp.html",tooltip="Tests of dense output and event location (numina/ode/events.hpp)."];
+}

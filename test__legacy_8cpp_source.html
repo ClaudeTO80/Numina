@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: /tmp/Numina/modules/interpolation/tests/test_legacy.cpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/interpolation/tests/test_legacy.cpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -121,7 +121,7 @@ $(document).ready(function(){initNavTree('test__legacy_8cpp_source.html',''); in
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="test__legacy_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">   16</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="test__legacy_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>() {</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">auto</span> samples = <a class="code hl_class" href="classnumina_1_1approxima_1_1SampleSet.html">numinterp::SampleSet&lt;double, double&gt;::create</a>({0.0, 1.0, 2.0}, {0.0, 1.0, 4.0});</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">if</span> (!samples) <span class="keywordflow">return</span> 1;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_class" href="classnumina_1_1approxima_1_1PchipInterpolator.html">numinterp::PchipInterpolator&lt;double, double&gt;</a> pchip(std::move(samples).value());</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_typedef" href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numinterp::PchipInterpolator&lt;double, double&gt;</a> pchip(std::move(samples).value());</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">const</span> <span class="keyword">auto</span> value = pchip.<a class="code hl_function" href="classnumina_1_1approxima_1_1PchipInterpolator.html#a7762ccda29d33954cd830b8b726e3c97">evaluate</a>(1.5);</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> (!value) <span class="keywordflow">return</span> 2;</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">// The legacy alias must refer to the same types as the new namespace.</span></div>
@@ -131,7 +131,6 @@ $(document).ready(function(){initNavTree('test__legacy_8cpp_source.html',''); in
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
 </div>
 <div class="ttc" id="aapproxima_2core_2result_8hpp_html_a8bfeba0efd0d3cd7533f8ad26ae501b8"><div class="ttname"><a href="approxima_2core_2result_8hpp.html#a8bfeba0efd0d3cd7533f8ad26ae501b8">numina::approxima::Result</a></div><div class="ttdeci">std::expected&lt; T, Error &gt; Result</div><div class="ttdoc">Value or Error. Equivalent to std::expected&lt;T, Error&gt;.</div><div class="ttdef"><b>Definition</b> <a href="approxima_2core_2result_8hpp_source.html#l00039">result.hpp:39</a></div></div>
-<div class="ttc" id="aclassnumina_1_1approxima_1_1PchipInterpolator_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1PchipInterpolator.html">numina::approxima::PchipInterpolator</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2pchip_8hpp_source.html#l00034">pchip.hpp:34</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1PchipInterpolator_html_a7762ccda29d33954cd830b8b726e3c97"><div class="ttname"><a href="classnumina_1_1approxima_1_1PchipInterpolator.html#a7762ccda29d33954cd830b8b726e3c97">numina::approxima::PchipInterpolator::evaluate</a></div><div class="ttdeci">Result&lt; Y &gt; evaluate(X q) const</div><div class="ttdef"><b>Definition</b> <a href="approxima_2interpolation_2pchip_8hpp_source.html#l00075">pchip.hpp:75</a></div></div>
 <div class="ttc" id="aclassnumina_1_1approxima_1_1SampleSet_html"><div class="ttname"><a href="classnumina_1_1approxima_1_1SampleSet.html">numina::approxima::SampleSet</a></div><div class="ttdef"><b>Definition</b> <a href="approxima_2data_2sample__set_8hpp_source.html#l00031">sample_set.hpp:31</a></div></div>
 <div class="ttc" id="anuminterp_8hpp_html"><div class="ttname"><a href="numinterp_8hpp.html">numinterp.hpp</a></div><div class="ttdoc">DEPRECATED compatibility header. Use &lt;approxima/approxima.hpp&gt;.</div></div>
@@ -147,7 +146,7 @@ $(document).ready(function(){initNavTree('test__legacy_8cpp_source.html',''); in
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:38</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

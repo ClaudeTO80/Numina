@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Numina: numina/backend/lapack.hpp Source File</title>
+<title>Numina: /home/runner/work/Numina/Numina/modules/linalg/include/numina/backend/lapack.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -34,7 +34,7 @@ window.MathJax = {
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="numina-logo.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="numina-icon.png"/></td>
   <td id="projectalign">
    <div id="projectname">Numina<span id="projectnumber">&#160;0.1.0</span>
    </div>
@@ -905,7 +905,7 @@ $(document).ready(function(){initNavTree('lapack_8hpp_source.html',''); initResi
 <div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>}</div>
 <div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span> </div>
 <div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> C&gt;</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>std::expected&lt;matrix::DenseMatrix&lt;C&gt;, <a class="code hl_enumeration" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a>&gt; permute_columns(<span class="keyword">const</span> matrix::DenseMatrix&lt;C&gt;&amp; M,</div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>std::expected&lt;matrix::DenseMatrix&lt;C&gt;, <a class="code hl_enumeration" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a>&gt; <a class="code hl_function" href="ordering_8hpp.html#a806bc3a6b76da82064340513e4cfa8f3">permute_columns</a>(<span class="keyword">const</span> matrix::DenseMatrix&lt;C&gt;&amp; M,</div>
 <div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>                                                     <span class="keyword">const</span> std::vector&lt;std::size_t&gt;&amp; p) {</div>
 <div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>    matrix::DenseMatrix&lt;C&gt; out;</div>
 <div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span> r = out.resize(M.rows(), M.cols()); !r) {</div>
@@ -948,14 +948,14 @@ $(document).ready(function(){initNavTree('lapack_8hpp_source.html',''); initResi
 <div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>    }</div>
 <div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>    out.values = std::move(sorted);</div>
 <div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>    <span class="keywordflow">if</span> (out.right.cols() != 0) {</div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>        <span class="keyword">auto</span> p = permute_columns(out.right, perm);</div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>        <span class="keyword">auto</span> p = <a class="code hl_function" href="ordering_8hpp.html#a806bc3a6b76da82064340513e4cfa8f3">permute_columns</a>(out.right, perm);</div>
 <div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>        <span class="keywordflow">if</span> (!p) {</div>
 <div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>            <span class="keywordflow">return</span> std::unexpected(p.error());</div>
 <div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>        }</div>
 <div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>        out.right = std::move(*p);</div>
 <div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>    }</div>
 <div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>    <span class="keywordflow">if</span> (out.left.cols() != 0) {</div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>        <span class="keyword">auto</span> p = permute_columns(out.left, perm);</div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>        <span class="keyword">auto</span> p = <a class="code hl_function" href="ordering_8hpp.html#a806bc3a6b76da82064340513e4cfa8f3">permute_columns</a>(out.left, perm);</div>
 <div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>        <span class="keywordflow">if</span> (!p) {</div>
 <div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>            <span class="keywordflow">return</span> std::unexpected(p.error());</div>
 <div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>        }</div>
@@ -2036,6 +2036,7 @@ $(document).ready(function(){initNavTree('lapack_8hpp_source.html',''); initResi
 <div class="ttc" id="alapack_8hpp_html_ae58cda8abe15f9b02edd35180c9ddfe3"><div class="ttname"><a href="lapack_8hpp.html#ae58cda8abe15f9b02edd35180c9ddfe3">numina::linalg::least_squares</a></div><div class="ttdeci">std::expected&lt; matrix::DenseMatrix&lt; T &gt;, Error &gt; least_squares(matrix::DenseMatrix&lt; T &gt; A, matrix::DenseMatrix&lt; T &gt; B)</div><div class="ttdoc">Least squares min ||A X - B||_F with a matrix of right-hand sides.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l02471">lapack.hpp:2471</a></div></div>
 <div class="ttc" id="alapack_8hpp_html_ae95c78825929af5d4085329d02232a5b"><div class="ttname"><a href="lapack_8hpp.html#ae95c78825929af5d4085329d02232a5b">numina::linalg::real_schur</a></div><div class="ttdeci">std::expected&lt; RealSchur&lt; T &gt;, Error &gt; real_schur(matrix::DenseMatrix&lt; T &gt; A, bool with_vectors=true, SchurOrder order=SchurOrder::lapack)</div><div class="ttdoc">Real Schur decomposition A = Z T Zᵀ.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l01760">lapack.hpp:1760</a></div></div>
 <div class="ttc" id="alapack_8hpp_html_aea10e07226970762e24e92431cc852ff"><div class="ttname"><a href="lapack_8hpp.html#aea10e07226970762e24e92431cc852ff">numina::linalg::complex_schur_ordered</a></div><div class="ttdeci">std::expected&lt; ComplexSchur&lt; T &gt;, Error &gt; complex_schur_ordered(matrix::DenseMatrix&lt; std::complex&lt; T &gt; &gt; A, Pred pred, bool with_vectors=true)</div><div class="ttdoc">Complex Schur decomposition with an arbitrary ordering criterion.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l02059">lapack.hpp:2059</a></div></div>
+<div class="ttc" id="aordering_8hpp_html_a806bc3a6b76da82064340513e4cfa8f3"><div class="ttname"><a href="ordering_8hpp.html#a806bc3a6b76da82064340513e4cfa8f3">numina::matrix::permute_columns</a></div><div class="ttdeci">std::expected&lt; CompressedMatrix&lt; T, I, M &gt;, Error &gt; permute_columns(const CompressedMatrix&lt; T, I, M &gt; &amp;A, const Permutation &amp;colperm)</div><div class="ttdoc">Returns A Q: the columns reordered so that new column k is old column colperm[k].</div><div class="ttdef"><b>Definition</b> <a href="ordering_8hpp_source.html#l00712">ordering.hpp:712</a></div></div>
 <div class="ttc" id="astructnumina_1_1linalg_1_1ComplexSchur_html"><div class="ttname"><a href="structnumina_1_1linalg_1_1ComplexSchur.html">numina::linalg::ComplexSchur</a></div><div class="ttdoc">Complex Schur decomposition  of a complex square matrix.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l01809">lapack.hpp:1809</a></div></div>
 <div class="ttc" id="astructnumina_1_1linalg_1_1ComplexSchur_html_a110ea887894447633607785dfae9a702"><div class="ttname"><a href="structnumina_1_1linalg_1_1ComplexSchur.html#a110ea887894447633607785dfae9a702">numina::linalg::ComplexSchur::selected</a></div><div class="ttdeci">std::size_t selected</div><div class="ttdoc">Eigenvalues that satisfy the order criterion. 0 for SchurOrder::lapack.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l01813">lapack.hpp:1813</a></div></div>
 <div class="ttc" id="astructnumina_1_1linalg_1_1ComplexSchur_html_a15349daac9afb55c58cbc8e5f83a7b7d"><div class="ttname"><a href="structnumina_1_1linalg_1_1ComplexSchur.html#a15349daac9afb55c58cbc8e5f83a7b7d">numina::linalg::ComplexSchur::vectors</a></div><div class="ttdeci">matrix::DenseMatrix&lt; std::complex&lt; T &gt; &gt; vectors</div><div class="ttdoc">Unitary Z. Empty unless requested.</div><div class="ttdef"><b>Definition</b> <a href="lapack_8hpp_source.html#l01811">lapack.hpp:1811</a></div></div>
@@ -2081,7 +2082,7 @@ $(document).ready(function(){initNavTree('lapack_8hpp_source.html',''); initResi
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:46:37</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 22:16:05</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

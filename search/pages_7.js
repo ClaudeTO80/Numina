@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['solvers_0',['ODE integrators: Numerical Solvers',['../ode_module.html',1,'']]],
-  ['spectrum_20module_20fft_20and_20filters_1',['Spectrum++ Module (FFT and Filters)',['../spectrum_module.html',1,'']]]
+  ['linear_20algebra_20backends_0',['Linear Algebra Backends',['../linalg_module.html',1,'']]]
 ];
