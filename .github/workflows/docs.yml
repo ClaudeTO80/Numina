@@ -1,0 +1,74 @@
+name: Docs
+
+# Builds the Doxygen site from main and publishes it to the gh-pages branch, which
+# GitHub Pages serves at https://claudeto80.github.io/Numina/.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "include/**"
+      - "src/**"
+      - "tests/**"
+      - "benchmarks/**"
+      - "prototypes/**"
+      - "modules/**"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build Doxygen site and publish to gh-pages
+    runs-on: ubuntu-24.04
+    steps:
+      # actions/checkout cannot fetch this repository: it uses SHA-256 object IDs.
+      # The same workaround as in ci.yml.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+          doxygen --version
+
+      - name: Generate HTML
+        run: doxygen docs/doxygen/Doxyfile
+
+      - name: Publish to gh-pages
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          git worktree add --detach "$SITE_DIR" refs/remotes/origin/gh-pages
+          cd "$SITE_DIR"
+          # Replace the published site, keeping git metadata and .nojekyll (needed so
+          # GitHub Pages serves files that start with an underscore).
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .nojekyll -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/docs/doxygen/html/." .
+          cp "$GITHUB_WORKSPACE/README.md" README.md
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages already up to date"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update Doxygen site from ${GITHUB_SHA}"
+          git push origin HEAD:refs/heads/gh-pages
