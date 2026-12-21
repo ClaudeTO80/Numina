@@ -33,7 +33,7 @@
   padding: 8px 0;
 }
 #projectlogo img {
-  max-height: 64px;
+  max-height: 40px;
   width: auto;
   border-radius: 4px;
 }
@@ -115,13 +115,22 @@ table.doxtable {
 }
 
 /* Footer, provided by HTML_FOOTER (docs/doxygen/footer.html). */
+/* Fixed to the bottom of the viewport: outside the scrolling content pane, so it is
+ * always visible and never moves with the page scrollbar. numina-toc.js reserves its
+ * height in --numina-footer-h. */
 .numina-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  margin: 0;
   background: var(--numina-night);
   color: var(--numina-mist);
-  margin-top: 2em;
-  padding: 1.2em 1.5em;
+  padding: 0.45em 1.2em;
   border-top: 3px solid var(--numina-cyan);
-  font-size: 0.92em;
+  font-size: 0.88em;
 }
 .numina-footer-inner {
   max-width: 1100px;
@@ -161,6 +170,7 @@ table.doxtable {
   margin: 0.5em 0 1.5em;
 }
 .numina-hero img {
+  width: 360px;
   max-width: 100%;
   height: auto;
   border-radius: 8px;
@@ -169,7 +179,67 @@ table.doxtable {
 
 /* Narrow screens: no horizontal scroll, 16px gutter. */
 @media (max-width: 720px) {
-  #projectlogo img { max-height: 48px; }
+  #projectlogo img { max-height: 32px; }
   div.contents { padding: 0 16px; }
-  .numina-footer { padding: 1em 16px; }
+  .numina-footer { padding: 0.5em 16px; }
+  .numina-footer small { display: none; }
+  .numina-footer-inner { gap: 0.3em 1em; }
+}
+
+/* Right-hand table of contents for a single page (added by numina-toc.js). */
+.numina-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 28px;
+  align-items: start;
+}
+.numina-main {
+  min-width: 0;
+}
+.numina-toc {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - var(--numina-footer-h, 48px) - 160px);
+  overflow: auto;
+  border-left: 3px solid var(--numina-cyan);
+  padding: 2px 0 2px 12px;
+  font-size: 0.88em;
+}
+.numina-toc p {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--numina-night);
+}
+.numina-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.numina-toc li {
+  margin: 0.3em 0;
+}
+.numina-toc li.numina-toc-top a {
+  font-weight: 600;
+}
+.numina-toc li.numina-toc-sub {
+  padding-left: 0.9em;
+}
+.numina-toc a {
+  color: var(--numina-link);
+  text-decoration: none;
+}
+.numina-toc a:hover,
+.numina-toc a:focus {
+  text-decoration: underline;
+}
+.numina-toc a.is-active {
+  color: var(--numina-visited);
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .numina-grid { grid-template-columns: minmax(0, 1fr); }
+  .numina-toc { display: none; }
 }

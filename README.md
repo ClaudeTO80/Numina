@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library" width="760">
+  <img src="docs/img/numina-logo.jpg" alt="Numina: C++ general-purpose math library" width="480">
 </p>
 
 # Numina
