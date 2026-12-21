@@ -18,6 +18,7 @@ include(CMakePackageConfigHelpers)
 enable_testing()
 
 option(NUMINA_BUILD_STORAGE     "Build the storage module (modules/storage)" ON)
+option(NUMINA_BUILD_LINALG      "Build the linear algebra backends, by family (modules/linalg)" ON)
 option(NUMINA_BUILD_ODE         "Build the ODE module (modules/ode)" ON)
 option(NUMINA_BUILD_QUADRATURE  "Build the quadrature module (modules/quadrature)" ON)
 option(NUMINA_BUILD_INTERPOLATION "Build the interpolation and approximation module (modules/interpolation)" ON)
@@ -26,6 +27,11 @@ option(NUMINA_BUILD_SPECTRAL    "Build the spectral module, FFT and filters (mod
 # Storage first: it defines the numina target the others depend on.
 if(NUMINA_BUILD_STORAGE)
     add_subdirectory(modules/storage)
+endif()
+
+# Linear algebra backends, split by family. They depend on the storage module.
+if(NUMINA_BUILD_LINALG)
+    add_subdirectory(modules/linalg)
 endif()
 
 if(NUMINA_BUILD_ODE)

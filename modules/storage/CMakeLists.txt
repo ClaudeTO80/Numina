@@ -162,19 +162,6 @@ if(NUMINA_BUILD_TESTS)
     endif()
 endif()
 
-option(NUMINA_BUILD_BENCHMARKS "Build the storage-vs-BLIS gemm benchmark" OFF)
-set(NUMINA_BLIS_DIR "" CACHE PATH "Install prefix of BLIS (contains include/cblas.h and lib/libblis.so)")
-
-if(NUMINA_BUILD_BENCHMARKS)
-    if(NOT NUMINA_BLIS_DIR)
-        message(FATAL_ERROR "NUMINA_BUILD_BENCHMARKS needs NUMINA_BLIS_DIR")
-    endif()
-    find_library(NUMINA_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
-    add_executable(bench_gemm benchmarks/bench_gemm.cpp)
-    target_link_libraries(bench_gemm PRIVATE numina ${NUMINA_BLIS_LIB})
-    target_include_directories(bench_gemm PRIVATE ${NUMINA_BLIS_DIR}/include)
-    target_compile_options(bench_gemm PRIVATE -O3 -march=native)
-endif()
 
 option(NUMINA_BUILD_PROTOTYPES "Build the Ginkgo zero-copy prototype (needs Ginkgo)" OFF)
 if(NUMINA_BUILD_PROTOTYPES)
@@ -201,20 +188,6 @@ if(NUMINA_BUILD_BACKEND_TESTS)
 endif()
 
 # Generic sparse direct entry point (factorize_sparse): needs SuiteSparse only, not Ginkgo.
-option(NUMINA_BUILD_SPARSE_DIRECT_TESTS "Build the generic sparse direct tests (CHOLMOD and UMFPACK only)" OFF)
-
-if(NUMINA_BUILD_SPARSE_DIRECT_TESTS)
-    if(NOT NUMINA_SUITESPARSE_DIR)
-        message(FATAL_ERROR "NUMINA_BUILD_SPARSE_DIRECT_TESTS needs NUMINA_SUITESPARSE_DIR")
-    endif()
-    find_library(NUMINA_SD_CHOLMOD_LIB cholmod PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
-    find_library(NUMINA_SD_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
-    add_executable(numina_sparse_direct_tests tests/test_sparse_direct.cpp)
-    target_link_libraries(numina_sparse_direct_tests PRIVATE numina ${NUMINA_SD_CHOLMOD_LIB} ${NUMINA_SD_UMFPACK_LIB})
-    target_include_directories(numina_sparse_direct_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
-    target_compile_options(numina_sparse_direct_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_sparse_direct COMMAND numina_sparse_direct_tests)
-endif()
 
 # Sparse SDIRK integrator (numina/ode/implicit_sparse.hpp): needs SuiteSparse UMFPACK.
 option(NUMINA_BUILD_ODE_SPARSE_TESTS "Build the sparse SDIRK tests (UMFPACK)" OFF)
@@ -231,73 +204,7 @@ if(NUMINA_BUILD_ODE_SPARSE_TESTS)
     add_test(NAME numina_ode_sparse COMMAND numina_ode_sparse_tests)
 endif()
 
-# Dense operations: BLIS (CBLAS) level 1-3 wrappers and LAPACKE factorizations.
-# NUMINA_BLIS_DIR is shared with the benchmark above: it must contain include/cblas.h
-# and lib/libblis.so. NUMINA_LAPACK_DIR must contain include/lapacke.h and lib/liblapacke.so.
-option(NUMINA_BUILD_DENSE_OPS_TESTS "Build the BLIS and LAPACKE dense-operation tests" OFF)
-set(NUMINA_LAPACK_DIR "" CACHE PATH "Install prefix of LAPACK with LAPACKE (contains include/lapacke.h and lib/liblapacke.so)")
 
-if(NUMINA_BUILD_DENSE_OPS_TESTS)
-    if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR)
-        message(FATAL_ERROR "NUMINA_BUILD_DENSE_OPS_TESTS needs NUMINA_BLIS_DIR and NUMINA_LAPACK_DIR")
-    endif()
-    find_path(NUMINA_CBLAS_INC cblas.h PATHS ${NUMINA_BLIS_DIR}/include REQUIRED)
-    find_library(NUMINA_DENSE_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
-    find_path(NUMINA_LAPACKE_INC lapacke.h PATHS ${NUMINA_LAPACK_DIR}/include REQUIRED)
-    find_library(NUMINA_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
-
-    add_executable(numina_dense_ops_tests tests/test_dense_ops.cpp)
-    target_link_libraries(numina_dense_ops_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB} ${NUMINA_LAPACKE_LIB})
-    # The BLAS and LAPACK headers are system headers for this target: their warnings are not ours.
-    target_include_directories(numina_dense_ops_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
-    target_compile_options(numina_dense_ops_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_dense_ops COMMAND numina_dense_ops_tests)
-
-    # Arithmetic operators of DenseMatrix (dense_arith.hpp), executed by BLIS for float and double.
-    add_executable(numina_arith_tests tests/test_dense_arith.cpp)
-    target_link_libraries(numina_arith_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB})
-    target_include_directories(numina_arith_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC})
-    target_compile_options(numina_arith_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_arith COMMAND numina_arith_tests)
-
-    # Allocations of the BLAS and LAPACKE wrappers after warm-up. The BLAS
-    # threads are fixed to one, so that worker threads do not add to the count.
-    add_executable(numina_alloc_dense_tests tests/test_alloc.cpp)
-    target_compile_definitions(numina_alloc_dense_tests PRIVATE NUMINA_ALLOC_WITH_BLAS)
-    target_link_libraries(numina_alloc_dense_tests PRIVATE numina ${NUMINA_DENSE_BLIS_LIB} ${NUMINA_LAPACKE_LIB})
-    target_include_directories(numina_alloc_dense_tests SYSTEM PRIVATE ${NUMINA_CBLAS_INC} ${NUMINA_LAPACKE_INC})
-    target_compile_options(numina_alloc_dense_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_alloc_dense COMMAND numina_alloc_dense_tests)
-    set_tests_properties(numina_alloc_dense PROPERTIES
-        ENVIRONMENT "OPENBLAS_NUM_THREADS=1;BLIS_NUM_THREADS=1;OMP_NUM_THREADS=1")
-endif()
-
-# Partial eigenproblems through Spectra (header-only, needs Eigen). The Spectra
-# entry points are installed with the headers and need Eigen and Spectra in the
-# consumer's build. The tests also compare against LAPACK, so they need the same
-# BLIS and LAPACKE prefixes as the dense-operation tests.
-option(NUMINA_BUILD_SPECTRA_TESTS "Build the Spectra partial-eigenproblem tests (needs Eigen, Spectra, BLIS and LAPACKE)" OFF)
-
-if(NUMINA_BUILD_SPECTRA_TESTS)
-    if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR)
-        message(FATAL_ERROR "NUMINA_BUILD_SPECTRA_TESTS needs NUMINA_BLIS_DIR and NUMINA_LAPACK_DIR")
-    endif()
-    find_package(Eigen3 3.4 CONFIG REQUIRED)
-    find_package(Spectra 1.2 CONFIG REQUIRED)
-    find_path(NUMINA_SPECTRA_CBLAS_INC cblas.h PATHS ${NUMINA_BLIS_DIR}/include REQUIRED)
-    find_library(NUMINA_SPECTRA_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
-    find_path(NUMINA_SPECTRA_LAPACKE_INC lapacke.h PATHS ${NUMINA_LAPACK_DIR}/include REQUIRED)
-    find_library(NUMINA_SPECTRA_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
-
-    add_executable(numina_spectra_tests tests/test_spectra.cpp)
-    target_link_libraries(numina_spectra_tests PRIVATE numina Eigen3::Eigen Spectra::Spectra
-        ${NUMINA_SPECTRA_BLIS_LIB} ${NUMINA_SPECTRA_LAPACKE_LIB})
-    # Eigen, Spectra and the BLAS and LAPACK headers are system headers for this target.
-    target_include_directories(numina_spectra_tests SYSTEM PRIVATE
-        ${NUMINA_SPECTRA_CBLAS_INC} ${NUMINA_SPECTRA_LAPACKE_INC})
-    target_compile_options(numina_spectra_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_spectra COMMAND numina_spectra_tests)
-endif()
 
 # Numerical modules. Each one is a self-contained project with its own tests,
 # sources and install rules, kept under modules/. Their namespaces and header
