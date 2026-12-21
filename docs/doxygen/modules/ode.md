@@ -23,7 +23,7 @@ The tableaux are in tableau.hpp: `rk4`, `dormand_prince_5_4`, `euler`,
 (diagonally implicit). Any tableau with the same structure can be passed to the
 drivers.
 
-### Explicit error control
+## Explicit error control
 
 A tableau with an embedded pair \f$\hat b\f$ gives a local error estimate with no
 extra evaluation of \f$f\f$. The error of each component is scaled by the
@@ -42,7 +42,7 @@ same formula with an upper clamp of 1. The implementation is ode::integrate()
 in explicit_rk.hpp, with `detail::scaled_error_norm` and the FSAL reuse of the last
 stage.
 
-### Stiff integration: SDIRK
+## Stiff integration: SDIRK
 
 For a diagonally implicit tableau with \f$a_{ii}=\gamma\f$ every stage solves
 \f[
@@ -78,7 +78,7 @@ Two properties matter here:
 Both tableaux satisfy their order conditions and have \f$\max|R(i\omega)| = 1\f$ on
 the imaginary axis, checked numerically when this page was written.
 
-### Stiff integration: Radau IIA
+## Stiff integration: Radau IIA
 
 ode::integrate_radau5() uses the three-stage Radau IIA method, with nodes
 \f$c = \left(\tfrac{4-\sqrt6}{10},\,\tfrac{4+\sqrt6}{10},\,1\right)\f$. It has order 5,
@@ -103,7 +103,7 @@ attempt costs three steps, which is more than the embedded estimate of the
 explicit and SDIRK drivers. Radau IIA has no embedded pair of the same form, so
 step doubling is the available estimate.
 
-### Dense output and event location
+## Dense output and event location
 
 Between two accepted points \f$t_k\f$ and \f$t_{k+1}\f$, with \f$h=t_{k+1}-t_k\f$ and
 \f$s=(t-t_k)/h\f$, ode::interpolate() uses the cubic Hermite interpolant
@@ -128,7 +128,7 @@ not called during the search. The limits are these:
 
 Events are located after the integration. The driver does not stop at an event.
 
-### Sparse Jacobian
+## Sparse Jacobian
 
 ode::integrate_implicit_sparse() estimates \f$J\f$ by forward differences over a
 column coloring of the sparsity pattern. Columns that share no row are perturbed
@@ -137,7 +137,7 @@ component. The pattern must contain every nonzero of \f$J\f$, and the diagonal i
 added internally. The Newton matrix has the same pattern at every step, so UMFPACK
 refactors it with `refactor()` and reuses the symbolic analysis.
 
-### Text right-hand sides
+## Text right-hand sides
 
 ode::ExpressionSystem compiles one equation per component with ExprTk. It is
 callable exactly like a lambda, so every driver accepts it unchanged. Parameters
@@ -145,7 +145,7 @@ are bound by reference, so `set_parameter()` changes the value seen by the next
 evaluation without recompiling. The backend is optional: it is built with the
 CMake option `NUMINA_EXPRTK` and needs `3rdParty/exprtk`.
 
-### Limits
+## Limits
 
 - The error estimate is local. The global error accumulates over the steps and is
   not bounded by the tolerance.
@@ -157,7 +157,7 @@ CMake option `NUMINA_EXPRTK` and needs `3rdParty/exprtk`.
 - Infinite integration intervals and differential-algebraic systems are not
   supported.
 
-### References
+## References
 
 1. J. R. Dormand, P. J. Prince, *A family of embedded Runge-Kutta formulae*, J.
    Comput. Appl. Math. 6(1), 1980, pp. 19-26,
