@@ -29,6 +29,7 @@ STRIP_FROM_PATH        = include/
 INPUT                  = docs/doxygen/mainpage.md \
                          docs/doxygen/modules/approxima.md \
                          docs/doxygen/modules/spectrum.md \
+                         docs/doxygen/modules/ode.md \
                          modules/spectral/docs/doxygen/algorithms.md \
                          include/numina \
                          modules/interpolation/include \
@@ -115,3 +116,4 @@ GENERATE_MAN           = NO
 IMAGE_PATH             = docs/img
 HTML_EXTRA_STYLESHEET  = docs/doxygen/numina.css
 HTML_FOOTER            = docs/doxygen/footer.html
+HTML_EXTRA_FILES       = docs/doxygen/numina-toc.js
