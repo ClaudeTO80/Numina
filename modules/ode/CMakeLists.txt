@@ -4,7 +4,8 @@ project(NuminaODE VERSION 0.1.0 LANGUAGES CXX)
 # ODE module of Numina: explicit and implicit Runge-Kutta integrators, Radau IIA,
 # dense output and event location. Headers live in include/numina/ode/, so the
 # include paths numina/ode/... do not change. The module depends on the numina target
-# for numina/error.hpp and, for the sparse driver, on UMFPACK.
+# for numina/error.hpp and, when the LinAlg module is built, on its headers for the
+# sparse driver, which uses the UMFPACK wrapper.
 
 option(NUMINA_ODE_BUILD_TESTS "Build the ODE module tests" ON)
 
@@ -20,6 +21,13 @@ target_include_directories(numina_ode INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_link_libraries(numina_ode INTERFACE numina)
+if(TARGET numina_linalg)
+    target_link_libraries(numina_ode INTERFACE numina_linalg)
+endif()
+
+# Sparse SDIRK integrator (numina/ode/implicit_sparse.hpp): needs SuiteSparse UMFPACK.
+option(NUMINA_BUILD_ODE_SPARSE_TESTS "Build the sparse SDIRK tests (UMFPACK)" OFF)
+set(NUMINA_SUITESPARSE_DIR "" CACHE PATH "Install prefix of SuiteSparse (contains include/suitesparse/cholmod.h and lib/libcholmod.so)")
 
 if(NUMINA_ODE_BUILD_TESTS)
     include(CTest)
@@ -42,6 +50,18 @@ if(NUMINA_ODE_BUILD_TESTS)
     target_link_libraries(numina_ode_events_tests PRIVATE numina_ode)
     target_compile_options(numina_ode_events_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_ode_events COMMAND numina_ode_events_tests)
+endif()
+
+if(NUMINA_BUILD_ODE_SPARSE_TESTS)
+    if(NOT NUMINA_SUITESPARSE_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_ODE_SPARSE_TESTS needs NUMINA_SUITESPARSE_DIR")
+    endif()
+    find_library(NUMINA_ODE_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+    add_executable(numina_ode_sparse_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_ode_implicit_sparse.cpp)
+    target_link_libraries(numina_ode_sparse_tests PRIVATE numina_ode ${NUMINA_ODE_UMFPACK_LIB})
+    target_include_directories(numina_ode_sparse_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
+    target_compile_options(numina_ode_sparse_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_ode_sparse COMMAND numina_ode_sparse_tests)
 endif()
 
 install(TARGETS numina_ode EXPORT NuminaTargets INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

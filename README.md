@@ -74,13 +74,13 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/ode/include/numina/ode/expression.hpp` | `ExpressionSystem` (text equations, parameters changeable without recompiling) and `integrate_expression`. Needs `NUMINA_EXPRTK` |
 | `modules/storage/include/numina/arena.hpp` | Linear arena with checkpoints, aligned to 64 bytes |
 | `modules/storage/include/numina/backend/blas.hpp` | `gemm`, `gemv`, `axpy` on `DenseMatrix` through CBLAS (BLIS) |
-| `modules/storage/include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
-| `modules/storage/include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
-| `modules/storage/include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
-| `modules/storage/include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
-| `modules/storage/include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `modules/storage/3rdParty/`) |
-| `modules/storage/include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
-| `modules/storage/include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
+| `modules/linalg/include/numina/backend/lapack.hpp` | `LUFactorization`, `CholeskyFactorization`, `symmetric_eigen` and `symmetric_eigenvalues` (with `EigenDriver`: divide-and-conquer or QR iteration), `symmetric_eigen_by_index` and `symmetric_eigenvalues_by_index` (a range of the eigenvalues, selected by index, through `syevr`), `symmetric_eigen_in_interval` and `symmetric_eigenvalues_in_interval` (the eigenvalues in a half-open interval (vl, vu], through `syevr`), `general_eigen` and `general_eigenvalues` (nonsymmetric, complex results, with the choice of left and right eigenvectors and the output order), `svd` (singular value decomposition of any shape, `SvdJob`), `real_schur` (real Schur form, with `SchurOrder`), `QRFactorization`, the calls `qr_factorize`, `least_squares`, and the pivoted minimum-norm solver `least_squares_pivoted`, through LAPACKE |
+| `modules/linalg/include/numina/backend/ginkgo.hpp` | Zero-copy bindings of CSR matrices and vectors to Ginkgo |
+| `modules/linalg/include/numina/backend/ginkgo_solvers.hpp` | Krylov solvers (CG, BiCGSTAB, GMRES) with Ginkgo |
+| `modules/linalg/include/numina/backend/suitesparse.hpp` | `CholmodCholesky`: LLᵀ Cholesky through CHOLMOD |
+| `modules/linalg/include/numina/backend/spectra.hpp` | Partial eigenproblems through [Spectra](https://github.com/yixuan/spectra) 1.2 (MPL-2.0, header-only, needs Eigen): `symmetric_sparse_eigen` (Lanczos), `general_dense_eigen` and `general_sparse_eigen` (Arnoldi), over Numina storage without copies; no shift-and-invert yet. CMake option `NUMINA_BUILD_SPECTRA_TESTS`. Requires Eigen 3.4 (not pinned in `modules/storage/3rdParty/`) |
+| `modules/linalg/include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
+| `modules/linalg/include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
 | `modules/ode/` | ODE module: explicit and implicit Runge-Kutta, Radau IIA, dense output and events (namespace `numina::ode`, headers in `modules/ode/include/numina/ode/`, interface target `Numina::ode`, CMake option `NUMINA_BUILD_ODE`). See [Numerical modules](#numerical-modules) |
 | `modules/quadrature/` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals (namespace `numina::quadrature`, headers in `modules/quadrature/include/numina/quadrature/`, interface target `Numina::quadrature`, CMake option `NUMINA_BUILD_QUADRATURE`). See [Numerical modules](#numerical-modules) |
@@ -90,7 +90,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/storage/src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
 | `modules/storage/tests/` | Tests of the storage module: dense and sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, dense and sparse comparisons, Spectra, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense). The ODE and quadrature tests live in `modules/ode/tests/` and `modules/quadrature/tests/` |
 | `modules/storage/benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
-| `modules/storage/prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
+| `modules/linalg/prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
 | `modules/storage/scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
 | `modules/storage/3rdParty/versions.txt` | URLs and commits of the external dependencies |
 | `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
@@ -390,17 +390,19 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 |---|---|---|
 | `NUMINA_BUILD_TESTS` | `ON` | Dense and sparse storage tests, arena, and allocations after warm-up |
 | `NUMINA_BLAS_ILP64` | `OFF` | `blas_int` as 64 bit. Must match the BLIS and LAPACK build. Not supported by the CHOLMOD and UMFPACK bindings, which use `int32` |
-| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | Integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
-| `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | Generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_LINALG` | `ON` | LinAlg module (`modules/linalg`): exposes `Numina::linalg` with the LAPACK, SuiteSparse, UMFPACK, Ginkgo and Spectra bindings |
+| `NUMINA_BUILD_BACKEND_TESTS` | `OFF` | LinAlg: Ginkgo and CHOLMOD integration tests (requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_SPARSE_DIRECT_TESTS` | `OFF` | LinAlg: generic sparse direct tests, CHOLMOD and UMFPACK only, no Ginkgo (requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_BUILD_BENCHMARKS` | `OFF` | `bench_gemm` (requires `NUMINA_BLIS_DIR`) |
-| `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
+| `NUMINA_BUILD_PROTOTYPES` | `OFF` | LinAlg: Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `modules/storage/3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
-| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_DENSE_ARITH_TESTS` | `OFF` | Arithmetic operators of `DenseMatrix` (storage module), executed by BLIS `gemm`. Requires `NUMINA_BLIS_DIR` |
+| `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | LinAlg module: tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR), plus the allocation test of the dense wrappers. Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 | `NUMINA_BUILD_ODE` | `ON` | ODE module (`modules/ode`): exposes `Numina::ode` and builds its tests |
 | `NUMINA_BUILD_QUADRATURE` | `ON` | Quadrature module (`modules/quadrature`): exposes `Numina::quadrature` and builds its tests |
 | `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
-| `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, requires `NUMINA_SUITESPARSE_DIR`) |
+| `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, in `modules/ode`, requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `modules/storage/3rdParty/exprtk` by `modules/storage/scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 
 ## Using it as a library

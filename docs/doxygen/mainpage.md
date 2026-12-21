@@ -29,7 +29,7 @@ Namespaces
 | Namespace | Contents | Headers |
 |---|---|---|
 | `numina::matrix` | Storage: `DenseMatrix`, `CompressedMatrix`, `Arena`, `Topology`, reordering | `include/numina/*.hpp` |
-| `numina::linalg` | Bindings to external solvers: BLAS, LAPACK, sparse direct, Ginkgo | `include/numina/backend/*.hpp` |
+| `numina::linalg` | Bindings to external solvers: LAPACK, sparse direct (SuiteSparse, UMFPACK), Ginkgo, Spectra | `modules/linalg/include/numina/backend/*.hpp` |
 | `numina::approxima` | Interpolation and approximation (module) | `modules/interpolation/include/approxima/` |
 | `numina::spectrum` | FFT and filters (module) | `modules/spectral/include/fft/` |
 | `numina::ode` | Explicit, SDIRK (dense and sparse) and Radau IIA integrators, dense output and events, text right-hand sides (ExprTk) | `include/numina/ode/*.hpp` |
