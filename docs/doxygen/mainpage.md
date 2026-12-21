@@ -38,6 +38,8 @@ Namespaces
 Modules
 -------
 
+- \ref matrix_module "Storage" for dense and sparse matrices, orderings and I/O (`numina::matrix`).
+- \ref linalg_module "Linear algebra backends" for LAPACK, SuiteSparse, UMFPACK, Ginkgo and Spectra (`numina::linalg`).
 - \ref approxima_module "Approxima" for interpolation and approximation (`numina::approxima`).
 - \ref spectrum_module "Spectrum++" for FFT and filters (`numina::spectrum`).
 - \ref ode_module "ODE integrators" (`numina::ode`).
