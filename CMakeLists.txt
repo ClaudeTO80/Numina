@@ -2,11 +2,11 @@ cmake_minimum_required(VERSION 3.25)
 
 # Numina: top-level orchestrator. Every numerical module is a self-contained CMake
 # project under modules/. The storage module comes first, because the others link
-# to its numina target.
+# to its numina target; LinAlg comes next, because ODE uses its UMFPACK wrapper.
 
 project(Numina
     VERSION 0.1.0
-    DESCRIPTION "Numerical modules: storage, ODE, quadrature, interpolation, spectral"
+    DESCRIPTION "Numerical modules: storage, LinAlg, ODE, quadrature, interpolation, spectral"
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -18,6 +18,7 @@ include(CMakePackageConfigHelpers)
 enable_testing()
 
 option(NUMINA_BUILD_STORAGE     "Build the storage module (modules/storage)" ON)
+option(NUMINA_BUILD_LINALG      "Build the LinAlg module: LAPACK, SuiteSparse, Ginkgo and Spectra backends (modules/linalg)" ON)
 option(NUMINA_BUILD_ODE         "Build the ODE module (modules/ode)" ON)
 option(NUMINA_BUILD_QUADRATURE  "Build the quadrature module (modules/quadrature)" ON)
 option(NUMINA_BUILD_INTERPOLATION "Build the interpolation and approximation module (modules/interpolation)" ON)
@@ -26,6 +27,10 @@ option(NUMINA_BUILD_SPECTRAL    "Build the spectral module, FFT and filters (mod
 # Storage first: it defines the numina target the others depend on.
 if(NUMINA_BUILD_STORAGE)
     add_subdirectory(modules/storage)
+endif()
+
+if(NUMINA_BUILD_LINALG)
+    add_subdirectory(modules/linalg)
 endif()
 
 if(NUMINA_BUILD_ODE)
