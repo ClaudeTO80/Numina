@@ -185,6 +185,6 @@ CMake option `NUMINA_EXPRTK` and needs `3rdParty/exprtk`.
 
 Source files: explicit_rk.hpp, tableau.hpp, implicit.hpp, dense_lu.hpp,
 implicit_sparse.hpp, radau.hpp, events.hpp, expression.hpp, error.hpp in
-`include/numina/ode/`. Tests in `tests/test_ode*.cpp`, built by the CMake targets
-`numina_ode*`.
+`modules/ode/include/numina/ode/`. Tests in `modules/ode/tests/test_ode*.cpp`, built by the
+CMake targets `numina_ode*`.
 
