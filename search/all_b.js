@@ -20,7 +20,7 @@ var searchData=
   ['bench_5fgemm_2ecpp_17',['bench_gemm.cpp',['../bench__gemm_8cpp.html',1,'']]],
   ['bench_5fplan_2ecpp_18',['bench_plan.cpp',['../bench__plan_8cpp.html',1,'']]],
   ['beta_19',['beta',['../structnumina_1_1linalg_1_1GeneralizedEigen.html#ab50268ad881a6141d4b84d229670edaf',1,'numina::linalg::GeneralizedEigen']]],
-  ['between_20csr_20and_20csc_20',['Conversion between CSR and CSC',['../index.html#autotoc_md16',1,'']]],
+  ['between_20csr_20and_20csc_20',['Conversion between CSR and CSC',['../index.html#autotoc_md8',1,'']]],
   ['bicgstab_21',['bicgstab',['../ginkgo__solvers_8hpp.html#ae2e78044c27f37a95a4d3555a6440487ae123b37d2b5fd373237e049a1e68ca13',1,'numina::linalg']]],
   ['bind_5fconst_5fvector_22',['bind_const_vector',['../ginkgo_8hpp.html#aca8279a9f7796ae2313ce4fed50ff309',1,'numina::linalg']]],
   ['bind_5fcsr_23',['bind_csr',['../ginkgo_8hpp.html#ae2a987a24540174c31502d1589deccd3',1,'numina::linalg']]],
@@ -36,6 +36,6 @@ var searchData=
   ['bluestein_20chirp_20z_33',['5. Bluestein (chirp-z)',['../algorithms.html#autotoc_md39',1,'']]],
   ['bogacki_5fshampine_5f3_5f2_34',['bogacki_shampine_3_2',['../tableau_8hpp.html#ae4d44a41a527443c44b07309cf05a284',1,'numina::ode']]],
   ['boundary_35',['boundary',['../classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453',1,'numina::approxima::CubicSpline']]],
-  ['build_20and_20test_36',['Build and test',['../index.html#autotoc_md22',1,'']]],
-  ['building_20and_20testing_37',['Building and testing',['../spectrum_module.html#autotoc_md32',1,'']]]
+  ['build_20and_20test_36',['Build and test',['../index.html#autotoc_md14',1,'']]],
+  ['building_20and_20testing_37',['Building and testing',['../spectrum_module.html#autotoc_md24',1,'']]]
 ];
