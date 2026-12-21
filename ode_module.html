@@ -124,8 +124,8 @@ $(document).ready(function(){initNavTree('ode_module.html',''); initResizable();
 <td class="markdownTableBodyNone">ode::ExpressionSystem, ode::integrate_expression()   </td><td class="markdownTableBodyNone"><a class="el" href="expression_8hpp.html" title="Right-hand sides of y&#39; = f(t, y) defined by text expressions (ExprTk).">expression.hpp</a>   </td><td class="markdownTableBodyNone">text right-hand sides (ExprTk)   </td><td class="markdownTableBodyNone">parameter sweeps   </td></tr>
 </table>
 <p>The tableaux are in <a class="el" href="tableau_8hpp.html" title="Butcher tableaux of the Runge-Kutta methods used by Numina: explicit (euler, midpoint,...">tableau.hpp</a>: <code>rk4</code>, <code>dormand_prince_5_4</code>, <code>euler</code>, <code>midpoint</code>, <code>heun</code>, <code>kutta3</code> (explicit), <code>alexander_sdirk2</code> and <code>sdirk_3_2</code> (diagonally implicit). Any tableau with the same structure can be passed to the drivers.</p>
-<h2><a class="anchor" id="autotoc_md27"></a>
-Explicit error control</h2>
+<h1><a class="anchor" id="autotoc_md27"></a>
+Explicit error control</h1>
 <p>A tableau with an embedded pair \(\hat b\) gives a local error estimate with no extra evaluation of \(f\). The error of each component is scaled by the tolerances,  </p><p class="formulaDsp">
 \[
   \mathrm{err} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}
@@ -139,8 +139,8 @@ Explicit error control</h2>
 \]
 </p>
 <p> with \(q = \min(p,\hat p)\) the lower of the two orders. A rejected step uses the same formula with an upper clamp of 1. The implementation is ode::integrate() in <a class="el" href="explicit__rk_8hpp.html" title="Explicit Runge-Kutta integrators for y&#39; = f(t, y) on dense state vectors.">explicit_rk.hpp</a>, with <code>detail::scaled_error_norm</code> and the FSAL reuse of the last stage.</p>
-<h2><a class="anchor" id="autotoc_md28"></a>
-Stiff integration: SDIRK</h2>
+<h1><a class="anchor" id="autotoc_md28"></a>
+Stiff integration: SDIRK</h1>
 <p>For a diagonally implicit tableau with \(a_{ii}=\gamma\) every stage solves  </p><p class="formulaDsp">
 \[
   k_i = f\!\left(t + c_i h,\; y + h\sum_{j&lt;i} a_{ij}k_j + h\gamma\,k_i\right),
@@ -160,8 +160,8 @@ Stiff integration: SDIRK</h2>
 <li><b>SDIRK 3(2)</b> (<code>sdirk_3_2</code>), \(\gamma\) the root in \((0,1)\) of \(6\gamma^3-18\gamma^2+9\gamma-1=0\), \(\gamma\approx 0.4358665\). The method is order 3, stiffly accurate ( \(b\) equals the last row of \(A\)) and A-stable, hence L-stable. The embedded order-2 solution has \(\hat b_3 = 0\), which fixes \(\hat b_1\) and \(\hat b_2\) uniquely.</li>
 </ul>
 <p>Both tableaux satisfy their order conditions and have \(\max|R(i\omega)| = 1\) on the imaginary axis, checked numerically when this page was written.</p>
-<h2><a class="anchor" id="autotoc_md29"></a>
-Stiff integration: Radau IIA</h2>
+<h1><a class="anchor" id="autotoc_md29"></a>
+Stiff integration: Radau IIA</h1>
 <p>ode::integrate_radau5() uses the three-stage Radau IIA method, with nodes \(c = \left(\tfrac{4-\sqrt6}{10},\,\tfrac{4+\sqrt6}{10},\,1\right)\). It has order 5, stage order 3, and it is stiffly accurate and L-stable. The stage derivatives \(K = (K_1,K_2,K_3)\) solve the \(3n\times 3n\) system with Newton matrix  </p><p class="formulaDsp">
 \[
   M = I_{3n} - h\,(A\otimes J),
@@ -174,8 +174,8 @@ Stiff integration: Radau IIA</h2>
 \]
 </p>
 <p> and the controller of the previous section applies with exponent \(1/(p+1)\). Each attempt costs three steps, which is more than the embedded estimate of the explicit and SDIRK drivers. Radau IIA has no embedded pair of the same form, so step doubling is the available estimate.</p>
-<h2><a class="anchor" id="autotoc_md30"></a>
-Dense output and event location</h2>
+<h1><a class="anchor" id="autotoc_md30"></a>
+Dense output and event location</h1>
 <p>Between two accepted points \(t_k\) and \(t_{k+1}\), with \(h=t_{k+1}-t_k\) and \(s=(t-t_k)/h\), ode::interpolate() uses the cubic Hermite interpolant  </p><p class="formulaDsp">
 \[
   y(t) = h_{00}(s)\,y_k + h\,h_{10}(s)\,f_k + h_{01}(s)\,y_{k+1} + h\,h_{11}(s)\,f_{k+1},
@@ -194,22 +194,22 @@ Dense output and event location</h2>
 <li>the location is only as accurate as the interpolant, and a tighter tolerance reduces both risks.</li>
 </ul>
 <p>Events are located after the integration. The driver does not stop at an event.</p>
-<h2><a class="anchor" id="autotoc_md31"></a>
-Sparse Jacobian</h2>
+<h1><a class="anchor" id="autotoc_md31"></a>
+Sparse Jacobian</h1>
 <p>ode::integrate_implicit_sparse() estimates \(J\) by forward differences over a column coloring of the sparsity pattern. Columns that share no row are perturbed together, so a rebuild costs one evaluation of \(f\) per color, not per component. The pattern must contain every nonzero of \(J\), and the diagonal is added internally. The Newton matrix has the same pattern at every step, so UMFPACK refactors it with <code>refactor()</code> and reuses the symbolic analysis.</p>
-<h2><a class="anchor" id="autotoc_md32"></a>
-Text right-hand sides</h2>
+<h1><a class="anchor" id="autotoc_md32"></a>
+Text right-hand sides</h1>
 <p>ode::ExpressionSystem compiles one equation per component with ExprTk. It is callable exactly like a lambda, so every driver accepts it unchanged. Parameters are bound by reference, so <code>set_parameter()</code> changes the value seen by the next evaluation without recompiling. The backend is optional: it is built with the CMake option <code>NUMINA_EXPRTK</code> and needs <code>3rdParty/exprtk</code>.</p>
-<h2><a class="anchor" id="autotoc_md33"></a>
-Limits</h2>
+<h1><a class="anchor" id="autotoc_md33"></a>
+Limits</h1>
 <ul>
 <li>The error estimate is local. The global error accumulates over the steps and is not bounded by the tolerance.</li>
 <li>The implicit drivers use a Jacobian that may be older than the step. The stiff accuracy tests measure what this costs.</li>
 <li>The estimate of Alexander's method has order 1, so it is pessimistic and the controller takes more steps than the order would require. Higher-order embedded pairs for this method are not implemented yet.</li>
 <li>Infinite integration intervals and differential-algebraic systems are not supported.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md34"></a>
-References</h2>
+<h1><a class="anchor" id="autotoc_md34"></a>
+References</h1>
 <ol type="1">
 <li>J. R. Dormand, P. J. Prince, <em>A family of embedded Runge-Kutta formulae</em>, J. Comput. Appl. Math. 6(1), 1980, pp. 19-26, <a href="https://doi.org/10.1016/0771-050X(80)90013-3">doi:10.1016/0771-050X(80)90013-3</a>. Dormand-Prince 5(4) in ode::dormand_prince_5_4.</li>
 <li>R. Alexander, <em>Diagonally implicit Runge-Kutta methods for stiff O.D.E.'s</em>, SIAM J. Numer. Anal. 14(6), 1977, pp. 1006-1021, <a href="https://doi.org/10.1137/0714068">doi:10.1137/0714068</a>. Source of ode::alexander_sdirk2.</li>
@@ -232,7 +232,7 @@ References</h2>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:37:10</small>
+    <small>Generated by Doxygen 1.9.8 on Mon Dec 21 2026 09:44:42</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

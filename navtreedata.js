@@ -72,7 +72,16 @@ var NAVTREE =
         [ "11. Costs and reuse", "algorithms.html#autotoc_md45", null ]
       ] ]
     ] ],
-    [ "ODE integrators: Numerical Solvers", "ode_module.html", null ],
+    [ "ODE integrators: Numerical Solvers", "ode_module.html", [
+      [ "Explicit error control", "ode_module.html#autotoc_md27", null ],
+      [ "Stiff integration: SDIRK", "ode_module.html#autotoc_md28", null ],
+      [ "Stiff integration: Radau IIA", "ode_module.html#autotoc_md29", null ],
+      [ "Dense output and event location", "ode_module.html#autotoc_md30", null ],
+      [ "Sparse Jacobian", "ode_module.html#autotoc_md31", null ],
+      [ "Text right-hand sides", "ode_module.html#autotoc_md32", null ],
+      [ "Limits", "ode_module.html#autotoc_md33", null ],
+      [ "References", "ode_module.html#autotoc_md34", null ]
+    ] ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -105,9 +114,9 @@ var NAVTREEINDEX =
 "classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f",
 "compare_8hpp.html#a8f1884128ab3ee25ed933187358d182c",
 "globals.html",
-"sparse__arith_8hpp.html",
-"structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html",
-"test__quadrature_8cpp.html"
+"simple_8hpp.html#a8ace076137a06271d3fb6cf1cc206533",
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html",
+"test__ordering_8cpp.html#ae68ee7e101219414b441f31ce50ea38f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

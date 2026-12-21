@@ -1,5 +1,13 @@
 var NAVTREEINDEX5 =
 {
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html":[8,0,0,6,2,0],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#a368b758d1fb349757e6def4e9a8467eb":[8,0,0,6,2,0,4],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#a4231bebabd6297b4c96bdb9ef51a3aef":[8,0,0,6,2,0,0],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa04a1ebd2d96e9d17b0c9bf8b5bd7cc4":[8,0,0,6,2,0,6],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa22647ff6d7ee5962785cd3538f92af6":[8,0,0,6,2,0,2],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa51d08d9c2a6f4f21027a146c305d219":[8,0,0,6,2,0,1],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aaec09da8e1f13979c0b1a2fb82ebc707":[8,0,0,6,2,0,3],
+"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#ac206c30318ee5a362815565be8189bbd":[8,0,0,6,2,0,5],
 "structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html":[8,0,0,6,1,0],
 "structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#a0b6925f709924f8a8ed0a339c07a6dc0":[8,0,0,6,1,0,10],
 "structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#a17e8cb8e9be14cf1f3ead6b671dd440a":[8,0,0,6,1,0,8],
@@ -241,13 +249,5 @@ var NAVTREEINDEX5 =
 "test__ordering_8cpp.html#ac876e672eddb23f52d91d4c14b9bcd68":[9,0,5,14,11],
 "test__ordering_8cpp.html#ad0369ea2db59b16ef5450fc4df39abca":[9,0,5,14,7],
 "test__ordering_8cpp.html#adfe137d11ea0d6761f50c4e089c11f0c":[9,0,5,14,9],
-"test__ordering_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[9,0,5,14,3],
-"test__ordering_8cpp.html#ae68ee7e101219414b441f31ce50ea38f":[9,0,5,14,4],
-"test__ordering_8cpp.html#af732a493b437c7179b4e9c4f5c1ec04f":[9,0,5,14,15],
-"test__ordering_8cpp.html#af7ae2b8d3aaa5bb5b756104ca074b1ca":[9,0,5,14,13],
-"test__ordering_8cpp_source.html":[9,0,5,14],
-"test__quadpack_8cpp.html":[9,0,5,15],
-"test__quadpack_8cpp.html#aba1590ff86288c886c47dc8a27b30467":[9,0,5,15,0],
-"test__quadpack_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[9,0,5,15,1],
-"test__quadpack_8cpp_source.html":[9,0,5,15]
+"test__ordering_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[9,0,5,14,3]
 };

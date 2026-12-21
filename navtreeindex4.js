@@ -1,5 +1,13 @@
 var NAVTREEINDEX4 =
 {
+"simple_8hpp.html#a8ace076137a06271d3fb6cf1cc206533":[9,0,1,1,2,0,10,3],
+"simple_8hpp.html#a9d35fd0f382c637ea3c8257b08cf7e0d":[9,0,1,1,2,0,10,1],
+"simple_8hpp.html#ac998122d3f1d2c319bf8d1bcb91356dc":[9,0,1,1,2,0,10,7],
+"simple_8hpp.html#ade358f902ca4b7d7324d2e6208ae061e":[9,0,1,1,2,0,10,12],
+"simple_8hpp.html#af47ac91931bd6b7d0c62884bbdfa00bd":[9,0,1,1,2,0,10,8],
+"simple_8hpp.html#af6ac3b65ef5407559aa193dd2c6cc481":[9,0,1,1,2,0,10,15],
+"simple_8hpp.html#afe4d8d327539e2ab8f8107228f8c23b8":[9,0,1,1,2,0,10,14],
+"simple_8hpp_source.html":[9,0,1,1,2,0,10],
 "sparse__arith_8hpp.html":[9,0,2,12],
 "sparse__arith_8hpp.html#ab936b4d8018458b2db663e443283d63d":[9,0,2,12,1],
 "sparse__arith_8hpp.html#ad4bf1bf699e5aa807c82f886c36808e5":[9,0,2,12,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX4 =
 "structnumina_1_1quadrature_1_1TanhSinhResult.html#a4fd0be67c7f27ee147bcaf1cbe96beac":[8,0,0,5,4,3],
 "structnumina_1_1quadrature_1_1TanhSinhResult.html#a73149689e8cf300c0c8165e8b9ec77bd":[8,0,0,5,4,0],
 "structnumina_1_1quadrature_1_1TanhSinhResult.html#a917704f6a2e07e90d75f00bcd84ccad4":[8,0,0,5,4,1],
-"structnumina_1_1quadrature_1_1TanhSinhResult.html#ab26747a4b63ca9ed0b509c142c99897d":[8,0,0,5,4,2],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html":[8,0,0,6,2,0],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#a368b758d1fb349757e6def4e9a8467eb":[8,0,0,6,2,0,4],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#a4231bebabd6297b4c96bdb9ef51a3aef":[8,0,0,6,2,0,0],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa04a1ebd2d96e9d17b0c9bf8b5bd7cc4":[8,0,0,6,2,0,6],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa22647ff6d7ee5962785cd3538f92af6":[8,0,0,6,2,0,2],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aa51d08d9c2a6f4f21027a146c305d219":[8,0,0,6,2,0,1],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#aaec09da8e1f13979c0b1a2fb82ebc707":[8,0,0,6,2,0,3],
-"structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html#ac206c30318ee5a362815565be8189bbd":[8,0,0,6,2,0,5]
+"structnumina_1_1quadrature_1_1TanhSinhResult.html#ab26747a4b63ca9ed0b509c142c99897d":[8,0,0,5,4,2]
 };
