@@ -82,6 +82,8 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `include/numina/backend/umfpack.hpp` | `UmfpackLU`: LU through UMFPACK, with `refactor()` |
 | `include/numina/backend/sparse_direct.hpp` | `factorize_sparse()`: generic entry point for sparse direct factorization. Analyzes the matrix and picks CHOLMOD or UMFPACK (with fallback), or forces one; returns a common `SparseDirectFactorization` handle |
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
+| `modules/ode/` | ODE module: explicit and implicit Runge-Kutta, Radau IIA, dense output and events (namespace `numina::ode`, headers in `include/numina/ode/`, interface target `Numina::ode`, CMake option `NUMINA_BUILD_ODE`). See [Numerical modules](#numerical-modules) |
+| `modules/quadrature/` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals (namespace `numina::quadrature`, headers in `include/numina/quadrature/`, interface target `Numina::quadrature`, CMake option `NUMINA_BUILD_QUADRATURE`). See [Numerical modules](#numerical-modules) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
 | `include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
 | `include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
@@ -106,6 +108,8 @@ Spectrum++, whose history is not carried over into this repository.
 |---|---|---|---|---|
 | Interpolation and approximation | `numina::approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
 | Spectral (FFT) | `numina::spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
+| ODE | `numina::ode::`, `numina/ode/` | `Numina::ode` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_ODE`, `NUMINA_ODE_BUILD_TESTS`, `NUMINA_EXPRTK`, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
+| Quadrature | `numina::quadrature::`, `numina/quadrature/` | `Numina::quadrature` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_QUADRATURE`, `NUMINA_QUADRATURE_BUILD_TESTS`, `NUMINA_QUADPACK` |
 
 Namespaces: everything is under `numina`. The storage module is `numina::matrix`
 (`DenseMatrix`, `CompressedMatrix`, `Arena`, `numina::matrix::ordering`), the linear
@@ -114,7 +118,13 @@ interpolation module is `numina::approxima` and the spectral module is
 `numina::spectrum`. The former `numina::backend` and `numina::ordering` names are gone,
 and `numinterp` is a deprecated alias of `numina::approxima`.
 
-The top-level `CMakeLists.txt` adds both modules with `add_subdirectory`, so a
+The ODE and quadrature modules are header-only interface targets: each exposes the
+headers under `include/numina/` and links to `numina` for `numina/error.hpp`. The
+optional QUADPACK backend (Fortran) is still built by the top-level `numina` target. Their tests are the `tests/` sources, built by the module
+project, so the test names (`numina_ode`, `numina_quadrature`, ...) did not change.
+Their optional backends (QUADPACK, ExprTk, UMFPACK) keep their own options.
+
+The top-level `CMakeLists.txt` adds the modules with `add_subdirectory`, so a
 single configure and build covers all of them. The top-level minimum CMake
 version is 3.25, required by the spectral module. Each module's public headers
 keep their original paths, so existing code that includes `approxima/...` or
@@ -384,6 +394,10 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_PROTOTYPES` | `OFF` | Ginkgo prototype (requires Ginkgo through `CMAKE_PREFIX_PATH`) |
 | `NUMINA_QUADPACK` | `OFF` | QUADPACK (Fortran, fetched to `3rdParty/quadpack`) as the primary 1D quadrature backend. Needs `gfortran`. With Clang, the C layer is built with the matching `clang` driver. Windows is not verified |
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | Tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`), the arithmetic operators of `DenseMatrix`, and LAPACKE (LU, Cholesky, eigenvalues, QR). Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
+| `NUMINA_BUILD_ODE` | `ON` | ODE module (`modules/ode`): exposes `Numina::ode` and builds its tests |
+| `NUMINA_BUILD_QUADRATURE` | `ON` | Quadrature module (`modules/quadrature`): exposes `Numina::quadrature` and builds its tests |
+| `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
+| `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
 

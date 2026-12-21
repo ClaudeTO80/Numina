@@ -145,53 +145,6 @@ if(NUMINA_BUILD_TESTS)
     endif()
     add_test(NAME numina_sparse_arith COMMAND numina_sparse_arith_tests)
 
-    add_executable(numina_quadrature_tests tests/test_quadrature.cpp)
-    target_link_libraries(numina_quadrature_tests PRIVATE numina)
-    if(NOT MSVC)
-        target_compile_options(numina_quadrature_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    endif()
-    add_test(NAME numina_quadrature COMMAND numina_quadrature_tests)
-
-    # Explicit Runge-Kutta integrators (numina/ode). No external dependencies.
-    add_executable(numina_ode_tests tests/test_ode.cpp)
-    target_link_libraries(numina_ode_tests PRIVATE numina)
-    target_compile_options(numina_ode_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_ode COMMAND numina_ode_tests)
-
-    # Adaptive SDIRK integrator and dense LU for stiff problems (numina/ode). No external dependencies.
-    add_executable(numina_ode_implicit_tests tests/test_ode_implicit.cpp)
-    target_link_libraries(numina_ode_implicit_tests PRIVATE numina)
-    target_compile_options(numina_ode_implicit_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_ode_implicit COMMAND numina_ode_implicit_tests)
-
-    # Radau IIA (fully implicit, order 5) and dense output / event location (numina/ode).
-    add_executable(numina_ode_radau_tests tests/test_ode_radau.cpp)
-    target_link_libraries(numina_ode_radau_tests PRIVATE numina)
-    target_compile_options(numina_ode_radau_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_ode_radau COMMAND numina_ode_radau_tests)
-
-    add_executable(numina_ode_events_tests tests/test_ode_events.cpp)
-    target_link_libraries(numina_ode_events_tests PRIVATE numina)
-    target_compile_options(numina_ode_events_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-    add_test(NAME numina_ode_events COMMAND numina_ode_events_tests)
-
-    # Text-equation right-hand sides for the ODE drivers (ExprTk, 3rdParty/exprtk).
-    # Only built when NUMINA_EXPRTK is on, so the default build stays dependency-free.
-    if(NUMINA_EXPRTK)
-        if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/3rdParty/exprtk/exprtk.hpp)
-            message(FATAL_ERROR "ExprTk not found in 3rdParty/exprtk. Run scripts/fetch-3rdparty.sh")
-        endif()
-        add_executable(numina_ode_expression_tests tests/test_ode_expression.cpp)
-        target_link_libraries(numina_ode_expression_tests PRIVATE numina)
-        # ExprTk is third-party: its headers go in as SYSTEM so their warnings do not hit -Werror.
-        target_include_directories(numina_ode_expression_tests SYSTEM PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/3rdParty/exprtk)
-        if(NOT MSVC)
-            target_compile_options(numina_ode_expression_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-        endif()
-        add_test(NAME numina_ode_expression COMMAND numina_ode_expression_tests)
-    endif()
-
     if(NUMINA_QUADPACK)
         add_executable(numina_quadpack_tests tests/test_quadpack.cpp)
         target_link_libraries(numina_quadpack_tests PRIVATE numina)
@@ -343,7 +296,17 @@ endif()
 # sources and install rules, kept under modules/. Their namespaces and header
 # paths are unchanged from the standalone repositories they come from.
 option(NUMINA_BUILD_INTERPOLATION "Build the interpolation and approximation module (modules/interpolation)" ON)
+option(NUMINA_BUILD_ODE "Build the ODE module (modules/ode)" ON)
+option(NUMINA_BUILD_QUADRATURE "Build the quadrature module (modules/quadrature)" ON)
 option(NUMINA_BUILD_SPECTRAL "Build the spectral module, FFT and filters (modules/spectral)" ON)
+
+if(NUMINA_BUILD_ODE)
+    add_subdirectory(modules/ode)
+endif()
+
+if(NUMINA_BUILD_QUADRATURE)
+    add_subdirectory(modules/quadrature)
+endif()
 
 if(NUMINA_BUILD_INTERPOLATION)
     add_subdirectory(modules/interpolation)

@@ -25,11 +25,13 @@ STRIP_FROM_PATH        = include/
 #   numina::matrix, numina::linalg   core storage and bindings (include/numina)
 #   numina::approxima                interpolation module (modules/interpolation)
 #   numina::spectrum                 spectral module (modules/spectral)
+#   numina::ode, numina::quadrature  ODE and quadrature modules (modules/ode, modules/quadrature)
 # The module pages are the entry points into the module APIs.
 INPUT                  = docs/doxygen/mainpage.md \
                          docs/doxygen/modules/approxima.md \
                          docs/doxygen/modules/spectrum.md \
                          docs/doxygen/modules/ode.md \
+                         docs/doxygen/modules/quadrature.md \
                          modules/spectral/docs/doxygen/algorithms.md \
                          include/numina \
                          modules/interpolation/include \
