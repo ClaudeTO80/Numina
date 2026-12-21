@@ -26,11 +26,28 @@
   --numina-tint: #e6f6fb;
 }
 
-/* Title bar: the logo sits on the night background, with a cyan rule underneath. */
+/* Title bar: the emblem alone sits at the top right, on the night background,
+ * with a cyan rule underneath. The project name text is hidden; the page title
+ * still carries it. */
 #titlearea {
   background: var(--numina-night);
   border-bottom: 3px solid var(--numina-cyan);
   padding: 8px 0;
+}
+#titlearea > table {
+  width: 100%;
+}
+#titlearea tr {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+#projectlogo {
+  order: 1;
+  padding-right: 16px;
+}
+#projectalign {
+  display: none;
 }
 #projectlogo a {
   display: inline-block;
@@ -42,7 +59,7 @@
   outline-offset: 2px;
 }
 #projectlogo img {
-  max-height: 40px;
+  max-height: 48px;
   width: auto;
   border-radius: 4px;
 }
