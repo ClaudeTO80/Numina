@@ -88,11 +88,13 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/quadrature/include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
 | `modules/storage/include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
 | `modules/storage/src/quadpack/` | C layer (thread-local callback context, workspace by `calloc`) and Fortran shim of the QUADPACK backend. Compiled into `numina_quadpack` only when the option is on |
-| `modules/storage/tests/` | Tests of the storage module: dense and sparse storage, arena, sparse ordering, allocations after warm-up, backend integration, dense operations, dense and sparse comparisons, Spectra, and I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense). The ODE and quadrature tests live in `modules/ode/tests/` and `modules/quadrature/tests/` |
+| `modules/storage/tests/` | Tests of the storage module: dense and sparse storage, arena, sparse ordering, allocations after warm-up, dense and sparse comparisons, I/O (`test_io.cpp` sparse, `test_io_dense.cpp` dense), and the BLIS arithmetic of `DenseMatrix` (`test_dense_arith.cpp`, `NUMINA_BUILD_DENSE_ARITH_TESTS`). The ODE and quadrature tests live in `modules/ode/tests/` and `modules/quadrature/tests/` |
+| `modules/linalg/` | LinAlg module: bindings to LAPACKE, SuiteSparse (CHOLMOD, UMFPACK), the generic sparse direct entry point, Ginkgo and Spectra (namespace `numina::linalg`, interface target `Numina::linalg`, CMake option `NUMINA_BUILD_LINALG`). The BLAS wrappers stay in storage, because `DenseMatrix` arithmetic calls them |
+| `modules/linalg/tests/` | Tests of the LinAlg module: dense operations (BLIS and LAPACKE), allocations of the dense wrappers (the source is `modules/storage/tests/test_alloc.cpp`), sparse direct, Spectra and backend integration |
 | `modules/storage/benchmarks/bench_gemm.cpp` | `gemm` on `DenseMatrix` against direct BLIS |
 | `modules/linalg/prototypes/ginkgo_zero_copy.cpp` | Original prototype of the Ginkgo zero-copy check |
-| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions |
-| `3rdParty/versions.txt` | URLs and commits of the external dependencies |
+| `scripts/fetch-3rdparty.sh` | Downloads the dependencies at their pinned versions into `3rdParty/` |
+| `3rdParty/versions.txt` | URLs and commits of the external dependencies. The sources fetched into `3rdParty/` are ignored by git, and `3rdParty/` at the root is shared by every module |
 | `cmake/` | Clang 20 + libc++ toolchain, `NuminaConfig.cmake` package file, shared `NuminaRequirements.cmake` module |
 | `.github/workflows/ci.yml` | Build and test workflow, see [Continuous integration](#continuous-integration) |
 
@@ -109,7 +111,8 @@ Spectrum++, whose history is not carried over into this repository.
 |---|---|---|---|---|
 | Interpolation and approximation | `numina::approxima::`, `approxima/` | `Approxima` (static or shared) | C++23 with `std::expected` | `NUMINA_BUILD_INTERPOLATION`, `APPROXIMA_BUILD_TESTS`, `APPROXIMA_ENABLE_OPENMP` |
 | Spectral (FFT) | `numina::spectrum::`, `fft/` | `FFTStatic`, `FFTShared` | C++20 | `NUMINA_BUILD_SPECTRAL`, `FFT_BUILD_TESTS`, `FFT_BUILD_STRESS_TESTS` |
-| Storage and bindings | `numina::matrix::`, `numina::linalg::`, `numina/` | `numina` (interface, base of every module) | C++23 with `std::expected` | `NUMINA_BUILD_STORAGE`, `NUMINA_BUILD_TESTS`, `NUMINA_BLAS_ILP64`, `NUMINA_QUADPACK` and the backend options |
+| Storage | `numina::matrix::`, `numina/` | `numina` (interface, base of every module) | C++23 with `std::expected` | `NUMINA_BUILD_STORAGE`, `NUMINA_BUILD_TESTS`, `NUMINA_BLAS_ILP64`, `NUMINA_QUADPACK`, `NUMINA_BUILD_DENSE_ARITH_TESTS`, `NUMINA_BUILD_BENCHMARKS` |
+| LinAlg | `numina::linalg::`, `numina/backend/` | `Numina::linalg` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_LINALG`, `NUMINA_BUILD_DENSE_OPS_TESTS`, `NUMINA_BUILD_SPECTRA_TESTS`, `NUMINA_BUILD_SPARSE_DIRECT_TESTS`, `NUMINA_BUILD_BACKEND_TESTS`, `NUMINA_BUILD_PROTOTYPES` |
 | ODE | `numina::ode::`, `numina/ode/` | `Numina::ode` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_ODE`, `NUMINA_ODE_BUILD_TESTS`, `NUMINA_EXPRTK`, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
 | Quadrature | `numina::quadrature::`, `numina/quadrature/` | `Numina::quadrature` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_QUADRATURE`, `NUMINA_QUADRATURE_BUILD_TESTS`, `NUMINA_QUADPACK` |
 
@@ -120,11 +123,16 @@ interpolation module is `numina::approxima` and the spectral module is
 `numina::spectrum`. The former `numina::backend` and `numina::ordering` names are gone,
 and `numinterp` is a deprecated alias of `numina::approxima`.
 
-The ODE and quadrature modules are header-only interface targets: each exposes the
-headers under `modules/storage/include/numina/` and links to `numina` for `numina/error.hpp`. The
-optional QUADPACK backend (Fortran) is still built by the top-level `numina` target. Their tests are the `modules/storage/tests/` sources, built by the module
-project, so the test names (`numina_ode`, `numina_quadrature`, ...) did not change.
-Their optional backends (QUADPACK, ExprTk, UMFPACK) keep their own options.
+The ODE, quadrature and LinAlg modules are header-only interface targets. Each exposes the
+headers of its own directory (`modules/ode/include/numina/ode/`,
+`modules/quadrature/include/numina/quadrature/`, `modules/linalg/include/numina/backend/`)
+and links to `numina` for `numina/error.hpp`. Each module builds its own tests, so the test
+names (`numina_ode`, `numina_quadrature`, `numina_dense_ops`, ...) are unchanged.
+The optional backends keep their options: QUADPACK (`NUMINA_QUADPACK`, built by the storage
+module, with its test in the quadrature module), ExprTk (`NUMINA_EXPRTK`, ODE), UMFPACK
+and SuiteSparse (LinAlg, and the ODE sparse driver) and Ginkgo (LinAlg). The third-party
+sources are in `3rdParty/` at the repository root, shared by every module, and are fetched
+by `scripts/fetch-3rdparty.sh`.
 
 The top-level `CMakeLists.txt` adds the modules with `add_subdirectory`, so a
 single configure and build covers all of them. The top-level minimum CMake
@@ -237,12 +245,12 @@ Public API: `numina::quadrature::integrate` and the infinite-interval variants. 
 
 **QUADPACK backend** (`NUMINA_QUADPACK=ON`, Clang 20 + libc++ 20, gfortran 13, Debug):
 - Configure, build and install OK. Full CTest suite (`numina_quadpack` and `numina_quadrature`) passes. An external project using `find_package(Numina)` builds and runs against the installed library.
-- `modules/storage/tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
+- `modules/quadrature/tests/test_quadpack.cpp`: **65/65** checks, also under ASan and UBSan (Fortran compiled without sanitizers, because GCC's and Clang's sanitizer runtimes cannot be loaded together).
 - Covers: accuracy at 1e-6 and 1e-10 on finite, singular and infinite cases; nested integrals (Ein(1)); exceptions from the integrand reaching the caller, also through a nested call; eight concurrent threads; non-finite values; invalid input; subdivision limit.
 - Accuracy against closed forms: QUADPACK meets every requested tolerance on all the cases tested, and its declared error is above the true error in each one measured.
 
 **Native driver** (`numina::quadrature::native`, always available):
-- `modules/storage/tests/test_quadrature.cpp`: **560/560** checks with Clang 20 + libc++ 20, under ASan and UBSan, and with g++ 13 (no sanitizers).
+- `modules/quadrature/tests/test_quadrature.cpp`: **560/560** checks with Clang 20 + libc++ 20, under ASan and UBSan, and with g++ 13 (no sanitizers).
 - **A subdivided result is cross-checked with `tanh_sinh`.** The Gauss-Kronrod estimate is not a bound near an endpoint singularity: on `x^-0.9` over [0, 1] it was 5 times below the true error and the driver reported success. Now the result is returned only when `tanh_sinh` agrees within tolerance; otherwise the driver returns `Error::ill_behaved_integrand`. Measured on exponents 0.5 to 0.95, tolerances 1e-6 to 1e-10: exponent 0.5 is accepted and within tolerance; exponents 0.7 to 0.95 are refused. `x^-1.5` on [1, inf) at 1e-8 is within tolerance; at 2e-10 it is refused. No measured case returns a value outside tolerance as success. This is an empirical check, not a proof: `tanh_sinh` is an independent rule, not a guarantee.
 - Refused cases are not integrated by the native driver. Use `tanh_sinh` for one-sided endpoint singularities (it integrates `x^-0.9` at 1e-10 with 95 evaluations); QUADPACK was not re-measured here.
 - A smooth integrand on one interval takes 15 evaluations. A subdivided one also pays the `tanh_sinh` cross-check: `sin(20x)` on [0, 1] takes 546 evaluations (165 before the check), `4/(1+x^2)` on [0, 1] takes 236 (45 before). QUADPACK uses 21 for `exp` and 63 for `sin(20x)`.
