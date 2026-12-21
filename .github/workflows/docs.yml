@@ -52,6 +52,7 @@ jobs:
       - name: Publish to gh-pages
         env:
           SITE_DIR: ${{ runner.temp }}/site
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git -c protocol.version=2 fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
@@ -71,4 +72,8 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Update Doxygen site from ${GITHUB_SHA}"
-          git push origin HEAD:refs/heads/gh-pages
+          # The remote has no credentials, so authenticate the push with the workflow
+          # token. The header is passed as configuration, not in the URL or the log.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+              push origin HEAD:refs/heads/gh-pages
