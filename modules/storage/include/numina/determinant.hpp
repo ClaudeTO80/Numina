@@ -18,6 +18,7 @@ namespace numina::linalg {
 enum class DetBackend : unsigned char {
     dense_lu,        ///< LAPACKE getrf on a dense matrix.
     sparse_umfpack,  ///< UMFPACK numeric factorization of a sparse matrix.
+    sparse_cholmod,  ///< CHOLMOD Cholesky factorization of a symmetric positive definite matrix.
 };
 
 /// Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.

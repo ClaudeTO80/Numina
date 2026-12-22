@@ -75,6 +75,37 @@ public:
     }
 
     /**
+     * @brief Determinant of the factorized matrix: det(A) = (prod L_jj)^2 for A = L L'.
+     *
+     * The stored factor may be supernodal, so a copy is converted to simplicial
+     * LL' form, where the diagonal entry L_jj is the first entry of column j.
+     * The stored factor is not changed.
+     * @return The determinant, or backend_failure if CHOLMOD cannot convert the copy.
+     */
+    [[nodiscard]] std::expected<Determinant, Error> determinant() {
+        cholmod_factor* copy = cholmod_copy_factor(L_, &c_);
+        if (copy == nullptr) {
+            return std::unexpected(Error::backend_failure);
+        }
+        // to_ll = 1: LL' form; to_super = 0: simplicial; to_packed = 1: no gaps.
+        const int ok = cholmod_change_factor(CHOLMOD_REAL, 1, 0, 1, 1, copy, &c_);
+        if (ok != 1 || copy->is_super != 0 || copy->is_ll != 1) {
+            cholmod_free_factor(&copy, &c_);
+            return std::unexpected(Error::backend_failure);
+        }
+        const auto* Lp = static_cast<const std::int32_t*>(copy->p);
+        const auto* Lx = static_cast<const double*>(copy->x);
+        Determinant d = Determinant::from(1.0, 0.0, DetBackend::sparse_cholmod);
+        for (std::size_t j = 0; j < static_cast<std::size_t>(copy->n); ++j) {
+            const double ljj = Lx[Lp[j]];
+            d.multiply(ljj);   // det(A) = prod(L_jj)^2: each diagonal entry enters twice
+            d.multiply(ljj);
+        }
+        cholmod_free_factor(&copy, &c_);
+        return d;
+    }
+
+    /**
      * @brief Solves A x = b with the stored factorization.
      * @param b Right-hand side, length n.
      * @return The solution x, or backend_failure if CHOLMOD reports an error.

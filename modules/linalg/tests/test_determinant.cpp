@@ -121,6 +121,55 @@ int main(int argc, char** argv) {
             }
         }
     }
+    // CHOLMOD path for SPD matrices: det_spd on the upper triangle against the dense LU.
+    for (std::size_t n : {5, 40, 120}) {
+        std::mt19937 g(static_cast<unsigned>(n) * 31u + 7u);
+        std::uniform_real_distribution<double> u(-1.0, 1.0);
+        // A = B' B + I is symmetric positive definite; B random dense.
+        std::vector<double> B(n * n), A(n * n, 0.0);
+        for (auto& x : B) x = u(g);
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = 0; j < n; ++j) {
+                double acc = (i == j) ? 1.0 : 0.0;
+                for (std::size_t k = 0; k < n; ++k) acc += B[k + i * n] * B[k + j * n];
+                A[i + j * n] = acc;
+            }
+        std::vector<Triplet> full, upper;
+        for (std::size_t j = 0; j < n; ++j)
+            for (std::size_t i = 0; i < n; ++i) {
+                full.push_back({i, j, A[i + j * n]});
+                if (i <= j) upper.push_back({i, j, A[i + j * n]});
+            }
+        matrix::DenseMatrix<double> D;
+        (void)D.resize(n, n);
+        for (std::size_t j = 0; j < n; ++j)
+            for (std::size_t i = 0; i < n; ++i) D(i, j) = A[i + j * n];
+        auto dd = det(D);
+        auto ds = det_spd(to_sparse(n, upper));
+        auto du = det(to_sparse(n, full));
+        CHECK(dd && ds && du);
+        if (dd && ds) {
+            CHECK(ds->backend == DetBackend::sparse_cholmod);
+            const bool ok = same(*dd, *ds, 1e-9);
+            if (!ok) std::fprintf(stderr, "spd mismatch n=%zu: dense %g*10^%g cholmod %g*10^%g\n",
+                                  n, dd->mantissa, dd->exp10, ds->mantissa, ds->exp10);
+            CHECK(ok);
+        }
+        if (du && ds) CHECK(same(*du, *ds, 1e-9));
+    }
+    // Overflow-free accumulation on the CHOLMOD path: diag(1e100, 1e100) -> det 1e200.
+    {
+        auto ds = det_spd(to_sparse(2, std::vector<Triplet>{{0, 0, 1e100}, {1, 1, 1e100}}));
+        CHECK(ds && std::fabs(ds->exp10 - 200.0) < 1e-9);
+    }
+    // Not positive definite: det_spd reports backend_failure, not 0.
+    {
+        auto ind = det_spd(to_sparse(2, std::vector<Triplet>{{0, 0, -1.0}, {1, 1, 2.0}}));
+        CHECK(!ind && ind.error() == numina::Error::backend_failure);
+        auto lower = det_spd(to_sparse(2, std::vector<Triplet>{{0, 0, 2.0}, {1, 0, 1.0}, {1, 1, 2.0}}));
+        CHECK(!lower && lower.error() == numina::Error::invalid_structure);
+    }
+
     std::printf("correctness: %d/%d checks passed\n", g_checks - g_fail, g_checks);
 
     // Benchmark: dense LU vs UMFPACK, same matrix, best of 3. Only with --bench (slow).

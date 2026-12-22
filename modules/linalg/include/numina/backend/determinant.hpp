@@ -20,6 +20,7 @@
 
 #include "numina/backend/lapack.hpp"
 #include "numina/backend/sparse_direct.hpp"
+#include "numina/backend/suitesparse.hpp"
 #include "numina/backend/umfpack.hpp"
 #include "numina/determinant.hpp"
 #include "numina/dense_matrix.hpp"
@@ -81,6 +82,29 @@ det(const matrix::DenseMatrix<double>& A) {
         if (f.error() == Error::singular_matrix) {
             return Determinant::from(0.0, 0.0, DetBackend::sparse_umfpack);
         }
+        return std::unexpected(f.error());
+    }
+    return (*f)->determinant();
+}
+
+/**
+ * @brief Determinant of a symmetric positive definite sparse matrix, by CHOLMOD.
+ *
+ * Only the upper triangle is read (the same input as CholmodCholesky). Use this
+ * when A is known to be SPD: it is cheaper than the LU of det(DirectMatrix).
+ * @return The determinant, or dimension_mismatch if A is not square, or
+ *         backend_failure if A is not positive definite (a singular or indefinite
+ *         matrix is not an error for det(), so use det(DirectMatrix) for those).
+ */
+[[nodiscard]] inline std::expected<Determinant, Error> det_spd(const CholmodMatrix& A) {
+    if (A.rows() != A.cols()) {
+        return std::unexpected(Error::dimension_mismatch);
+    }
+    if (A.rows() == 0) {
+        return Determinant::from(1.0, 0.0, DetBackend::sparse_cholmod);
+    }
+    auto f = CholmodCholesky::factorize(A);
+    if (!f) {
         return std::unexpected(f.error());
     }
     return (*f)->determinant();

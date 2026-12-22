@@ -91,6 +91,54 @@ jobs:
       - name: Test
         run: ctest --test-dir build-asan --output-on-failure
 
+  # Backend-transparent determinant: dense LU (LAPACKE), sparse UMFPACK and
+  # CHOLMOD. These backends are not in the default build, so this job turns
+  # on NUMINA_BUILD_DETERMINANT_TESTS. BLIS provides CBLAS through blis.h (Ubuntu
+  # installs it under /usr/include/x86_64-linux-gnu), so a prefix with
+  # include/cblas.h and lib/libblis.so is made with symbolic links.
+  determinant-backends:
+    name: Determinant tests (LAPACKE, UMFPACK, CHOLMOD)
+    runs-on: ubuntu-24.04
+    steps:
+      # actions/checkout initialises a SHA-1 repository, but this repository uses
+      # SHA-256 object IDs, so the commit cannot be fetched. Fetch it explicitly.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${{ github.event.pull_request.head.sha || github.sha }}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install LLVM 20, libc++ 20, LAPACKE, BLIS and SuiteSparse
+        run: |
+          wget -qO llvm.sh https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 20
+          sudo apt-get install -y libc++-20-dev libc++abi-20-dev liblapacke-dev libblis-dev libsuitesparse-dev
+
+      - name: Make a BLIS prefix (include/cblas.h, lib/libblis.so)
+        run: |
+          mkdir -p "$HOME/blis-prefix/include" "$HOME/blis-prefix/lib"
+          ln -s /usr/include/x86_64-linux-gnu/blis.h "$HOME/blis-prefix/include/cblas.h"
+          ln -s /usr/lib/x86_64-linux-gnu/libblis.so "$HOME/blis-prefix/lib/libblis.so"
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/clang20-libcxx.cmake
+          -DNUMINA_BUILD_DETERMINANT_TESTS=ON
+          -DNUMINA_BLIS_DIR="$HOME/blis-prefix"
+          -DNUMINA_LAPACK_DIR=/usr
+          -DNUMINA_SUITESPARSE_DIR=/usr
+
+      - name: Build
+        run: cmake --build build -j --target numina_determinant_tests
+
+      - name: Test
+        run: ctest --test-dir build -R numina_determinant --output-on-failure
+
   # GCC 16 on Linux, with its own libstdc++. std::mdspan is not in libstdc++
   # before GCC 16, and Ubuntu 24.04 ships GCC 14 only, so GCC 16 comes from the
   # ubuntu-toolchain-r PPA.

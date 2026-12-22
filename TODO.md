@@ -155,9 +155,9 @@ Nessuna voce è implementata. Il percorso previsto è il method of lines: lo spa
 - [x] Value as mantissa × 10^exp10 so that the product of pivots does not overflow
 - [x] Measured crossover on random matrices: sparse faster at 0.5% density, dense faster at 5%, for n = 200 to 2000 (numbers in the README, verified status)
 - [ ] Choose dense or sparse automatically once the crossover is measured on the matrices the library is used for. Random matrices are not enough: structured matrices change the fill-in
-- [ ] CHOLMOD path for symmetric positive definite matrices (product of squared diagonal of L): not implemented, `det()` always uses UMFPACK
-- [ ] Verify `numina_determinant` with clang 20 + libc++ 20 and ASan/UBSan, the repository toolchain, which is not installed in the verification environment
-- [ ] Register `numina_determinant` in CI (`NUMINA_BUILD_DETERMINANT_TESTS`, needs LAPACKE, CBLAS and SuiteSparse in the job)
+- [x] CHOLMOD path `det_spd()` for SPD matrices (prod of squared L_jj on a simplicial copy of the factor); tested against the dense LU
+- [x] Verify `numina_determinant` with clang 20 + libc++ 20 and ASan/UBSan (clean, 2026-12-22)ironment
+- [x] CI job `determinant-backends` (`NUMINA_BUILD_DETERMINANT_TESTS`, LAPACKE, BLIS, SuiteSparse). Not run on GitHub yet; the same configuration was reproduced locally with clang 20
 - [ ] Nearly singular matrices: a tolerance on the pivots, decided together with the users of `det`
 
 ### Integration tests
