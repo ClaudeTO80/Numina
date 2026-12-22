@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::quadrature\l::Options",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1Options.html",tooltip="Tolerances and limits for adaptive integration."];
+  Node0 [id="Node000000",label="numina::quadrature\l::GaussLegendreRule\< N \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1GaussLegendreRule.html",tooltip="Nodes and weights of the N-point Gauss-Legendre rule on [-1, 1]."];
 }

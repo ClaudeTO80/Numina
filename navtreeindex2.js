@@ -1,5 +1,8 @@
 var NAVTREEINDEX2 =
 {
+"compare_8hpp.html#a32e77e56d407b8ca59e49f6340029f42":[12,0,0,0,0,0,0,0,5,1,0,4,1],
+"compare_8hpp.html#a38ba53c0754b099f67f63d49dd0dd96e":[12,0,0,0,0,0,0,0,5,1,0,4,5],
+"compare_8hpp.html#a6c91c9271e6ed43502e6e1063bc31ca0":[12,0,0,0,0,0,0,0,5,1,0,4,4],
 "compare_8hpp.html#a8f1884128ab3ee25ed933187358d182c":[12,0,0,0,0,0,0,0,5,1,0,4,3],
 "compare_8hpp_source.html":[12,0,0,0,0,0,0,0,5,1,0,4],
 "conceptnumina_1_1approxima_1_1Coordinate.html":[10,0,0,0],
@@ -194,8 +197,8 @@ var NAVTREEINDEX2 =
 "frequency_8hpp.html#a7bc66fe83da3b695e5c042c7008dc817":[12,0,0,0,0,0,0,0,4,2,0,5,1],
 "frequency_8hpp.html#a894735ab6414266e0d27661a67939707":[12,0,0,0,0,0,0,0,4,2,0,5,3],
 "frequency_8hpp_source.html":[12,0,0,0,0,0,0,0,4,2,0,5],
-"functions.html":[11,3,0,0],
 "functions.html":[11,3,0],
+"functions.html":[11,3,0,0],
 "functions_b.html":[11,3,0,1],
 "functions_c.html":[11,3,0,2],
 "functions_d.html":[11,3,0,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX2 =
 "functions_vars.html":[11,3,2],
 "functions_w.html":[11,3,0,22],
 "functions_x.html":[11,3,0,23],
-"functions_y.html":[11,3,0,24],
-"functions_~.html":[11,3,0,25],
-"gauss__kronrod_8hpp.html":[12,0,0,0,0,0,0,0,3,0,0,0,2],
-"gauss__kronrod_8hpp_source.html":[12,0,0,0,0,0,0,0,3,0,0,0,2]
+"functions_y.html":[11,3,0,24]
 };

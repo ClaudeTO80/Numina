@@ -6,5 +6,9 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/where.hp
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/where.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="MATLAB-style element selection for DenseMatrix and CompressedMatrix."];
   Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_where.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__where_8cpp.html",tooltip="Tests for find() and where() on DenseMatrix and CompressedMatrix (no external dependencies)."];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/where_expr.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$where__expr_8hpp.html",tooltip="Text predicates for find() and where(), evaluated with ExprTk."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_where_expr.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__where__expr_8cpp.html",tooltip="Tests for the text-predicate overloads of find() and where() (ExprTk)."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_where.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__where_8cpp.html",tooltip="Tests for find() and where() on DenseMatrix and CompressedMatrix (no external dependencies)."];
 }

@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::ode::Solution",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1ode_1_1Solution.html",tooltip="Accepted points of a solution, in the order they were computed."];
+  Node0 [id="Node000000",label="numina::ode::RadauIIA5",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1ode_1_1RadauIIA5.html",tooltip="Coefficients of the 3-stage Radau IIA method (order 5, stage order 3)."];
 }

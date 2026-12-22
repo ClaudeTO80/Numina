@@ -1,5 +1,8 @@
 var NAVTREEINDEX5 =
 {
+"structnumina_1_1ode_1_1Solution.html#af66240bec6035abcf384c7657be71bba":[11,0,0,4,6,0],
+"structnumina_1_1ode_1_1Stats.html":[11,0,0,4,7],
+"structnumina_1_1ode_1_1Stats.html#a0094a4916a93c36f36163177c541fd79":[11,0,0,4,7,2],
 "structnumina_1_1ode_1_1Stats.html#a09b4cdf2085cd0a4064eb6cc8143ad8d":[11,0,0,4,7,4],
 "structnumina_1_1ode_1_1Stats.html#a5b6169a4cff5b57728866237c3999c4e":[11,0,0,4,7,6],
 "structnumina_1_1ode_1_1Stats.html#a7f2fbf12f7a982323256a17dd5c3123c":[11,0,0,4,7,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX5 =
 "test__io_8cpp_source.html":[12,0,0,0,0,0,0,0,5,3,4],
 "test__io__dense_8cpp.html":[12,0,0,0,0,0,0,0,5,3,5],
 "test__io__dense_8cpp.html#aba1590ff86288c886c47dc8a27b30467":[12,0,0,0,0,0,0,0,5,3,5,0],
-"test__io__dense_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[12,0,0,0,0,0,0,0,5,3,5,1],
-"test__io__dense_8cpp_source.html":[12,0,0,0,0,0,0,0,5,3,5],
-"test__least__squares_8cpp.html":[12,0,0,0,0,0,0,0,0,3,4],
-"test__least__squares_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[12,0,0,0,0,0,0,0,0,3,4,0]
+"test__io__dense_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[12,0,0,0,0,0,0,0,5,3,5,1]
 };

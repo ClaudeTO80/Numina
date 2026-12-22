@@ -40,5 +40,6 @@ var searchData=
   ['test_5fstorage_2ecpp_37',['test_storage.cpp',['../test__storage_8cpp.html',1,'']]],
   ['test_5fstress_2ecpp_38',['test_stress.cpp',['../test__stress_8cpp.html',1,'']]],
   ['test_5fwhere_2ecpp_39',['test_where.cpp',['../test__where_8cpp.html',1,'']]],
-  ['types_2ehpp_40',['types.hpp',['../types_8hpp.html',1,'']]]
+  ['test_5fwhere_5fexpr_2ecpp_40',['test_where_expr.cpp',['../test__where__expr_8cpp.html',1,'']]],
+  ['types_2ehpp_41',['types.hpp',['../types_8hpp.html',1,'']]]
 ];

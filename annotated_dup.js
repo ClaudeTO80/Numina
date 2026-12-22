@@ -56,6 +56,9 @@ var annotated_dup =
         [ "UmfpackLU", "classnumina_1_1linalg_1_1UmfpackLU.html", "classnumina_1_1linalg_1_1UmfpackLU" ]
       ] ],
       [ "matrix", null, [
+        [ "detail_expr", null, [
+          [ "Predicate", "classnumina_1_1matrix_1_1detail__expr_1_1Predicate.html", "classnumina_1_1matrix_1_1detail__expr_1_1Predicate" ]
+        ] ],
         [ "AlignedAllocator", "classnumina_1_1matrix_1_1AlignedAllocator.html", "classnumina_1_1matrix_1_1AlignedAllocator" ],
         [ "Arena", "classnumina_1_1matrix_1_1Arena.html", "classnumina_1_1matrix_1_1Arena" ],
         [ "BlasMatrix", "structnumina_1_1matrix_1_1BlasMatrix.html", "structnumina_1_1matrix_1_1BlasMatrix" ],

@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"functions_~.html":[11,3,0,25],
+"gauss__kronrod_8hpp.html":[12,0,0,0,0,0,0,0,3,0,0,0,2],
+"gauss__kronrod_8hpp_source.html":[12,0,0,0,0,0,0,0,3,0,0,0,2],
 "gauss__legendre_8hpp.html":[12,0,0,0,0,0,0,0,3,0,0,0,3],
 "gauss__legendre_8hpp.html#ac1c208d078426c6ad139a3342fbdc21f":[12,0,0,0,0,0,0,0,3,0,0,0,3,1],
 "gauss__legendre_8hpp_source.html":[12,0,0,0,0,0,0,0,3,0,0,0,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX3 =
 "quadpack_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,0,1],
 "quadpack_8hpp.html#a19d351af397bb9026af162f2159dfa2a":[12,0,0,0,0,0,0,0,5,1,0,0,1,3],
 "quadpack_8hpp.html#a4c81ce9b2abb6db4f7811b3b7a8334c7":[12,0,0,0,0,0,0,0,5,1,0,0,1,6],
-"quadpack_8hpp.html#a540b8ffe8ef7b4c4bb132212b9214768":[12,0,0,0,0,0,0,0,5,1,0,0,1,4],
-"quadpack_8hpp.html#a8417925ecdfb0c6e723c74874e82db5d":[12,0,0,0,0,0,0,0,5,1,0,0,1,0],
-"quadpack_8hpp.html#a9699e48bae1796e1efc83c25ad098ff9":[12,0,0,0,0,0,0,0,5,1,0,0,1,1],
-"quadpack_8hpp.html#ab277b0458832824841754b4117bb0b49":[12,0,0,0,0,0,0,0,5,1,0,0,1,2]
+"quadpack_8hpp.html#a540b8ffe8ef7b4c4bb132212b9214768":[12,0,0,0,0,0,0,0,5,1,0,0,1,4]
 };

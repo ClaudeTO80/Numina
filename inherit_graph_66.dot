@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::quadrature\l::TanhSinhOptions",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1TanhSinhOptions.html",tooltip="Tolerances and level limit for tanh-sinh integration."];
+  Node0 [id="Node000000",label="numina::quadrature\l::Result",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1Result.html",tooltip="Result of a successful adaptive integration."];
 }

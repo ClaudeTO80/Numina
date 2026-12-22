@@ -11,5 +11,6 @@ var dir_7e26a8db3e7ff460b5ad3e0e4d5ab4ac =
     [ "test_sparse_arith.cpp", "test__sparse__arith_8cpp.html", "test__sparse__arith_8cpp" ],
     [ "test_sparse_compare.cpp", "test__sparse__compare_8cpp.html", "test__sparse__compare_8cpp" ],
     [ "test_storage.cpp", "test__storage_8cpp.html", "test__storage_8cpp" ],
-    [ "test_where.cpp", "test__where_8cpp.html", "test__where_8cpp" ]
+    [ "test_where.cpp", "test__where_8cpp.html", "test__where_8cpp" ],
+    [ "test_where_expr.cpp", "test__where__expr_8cpp.html", "test__where__expr_8cpp" ]
 ];

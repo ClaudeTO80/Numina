@@ -12,5 +12,6 @@ var dir_23fb43d050704024c3f9337c4b8c72f0 =
     [ "sparse_arith.hpp", "sparse__arith_8hpp.html", "sparse__arith_8hpp" ],
     [ "sparse_compare.hpp", "sparse__compare_8hpp.html", "sparse__compare_8hpp" ],
     [ "sparse_matrix.hpp", "sparse__matrix_8hpp.html", "sparse__matrix_8hpp" ],
-    [ "where.hpp", "where_8hpp.html", "where_8hpp" ]
+    [ "where.hpp", "where_8hpp.html", "where_8hpp" ],
+    [ "where_expr.hpp", "where__expr_8hpp.html", "where__expr_8hpp" ]
 ];

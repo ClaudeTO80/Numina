@@ -52,6 +52,7 @@ var hierarchy =
     [ "numina::linalg::PartialSymmetricEigen< T >", "structnumina_1_1linalg_1_1PartialSymmetricEigen.html", null ],
     [ "numina::approxima::PchipInterpolator< X, Y >", "classnumina_1_1approxima_1_1PchipInterpolator.html", null ],
     [ "numina::linalg::PivotedLeastSquares< T >", "structnumina_1_1linalg_1_1PivotedLeastSquares.html", null ],
+    [ "numina::matrix::detail_expr::Predicate", "classnumina_1_1matrix_1_1detail__expr_1_1Predicate.html", null ],
     [ "numina::linalg::QRFactorization< T >", "classnumina_1_1linalg_1_1QRFactorization.html", null ],
     [ "numina::ode::RadauIIA5", "structnumina_1_1ode_1_1RadauIIA5.html", null ],
     [ "numina::approxima::RationalApproximation< X, Y >", "classnumina_1_1approxima_1_1RationalApproximation.html", null ],

@@ -65,6 +65,6 @@ var searchData=
   ['throws_5fexception_62',['throws_exception',['../test__core_8cpp.html#a8f113d0d071efa3af08bdc88ee7b3db7',1,'test_core.cpp']]],
   ['to_5fblas_63',['to_blas',['../classnumina_1_1matrix_1_1DenseMatrix.html#abd57a5de2a5b53b4fffa1644910eff3c',1,'numina::matrix::DenseMatrix::to_blas() noexcept'],['../classnumina_1_1matrix_1_1DenseMatrix.html#a871dcb4205406754a4fd820702c0c15a',1,'numina::matrix::DenseMatrix::to_blas() const noexcept']]],
   ['to_5fstring_64',['to_string',['../error_8hpp.html#a2bee5af2274bcb5617a7de904ca02d65',1,'numina']]],
-  ['topology_65',['topology',['../classnumina_1_1matrix_1_1Topology.html#a945767cce78153d576cb02c40ad8587a',1,'numina::matrix::Topology::Topology()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#ab53de942afe9ce8861f702d46c291534',1,'numina::matrix::CompressedMatrix::topology()']]],
+  ['topology_65',['topology',['../classnumina_1_1matrix_1_1CompressedMatrix.html#ab53de942afe9ce8861f702d46c291534',1,'numina::matrix::CompressedMatrix::topology()'],['../classnumina_1_1matrix_1_1Topology.html#a945767cce78153d576cb02c40ad8587a',1,'numina::matrix::Topology::Topology()']]],
   ['trim_5fto_66',['trim_to',['../classnumina_1_1matrix_1_1DenseMatrix.html#ac78660a5db3a07281f3c2f4e9c93eb7e',1,'numina::matrix::DenseMatrix']]]
 ];

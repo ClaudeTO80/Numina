@@ -9,7 +9,7 @@ var searchData=
   ['partialgeneraleigen_6',['PartialGeneralEigen',['../structnumina_1_1linalg_1_1PartialGeneralEigen.html',1,'numina::linalg']]],
   ['partialsymmetriceigen_7',['PartialSymmetricEigen',['../structnumina_1_1linalg_1_1PartialSymmetricEigen.html',1,'numina::linalg']]],
   ['pchip_2ehpp_8',['pchip.hpp',['../approxima_2interpolation_2pchip_8hpp.html',1,'(Global Namespace)'],['../numinterp_2interpolation_2pchip_8hpp.html',1,'(Global Namespace)']]],
-  ['pchipinterpolator_9',['pchipinterpolator',['../classnumina_1_1approxima_1_1PchipInterpolator.html#a806b6aa9f326661e0a9db9b6d52bc639',1,'numina::approxima::PchipInterpolator::PchipInterpolator()'],['../classnumina_1_1approxima_1_1PchipInterpolator.html',1,'numina::approxima::PchipInterpolator&lt; X, Y &gt;']]],
+  ['pchipinterpolator_9',['pchipinterpolator',['../classnumina_1_1approxima_1_1PchipInterpolator.html',1,'numina::approxima::PchipInterpolator&lt; X, Y &gt;'],['../classnumina_1_1approxima_1_1PchipInterpolator.html#a806b6aa9f326661e0a9db9b6d52bc639',1,'numina::approxima::PchipInterpolator::PchipInterpolator()']]],
   ['pchipinterpolator_3c_20double_2c_20double_20_3e_10',['PchipInterpolator&lt; double, double &gt;',['../instantiations_8cpp.html#aece13e792ab2bf79351a82ace3cf7c06',1,'numina::approxima']]],
   ['periodic_11',['Periodic',['../filter_8hpp.html#a3bce0c41e4f34b4768ba84638730490aacdcc32a064503184053bd2018d1c0e7e',1,'numina::spectrum']]],
   ['perm_12',['perm',['../structnumina_1_1spectrum_1_1FFTPlan_1_1Impl.html#a966a2bdaa0b58279ba8116f24b5f0124',1,'numina::spectrum::FFTPlan::Impl']]],
@@ -20,10 +20,11 @@ var searchData=
   ['planningexception_17',['planningexception',['../classnumina_1_1spectrum_1_1PlanningException.html#ac0d03b458d05a1f41dd298ac090d1d8c',1,'numina::spectrum::PlanningException::PlanningException()'],['../classnumina_1_1spectrum_1_1PlanningException.html',1,'numina::spectrum::PlanningException']]],
   ['policies_2ehpp_18',['policies.hpp',['../numinterp_2core_2policies_8hpp.html',1,'(Global Namespace)'],['../approxima_2core_2policies_8hpp.html',1,'(Global Namespace)']]],
   ['policy_19',['Out-of-domain policy',['../approxima_module.html#autotoc_md27',1,'']]],
-  ['precision_20',['precision',['../classnumina_1_1spectrum_1_1FFTPlanND.html#ade598870face98159ebf022914549db1',1,'numina::spectrum::FFTPlanND::precision()'],['../types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11',1,'numina::spectrum::Precision'],['../classnumina_1_1spectrum_1_1RealFFTPlan.html#ac6aadec7492d886d277fa6e6fb3e7f9c',1,'numina::spectrum::RealFFTPlan::precision()'],['../classnumina_1_1spectrum_1_1RealFFTPlanND.html#a9ea64fd54814d5a92288fd022f60564a',1,'numina::spectrum::RealFFTPlanND::precision()'],['../classnumina_1_1spectrum_1_1FFTPlan.html#a69e8a063bcb07ee77d37ac2998ede528',1,'numina::spectrum::FFTPlan::precision()']]],
-  ['prime_20length_21',['4. Rader&apos;s algorithm (prime length)',['../algorithms.html#autotoc_md53',1,'']]],
-  ['problem_20and_20notation_22',['Problem and notation',['../approxima_module.html#autotoc_md25',1,'']]],
-  ['process_23',['process',['../classnumina_1_1spectrum_1_1StreamFilter.html#a987ef683ac63c7cdf39c3baacf40fee4',1,'numina::spectrum::StreamFilter']]],
-  ['provides_24',['What the library provides',['../index.html#autotoc_md3',1,'']]],
-  ['pseudo_5fperipheral_25',['pseudo_peripheral',['../ordering_8hpp.html#a1d38cfe2a63b01e7ba1c3512e7dcdf2d',1,'numina::matrix::ordering']]]
+  ['precision_20',['precision',['../types_8hpp.html#ab627630a0fa57ef9e65ed6cffec13e11',1,'numina::spectrum::Precision'],['../classnumina_1_1spectrum_1_1FFTPlan.html#a69e8a063bcb07ee77d37ac2998ede528',1,'numina::spectrum::FFTPlan::precision()'],['../classnumina_1_1spectrum_1_1RealFFTPlan.html#ac6aadec7492d886d277fa6e6fb3e7f9c',1,'numina::spectrum::RealFFTPlan::precision()'],['../classnumina_1_1spectrum_1_1RealFFTPlanND.html#a9ea64fd54814d5a92288fd022f60564a',1,'numina::spectrum::RealFFTPlanND::precision()'],['../classnumina_1_1spectrum_1_1FFTPlanND.html#ade598870face98159ebf022914549db1',1,'numina::spectrum::FFTPlanND::precision()']]],
+  ['predicate_21',['Predicate',['../classnumina_1_1matrix_1_1detail__expr_1_1Predicate.html',1,'numina::matrix::detail_expr']]],
+  ['prime_20length_22',['4. Rader&apos;s algorithm (prime length)',['../algorithms.html#autotoc_md53',1,'']]],
+  ['problem_20and_20notation_23',['Problem and notation',['../approxima_module.html#autotoc_md25',1,'']]],
+  ['process_24',['process',['../classnumina_1_1spectrum_1_1StreamFilter.html#a987ef683ac63c7cdf39c3baacf40fee4',1,'numina::spectrum::StreamFilter']]],
+  ['provides_25',['What the library provides',['../index.html#autotoc_md3',1,'']]],
+  ['pseudo_5fperipheral_26',['pseudo_peripheral',['../ordering_8hpp.html#a1d38cfe2a63b01e7ba1c3512e7dcdf2d',1,'numina::matrix::ordering']]]
 ];
