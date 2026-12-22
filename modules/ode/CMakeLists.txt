@@ -64,18 +64,13 @@ if(NUMINA_BUILD_ODE_SPARSE_TESTS)
     add_test(NAME numina_ode_sparse COMMAND numina_ode_sparse_tests)
 endif()
 
-# Text-equation right-hand sides for the ODE drivers (ExprTk, in the root 3rdParty/).
-# Only built when NUMINA_EXPRTK is on, so the default build stays dependency-free.
-option(NUMINA_EXPRTK "Build the ODE text-expression tests with ExprTk (3rdParty/exprtk)" OFF)
+# Text-equation right-hand sides for the ODE drivers. ExprTk comes from the shared
+# setup in cmake/NuminaExprTk.cmake (option NUMINA_EXPRTK, target Numina::exprtk),
+# so the default build stays dependency-free.
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/NuminaExprTk.cmake)
 if(NUMINA_EXPRTK AND NUMINA_ODE_BUILD_TESTS)
-    set(NUMINA_EXPRTK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../3rdParty/exprtk)
-    if(NOT EXISTS ${NUMINA_EXPRTK_DIR}/exprtk.hpp)
-        message(FATAL_ERROR "ExprTk not found in 3rdParty/exprtk. Run scripts/fetch-3rdparty.sh from the repository root")
-    endif()
     add_executable(numina_ode_expression_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_ode_expression.cpp)
-    target_link_libraries(numina_ode_expression_tests PRIVATE numina_ode)
-    # ExprTk is third-party: its headers go in as SYSTEM so their warnings do not hit -Werror.
-    target_include_directories(numina_ode_expression_tests SYSTEM PRIVATE ${NUMINA_EXPRTK_DIR})
+    target_link_libraries(numina_ode_expression_tests PRIVATE numina_ode Numina::exprtk)
     if(NOT MSVC)
         target_compile_options(numina_ode_expression_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     endif()
