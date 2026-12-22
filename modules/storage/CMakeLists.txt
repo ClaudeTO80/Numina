@@ -130,6 +130,11 @@ if(NUMINA_BUILD_TESTS)
     target_compile_options(numina_sparse_compare_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_sparse_compare COMMAND numina_sparse_compare_tests)
 
+    add_executable(numina_where_tests tests/test_where.cpp)
+    target_link_libraries(numina_where_tests PRIVATE numina)
+    target_compile_options(numina_where_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_where COMMAND numina_where_tests)
+
     # Heap allocations after warm-up. Replaces the global operator new, so it
     # is a separate executable with no other test linked in.
     add_executable(numina_alloc_tests tests/test_alloc.cpp)
