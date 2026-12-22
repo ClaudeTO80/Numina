@@ -41,7 +41,12 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/dense_ma
   Node15 -> Node16 [id="edge20_Node000015_Node000016",dir="back",color="steelblue1",style="solid",tooltip=" "];
   Node16 [id="Node000016",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_io_dense.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__io__dense_8cpp.html",tooltip="Tests for the dense Matrix Market array reader and writer."];
   Node1 -> Node17 [id="edge21_Node000001_Node000017",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node17 [id="Node000017",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_alloc.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__alloc_8cpp.html",tooltip="Counts the heap allocations made by Numina's operations after warm-up."];
-  Node1 -> Node18 [id="edge22_Node000001_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node18 [id="Node000018",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_storage.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__storage_8cpp.html",tooltip="Unit tests for the dense storage layer (no external dependencies)."];
+  Node17 [id="Node000017",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/where.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$where_8hpp.html",tooltip="MATLAB-style element selection for DenseMatrix and CompressedMatrix."];
+  Node17 -> Node18 [id="edge22_Node000017_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node18 [id="Node000018",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_where.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__where_8cpp.html",tooltip="Tests for find() and where() on DenseMatrix and CompressedMatrix (no external dependencies)."];
+  Node1 -> Node19 [id="edge23_Node000001_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node19 [id="Node000019",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_alloc.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__alloc_8cpp.html",tooltip="Counts the heap allocations made by Numina's operations after warm-up."];
+  Node1 -> Node20 [id="edge24_Node000001_Node000020",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node20 [id="Node000020",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_storage.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__storage_8cpp.html",tooltip="Unit tests for the dense storage layer (no external dependencies)."];
+  Node1 -> Node18 [id="edge25_Node000001_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
 }

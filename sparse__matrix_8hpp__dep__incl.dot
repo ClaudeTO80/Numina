@@ -59,11 +59,16 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/sparse_m
   Node22 -> Node23 [id="edge31_Node000022_Node000023",dir="back",color="steelblue1",style="solid",tooltip=" "];
   Node23 [id="Node000023",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_sparse_compare.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__sparse__compare_8cpp.html",tooltip="Unit tests for the element-wise comparisons of CompressedMatrix (sparse_compare.hpp)."];
   Node1 -> Node24 [id="edge32_Node000001_Node000024",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node24 [id="Node000024",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_alloc.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__alloc_8cpp.html",tooltip="Counts the heap allocations made by Numina's operations after warm-up."];
-  Node1 -> Node25 [id="edge33_Node000001_Node000025",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node25 [id="Node000025",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_arena.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__arena_8cpp.html",tooltip="Tests for the fixed-capacity arena and its use in sparse assembly."];
-  Node1 -> Node19 [id="edge34_Node000001_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node1 -> Node26 [id="edge35_Node000001_Node000026",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node26 [id="Node000026",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_sparse.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__sparse_8cpp.html",tooltip="Unit tests for CompressedMatrix (CSR/CSC). No external dependencies."];
-  Node1 -> Node21 [id="edge36_Node000001_Node000021",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node24 [id="Node000024",label="/home/runner/work/Numina\l/Numina/modules/storage\l/include/numina/where.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$where_8hpp.html",tooltip="MATLAB-style element selection for DenseMatrix and CompressedMatrix."];
+  Node24 -> Node25 [id="edge33_Node000024_Node000025",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node25 [id="Node000025",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_where.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__where_8cpp.html",tooltip="Tests for find() and where() on DenseMatrix and CompressedMatrix (no external dependencies)."];
+  Node1 -> Node26 [id="edge34_Node000001_Node000026",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node26 [id="Node000026",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_alloc.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__alloc_8cpp.html",tooltip="Counts the heap allocations made by Numina's operations after warm-up."];
+  Node1 -> Node27 [id="edge35_Node000001_Node000027",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node27 [id="Node000027",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_arena.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__arena_8cpp.html",tooltip="Tests for the fixed-capacity arena and its use in sparse assembly."];
+  Node1 -> Node19 [id="edge36_Node000001_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node28 [id="edge37_Node000001_Node000028",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node28 [id="Node000028",label="/home/runner/work/Numina\l/Numina/modules/storage\l/tests/test_sparse.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__sparse_8cpp.html",tooltip="Unit tests for CompressedMatrix (CSR/CSC). No external dependencies."];
+  Node1 -> Node21 [id="edge38_Node000001_Node000021",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node25 [id="edge39_Node000001_Node000025",dir="back",color="steelblue1",style="solid",tooltip=" "];
 }
