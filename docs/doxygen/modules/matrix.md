@@ -46,6 +46,7 @@ them each time.
   reported by exceptions.
 - `sparse_arith.hpp`: scalar operators on CompressedMatrix, which keep the
   sparsity pattern shared.
+- `where_expr.hpp`: the same `find` and `where` with a text expression in `x`, evaluated by ExprTk (option `NUMINA_EXPRTK`). Only `x` is bound, so the sparse cost rule of `where.hpp` holds. Errors are `Error::expression_error`.
 - `where.hpp`: selection by a predicate `bool(T)` on `DenseMatrix` and `CompressedMatrix`. `find` returns the sorted column-major linear indices; `where` returns a 0/1 mask of the same shape. Sparse cost is O(nnz) when the predicate is false on zero, O(rows × cols) otherwise.
 - `compare.hpp` and `sparse_compare.hpp`: element-wise comparisons as named
   functions (`compare_three_way`, `less`, `less_equal`, `greater`,
@@ -69,5 +70,5 @@ syntax error carries an `io::ParseError` with the 1-based line number.
 
 `dense_matrix.hpp`, `sparse_matrix.hpp`, `arena.hpp`, `aligned_allocator.hpp`,
 `ordering.hpp`, `dense_arith.hpp`, `sparse_arith.hpp`, `compare.hpp`,
-`sparse_compare.hpp`, `where.hpp`, `error.hpp` and `io/` in `modules/storage/include/numina/`.
+`sparse_compare.hpp`, `where.hpp`, `where_expr.hpp`, `error.hpp` and `io/` in `modules/storage/include/numina/`.
 Tests in `modules/storage/tests/`, built by the CMake targets `numina_*`.

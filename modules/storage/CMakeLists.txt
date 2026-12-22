@@ -135,6 +135,16 @@ if(NUMINA_BUILD_TESTS)
     target_compile_options(numina_where_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_where COMMAND numina_where_tests)
 
+    # Text predicates for find and where (where_expr.hpp), with ExprTk from the shared
+    # setup. Built only when NUMINA_EXPRTK is on.
+    include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/NuminaExprTk.cmake)
+    if(NUMINA_EXPRTK)
+        add_executable(numina_where_expr_tests tests/test_where_expr.cpp)
+        target_link_libraries(numina_where_expr_tests PRIVATE numina Numina::exprtk)
+        target_compile_options(numina_where_expr_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        add_test(NAME numina_where_expr COMMAND numina_where_expr_tests)
+    endif()
+
     # Heap allocations after warm-up. Replaces the global operator new, so it
     # is a separate executable with no other test linked in.
     add_executable(numina_alloc_tests tests/test_alloc.cpp)
