@@ -22,6 +22,7 @@
 
 #include <umfpack.h>
 
+#include "numina/determinant.hpp"
 #include "numina/error.hpp"
 #include "numina/sparse_matrix.hpp"
 
@@ -38,8 +39,9 @@ public:
     /**
      * @brief Symbolic analysis plus numeric factorization.
      * @param A Square matrix in CSC. Any sparsity pattern is allowed.
-     * @return The factorization, invalid_structure if A is not square, or
-     *         backend_failure if UMFPACK reports the matrix singular or fails.
+     * @return The factorization, invalid_structure if A is not square,
+     *         singular_matrix if UMFPACK reports the matrix singular, or
+     *         backend_failure if UMFPACK fails.
      */
     [[nodiscard]] static std::expected<std::unique_ptr<UmfpackLU>, Error>
     factorize(const UmfpackMatrix& A) {
@@ -53,6 +55,10 @@ public:
         const auto n = static_cast<std::int32_t>(v.rows);
         const int s = umfpack_di_symbolic(n, n, v.major_ptr, v.minor_idx, v.values,
                                           &self->symbolic_, self->control_, self->info_);
+        if (s == UMFPACK_WARNING_singular_matrix) {
+            // Structurally singular (for example an empty column): no numeric step.
+            return std::unexpected(Error::singular_matrix);
+        }
         if (s != UMFPACK_OK) {
             return std::unexpected(Error::backend_failure);
         }
@@ -94,6 +100,20 @@ public:
         return x;
     }
 
+    /**
+     * @brief Determinant of the factorized matrix, from UMFPACK's mantissa and base-10 exponent.
+     * @return The determinant, or backend_failure if UMFPACK reports an error.
+     */
+    [[nodiscard]] std::expected<Determinant, Error> determinant() const {
+        double mx = 0.0;
+        double ex = 0.0;
+        const int s = umfpack_di_get_determinant(&mx, &ex, numeric_, info_);
+        if (s < 0) {
+            return std::unexpected(Error::backend_failure);
+        }
+        return Determinant::from(mx, ex, DetBackend::sparse_umfpack);
+    }
+
     /// @brief Destructor. Frees the symbolic and numeric factorizations.
     ~UmfpackLU() {
         umfpack_di_free_numeric(&numeric_);
@@ -122,6 +142,9 @@ private:
         std::copy(v.values, v.values + v.nnz, val_.begin());
         const int s = umfpack_di_numeric(v.major_ptr, v.minor_idx, v.values, symbolic_,
                                          &numeric_, control_, info_);
+        if (s == UMFPACK_WARNING_singular_matrix) {
+            return std::unexpected(Error::singular_matrix);
+        }
         if (s != UMFPACK_OK) {
             return std::unexpected(Error::backend_failure);
         }
