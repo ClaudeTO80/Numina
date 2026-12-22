@@ -16,8 +16,8 @@
  * its pattern (rows * cols entries) and the cost is O(rows * cols), the same
  * rule documented in sparse_compare.hpp.
  *
- * The predicate is any callable. A string expression evaluated element by
- * element is not part of this header yet; it is planned on top of ExprTk.
+ * The predicate is any callable. For a text expression evaluated with ExprTk,
+ * use the overloads in where_expr.hpp, which need NUMINA_EXPRTK.
  *
  * The operand is left unchanged.
  */
