@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::ode::Event",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1ode_1_1Event.html",tooltip="One event: the time and state where g changes sign."];
+  Node0 [id="Node000000",label="numina::ode::DenseOutput",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1ode_1_1DenseOutput.html",tooltip="A Solution together with the derivatives at its accepted points."];
 }

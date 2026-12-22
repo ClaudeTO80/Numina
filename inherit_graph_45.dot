@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::matrix::AlignedAllocator\l\< T, Alignment \>::rebind\< U \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1matrix_1_1AlignedAllocator_1_1rebind.html",tooltip="Required for rebinding in std containers."];
+  Node0 [id="Node000000",label="numina::matrix::AlignedAllocator\l\< T, Alignment \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1matrix_1_1AlignedAllocator.html",tooltip="Standard-conforming allocator returning Alignment-aligned storage."];
 }

@@ -122,6 +122,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a03946e8edae59466c794d062df893f1f" id="r_a03946e8edae59466c794d062df893f1f"><td class="memItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; double &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f">solve</a> (std::span&lt; const double &gt; b) const</td></tr>
 <tr class="memdesc:a03946e8edae59466c794d062df893f1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A x = b with the current numeric factors.  <br /></td></tr>
 <tr class="separator:a03946e8edae59466c794d062df893f1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb7ad863c2f2283d3b46e78ec7c67358" id="r_afb7ad863c2f2283d3b46e78ec7c67358"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#afb7ad863c2f2283d3b46e78ec7c67358">determinant</a> () const</td></tr>
+<tr class="memdesc:afb7ad863c2f2283d3b46e78ec7c67358"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of the factorized matrix, from UMFPACK's mantissa and base-10 exponent.  <br /></td></tr>
+<tr class="separator:afb7ad863c2f2283d3b46e78ec7c67358"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40743579732d8f87c93f06729896fbef" id="r_a40743579732d8f87c93f06729896fbef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#a40743579732d8f87c93f06729896fbef">~UmfpackLU</a> ()</td></tr>
 <tr class="memdesc:a40743579732d8f87c93f06729896fbef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Frees the symbolic and numeric factorizations.  <br /></td></tr>
 <tr class="separator:a40743579732d8f87c93f06729896fbef"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -151,7 +154,7 @@ Static Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>LU factorization PA = LU of a square sparse matrix, reusable for new values. </p>
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00036">36</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00037">37</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a40743579732d8f87c93f06729896fbef" name="a40743579732d8f87c93f06729896fbef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a40743579732d8f87c93f06729896fbef">&#9670;&#160;</a></span>~UmfpackLU()</h2>
@@ -178,11 +181,43 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Destructor. Frees the symbolic and numeric factorizations. </p>
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00098">98</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00118">118</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="afb7ad863c2f2283d3b46e78ec7c67358" name="afb7ad863c2f2283d3b46e78ec7c67358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb7ad863c2f2283d3b46e78ec7c67358">&#9670;&#160;</a></span>determinant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::UmfpackLU::determinant </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of the factorized matrix, from UMFPACK's mantissa and base-10 exponent. </p>
+<dl class="section return"><dt>Returns</dt><dd>The determinant, or backend_failure if UMFPACK reports an error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00107">107</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00050">numina::linalg::Determinant::from()</a>.</p>
+
+</div>
+</div>
 <a id="a640e92ba4c278369948f1046dac9dc0c" name="a640e92ba4c278369948f1046dac9dc0c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a640e92ba4c278369948f1046dac9dc0c">&#9670;&#160;</a></span>factorize()</h2>
 
@@ -214,13 +249,13 @@ Static Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The factorization, invalid_structure if A is not square, or backend_failure if UMFPACK reports the matrix singular or fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The factorization, invalid_structure if A is not square, singular_matrix if UMFPACK reports the matrix singular, or backend_failure if UMFPACK fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00045">45</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00047">47</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00067">numina::linalg::det()</a>, and <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
 
 </div>
 </div>
@@ -251,7 +286,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Refactors with new values on the same sparsity pattern. </p>
 <p>Reuses the symbolic analysis. Fails with invalid_structure if the pattern differs from the one used in <a class="el" href="classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c" title="Symbolic analysis plus numeric factorization.">factorize()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00071">71</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00077">77</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
@@ -290,7 +325,7 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution x, or backend_failure if UMFPACK reports an error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00084">84</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="umfpack_8hpp_source.html#l00090">90</a> of file <a class="el" href="umfpack_8hpp_source.html">umfpack.hpp</a>.</p>
 
 </div>
 </div>
@@ -308,7 +343,7 @@ Static Public Member Functions</h2></td></tr>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 09:16:28</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:45</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

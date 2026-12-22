@@ -323,7 +323,7 @@ $(document).ready(function(){initNavTree('test__backends_8cpp_source.html',''); 
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keyword">auto</span> zero = SparseMatrixCSC&lt;double&gt;::from_triplets(2, 2, std::vector&lt;Triplet&gt;{}).value();</div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keyword">auto</span> r2 = <a class="code hl_function" href="classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c">numina::linalg::UmfpackLU::factorize</a>(zero);</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <a class="code hl_define" href="test__backends_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(!r2.has_value());</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <a class="code hl_define" href="test__backends_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(r2.error() == numina::Error::backend_failure);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <a class="code hl_define" href="test__backends_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(r2.error() == numina::Error::singular_matrix);</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>}</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>} <span class="comment">// namespace</span></div>
@@ -459,7 +459,7 @@ $(document).ready(function(){initNavTree('test__backends_8cpp_source.html',''); 
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>}</div>
 </div>
 <div class="ttc" id="aclassnumina_1_1linalg_1_1CholmodCholesky_html_a35cb4dbb5c31d9c5f137cc00a336aed9"><div class="ttname"><a href="classnumina_1_1linalg_1_1CholmodCholesky.html#a35cb4dbb5c31d9c5f137cc00a336aed9">numina::linalg::CholmodCholesky::factorize</a></div><div class="ttdeci">static std::expected&lt; std::unique_ptr&lt; CholmodCholesky &gt;, Error &gt; factorize(const CholmodMatrix &amp;A)</div><div class="ttdoc">Factorizes A = L L^T.</div><div class="ttdef"><b>Definition</b> <a href="suitesparse_8hpp_source.html#l00049">suitesparse.hpp:49</a></div></div>
-<div class="ttc" id="aclassnumina_1_1linalg_1_1UmfpackLU_html_a640e92ba4c278369948f1046dac9dc0c"><div class="ttname"><a href="classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c">numina::linalg::UmfpackLU::factorize</a></div><div class="ttdeci">static std::expected&lt; std::unique_ptr&lt; UmfpackLU &gt;, Error &gt; factorize(const UmfpackMatrix &amp;A)</div><div class="ttdoc">Symbolic analysis plus numeric factorization.</div><div class="ttdef"><b>Definition</b> <a href="umfpack_8hpp_source.html#l00045">umfpack.hpp:45</a></div></div>
+<div class="ttc" id="aclassnumina_1_1linalg_1_1UmfpackLU_html_a640e92ba4c278369948f1046dac9dc0c"><div class="ttname"><a href="classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c">numina::linalg::UmfpackLU::factorize</a></div><div class="ttdeci">static std::expected&lt; std::unique_ptr&lt; UmfpackLU &gt;, Error &gt; factorize(const UmfpackMatrix &amp;A)</div><div class="ttdoc">Symbolic analysis plus numeric factorization.</div><div class="ttdef"><b>Definition</b> <a href="umfpack_8hpp_source.html#l00047">umfpack.hpp:47</a></div></div>
 <div class="ttc" id="aclassnumina_1_1matrix_1_1CompressedMatrix_html"><div class="ttname"><a href="classnumina_1_1matrix_1_1CompressedMatrix.html">numina::matrix::CompressedMatrix</a></div><div class="ttdoc">Owning compressed sparse matrix: a shared pattern plus its own values.</div><div class="ttdef"><b>Definition</b> <a href="sparse__matrix_8hpp_source.html#l00205">sparse_matrix.hpp:205</a></div></div>
 <div class="ttc" id="aginkgo_8hpp_html"><div class="ttname"><a href="ginkgo_8hpp.html">ginkgo.hpp</a></div><div class="ttdoc">Zero-copy binding of Numina storage to Ginkgo.</div></div>
 <div class="ttc" id="aginkgo_8hpp_html_a4731cd84d311cbbac6b83f5a1a88d711"><div class="ttname"><a href="ginkgo_8hpp.html#a4731cd84d311cbbac6b83f5a1a88d711">numina::linalg::bind_vector</a></div><div class="ttdeci">std::expected&lt; std::unique_ptr&lt; gko::matrix::Dense&lt; T &gt; &gt;, Error &gt; bind_vector(std::shared_ptr&lt; const gko::Executor &gt; exec, std::span&lt; T &gt; x)</div><div class="ttdoc">Binds a mutable vector span to a Ginkgo dense column without copying.</div><div class="ttdef"><b>Definition</b> <a href="ginkgo_8hpp_source.html#l00060">ginkgo.hpp:60</a></div></div>
@@ -493,7 +493,7 @@ $(document).ready(function(){initNavTree('test__backends_8cpp_source.html',''); 
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 09:16:27</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:44</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

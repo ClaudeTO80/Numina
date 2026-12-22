@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::linalg::PartialSymmetric\lEigen\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1linalg_1_1PartialSymmetricEigen.html",tooltip="Eigenvalues of a real symmetric matrix. Column j of vectors belongs to values[j]."];
+  Node0 [id="Node000000",label="numina::linalg::PartialGeneral\lEigen\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1linalg_1_1PartialGeneralEigen.html",tooltip="Eigenvalues of a real nonsymmetric matrix. Column j of vectors belongs to values[j]."];
 }

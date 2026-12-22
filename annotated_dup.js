@@ -36,6 +36,7 @@ var annotated_dup =
         [ "CholeskyFactorization", "classnumina_1_1linalg_1_1CholeskyFactorization.html", "classnumina_1_1linalg_1_1CholeskyFactorization" ],
         [ "CholmodCholesky", "classnumina_1_1linalg_1_1CholmodCholesky.html", "classnumina_1_1linalg_1_1CholmodCholesky" ],
         [ "ComplexSchur", "structnumina_1_1linalg_1_1ComplexSchur.html", "structnumina_1_1linalg_1_1ComplexSchur" ],
+        [ "Determinant", "structnumina_1_1linalg_1_1Determinant.html", "structnumina_1_1linalg_1_1Determinant" ],
         [ "GeneralEigen", "structnumina_1_1linalg_1_1GeneralEigen.html", "structnumina_1_1linalg_1_1GeneralEigen" ],
         [ "GeneralEigenOptions", "structnumina_1_1linalg_1_1GeneralEigenOptions.html", "structnumina_1_1linalg_1_1GeneralEigenOptions" ],
         [ "GeneralizedEigen", "structnumina_1_1linalg_1_1GeneralizedEigen.html", "structnumina_1_1linalg_1_1GeneralizedEigen" ],

@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::quadrature\l::GaussLegendreRule\< N \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1GaussLegendreRule.html",tooltip="Nodes and weights of the N-point Gauss-Legendre rule on [-1, 1]."];
+  Node0 [id="Node000000",label="numina::ode::Tableau\< S \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1ode_1_1Tableau.html",tooltip="Butcher tableau of an s-stage explicit Runge-Kutta method."];
 }

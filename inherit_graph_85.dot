@@ -5,5 +5,15 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="Vec2",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structVec2.html",tooltip="Two-dimensional vector, used as a sample value that supports the arithmetic the interpolators need."];
+  Node0 [id="Node000000",label="std::runtime_error",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
+  Node0 -> Node1 [id="edge1_Node000000_Node000001",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 [id="Node000001",label="numina::spectrum::FFTException",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1FFTException.html",tooltip="Base class of all exceptions thrown by the library."];
+  Node1 -> Node2 [id="edge2_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="numina::spectrum::Invalid\lBufferException",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1InvalidBufferException.html",tooltip="A buffer pointer is null, or input and output buffers overlap."];
+  Node1 -> Node3 [id="edge3_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="numina::spectrum::Invalid\lSizeException",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1InvalidSizeException.html",tooltip="A length or extent is invalid, for example zero."];
+  Node1 -> Node4 [id="edge4_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="numina::spectrum::Planning\lException",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1PlanningException.html",tooltip="Reserved for planning failures."];
+  Node1 -> Node5 [id="edge5_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="numina::spectrum::Workspace\lException",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1WorkspaceException.html",tooltip="Reserved for workspace failures."];
 }

@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::spectrum::FFTPlan\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1FFTPlan.html",tooltip="Immutable 1D complex FFT plan for a given precision."];
+  Node0 [id="Node000000",label="numina::quadrature\l::TanhSinhResult",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1quadrature_1_1TanhSinhResult.html",tooltip="Result of a successful tanh-sinh integration."];
 }

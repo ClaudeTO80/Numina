@@ -2,7 +2,7 @@ var searchData=
 [
   ['b_0',['b',['../structnumina_1_1ode_1_1Tableau.html#a9d143049ec98855039ca19b38bbb24c1',1,'numina::ode::Tableau::b'],['../structnumina_1_1ode_1_1RadauIIA5.html#adddfa7356056ff99002ba31927144448',1,'numina::ode::RadauIIA5::b']]],
   ['b_5fhat_1',['b_hat',['../structnumina_1_1ode_1_1Tableau.html#a2cbb3e0b0d54e6cd8338fe2b5cd0923b',1,'numina::ode::Tableau']]],
-  ['backend_2',['backend',['../adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152',1,'numina::quadrature::Backend'],['../structnumina_1_1quadrature_1_1Result.html#abe2e0d3c213d3b3d86229968a54586c4',1,'numina::quadrature::Result::backend']]],
+  ['backend_2',['backend',['../adaptive_8hpp.html#ae9e02d9c4d715f6d1110482de68e9152',1,'numina::quadrature::Backend'],['../structnumina_1_1quadrature_1_1Result.html#abe2e0d3c213d3b3d86229968a54586c4',1,'numina::quadrature::Result::backend'],['../structnumina_1_1linalg_1_1Determinant.html#adf34695e5182b7303b9de9235831de57',1,'numina::linalg::Determinant::backend']]],
   ['backend_5ffailure_3',['backend_failure',['../error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904a4012827e4f1918f330f4ffc6d03858ef',1,'numina']]],
   ['backends_4',['Linear Algebra Backends',['../linalg_module.html',1,'']]],
   ['backends_20and_20accuracy_5',['Backends and accuracy',['../quadrature_module.html#autotoc_md48',1,'']]],

@@ -88,8 +88,11 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/tests/test_sparse_direct
   Node25 -> Node5 [id="edge57_Node000025_Node000005",color="steelblue1",style="solid",tooltip=" "];
   Node25 -> Node26 [id="edge58_Node000025_Node000026",color="steelblue1",style="solid",tooltip=" "];
   Node26 [id="Node000026",label="umfpack.h",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
-  Node25 -> Node15 [id="edge59_Node000025_Node000015",color="steelblue1",style="solid",tooltip=" "];
-  Node25 -> Node17 [id="edge60_Node000025_Node000017",color="steelblue1",style="solid",tooltip=" "];
-  Node6 -> Node15 [id="edge61_Node000006_Node000015",color="steelblue1",style="solid",tooltip=" "];
-  Node6 -> Node17 [id="edge62_Node000006_Node000017",color="steelblue1",style="solid",tooltip=" "];
+  Node25 -> Node27 [id="edge59_Node000025_Node000027",color="steelblue1",style="solid",tooltip=" "];
+  Node27 [id="Node000027",label="numina/determinant.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2determinant_8hpp.html",tooltip="Determinant value shared by the dense and sparse backends."];
+  Node27 -> Node2 [id="edge60_Node000027_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node25 -> Node15 [id="edge61_Node000025_Node000015",color="steelblue1",style="solid",tooltip=" "];
+  Node25 -> Node17 [id="edge62_Node000025_Node000017",color="steelblue1",style="solid",tooltip=" "];
+  Node6 -> Node15 [id="edge63_Node000006_Node000015",color="steelblue1",style="solid",tooltip=" "];
+  Node6 -> Node17 [id="edge64_Node000006_Node000017",color="steelblue1",style="solid",tooltip=" "];
 }

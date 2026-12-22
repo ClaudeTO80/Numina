@@ -15,6 +15,7 @@ var hierarchy =
     [ "numina::matrix::DenseMatrix< std::complex< T > >", "classnumina_1_1matrix_1_1DenseMatrix.html", null ],
     [ "numina::ode::DenseOutput", "structnumina_1_1ode_1_1DenseOutput.html", null ],
     [ "numina::io::matrix_market::DenseReadOptions", "structnumina_1_1io_1_1matrix__market_1_1DenseReadOptions.html", null ],
+    [ "numina::linalg::Determinant", "structnumina_1_1linalg_1_1Determinant.html", null ],
     [ "numina::approxima::Error", "structnumina_1_1approxima_1_1Error.html", null ],
     [ "numina::approxima::EvaluationOptions", "structnumina_1_1approxima_1_1EvaluationOptions.html", null ],
     [ "numina::ode::Event", "structnumina_1_1ode_1_1Event.html", null ],

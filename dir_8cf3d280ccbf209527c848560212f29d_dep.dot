@@ -14,5 +14,5 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/include"
   }
   }
   dir_ee3fa9c2eb3e7bd9923fc2a377761243 [label="storage", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_ee3fa9c2eb3e7bd9923fc2a377761243.html",tooltip=""];
-  dir_2fc33131d5c19731856d76833fc784b1->dir_ee3fa9c2eb3e7bd9923fc2a377761243 [headlabel="16", labeldistance=1.5 headhref="dir_000037_000055.html" href="dir_000037_000055.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_2fc33131d5c19731856d76833fc784b1->dir_ee3fa9c2eb3e7bd9923fc2a377761243 [headlabel="21", labeldistance=1.5 headhref="dir_000037_000055.html" href="dir_000037_000055.html" color="steelblue1" fontcolor="steelblue1"];
 }

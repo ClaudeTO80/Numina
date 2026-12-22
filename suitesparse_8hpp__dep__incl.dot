@@ -8,7 +8,11 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/include/numina/backend/s
   Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
   Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/include/numina/backend\l/sparse_direct.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$sparse__direct_8hpp.html",tooltip="Generic entry point for sparse direct factorization: analysis and dispatch."];
   Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_sparse_direct.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__sparse__direct_8cpp.html",tooltip="Tests of the generic sparse direct entry point: routing, fallback and handle."];
-  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_backends.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__backends_8cpp.html",tooltip="Integration tests for the Ginkgo and CHOLMOD bindings."];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/include/numina/backend\l/determinant.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$linalg_2include_2numina_2backend_2determinant_8hpp.html",tooltip="Backend-transparent determinant: one name for dense and sparse matrices."];
+  Node3 -> Node4 [id="edge3_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_determinant.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__determinant_8cpp.html",tooltip="Tests of the backend-transparent det(): dense LU against sparse UMFPACK."];
+  Node2 -> Node5 [id="edge4_Node000002_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_sparse_direct.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__sparse__direct_8cpp.html",tooltip="Tests of the generic sparse direct entry point: routing, fallback and handle."];
+  Node1 -> Node6 [id="edge5_Node000001_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_backends.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__backends_8cpp.html",tooltip="Integration tests for the Ginkgo and CHOLMOD bindings."];
 }

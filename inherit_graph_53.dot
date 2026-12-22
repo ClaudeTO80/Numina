@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::matrix::Topology\l\< I, M \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1matrix_1_1Topology.html",tooltip="Sparsity pattern of a compressed matrix. Immutable after construction."];
+  Node0 [id="Node000000",label="numina::matrix::detail\l_expr::Predicate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1matrix_1_1detail__expr_1_1Predicate.html",tooltip="One compiled expression in x, usable as a predicate."];
 }

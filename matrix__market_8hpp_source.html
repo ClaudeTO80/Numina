@@ -237,7 +237,7 @@ $(document).ready(function(){initNavTree('matrix__market_8hpp_source.html',''); 
 <div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="matrix__market_8hpp.html#adf7d5cff368ad05b9b7e327671a5e225">  157</a></span>read(std::istream&amp; in, <span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1io_1_1matrix__market_1_1ReadOptions.html">ReadOptions</a>&amp; opts) {</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keyword">using </span>Matrix = <a class="code hl_class" href="classnumina_1_1matrix_1_1CompressedMatrix.html">numina::matrix::CompressedMatrix&lt;T, I, M&gt;</a>;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">using </span>Triplet = <a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">numina::matrix::Triplet&lt;T&gt;</a>;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">using </span><a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">Triplet</a> = <a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">numina::matrix::Triplet&lt;T&gt;</a>;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">using </span>io::detail::make_error;</div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">using </span>io::detail::parse_integer;</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">using </span>io::detail::parse_value;</div>
@@ -328,9 +328,9 @@ $(document).ready(function(){initNavTree('matrix__market_8hpp_source.html',''); 
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                <span class="keywordflow">continue</span>; <span class="comment">// a zero diagonal entry carries no information</span></div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            }</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        }</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        entries.push_back(Triplet{r, c, value});</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        entries.push_back(<a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">Triplet</a>{r, c, value});</div>
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        <span class="keywordflow">if</span> (opts.<a class="code hl_variable" href="structnumina_1_1io_1_1matrix__market_1_1ReadOptions.html#a71d476f42d3638b4c817e3da9080bd1e">expand_symmetric</a> &amp;&amp; !is_general &amp;&amp; r != c) {</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            entries.push_back(Triplet{c, r, is_skew ? -value : value});</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            entries.push_back(<a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">Triplet</a>{c, r, is_skew ? -value : value});</div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        }</div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    }</div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
@@ -344,7 +344,7 @@ $(document).ready(function(){initNavTree('matrix__market_8hpp_source.html',''); 
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">if</span> (opts.<a class="code hl_variable" href="structnumina_1_1io_1_1matrix__market_1_1ReadOptions.html#a04a86370510ba6b00e2c53c127287cef">reject_duplicates</a> &amp;&amp; entries.size() &gt; 1) {</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keyword">auto</span> sorted = entries;</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        std::sort(sorted.begin(), sorted.end(), [](<span class="keyword">const</span> Triplet&amp; a, <span class="keyword">const</span> Triplet&amp; b) {</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        std::sort(sorted.begin(), sorted.end(), [](<span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">Triplet</a>&amp; a, <span class="keyword">const</span> <a class="code hl_struct" href="structnumina_1_1matrix_1_1Triplet.html">Triplet</a>&amp; b) {</div>
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            return a.row != b.row ? a.row &lt; b.row : a.col &lt; b.col;</div>
 <div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        });</div>
 <div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keywordflow">for</span> (std::size_t k = 1; k &lt; sorted.size(); ++k) {</div>
@@ -431,7 +431,7 @@ $(document).ready(function(){initNavTree('matrix__market_8hpp_source.html',''); 
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 09:16:27</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:44</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

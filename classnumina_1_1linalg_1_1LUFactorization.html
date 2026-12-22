@@ -122,6 +122,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8b6479f124170fb1e8433c5c3385001b" id="r_a8b6479f124170fb1e8433c5c3385001b"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1LUFactorization.html#a8b6479f124170fb1e8433c5c3385001b">size</a> () const noexcept</td></tr>
 <tr class="memdesc:a8b6479f124170fb1e8433c5c3385001b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Order of the factored matrix.  <br /></td></tr>
 <tr class="separator:a8b6479f124170fb1e8433c5c3385001b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2afd02156533af78066bd014fc931a8" id="r_af2afd02156533af78066bd014fc931a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1LUFactorization.html#af2afd02156533af78066bd014fc931a8">determinant</a> () const</td></tr>
+<tr class="memdesc:af2afd02156533af78066bd014fc931a8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> from the factors: det(A) = sign(P) * prod(U_ii).  <br /></td></tr>
+<tr class="separator:af2afd02156533af78066bd014fc931a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -140,8 +143,42 @@ class numina::linalg::LUFactorization&lt; T &gt;</div><p>LU factorization with p
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00434">434</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00435">435</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="af2afd02156533af78066bd014fc931a8" name="af2afd02156533af78066bd014fc931a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2afd02156533af78066bd014fc931a8">&#9670;&#160;</a></span>determinant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a> <a class="el" href="classnumina_1_1linalg_1_1LUFactorization.html">numina::linalg::LUFactorization</a>&lt; T &gt;::determinant </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> from the factors: det(A) = sign(P) * prod(U_ii). </p>
+<p>LAPACK pivots are 1-based row indices: piv_[i] != i + 1 is one row swap, which flips the sign. </p>
+
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00499">499</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00050">numina::linalg::Determinant::from()</a>, and <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00030">numina::linalg::Determinant::multiply()</a>.</p>
+
+</div>
+</div>
 <a id="a35be4731ac615c31ea62c1adfc60b6a6" name="a35be4731ac615c31ea62c1adfc60b6a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35be4731ac615c31ea62c1adfc60b6a6">&#9670;&#160;</a></span>factorize()</h2>
 
@@ -177,9 +214,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The factorization, dimension_mismatch if A is not square, singular_matrix if a pivot is exactly zero, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00442">442</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00443">443</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00263">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00035">numina::linalg::det()</a>.</p>
 
 </div>
 </div>
@@ -210,7 +249,7 @@ template&lt;typename T &gt; </div>
 
 <p>Order of the factored matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00490">490</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00491">491</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 </div>
 </div>
@@ -249,7 +288,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Success, dimension_mismatch if B.rows() != n, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00469">469</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="lapack_8hpp_source.html#l00470">470</a> of file <a class="el" href="lapack_8hpp_source.html">lapack.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00263">numina::matrix::DenseMatrix&lt; T &gt;::to_blas()</a>.</p>
 
@@ -269,7 +308,7 @@ template&lt;typename T &gt; </div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 09:16:28</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:45</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

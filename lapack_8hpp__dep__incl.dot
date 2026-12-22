@@ -6,7 +6,11 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/include/numina/backend/l
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   Node1 [id="Node000001",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/include/numina/backend\l/lapack.hpp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Dense factorizations, eigenproblems and singular value decomposition on Numina storage,..."];
   Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_dense_ops.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__dense__ops_8cpp.html",tooltip="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers."];
-  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_spectra.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__spectra_8cpp.html",tooltip="Tests of the Spectra partial-eigenproblem entry points."];
+  Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/include/numina/backend\l/determinant.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$linalg_2include_2numina_2backend_2determinant_8hpp.html",tooltip="Backend-transparent determinant: one name for dense and sparse matrices."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_determinant.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__determinant_8cpp.html",tooltip="Tests of the backend-transparent det(): dense LU against sparse UMFPACK."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_dense_ops.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__dense__ops_8cpp.html",tooltip="Tests for the BLIS (CBLAS) and LAPACKE dense wrappers."];
+  Node1 -> Node5 [id="edge4_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="/home/runner/work/Numina\l/Numina/modules/linalg\l/tests/test_spectra.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__spectra_8cpp.html",tooltip="Tests of the Spectra partial-eigenproblem entry points."];
 }

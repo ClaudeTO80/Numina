@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::linalg::UmfpackLU",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1linalg_1_1UmfpackLU.html",tooltip="LU factorization PA = LU of a square sparse matrix, reusable for new values."];
+  Node0 [id="Node000000",label="numina::linalg::Symmetric\lEigen\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1linalg_1_1SymmetricEigen.html",tooltip="Eigen-decomposition of a symmetric matrix, A = V diag(values) Vᵀ."];
 }

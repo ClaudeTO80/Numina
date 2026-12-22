@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina::spectrum::FFTPlan\lND\< T, Rank \>::Impl",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina_1_1spectrum_1_1FFTPlanND_1_1Impl.html",tooltip="Internal state of FFTPlanND. Member order matches the constructor."];
+  Node0 [id="Node000000",label="numina::spectrum::FFTPlan\lND\< T, Rank \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1FFTPlanND.html",tooltip="Immutable plan for complex transforms over a row-major grid of rank Rank."];
 }

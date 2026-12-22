@@ -7,6 +7,7 @@ var dir_23fb43d050704024c3f9337c4b8c72f0 =
     [ "compare.hpp", "compare_8hpp.html", "compare_8hpp" ],
     [ "dense_arith.hpp", "dense__arith_8hpp.html", "dense__arith_8hpp" ],
     [ "dense_matrix.hpp", "dense__matrix_8hpp.html", "dense__matrix_8hpp" ],
+    [ "determinant.hpp", "storage_2include_2numina_2determinant_8hpp.html", "storage_2include_2numina_2determinant_8hpp" ],
     [ "error.hpp", "error_8hpp.html", "error_8hpp" ],
     [ "ordering.hpp", "ordering_8hpp.html", "ordering_8hpp" ],
     [ "sparse_arith.hpp", "sparse__arith_8hpp.html", "sparse__arith_8hpp" ],

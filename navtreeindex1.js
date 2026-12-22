@@ -1,13 +1,15 @@
 var NAVTREEINDEX1 =
 {
-"classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f":[11,0,0,2,20,7],
-"classnumina_1_1linalg_1_1UmfpackLU.html#a40743579732d8f87c93f06729896fbef":[11,0,0,2,20,0],
-"classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c":[11,0,0,2,20,3],
-"classnumina_1_1linalg_1_1UmfpackLU.html#a85af5ca0410db67b0781b8f91adfa11b":[11,0,0,2,20,4],
-"classnumina_1_1linalg_1_1UmfpackLU.html#a91185bc9bd08ae8bea2296aefa4c45cb":[11,0,0,2,20,1],
-"classnumina_1_1linalg_1_1UmfpackLU.html#aa65e7cff64ded3176b66939137a2ea35":[11,0,0,2,20,2],
-"classnumina_1_1linalg_1_1UmfpackLU.html#aaaa33a0d605c9e1ad92ec8872b424054":[11,0,0,2,20,5],
-"classnumina_1_1linalg_1_1UmfpackLU.html#ab609479172a31911f3a97254d2439add":[11,0,0,2,20,6],
+"classnumina_1_1linalg_1_1UmfpackLU.html":[11,0,0,2,21],
+"classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f":[11,0,0,2,21,8],
+"classnumina_1_1linalg_1_1UmfpackLU.html#a40743579732d8f87c93f06729896fbef":[11,0,0,2,21,0],
+"classnumina_1_1linalg_1_1UmfpackLU.html#a640e92ba4c278369948f1046dac9dc0c":[11,0,0,2,21,4],
+"classnumina_1_1linalg_1_1UmfpackLU.html#a85af5ca0410db67b0781b8f91adfa11b":[11,0,0,2,21,5],
+"classnumina_1_1linalg_1_1UmfpackLU.html#a91185bc9bd08ae8bea2296aefa4c45cb":[11,0,0,2,21,1],
+"classnumina_1_1linalg_1_1UmfpackLU.html#aa65e7cff64ded3176b66939137a2ea35":[11,0,0,2,21,2],
+"classnumina_1_1linalg_1_1UmfpackLU.html#aaaa33a0d605c9e1ad92ec8872b424054":[11,0,0,2,21,6],
+"classnumina_1_1linalg_1_1UmfpackLU.html#ab609479172a31911f3a97254d2439add":[11,0,0,2,21,7],
+"classnumina_1_1linalg_1_1UmfpackLU.html#afb7ad863c2f2283d3b46e78ec7c67358":[11,0,0,2,21,3],
 "classnumina_1_1matrix_1_1AlignedAllocator.html":[11,0,0,3,1],
 "classnumina_1_1matrix_1_1AlignedAllocator.html#a15ef8f36983595cf04cdfff1436b1ee2":[11,0,0,3,1,5],
 "classnumina_1_1matrix_1_1AlignedAllocator.html#a2bbb51ca60c0b3275826b42a296f3e1c":[11,0,0,3,1,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "classnumina_1_1spectrum_1_1WorkspaceException.html#a0c13f14e86037de9bf69e81085e097d0":[11,0,0,6,13,0],
 "common_8hpp.html":[12,0,0,0,0,0,0,0,0,1,0,0,0],
 "common_8hpp_source.html":[12,0,0,0,0,0,0,0,0,1,0,0,0],
-"compare_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,4],
-"compare_8hpp.html#a0093f0267c48ba2a54adbfe94569ccb7":[12,0,0,0,0,0,0,0,5,1,0,4,0],
-"compare_8hpp.html#a0af4ddb06ffc57872139665fe5f949da":[12,0,0,0,0,0,0,0,5,1,0,4,2]
+"compare_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,4]
 };
