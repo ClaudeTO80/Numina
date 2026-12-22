@@ -413,7 +413,7 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, in `modules/ode`, requires `NUMINA_SUITESPARSE_DIR`) |
-| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`) for the text-equation ODE tests (`numina_ode_expression`). The rest of the ODE module has no dependency |
+| `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to the shared `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`), exposed to every module as the target `Numina::exprtk` by `cmake/NuminaExprTk.cmake`. Used by the text-equation ODE tests (`numina_ode_expression`). The rest of the build has no dependency |
 
 ## Using it as a library
 
