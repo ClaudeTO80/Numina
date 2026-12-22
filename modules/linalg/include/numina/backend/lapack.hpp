@@ -52,6 +52,7 @@
 #include <utility>
 #include <vector>
 
+#include "numina/determinant.hpp"
 #include "numina/dense_matrix.hpp"
 #include "numina/error.hpp"
 
@@ -488,6 +489,23 @@ public:
 
     /// Order of the factored matrix.
     [[nodiscard]] std::size_t size() const noexcept { return lu_.rows(); }
+
+    /**
+     * @brief Determinant from the factors: det(A) = sign(P) * prod(U_ii).
+     *
+     * LAPACK pivots are 1-based row indices: piv_[i] != i + 1 is one row swap,
+     * which flips the sign.
+     */
+    [[nodiscard]] Determinant determinant() const {
+        Determinant d = Determinant::from(1.0, 0.0, DetBackend::dense_lu);
+        for (std::size_t i = 0; i < lu_.rows(); ++i) {
+            if (piv_[i] != static_cast<lapack_int>(i + 1)) {
+                d.multiply(-1.0);
+            }
+            d.multiply(static_cast<double>(lu_(i, i)));
+        }
+        return d;
+    }
 
 private:
     /// @brief Default constructor is private: the object is created only by its factory function.

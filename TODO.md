@@ -150,6 +150,16 @@ Nessuna voce è implementata. Il percorso previsto è il method of lines: lo spa
 - [ ] Register the generic sparse direct tests in CI (`NUMINA_BUILD_SPARSE_DIRECT_TESTS`, needs SuiteSparse in the job)
 - [ ] Adapter for `SPQR` (orthogonal, least squares) and `KLU` (circuits), if needed
 
+### Determinant (`numina/backend/determinant.hpp`, `numina/determinant.hpp`)
+- [x] `det()` for `DenseMatrix<double>` (LAPACKE LU, `LUFactorization::determinant()`) and for `DirectMatrix` (UMFPACK, `UmfpackLU::determinant()`), one name, backend reported in `Determinant::backend`. Singular gives 0. Verified 2026-12-22 with clang 18 + libc++ 18: `numina_determinant` 35/35; agreement of the two backends on random matrices
+- [x] Value as mantissa × 10^exp10 so that the product of pivots does not overflow
+- [x] Measured crossover on random matrices: sparse faster at 0.5% density, dense faster at 5%, for n = 200 to 2000 (numbers in the README, verified status)
+- [ ] Choose dense or sparse automatically once the crossover is measured on the matrices the library is used for. Random matrices are not enough: structured matrices change the fill-in
+- [ ] CHOLMOD path for symmetric positive definite matrices (product of squared diagonal of L): not implemented, `det()` always uses UMFPACK
+- [ ] Verify `numina_determinant` with clang 20 + libc++ 20 and ASan/UBSan, the repository toolchain, which is not installed in the verification environment
+- [ ] Register `numina_determinant` in CI (`NUMINA_BUILD_DETERMINANT_TESTS`, needs LAPACKE, CBLAS and SuiteSparse in the job)
+- [ ] Nearly singular matrices: a tolerance on the pivots, decided together with the users of `det`
+
 ### Integration tests
 - [x] Cross-backend: Ginkgo computes `b = A·x`, CHOLMOD and UMFPACK recover `x`
 - [~] Tests with real matrices: the I/O is cross-checked against SciPy on generated matrices. Still missing: real Harwell-Boeing files from the SuiteSparse collection (the host was unreachable from the verification environment) and the convention for the symmetric triangle checked against one of them
@@ -203,6 +213,7 @@ Taken from the README, to be fixed or documented:
 - [ ] Ginkgo only with the reference executor in the current build
 - [ ] Dense operations only `float` and `double`, only LP64 (`ILP64` is rejected at compile time)
 - [ ] Performance not measured reliably
+- [ ] `UmfpackLU` reports a singular matrix (structural or numerical) as `singular_matrix`, where it was `backend_failure`. `test_backends.cpp` is updated; it needs Ginkgo and was not built here. Check the ODE sparse driver, which factorizes the Newton matrix, for the same case
 - [ ] `from_triplets` pointer memory is O(rows) for CSR (O(cols) for CSC): one nonzero in a 2^28-row matrix allocates about 1 GB. Documented, not reduced
 
 ## Proposed work order

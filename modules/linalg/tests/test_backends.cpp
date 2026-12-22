@@ -219,7 +219,7 @@ void test_umfpack_rejects_non_square_and_singular() {
     auto zero = SparseMatrixCSC<double>::from_triplets(2, 2, std::vector<Triplet>{}).value();
     auto r2 = numina::linalg::UmfpackLU::factorize(zero);
     CHECK(!r2.has_value());
-    CHECK(r2.error() == numina::Error::backend_failure);
+    CHECK(r2.error() == numina::Error::singular_matrix);
 }
 
 } // namespace

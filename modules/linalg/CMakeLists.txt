@@ -22,6 +22,7 @@ option(NUMINA_BUILD_SPARSE_DIRECT_TESTS "Build the generic sparse direct tests (
 option(NUMINA_BUILD_DENSE_OPS_TESTS "Build the BLIS and LAPACKE dense-operation tests" OFF)
 option(NUMINA_BUILD_SPECTRA_TESTS "Build the Spectra partial-eigenproblem tests (needs Eigen, Spectra, BLIS and LAPACKE)" OFF)
 option(NUMINA_BUILD_PROTOTYPES "Build the Ginkgo zero-copy prototype (needs Ginkgo)" OFF)
+option(NUMINA_BUILD_DETERMINANT_TESTS "Build the backend-transparent determinant tests (dense LU and UMFPACK; needs LAPACKE, CBLAS and SuiteSparse)" OFF)
 set(NUMINA_LAPACK_DIR "" CACHE PATH "Install prefix of LAPACK with LAPACKE (contains include/lapacke.h and lib/liblapacke.so)")
 set(NUMINA_SUITESPARSE_DIR "" CACHE PATH "Install prefix of SuiteSparse (contains include/suitesparse/cholmod.h and lib/libcholmod.so)")
 
@@ -60,6 +61,25 @@ if(NUMINA_BUILD_SPARSE_DIRECT_TESTS)
     target_include_directories(numina_sparse_direct_tests PRIVATE ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
     target_compile_options(numina_sparse_direct_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_sparse_direct COMMAND numina_sparse_direct_tests)
+endif()
+
+# Backend-transparent determinant: det() on a dense matrix (LAPACKE LU) and on a
+# sparse one (UMFPACK). Needs CBLAS for the storage headers, LAPACKE and UMFPACK.
+if(NUMINA_BUILD_DETERMINANT_TESTS)
+    if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR OR NOT NUMINA_SUITESPARSE_DIR)
+        message(FATAL_ERROR "NUMINA_BUILD_DETERMINANT_TESTS needs NUMINA_BLIS_DIR, NUMINA_LAPACK_DIR and NUMINA_SUITESPARSE_DIR")
+    endif()
+    find_path(NUMINA_DET_CBLAS_INC cblas.h PATHS ${NUMINA_BLIS_DIR}/include REQUIRED)
+    find_path(NUMINA_DET_LAPACKE_INC lapacke.h PATHS ${NUMINA_LAPACK_DIR}/include REQUIRED)
+    find_library(NUMINA_DET_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
+    find_library(NUMINA_DET_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
+    find_library(NUMINA_DET_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+
+    add_executable(numina_determinant_tests tests/test_determinant.cpp)
+    target_link_libraries(numina_determinant_tests PRIVATE numina_linalg ${NUMINA_DET_BLIS_LIB} ${NUMINA_DET_LAPACKE_LIB} ${NUMINA_DET_UMFPACK_LIB})
+    target_include_directories(numina_determinant_tests SYSTEM PRIVATE ${NUMINA_DET_CBLAS_INC} ${NUMINA_DET_LAPACKE_INC} ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
+    target_compile_options(numina_determinant_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_determinant COMMAND numina_determinant_tests)
 endif()
 
 # Dense operations: BLIS (CBLAS) level 1-3 wrappers and LAPACKE factorizations.
