@@ -63,8 +63,9 @@ if(NUMINA_BUILD_SPARSE_DIRECT_TESTS)
     add_test(NAME numina_sparse_direct COMMAND numina_sparse_direct_tests)
 endif()
 
-# Backend-transparent determinant: det() on a dense matrix (LAPACKE LU) and on a
-# sparse one (UMFPACK). Needs CBLAS for the storage headers, LAPACKE and UMFPACK.
+# Backend-transparent determinant: det() on a dense matrix (LAPACKE LU), on a sparse one
+# (UMFPACK) and det_spd() on an SPD one (CHOLMOD). Needs CBLAS for the storage headers,
+# LAPACKE and SuiteSparse.
 if(NUMINA_BUILD_DETERMINANT_TESTS)
     if(NOT NUMINA_BLIS_DIR OR NOT NUMINA_LAPACK_DIR OR NOT NUMINA_SUITESPARSE_DIR)
         message(FATAL_ERROR "NUMINA_BUILD_DETERMINANT_TESTS needs NUMINA_BLIS_DIR, NUMINA_LAPACK_DIR and NUMINA_SUITESPARSE_DIR")
@@ -74,9 +75,10 @@ if(NUMINA_BUILD_DETERMINANT_TESTS)
     find_library(NUMINA_DET_BLIS_LIB blis PATHS ${NUMINA_BLIS_DIR}/lib REQUIRED)
     find_library(NUMINA_DET_LAPACKE_LIB lapacke PATHS ${NUMINA_LAPACK_DIR}/lib REQUIRED)
     find_library(NUMINA_DET_UMFPACK_LIB umfpack PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
+    find_library(NUMINA_DET_CHOLMOD_LIB cholmod PATHS ${NUMINA_SUITESPARSE_DIR}/lib REQUIRED)
 
     add_executable(numina_determinant_tests tests/test_determinant.cpp)
-    target_link_libraries(numina_determinant_tests PRIVATE numina_linalg ${NUMINA_DET_BLIS_LIB} ${NUMINA_DET_LAPACKE_LIB} ${NUMINA_DET_UMFPACK_LIB})
+    target_link_libraries(numina_determinant_tests PRIVATE numina_linalg ${NUMINA_DET_BLIS_LIB} ${NUMINA_DET_LAPACKE_LIB} ${NUMINA_DET_UMFPACK_LIB} ${NUMINA_DET_CHOLMOD_LIB})
     target_include_directories(numina_determinant_tests SYSTEM PRIVATE ${NUMINA_DET_CBLAS_INC} ${NUMINA_DET_LAPACKE_INC} ${NUMINA_SUITESPARSE_DIR}/include/suitesparse)
     target_compile_options(numina_determinant_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_determinant COMMAND numina_determinant_tests)
