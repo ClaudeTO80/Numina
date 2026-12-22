@@ -116,6 +116,9 @@ $(document).ready(function(){initNavTree('classnumina_1_1linalg_1_1CholmodCholes
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a6bd1cdadaf3d95f0b35097600f4eec57" id="r_a6bd1cdadaf3d95f0b35097600f4eec57"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1CholmodCholesky.html#a6bd1cdadaf3d95f0b35097600f4eec57">determinant</a> ()</td></tr>
+<tr class="memdesc:a6bd1cdadaf3d95f0b35097600f4eec57"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of the factorized matrix: det(A) = (prod L_jj)^2 for A = L L'.  <br /></td></tr>
+<tr class="separator:a6bd1cdadaf3d95f0b35097600f4eec57"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ec8ee98fb902eac8dfad85c8e37bddf" id="r_a5ec8ee98fb902eac8dfad85c8e37bddf"><td class="memItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; double &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1CholmodCholesky.html#a5ec8ee98fb902eac8dfad85c8e37bddf">solve</a> (std::span&lt; const double &gt; b)</td></tr>
 <tr class="memdesc:a5ec8ee98fb902eac8dfad85c8e37bddf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A x = b with the stored factorization.  <br /></td></tr>
 <tr class="separator:a5ec8ee98fb902eac8dfad85c8e37bddf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -176,11 +179,43 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Destructor. Frees the CHOLMOD factor and the common workspace. </p>
 
-<p class="definition">Definition at line <a class="el" href="suitesparse_8hpp_source.html#l00109">109</a> of file <a class="el" href="suitesparse_8hpp_source.html">suitesparse.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suitesparse_8hpp_source.html#l00140">140</a> of file <a class="el" href="suitesparse_8hpp_source.html">suitesparse.hpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6bd1cdadaf3d95f0b35097600f4eec57" name="a6bd1cdadaf3d95f0b35097600f4eec57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bd1cdadaf3d95f0b35097600f4eec57">&#9670;&#160;</a></span>determinant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::CholmodCholesky::determinant </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of the factorized matrix: det(A) = (prod L_jj)^2 for A = L L'. </p>
+<p>The stored factor may be supernodal, so a copy is converted to simplicial LL' form, where the diagonal entry L_jj is the first entry of column j. The stored factor is not changed. </p><dl class="section return"><dt>Returns</dt><dd>The determinant, or backend_failure if CHOLMOD cannot convert the copy. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="suitesparse_8hpp_source.html#l00085">85</a> of file <a class="el" href="suitesparse_8hpp_source.html">suitesparse.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00051">numina::linalg::Determinant::from()</a>, and <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00031">numina::linalg::Determinant::multiply()</a>.</p>
+
+</div>
+</div>
 <a id="a35cb4dbb5c31d9c5f137cc00a336aed9" name="a35cb4dbb5c31d9c5f137cc00a336aed9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35cb4dbb5c31d9c5f137cc00a336aed9">&#9670;&#160;</a></span>factorize()</h2>
 
@@ -218,7 +253,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00099">numina::linalg::det_spd()</a>, and <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">numina::linalg::SparseDirectFactorization::refactor()</a>.</p>
 
 </div>
 </div>
@@ -255,7 +290,7 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The solution x, or backend_failure if CHOLMOD reports an error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="suitesparse_8hpp_source.html#l00083">83</a> of file <a class="el" href="suitesparse_8hpp_source.html">suitesparse.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="suitesparse_8hpp_source.html#l00114">114</a> of file <a class="el" href="suitesparse_8hpp_source.html">suitesparse.hpp</a>.</p>
 
 </div>
 </div>
@@ -273,7 +308,7 @@ Static Public Member Functions</h2></td></tr>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:45</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 14:03:39</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

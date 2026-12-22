@@ -128,8 +128,9 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/include/numina/backend/d
   Node32 -> Node30 [id="edge89_Node000032_Node000030",color="steelblue1",style="solid",tooltip=" "];
   Node26 -> Node24 [id="edge90_Node000026_Node000024",color="steelblue1",style="solid",tooltip=" "];
   Node26 -> Node30 [id="edge91_Node000026_Node000030",color="steelblue1",style="solid",tooltip=" "];
-  Node1 -> Node32 [id="edge92_Node000001_Node000032",color="steelblue1",style="solid",tooltip=" "];
-  Node1 -> Node15 [id="edge93_Node000001_Node000015",color="steelblue1",style="solid",tooltip=" "];
-  Node1 -> Node16 [id="edge94_Node000001_Node000016",color="steelblue1",style="solid",tooltip=" "];
-  Node1 -> Node24 [id="edge95_Node000001_Node000024",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node28 [id="edge92_Node000001_Node000028",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node32 [id="edge93_Node000001_Node000032",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node15 [id="edge94_Node000001_Node000015",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node16 [id="edge95_Node000001_Node000016",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node24 [id="edge96_Node000001_Node000024",color="steelblue1",style="solid",tooltip=" "];
 }

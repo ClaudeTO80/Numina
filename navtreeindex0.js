@@ -223,13 +223,14 @@ var NAVTREEINDEX0 =
 "classnumina_1_1linalg_1_1CholeskyFactorization.html#a5221a15acfcad61657224cd3f17d519a":[11,0,0,2,0,0],
 "classnumina_1_1linalg_1_1CholeskyFactorization.html#addc8cc8e0e8d7f92dc285cc999b9968c":[11,0,0,2,0,2],
 "classnumina_1_1linalg_1_1CholmodCholesky.html":[11,0,0,2,1],
-"classnumina_1_1linalg_1_1CholmodCholesky.html#a017848d45dda84561d6060e844378e22":[11,0,0,2,1,5],
+"classnumina_1_1linalg_1_1CholmodCholesky.html#a017848d45dda84561d6060e844378e22":[11,0,0,2,1,6],
 "classnumina_1_1linalg_1_1CholmodCholesky.html#a044aaf6887bf1f7b36d5b6c1728635e4":[11,0,0,2,1,1],
-"classnumina_1_1linalg_1_1CholmodCholesky.html#a35cb4dbb5c31d9c5f137cc00a336aed9":[11,0,0,2,1,3],
+"classnumina_1_1linalg_1_1CholmodCholesky.html#a35cb4dbb5c31d9c5f137cc00a336aed9":[11,0,0,2,1,4],
 "classnumina_1_1linalg_1_1CholmodCholesky.html#a403e51e1050f76860b79f93cfcbfb3b5":[11,0,0,2,1,0],
 "classnumina_1_1linalg_1_1CholmodCholesky.html#a576b45733002fdc0f3e7daec5f442b66":[11,0,0,2,1,2],
-"classnumina_1_1linalg_1_1CholmodCholesky.html#a5ec8ee98fb902eac8dfad85c8e37bddf":[11,0,0,2,1,6],
-"classnumina_1_1linalg_1_1CholmodCholesky.html#afa77a191bd2a4c1c83a2140e40e6ab66":[11,0,0,2,1,4],
+"classnumina_1_1linalg_1_1CholmodCholesky.html#a5ec8ee98fb902eac8dfad85c8e37bddf":[11,0,0,2,1,7],
+"classnumina_1_1linalg_1_1CholmodCholesky.html#a6bd1cdadaf3d95f0b35097600f4eec57":[11,0,0,2,1,3],
+"classnumina_1_1linalg_1_1CholmodCholesky.html#afa77a191bd2a4c1c83a2140e40e6ab66":[11,0,0,2,1,5],
 "classnumina_1_1linalg_1_1LUFactorization.html":[11,0,0,2,9],
 "classnumina_1_1linalg_1_1LUFactorization.html#a35be4731ac615c31ea62c1adfc60b6a6":[11,0,0,2,9,1],
 "classnumina_1_1linalg_1_1LUFactorization.html#a8b6479f124170fb1e8433c5c3385001b":[11,0,0,2,9,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "classnumina_1_1linalg_1_1SparseDirectFactorization.html#a35b1392ec30b974635e532023df8be13":[11,0,0,2,16,0],
 "classnumina_1_1linalg_1_1SparseDirectFactorization.html#a7f33e50130d51d9dc9b9bfc5a23d96f6":[11,0,0,2,16,4],
 "classnumina_1_1linalg_1_1SparseDirectFactorization.html#a809776489cbb42c3ea3a53e0c8654e20":[11,0,0,2,16,3],
-"classnumina_1_1linalg_1_1SparseDirectFactorization.html#a9eb3aafe5c1d7c325bac7139f606aabe":[11,0,0,2,16,2],
-"classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906":[11,0,0,2,16,1]
+"classnumina_1_1linalg_1_1SparseDirectFactorization.html#a9eb3aafe5c1d7c325bac7139f606aabe":[11,0,0,2,16,2]
 };

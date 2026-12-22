@@ -132,12 +132,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "adaptive_8hpp.html",
-"classnumina_1_1linalg_1_1UmfpackLU.html",
-"compare_8hpp.html#a0093f0267c48ba2a54adbfe94569ccb7",
-"functions_x.html",
-"orthogonal_8hpp_source.html",
-"structnumina_1_1ode_1_1EventResult.html#a84af235380aec1ae4d461c404350f0e9",
-"test__filter__stress_8cpp.html#a3ef0153ef4bcd654db607d99bb5873eb"
+"classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906",
+"compare_8hpp.html",
+"functions_w.html",
+"ordering_8hpp_source.html",
+"structnumina_1_1ode_1_1Event.html#a366f1fcdbbf38ee5226a48bca9000e49",
+"test__extensions_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

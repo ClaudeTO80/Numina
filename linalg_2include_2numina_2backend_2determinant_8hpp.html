@@ -114,6 +114,7 @@ $(document).ready(function(){initNavTree('linalg_2include_2numina_2backend_2dete
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;<a class="el" href="lapack_8hpp_source.html">numina/backend/lapack.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="sparse__direct_8hpp_source.html">numina/backend/sparse_direct.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="suitesparse_8hpp_source.html">numina/backend/suitesparse.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="umfpack_8hpp_source.html">numina/backend/umfpack.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html">numina/determinant.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dense__matrix_8hpp_source.html">numina/dense_matrix.hpp</a>&quot;</code><br />
@@ -139,6 +140,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a40efff6fb7628c25b07e07cc0834d279" id="r_a40efff6fb7628c25b07e07cc0834d279"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#a40efff6fb7628c25b07e07cc0834d279">numina::linalg::det</a> (const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;A)</td></tr>
 <tr class="memdesc:a40efff6fb7628c25b07e07cc0834d279"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of a square sparse matrix, by UMFPACK.  <br /></td></tr>
 <tr class="separator:a40efff6fb7628c25b07e07cc0834d279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8daa7152a9fbf4df3a8e32d8dcfc3e4" id="r_aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#aa8daa7152a9fbf4df3a8e32d8dcfc3e4">numina::linalg::det_spd</a> (const <a class="el" href="suitesparse_8hpp.html#af7712300d4c4cad06a2972d8def2b483">CholmodMatrix</a> &amp;A)</td></tr>
+<tr class="memdesc:aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of a symmetric positive definite sparse matrix, by CHOLMOD.  <br /></td></tr>
+<tr class="separator:aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Backend-transparent determinant: one name for dense and sparse matrices. </p>
@@ -177,9 +181,9 @@ Functions</h2></td></tr>
 <p>Determinant of a square sparse matrix, by UMFPACK. </p>
 <dl class="section return"><dt>Returns</dt><dd>The determinant, or dimension_mismatch if A is not square, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00067">67</a> of file <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html">determinant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00068">68</a> of file <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html">determinant.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00035">numina::linalg::det()</a>, <a class="el" href="umfpack_8hpp_source.html#l00047">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00050">numina::linalg::Determinant::from()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00586">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::nnz()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00036">numina::linalg::det()</a>, <a class="el" href="umfpack_8hpp_source.html#l00047">numina::linalg::UmfpackLU::factorize()</a>, <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00051">numina::linalg::Determinant::from()</a>, <a class="el" href="sparse__matrix_8hpp_source.html#l00586">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::nnz()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
 
 </div>
 </div>
@@ -210,11 +214,46 @@ Functions</h2></td></tr>
 <p>Determinant of a square dense matrix, by LU with partial pivoting. </p>
 <dl class="section return"><dt>Returns</dt><dd>The determinant, or dimension_mismatch if A is not square, or backend_failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00035">35</a> of file <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html">determinant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00036">36</a> of file <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html">determinant.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00035">numina::linalg::det()</a>, <a class="el" href="lapack_8hpp_source.html#l00443">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00050">numina::linalg::Determinant::from()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
+<p class="reference">References <a class="el" href="dense__matrix_8hpp_source.html#l00292">numina::matrix::DenseMatrix&lt; T &gt;::cols()</a>, <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00036">numina::linalg::det()</a>, <a class="el" href="lapack_8hpp_source.html#l00443">numina::linalg::LUFactorization&lt; T &gt;::factorize()</a>, <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00051">numina::linalg::Determinant::from()</a>, <a class="el" href="dense__matrix_8hpp_source.html#l00184">numina::matrix::DenseMatrix&lt; T &gt;::resize()</a>, and <a class="el" href="dense__matrix_8hpp_source.html#l00290">numina::matrix::DenseMatrix&lt; T &gt;::rows()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00067">numina::linalg::det()</a>, and <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00035">numina::linalg::det()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00068">numina::linalg::det()</a>, and <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00036">numina::linalg::det()</a>.</p>
+
+</div>
+</div>
+<a id="aa8daa7152a9fbf4df3a8e32d8dcfc3e4" name="aa8daa7152a9fbf4df3a8e32d8dcfc3e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8daa7152a9fbf4df3a8e32d8dcfc3e4">&#9670;&#160;</a></span>det_spd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; Determinant, Error &gt; numina::linalg::det_spd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="suitesparse_8hpp.html#af7712300d4c4cad06a2972d8def2b483">CholmodMatrix</a> &amp;&#160;</td>
+          <td class="paramname"><em>A</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Determinant of a symmetric positive definite sparse matrix, by CHOLMOD. </p>
+<p>Only the upper triangle is read (the same input as CholmodCholesky). Use this when A is known to be SPD: it is cheaper than the LU of det(DirectMatrix). </p><dl class="section return"><dt>Returns</dt><dd>The determinant, or dimension_mismatch if A is not square, or backend_failure if A is not positive definite (a singular or indefinite matrix is not an error for det(), so use det(DirectMatrix) for those). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00099">99</a> of file <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html">determinant.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="sparse__matrix_8hpp_source.html#l00584">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::cols()</a>, <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00099">numina::linalg::det_spd()</a>, <a class="el" href="suitesparse_8hpp_source.html#l00049">numina::linalg::CholmodCholesky::factorize()</a>, <a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html#l00051">numina::linalg::Determinant::from()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00582">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::rows()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp_source.html#l00099">numina::linalg::det_spd()</a>.</p>
 
 </div>
 </div>
@@ -229,7 +268,7 @@ Functions</h2></td></tr>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 11:14:45</small>
+    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 14:03:39</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

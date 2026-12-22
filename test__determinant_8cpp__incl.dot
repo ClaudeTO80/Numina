@@ -142,8 +142,9 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/tests/test_determinant.c
   Node38 -> Node36 [id="edge97_Node000038_Node000036",color="steelblue1",style="solid",tooltip=" "];
   Node32 -> Node30 [id="edge98_Node000032_Node000030",color="steelblue1",style="solid",tooltip=" "];
   Node32 -> Node36 [id="edge99_Node000032_Node000036",color="steelblue1",style="solid",tooltip=" "];
-  Node9 -> Node38 [id="edge100_Node000009_Node000038",color="steelblue1",style="solid",tooltip=" "];
-  Node9 -> Node21 [id="edge101_Node000009_Node000021",color="steelblue1",style="solid",tooltip=" "];
-  Node9 -> Node22 [id="edge102_Node000009_Node000022",color="steelblue1",style="solid",tooltip=" "];
-  Node9 -> Node30 [id="edge103_Node000009_Node000030",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node34 [id="edge100_Node000009_Node000034",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node38 [id="edge101_Node000009_Node000038",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node21 [id="edge102_Node000009_Node000021",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node22 [id="edge103_Node000009_Node000022",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node30 [id="edge104_Node000009_Node000030",color="steelblue1",style="solid",tooltip=" "];
 }

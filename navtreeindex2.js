@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"compare_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,4],
 "compare_8hpp.html#a0093f0267c48ba2a54adbfe94569ccb7":[12,0,0,0,0,0,0,0,5,1,0,4,0],
 "compare_8hpp.html#a0af4ddb06ffc57872139665fe5f949da":[12,0,0,0,0,0,0,0,5,1,0,4,2],
 "compare_8hpp.html#a32e77e56d407b8ca59e49f6340029f42":[12,0,0,0,0,0,0,0,5,1,0,4,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "functions_type.html":[11,3,3],
 "functions_u.html":[11,3,0,20],
 "functions_v.html":[11,3,0,21],
-"functions_vars.html":[11,3,2],
-"functions_w.html":[11,3,0,22]
+"functions_vars.html":[11,3,2]
 };

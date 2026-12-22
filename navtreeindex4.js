@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"ordering_8hpp_source.html":[12,0,0,0,0,0,0,0,5,1,0,9],
+"orthogonal_8hpp.html":[12,0,0,0,0,0,0,0,0,1,0,0,3],
 "orthogonal_8hpp_source.html":[12,0,0,0,0,0,0,0,0,1,0,0,3],
 "pages.html":[],
 "quadpack_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,0,1],
@@ -114,6 +116,7 @@ var NAVTREEINDEX4 =
 "storage_2include_2numina_2determinant_8hpp.html#ab816f5930ca0e09bfbd7d01e66eaf196":[12,0,0,0,0,0,0,0,5,1,0,7,1],
 "storage_2include_2numina_2determinant_8hpp.html#ab816f5930ca0e09bfbd7d01e66eaf196a12e98854ab60e94b18af39ae0d03e90b":[12,0,0,0,0,0,0,0,5,1,0,7,1,1],
 "storage_2include_2numina_2determinant_8hpp.html#ab816f5930ca0e09bfbd7d01e66eaf196a396aaadf5b68408659143b238e7bc359":[12,0,0,0,0,0,0,0,5,1,0,7,1,0],
+"storage_2include_2numina_2determinant_8hpp.html#ab816f5930ca0e09bfbd7d01e66eaf196a9b89281a3b726abf00cdd5c79dfb30c0":[12,0,0,0,0,0,0,0,5,1,0,7,1,2],
 "storage_2include_2numina_2determinant_8hpp_source.html":[12,0,0,0,0,0,0,0,5,1,0,7],
 "stream__filter_8cpp.html":[12,0,0,0,0,0,0,0,4,1,4],
 "stream__filter_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[12,0,0,0,0,0,0,0,4,1,4,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "structnumina_1_1ode_1_1DenseOutput.html#ade00478d556fe0cc8a3e6bdfc891feb4":[11,0,0,4,0,0],
 "structnumina_1_1ode_1_1DenseOutput.html#af3851e68671fa082c94f44085ce037ad":[11,0,0,4,0,1],
 "structnumina_1_1ode_1_1Event.html":[11,0,0,4,1],
-"structnumina_1_1ode_1_1Event.html#a1dcc2f579bfa5e6cbf5e28e01c021bff":[11,0,0,4,1,2],
-"structnumina_1_1ode_1_1Event.html#a366f1fcdbbf38ee5226a48bca9000e49":[11,0,0,4,1,1],
-"structnumina_1_1ode_1_1Event.html#a5469c2251db27604154c6fa64eacaa5e":[11,0,0,4,1,0],
-"structnumina_1_1ode_1_1EventResult.html":[11,0,0,4,2]
+"structnumina_1_1ode_1_1Event.html#a1dcc2f579bfa5e6cbf5e28e01c021bff":[11,0,0,4,1,2]
 };

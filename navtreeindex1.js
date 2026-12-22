@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906":[11,0,0,2,16,1],
 "classnumina_1_1linalg_1_1UmfpackLU.html":[11,0,0,2,21],
 "classnumina_1_1linalg_1_1UmfpackLU.html#a03946e8edae59466c794d062df893f1f":[11,0,0,2,21,8],
 "classnumina_1_1linalg_1_1UmfpackLU.html#a40743579732d8f87c93f06729896fbef":[11,0,0,2,21,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "classnumina_1_1spectrum_1_1WorkspaceException.html":[11,0,0,6,13],
 "classnumina_1_1spectrum_1_1WorkspaceException.html#a0c13f14e86037de9bf69e81085e097d0":[11,0,0,6,13,0],
 "common_8hpp.html":[12,0,0,0,0,0,0,0,0,1,0,0,0],
-"common_8hpp_source.html":[12,0,0,0,0,0,0,0,0,1,0,0,0],
-"compare_8hpp.html":[12,0,0,0,0,0,0,0,5,1,0,4]
+"common_8hpp_source.html":[12,0,0,0,0,0,0,0,0,1,0,0,0]
 };
