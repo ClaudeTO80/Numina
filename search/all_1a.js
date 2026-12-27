@@ -8,5 +8,6 @@ var searchData=
   ['quadpack_2ehpp_5',['quadpack.hpp',['../quadpack_8hpp.html',1,'']]],
   ['quadrature_2ehpp_6',['quadrature.hpp',['../quadrature_8hpp.html',1,'']]],
   ['quadrature_3a_20numerical_20integration_7',['1D quadrature: Numerical Integration',['../quadrature_module.html',1,'']]],
-  ['quotient_5fminimum_5fdegree_8',['quotient_minimum_degree',['../ordering_8hpp.html#ae4c4a21946afa10b17a0195f81784c6b',1,'numina::matrix::ordering']]]
+  ['quantile_8',['quantile',['../descriptive_8hpp.html#ac8896e427da567c845ecf6b33306b48d',1,'numina::statistics']]],
+  ['quotient_5fminimum_5fdegree_9',['quotient_minimum_degree',['../ordering_8hpp.html#ae4c4a21946afa10b17a0195f81784c6b',1,'numina::matrix::ordering']]]
 ];

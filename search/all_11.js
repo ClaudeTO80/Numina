@@ -11,5 +11,6 @@ var searchData=
   ['heun_5feuler_5f2_5f1_8',['heun_euler_2_1',['../tableau_8hpp.html#adce1e1979eaf1050b95310a924d13f42',1,'numina::ode']]],
   ['highpass_9',['HighPass',['../filter_8hpp.html#a9b7aced6b46832a9ecb0063cb212f990ae9456dc865a19e434997ea20bb5373f6',1,'numina::spectrum']]],
   ['hmax_10',['hmax',['../structnumina_1_1ode_1_1Options.html#a6bc4fd4e68800c086a4437eb9add3a3c',1,'numina::ode::Options']]],
-  ['how_20a_20filter_20works_11',['How a filter works',['../spectrum_module.html#autotoc_md32',1,'']]]
+  ['how_20a_20filter_20works_11',['How a filter works',['../spectrum_module.html#autotoc_md32',1,'']]],
+  ['hpp_20tt_12',['hpp tt',['../statistics_module.html#autotoc_md51',1,'Covariance and correlation (&lt;tt&gt;correlation.hpp&lt;/tt&gt;)'],['../statistics_module.html#autotoc_md50',1,'Descriptive statistics (&lt;tt&gt;descriptive.hpp&lt;/tt&gt;)'],['../statistics_module.html#autotoc_md52',1,'Linear regression (&lt;tt&gt;regression.hpp&lt;/tt&gt;)'],['../statistics_module.html#autotoc_md53',1,'Normal distribution (&lt;tt&gt;distribution.hpp&lt;/tt&gt;)']]]
 ];

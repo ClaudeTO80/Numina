@@ -9,6 +9,7 @@ var searchData=
   ['sparsedirectreport_6',['SparseDirectReport',['../structnumina_1_1linalg_1_1SparseDirectReport.html',1,'numina::linalg']]],
   ['stats_7',['Stats',['../structnumina_1_1ode_1_1Stats.html',1,'numina::ode']]],
   ['streamfilter_8',['StreamFilter',['../classnumina_1_1spectrum_1_1StreamFilter.html',1,'numina::spectrum']]],
-  ['svd_9',['Svd',['../structnumina_1_1linalg_1_1Svd.html',1,'numina::linalg']]],
-  ['symmetriceigen_10',['SymmetricEigen',['../structnumina_1_1linalg_1_1SymmetricEigen.html',1,'numina::linalg']]]
+  ['summary_9',['Summary',['../structnumina_1_1statistics_1_1Summary.html',1,'numina::statistics']]],
+  ['svd_10',['Svd',['../structnumina_1_1linalg_1_1Svd.html',1,'numina::linalg']]],
+  ['symmetriceigen_11',['SymmetricEigen',['../structnumina_1_1linalg_1_1SymmetricEigen.html',1,'numina::linalg']]]
 ];

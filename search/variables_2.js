@@ -6,5 +6,6 @@ var searchData=
   ['col_3',['col',['../structnumina_1_1matrix_1_1Triplet.html#a888a13a84e6b1f19e3545368b915028d',1,'numina::matrix::Triplet']]],
   ['cols_4',['cols',['../structnumina_1_1matrix_1_1CompressedView.html#a4c9746edbf2e87d2da6a54173284b695',1,'numina::matrix::CompressedView']]],
   ['converged_5',['converged',['../structnumina_1_1linalg_1_1KrylovReport.html#af7095485199e75a35bcacfba889f2178',1,'numina::linalg::KrylovReport']]],
-  ['cubicspline_3c_20double_2c_20double_20_3e_6',['CubicSpline&lt; double, double &gt;',['../instantiations_8cpp.html#af941dca9a5ebf9927f6c57e1d56ec6cd',1,'numina::approxima']]]
+  ['count_6',['count',['../structnumina_1_1statistics_1_1Summary.html#abcb9229e78517d46219a48cdbfb76142',1,'numina::statistics::Summary::count'],['../structnumina_1_1statistics_1_1LinearFit.html#a2a25df400f53d420dce2723be831ed91',1,'numina::statistics::LinearFit::count']]],
+  ['cubicspline_3c_20double_2c_20double_20_3e_7',['CubicSpline&lt; double, double &gt;',['../instantiations_8cpp.html#af941dca9a5ebf9927f6c57e1d56ec6cd',1,'numina::approxima']]]
 ];

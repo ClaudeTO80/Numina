@@ -88,6 +88,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/interpolation/` | Interpolation and approximation module (from Approxima 0.12.0, namespace `numina::approxima`, compiled library `Approxima`, CMake option `NUMINA_BUILD_INTERPOLATION`). See [Numerical modules](#numerical-modules) |
 | `modules/ode/` | ODE module: explicit and implicit Runge-Kutta, Radau IIA, dense output and events (namespace `numina::ode`, headers in `modules/ode/include/numina/ode/`, interface target `Numina::ode`, CMake option `NUMINA_BUILD_ODE`). See [Numerical modules](#numerical-modules) |
 | `modules/quadrature/` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals (namespace `numina::quadrature`, headers in `modules/quadrature/include/numina/quadrature/`, interface target `Numina::quadrature`, CMake option `NUMINA_BUILD_QUADRATURE`). See [Numerical modules](#numerical-modules) |
+| `modules/statistics/` | Statistics module: descriptive statistics (mean, variance, quantiles, skewness, kurtosis), covariance and Pearson correlation, least squares line with standard errors, normal distribution (namespace `numina::statistics`, headers in `modules/statistics/include/numina/statistics/`, interface target `Numina::statistics`, CMake option `NUMINA_BUILD_STATISTICS`). See [Statistics](#statistics) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
 | `modules/quadrature/include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
 | `modules/storage/include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
@@ -119,6 +120,7 @@ Spectrum++, whose history is not carried over into this repository.
 | LinAlg | `numina::linalg::`, `numina/backend/` | `Numina::linalg` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_LINALG`, `NUMINA_BUILD_DENSE_OPS_TESTS`, `NUMINA_BUILD_SPECTRA_TESTS`, `NUMINA_BUILD_SPARSE_DIRECT_TESTS`, `NUMINA_BUILD_DETERMINANT_TESTS`, `NUMINA_BUILD_BACKEND_TESTS`, `NUMINA_BUILD_PROTOTYPES` |
 | ODE | `numina::ode::`, `numina/ode/` | `Numina::ode` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_ODE`, `NUMINA_ODE_BUILD_TESTS`, `NUMINA_EXPRTK`, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
 | Quadrature | `numina::quadrature::`, `numina/quadrature/` | `Numina::quadrature` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_QUADRATURE`, `NUMINA_QUADRATURE_BUILD_TESTS`, `NUMINA_QUADPACK` |
+| Statistics | `numina::statistics::`, `numina/statistics/` | `Numina::statistics` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_STATISTICS`, `NUMINA_STATISTICS_BUILD_TESTS` |
 
 Namespaces: everything is under `numina`. The storage module is `numina::matrix`
 (`DenseMatrix`, `CompressedMatrix`, `Arena`, `numina::matrix::ordering`), the linear
@@ -417,6 +419,8 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_QUADRATURE` | `ON` | Quadrature module (`modules/quadrature`): exposes `Numina::quadrature` and builds its tests |
 | `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
+| `NUMINA_BUILD_STATISTICS` | `ON` | Statistics module (`modules/statistics`): exposes `Numina::statistics` and builds its tests |
+| `NUMINA_STATISTICS_BUILD_TESTS` | `ON` | Tests of the statistics module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_BUILD_ODE_SPARSE_TESTS` | `OFF` | Sparse SDIRK tests with UMFPACK (`numina_ode_sparse`, in `modules/ode`, requires `NUMINA_SUITESPARSE_DIR`) |
 | `NUMINA_EXPRTK` | `OFF` | ExprTk (MIT, fetched to the shared `3rdParty/exprtk` by `scripts/fetch-3rdparty.sh`), exposed to every module as the target `Numina::exprtk` by `cmake/NuminaExprTk.cmake`. Used by the text-equation ODE tests (`numina_ode_expression`). The rest of the build has no dependency |
 
@@ -640,6 +644,33 @@ within a step.
   convergence refresh, sparse driver) were verified with g++ 13 and SuiteSparse
   7.6.1 under AddressSanitizer and UBSan: 73 (implicit), 13 (sparse) and 66
   (explicit) checks. clang 20 with libc++ 20 has not been rerun on those changes.
+
+## Statistics
+
+Module `modules/statistics` (namespace `numina::statistics`, header-only). Every function
+takes the sample as `std::span<const double>`, leaves it unchanged and returns
+`std::expected<T, numina::Error>`. Sums use Neumaier compensated summation, and variances use
+the two-pass algorithm, so a large common offset does not cancel the spread.
+
+- `statistics/descriptive.hpp`: `mean`, `variance` and `standard_deviation` (`Normalization::sample`, divisor n - 1, or `population`, divisor n), `quantile` (linear interpolation, NumPy default, R type 7), `median`, `skewness` and `excess_kurtosis` (moment estimators, optional small-sample correction), `describe` (count, mean, variance, standard deviation, min, max, median).
+- `statistics/correlation.hpp`: `covariance` and `pearson_correlation` (clamped to [-1, 1]).
+- `statistics/regression.hpp`: `linear_fit`, simple least squares with `slope`, `intercept`, `r_squared`, the standard errors of slope and intercept, and the residual standard deviation.
+- `statistics/distribution.hpp`: `normal_pdf`, `normal_cdf` (built on `std::erfc`) and `normal_quantile` (bisection on the cumulative function, no tabulated coefficients).
+
+Errors: `empty_sample`, `insufficient_samples`, `degenerate_sample` (zero variance, so a correlation or a slope is undefined), `non_finite_input`, `dimension_mismatch` and `invalid_option` (for example a probability outside [0, 1]). The four new codes were added to the shared `numina::Error` enum in `modules/storage/include/numina/error.hpp`.
+
+### Verified status
+
+- `modules/statistics/tests/test_statistics.cpp`: **240/240** checks with g++ 13 under ASan and UBSan, also with `-Werror`. The reference values come from NumPy 2.5 and SciPy 1.18 (`mean`, `var`, `std`, `median`, `quantile`, `skew`, `kurtosis`, `cov`, `pearsonr`, `linregress`, `norm.cdf`, `norm.pdf`, `norm.ppf`), written with 17 significant digits in the test.
+- The module builds and passes `ctest` through its own CMake project, with a stub `numina` target (the full storage build needs `std::mdspan`, which libstdc++ 13 does not provide).
+- A deliberately altered reference value makes the test fail, so the comparison is not vacuous.
+- Not verified here: clang 20 + libc++ 20 (the repository toolchain; the sandbox only has clang 18 without a usable C++23 standard library), the full top-level CMake build, Doxygen, and Windows.
+
+### Limitations
+
+- The regression is simple (one predictor) and assumes the usual linear-model hypotheses. It gives no p-values and no confidence intervals.
+- `normal_quantile` is accurate for p away from 1; near 1 the result is limited by how precisely p is stored.
+- `quantile` sorts a copy of the sample, O(n log n) per call. `describe` sorts once for the median and min/max.
 
 ## Known limitations
 

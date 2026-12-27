@@ -10,7 +10,7 @@ var indexSectionsWithContent =
   7: "abcdefghiklmnopqrstuvwz",
   8: "co",
   9: "acefilns",
-  10: "1abcdfilmnoqst",
+  10: "1abcdfilmnoqrst",
   11: "@n"
 };
 

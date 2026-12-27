@@ -15,6 +15,6 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina"
   }
   }
   dir_eeba9a9f5df863b0f9c69f6e7b7f87a4 [label="quadrature", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_eeba9a9f5df863b0f9c69f6e7b7f87a4.html",tooltip=""];
-  dir_23fb43d050704024c3f9337c4b8c72f0->dir_0656e4c1377449d1dca9aea2aa0bd3bb [headlabel="1", labeldistance=1.5 headhref="dir_000040_000003.html" href="dir_000040_000003.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_0656e4c1377449d1dca9aea2aa0bd3bb->dir_eeba9a9f5df863b0f9c69f6e7b7f87a4 [headlabel="1", labeldistance=1.5 headhref="dir_000003_000046.html" href="dir_000003_000046.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_23fb43d050704024c3f9337c4b8c72f0->dir_0656e4c1377449d1dca9aea2aa0bd3bb [headlabel="1", labeldistance=1.5 headhref="dir_000042_000003.html" href="dir_000042_000003.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_0656e4c1377449d1dca9aea2aa0bd3bb->dir_eeba9a9f5df863b0f9c69f6e7b7f87a4 [headlabel="1", labeldistance=1.5 headhref="dir_000003_000048.html" href="dir_000003_000048.html" color="steelblue1" fontcolor="steelblue1"];
 }

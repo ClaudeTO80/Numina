@@ -9,5 +9,6 @@ var searchData=
   ['less_5fequal_6',['less_equal',['../compare_8hpp.html#a38ba53c0754b099f67f63d49dd0dd96e',1,'numina::matrix::less_equal(const DenseMatrix&lt; T &gt; &amp;a, const DenseMatrix&lt; T &gt; &amp;b)'],['../sparse__compare_8hpp.html#a8c36b9e450b30ed984a782857492a933',1,'numina::matrix::less_equal(const CompressedMatrix&lt; T, I, M &gt; &amp;a, const CompressedMatrix&lt; T, I, M &gt; &amp;b)']]],
   ['level_7',['level',['../classnumina_1_1approxima_1_1MinimaxPolynomial.html#a6d88b75ca3b73d2e21caf631dac8e141',1,'numina::approxima::MinimaxPolynomial']]],
   ['line_5felems_8',['line_elems',['../dense__matrix_8hpp.html#a5838957c05632b8837442950df373374',1,'numina::matrix']]],
-  ['linearinterpolator_9',['LinearInterpolator',['../classnumina_1_1approxima_1_1LinearInterpolator.html#ae8581e798b962e3aceafecc4ad484d7b',1,'numina::approxima::LinearInterpolator']]]
+  ['linear_5ffit_9',['linear_fit',['../regression_8hpp.html#a2038895a83fdb81bfbcb6c14ec14d993',1,'numina::statistics']]],
+  ['linearinterpolator_10',['LinearInterpolator',['../classnumina_1_1approxima_1_1LinearInterpolator.html#ae8581e798b962e3aceafecc4ad484d7b',1,'numina::approxima::LinearInterpolator']]]
 ];

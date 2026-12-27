@@ -102,6 +102,10 @@ var annotated_dup =
         [ "StreamFilter", "classnumina_1_1spectrum_1_1StreamFilter.html", "classnumina_1_1spectrum_1_1StreamFilter" ],
         [ "Workspace", "classnumina_1_1spectrum_1_1Workspace.html", "classnumina_1_1spectrum_1_1Workspace" ],
         [ "WorkspaceException", "classnumina_1_1spectrum_1_1WorkspaceException.html", "classnumina_1_1spectrum_1_1WorkspaceException" ]
+      ] ],
+      [ "statistics", null, [
+        [ "LinearFit", "structnumina_1_1statistics_1_1LinearFit.html", "structnumina_1_1statistics_1_1LinearFit" ],
+        [ "Summary", "structnumina_1_1statistics_1_1Summary.html", "structnumina_1_1statistics_1_1Summary" ]
       ] ]
     ] ],
     [ "numina_qp_ctx", "structnumina__qp__ctx.html", "structnumina__qp__ctx" ],

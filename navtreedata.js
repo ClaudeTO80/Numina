@@ -72,17 +72,17 @@ var NAVTREE =
       [ "Repository layout", "spectrum_module.html#autotoc_md34", null ],
       [ "External references", "spectrum_module.html#autotoc_md35", null ],
       [ "Algorithms and Their Cost", "algorithms.html", [
-        [ "1. The definition", "algorithms.html#autotoc_md50", null ],
-        [ "2. Algorithm selection", "algorithms.html#autotoc_md51", null ],
-        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md52", null ],
-        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md53", null ],
-        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md54", null ],
-        [ "6. Real input", "algorithms.html#autotoc_md55", null ],
-        [ "7. Normalization and round trip", "algorithms.html#autotoc_md56", null ],
-        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md57", null ],
-        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md58", null ],
-        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md59", null ],
-        [ "11. Costs and reuse", "algorithms.html#autotoc_md60", null ]
+        [ "1. The definition", "algorithms.html#autotoc_md55", null ],
+        [ "2. Algorithm selection", "algorithms.html#autotoc_md56", null ],
+        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md57", null ],
+        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md58", null ],
+        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md59", null ],
+        [ "6. Real input", "algorithms.html#autotoc_md60", null ],
+        [ "7. Normalization and round trip", "algorithms.html#autotoc_md61", null ],
+        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md62", null ],
+        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md63", null ],
+        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md64", null ],
+        [ "11. Costs and reuse", "algorithms.html#autotoc_md65", null ]
       ] ]
     ] ],
     [ "ODE integrators: Numerical Solvers", "ode_module.html", [
@@ -102,6 +102,13 @@ var NAVTREE =
       [ "Infinite intervals", "quadrature_module.html#autotoc_md47", null ],
       [ "Backends and accuracy", "quadrature_module.html#autotoc_md48", null ],
       [ "Limits", "quadrature_module.html#autotoc_md49", null ]
+    ] ],
+    [ "Statistics: Descriptive Statistics and Regression", "statistics_module.html", [
+      [ "Descriptive statistics (<tt>descriptive.hpp</tt>)", "statistics_module.html#autotoc_md50", null ],
+      [ "Covariance and correlation (<tt>correlation.hpp</tt>)", "statistics_module.html#autotoc_md51", null ],
+      [ "Linear regression (<tt>regression.hpp</tt>)", "statistics_module.html#autotoc_md52", null ],
+      [ "Normal distribution (<tt>distribution.hpp</tt>)", "statistics_module.html#autotoc_md53", null ],
+      [ "Errors", "statistics_module.html#autotoc_md54", null ]
     ] ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
@@ -134,10 +141,10 @@ var NAVTREEINDEX =
 "adaptive_8hpp.html",
 "classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906",
 "compare_8hpp.html",
-"functions_w.html",
-"ordering_8hpp_source.html",
-"structnumina_1_1ode_1_1Event.html#a366f1fcdbbf38ee5226a48bca9000e49",
-"test__extensions_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4"
+"functions_func_o.html",
+"numinterp_8hpp_source.html",
+"structnumina_1_1linalg_1_1PivotedLeastSquares.html",
+"test__core_8cpp.html#a3d324ef081b6cdffe306b0a62beb4fa8"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

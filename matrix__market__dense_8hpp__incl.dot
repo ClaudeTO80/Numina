@@ -41,7 +41,7 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/io/matri
   Node16 -> Node17 [id="edge19_Node000016_Node000017",color="steelblue1",style="solid",tooltip=" "];
   Node17 [id="Node000017",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node1 -> Node18 [id="edge20_Node000001_Node000018",color="steelblue1",style="solid",tooltip=" "];
-  Node18 [id="Node000018",label="numina/io/detail.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$detail_8hpp.html",tooltip="Shared helpers for the Matrix Market and Harwell-Boeing readers and writers."];
+  Node18 [id="Node000018",label="numina/io/detail.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2io_2detail_8hpp.html",tooltip="Shared helpers for the Matrix Market and Harwell-Boeing readers and writers."];
   Node18 -> Node16 [id="edge21_Node000018_Node000016",color="steelblue1",style="solid",tooltip=" "];
   Node18 -> Node19 [id="edge22_Node000018_Node000019",color="steelblue1",style="solid",tooltip=" "];
   Node19 [id="Node000019",label="numina/io/io_error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$io__error_8hpp.html",tooltip="Error reporting for the Numina file readers and writers."];

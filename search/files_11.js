@@ -38,9 +38,10 @@ var searchData=
   ['test_5fsparse_5fcompare_2ecpp_35',['test_sparse_compare.cpp',['../test__sparse__compare_8cpp.html',1,'']]],
   ['test_5fsparse_5fdirect_2ecpp_36',['test_sparse_direct.cpp',['../test__sparse__direct_8cpp.html',1,'']]],
   ['test_5fspectra_2ecpp_37',['test_spectra.cpp',['../test__spectra_8cpp.html',1,'']]],
-  ['test_5fstorage_2ecpp_38',['test_storage.cpp',['../test__storage_8cpp.html',1,'']]],
-  ['test_5fstress_2ecpp_39',['test_stress.cpp',['../test__stress_8cpp.html',1,'']]],
-  ['test_5fwhere_2ecpp_40',['test_where.cpp',['../test__where_8cpp.html',1,'']]],
-  ['test_5fwhere_5fexpr_2ecpp_41',['test_where_expr.cpp',['../test__where__expr_8cpp.html',1,'']]],
-  ['types_2ehpp_42',['types.hpp',['../types_8hpp.html',1,'']]]
+  ['test_5fstatistics_2ecpp_38',['test_statistics.cpp',['../test__statistics_8cpp.html',1,'']]],
+  ['test_5fstorage_2ecpp_39',['test_storage.cpp',['../test__storage_8cpp.html',1,'']]],
+  ['test_5fstress_2ecpp_40',['test_stress.cpp',['../test__stress_8cpp.html',1,'']]],
+  ['test_5fwhere_2ecpp_41',['test_where.cpp',['../test__where_8cpp.html',1,'']]],
+  ['test_5fwhere_5fexpr_2ecpp_42',['test_where_expr.cpp',['../test__where__expr_8cpp.html',1,'']]],
+  ['types_2ehpp_43',['types.hpp',['../types_8hpp.html',1,'']]]
 ];

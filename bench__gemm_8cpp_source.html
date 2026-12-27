@@ -218,7 +218,7 @@ $(document).ready(function(){initNavTree('bench__gemm_8cpp_source.html',''); ini
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        t_numina_all.push_back(t_n);</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        ratios.push_back(t_n / t_r);</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    }</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">auto</span> median = [](std::vector&lt;double&gt; v) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">auto</span> <a class="code hl_function" href="descriptive_8hpp.html#a368ba87afc94f2da78a4b1e82c4d289e">median</a> = [](std::vector&lt;double&gt; v) {</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        std::sort(v.begin(), v.end());</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">return</span> v[v.size() / 2];</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    };</div>
@@ -226,7 +226,7 @@ $(document).ready(function(){initNavTree('bench__gemm_8cpp_source.html',''); ini
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> flops = 2.0 * <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(n) * n * n;</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> t_raw = *std::min_element(t_raw_all.begin(), t_raw_all.end());</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> t_numina = *std::min_element(t_numina_all.begin(), t_numina_all.end());</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> overhead_pct = (median(ratios) - 1.0) * 100.0;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> overhead_pct = (<a class="code hl_function" href="descriptive_8hpp.html#a368ba87afc94f2da78a4b1e82c4d289e">median</a>(ratios) - 1.0) * 100.0;</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    std::printf(<span class="stringliteral">&quot;n=%5zu  lda=%5zu  raw=%7.2f GFLOPS  numina=%7.2f GFLOPS  &quot;</span></div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                <span class="stringliteral">&quot;overhead(median)=%+6.2f%%  max_diff=%.2e\n&quot;</span>,</div>
@@ -258,6 +258,7 @@ $(document).ready(function(){initNavTree('bench__gemm_8cpp_source.html',''); ini
 <div class="ttc" id="aclassnumina_1_1matrix_1_1DenseMatrix_html_ae6e5807b7f492c67658706a1c99ef602"><div class="ttname"><a href="classnumina_1_1matrix_1_1DenseMatrix.html#ae6e5807b7f492c67658706a1c99ef602">numina::matrix::DenseMatrix::rows</a></div><div class="ttdeci">std::size_t rows() const noexcept</div><div class="ttdoc">Number of rows of the active area, as set by the last resize() or trim_to().</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00290">dense_matrix.hpp:290</a></div></div>
 <div class="ttc" id="adense__matrix_8hpp_html"><div class="ttname"><a href="dense__matrix_8hpp.html">dense_matrix.hpp</a></div><div class="ttdoc">Move-only, column-major dense matrix with padded leading dimension.</div></div>
 <div class="ttc" id="adense__matrix_8hpp_html_ac4700f4a627cc5c28d4716618d4c9a9d"><div class="ttname"><a href="dense__matrix_8hpp.html#ac4700f4a627cc5c28d4716618d4c9a9d">numina::matrix::blas_int</a></div><div class="ttdeci">std::int32_t blas_int</div><div class="ttdoc">Integer type used by the BLAS/LAPACK ABI.</div><div class="ttdef"><b>Definition</b> <a href="dense__matrix_8hpp_source.html#l00043">dense_matrix.hpp:43</a></div></div>
+<div class="ttc" id="adescriptive_8hpp_html_a368ba87afc94f2da78a4b1e82c4d289e"><div class="ttname"><a href="descriptive_8hpp.html#a368ba87afc94f2da78a4b1e82c4d289e">numina::statistics::median</a></div><div class="ttdeci">std::expected&lt; double, Error &gt; median(std::span&lt; const double &gt; x)</div><div class="ttdoc">Median of a sample, the 0.5 quantile().</div><div class="ttdef"><b>Definition</b> <a href="descriptive_8hpp_source.html#l00177">descriptive.hpp:177</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- Numina footer: repository and licence links. Generated by Doxygen from HTML_FOOTER. -->
@@ -269,7 +270,7 @@ $(document).ready(function(){initNavTree('bench__gemm_8cpp_source.html',''); ini
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 14:03:38</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

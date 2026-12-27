@@ -140,11 +140,11 @@ $(document).ready(function(){initNavTree('test__sparse__arith_8cpp_source.html',
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>SparseMatrixCSR&lt;double&gt; sample() {</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">// 3x4 with 5 entries: (0,0)=1 (0,2)=3 (1,1)=3 (2,0)=4 (2,3)=5</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">const</span> std::vector&lt;Trip&gt; t = {{0, 0, 1.0}, {0, 2, 3.0}, {1, 1, 3.0}, {2, 0, 4.0}, {2, 3, 5.0}};</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> SparseMatrixCSR&lt;double&gt;::from_triplets(3, 4, t).<a class="code hl_variable" href="structnumina_1_1matrix_1_1Triplet.html#a485cefa8713ccc811fd0ed18e3ac1a1e">value</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> SparseMatrixCSR&lt;double&gt;::from_triplets(3, 4, t).value();</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">void</span> test_scalar_product_keeps_pattern() {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">auto</span> A = sample();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">auto</span> A = <a class="code hl_enumvalue" href="descriptive_8hpp.html#a50af514f05e556ddcfff9ea66da30cdda5e8ff9bf55ba3508199d22e984129be6">sample</a>();</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">auto</span> B = A * 2.0;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(B.rows() == 3 &amp;&amp; B.cols() == 4 &amp;&amp; B.nnz() == 5);</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(B.shares_topology_with(A));</div>
@@ -155,7 +155,7 @@ $(document).ready(function(){initNavTree('test__sparse__arith_8cpp_source.html',
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> test_left_scalar_and_compound() {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">auto</span> A = sample();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">auto</span> A = <a class="code hl_enumvalue" href="descriptive_8hpp.html#a50af514f05e556ddcfff9ea66da30cdda5e8ff9bf55ba3508199d22e984129be6">sample</a>();</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">auto</span> B = 3.0 * A;</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(B.values()[2] == 9.0);</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> <span class="keywordtype">double</span>* before = A.values();</div>
@@ -168,7 +168,7 @@ $(document).ready(function(){initNavTree('test__sparse__arith_8cpp_source.html',
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> test_scaling_by_zero_keeps_entries() {</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">// Stored zeros stay in the pattern: scaling does not drop entries.</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">auto</span> Z = sample() * 0.0;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">auto</span> Z = <a class="code hl_enumvalue" href="descriptive_8hpp.html#a50af514f05e556ddcfff9ea66da30cdda5e8ff9bf55ba3508199d22e984129be6">sample</a>() * 0.0;</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(Z.nnz() == 5);</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(Z.values()[0] == 0.0);</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_define" href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a>(Z.validate().has_value());</div>
@@ -195,10 +195,10 @@ $(document).ready(function(){initNavTree('test__sparse__arith_8cpp_source.html',
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
 </div>
 <div class="ttc" id="aclassnumina_1_1matrix_1_1CompressedMatrix_html"><div class="ttname"><a href="classnumina_1_1matrix_1_1CompressedMatrix.html">numina::matrix::CompressedMatrix</a></div><div class="ttdoc">Owning compressed sparse matrix: a shared pattern plus its own values.</div><div class="ttdef"><b>Definition</b> <a href="sparse__matrix_8hpp_source.html#l00205">sparse_matrix.hpp:205</a></div></div>
+<div class="ttc" id="adescriptive_8hpp_html_a50af514f05e556ddcfff9ea66da30cdda5e8ff9bf55ba3508199d22e984129be6"><div class="ttname"><a href="descriptive_8hpp.html#a50af514f05e556ddcfff9ea66da30cdda5e8ff9bf55ba3508199d22e984129be6">numina::statistics::Normalization::sample</a></div><div class="ttdeci">@ sample</div><div class="ttdoc">Divide by n - 1 (unbiased estimate from a sample). Needs n &gt;= 2.</div></div>
 <div class="ttc" id="asparse__arith_8hpp_html"><div class="ttname"><a href="sparse__arith_8hpp.html">sparse_arith.hpp</a></div><div class="ttdoc">Scalar operators for matrix::CompressedMatrix. No BLAS, no external dependency.</div></div>
 <div class="ttc" id="asparse__matrix_8hpp_html"><div class="ttname"><a href="sparse__matrix_8hpp.html">sparse_matrix.hpp</a></div><div class="ttdoc">Compressed sparse matrices (CSR and CSC) with 64-byte aligned storage.</div></div>
 <div class="ttc" id="astructnumina_1_1matrix_1_1Triplet_html"><div class="ttname"><a href="structnumina_1_1matrix_1_1Triplet.html">numina::matrix::Triplet</a></div><div class="ttdoc">A single nonzero entry, used for assembly.</div><div class="ttdef"><b>Definition</b> <a href="sparse__matrix_8hpp_source.html#l00071">sparse_matrix.hpp:71</a></div></div>
-<div class="ttc" id="astructnumina_1_1matrix_1_1Triplet_html_a485cefa8713ccc811fd0ed18e3ac1a1e"><div class="ttname"><a href="structnumina_1_1matrix_1_1Triplet.html#a485cefa8713ccc811fd0ed18e3ac1a1e">numina::matrix::Triplet::value</a></div><div class="ttdeci">T value</div><div class="ttdoc">Value of the entry. Triplets with the same position are summed during assembly.</div><div class="ttdef"><b>Definition</b> <a href="sparse__matrix_8hpp_source.html#l00077">sparse_matrix.hpp:77</a></div></div>
 <div class="ttc" id="atest__sparse__arith_8cpp_html_aba1590ff86288c886c47dc8a27b30467"><div class="ttname"><a href="test__sparse__arith_8cpp.html#aba1590ff86288c886c47dc8a27b30467">CHECK</a></div><div class="ttdeci">#define CHECK(cond)</div><div class="ttdoc">Records a failed check with its location; the test continues.</div><div class="ttdef"><b>Definition</b> <a href="test__sparse__arith_8cpp_source.html#l00017">test_sparse_arith.cpp:17</a></div></div>
 <div class="ttc" id="atest__sparse__arith_8cpp_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="test__sparse__arith_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdoc">Entry point: runs the sparse matrix arithmetic test cases of this file.</div><div class="ttdef"><b>Definition</b> <a href="test__sparse__arith_8cpp_source.html#l00079">test_sparse_arith.cpp:79</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -212,7 +212,7 @@ $(document).ready(function(){initNavTree('test__sparse__arith_8cpp_source.html',
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Tue Dec 22 2026 14:03:39</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

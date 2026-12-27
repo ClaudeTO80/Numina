@@ -20,17 +20,17 @@ digraph "/home/runner/work/Numina/Numina/modules/interpolation/include/approxima
   }
   }
   dir_518af501a89a9981bb87cd3cdf65c433->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="13", labeldistance=1.5 headhref="dir_000000_000008.html" href="dir_000000_000008.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_518af501a89a9981bb87cd3cdf65c433->dir_d8c5c9b9b540b8a57b8f3b91444bbeff [headlabel="1", labeldistance=1.5 headhref="dir_000000_000033.html" href="dir_000000_000033.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_518af501a89a9981bb87cd3cdf65c433->dir_d8c5c9b9b540b8a57b8f3b91444bbeff [headlabel="1", labeldistance=1.5 headhref="dir_000000_000034.html" href="dir_000000_000034.html" color="steelblue1" fontcolor="steelblue1"];
   dir_518af501a89a9981bb87cd3cdf65c433->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="27", labeldistance=1.5 headhref="dir_000000_000006.html" href="dir_000000_000006.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_518af501a89a9981bb87cd3cdf65c433->dir_ee29bb059184d34f4db26d0d08b5e1e8 [headlabel="7", labeldistance=1.5 headhref="dir_000000_000025.html" href="dir_000000_000025.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_518af501a89a9981bb87cd3cdf65c433->dir_ee29bb059184d34f4db26d0d08b5e1e8 [headlabel="7", labeldistance=1.5 headhref="dir_000000_000026.html" href="dir_000000_000026.html" color="steelblue1" fontcolor="steelblue1"];
   dir_518af501a89a9981bb87cd3cdf65c433->dir_f68d21838f492828301ea934ec761e17 [headlabel="4", labeldistance=1.5 headhref="dir_000000_000001.html" href="dir_000000_000001.html" color="steelblue1" fontcolor="steelblue1"];
   dir_f68d21838f492828301ea934ec761e17->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="4", labeldistance=1.5 headhref="dir_000001_000008.html" href="dir_000001_000008.html" color="steelblue1" fontcolor="steelblue1"];
   dir_f68d21838f492828301ea934ec761e17->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="10", labeldistance=1.5 headhref="dir_000001_000006.html" href="dir_000001_000006.html" color="steelblue1" fontcolor="steelblue1"];
   dir_490be430551f506cbe8bfcd432a9b5b7->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="4", labeldistance=1.5 headhref="dir_000008_000006.html" href="dir_000008_000006.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="6", labeldistance=1.5 headhref="dir_000025_000008.html" href="dir_000025_000008.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="8", labeldistance=1.5 headhref="dir_000025_000006.html" href="dir_000025_000006.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_e5cf44fdc1b6527c30dc7b4280694299 [headlabel="2", labeldistance=1.5 headhref="dir_000025_000049.html" href="dir_000025_000049.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_efacf874f7ce7966ee804438cdb23868 [headlabel="1", labeldistance=1.5 headhref="dir_000025_000028.html" href="dir_000025_000028.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_d8c5c9b9b540b8a57b8f3b91444bbeff->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="1", labeldistance=1.5 headhref="dir_000033_000008.html" href="dir_000033_000008.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_d8c5c9b9b540b8a57b8f3b91444bbeff->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="1", labeldistance=1.5 headhref="dir_000033_000006.html" href="dir_000033_000006.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="6", labeldistance=1.5 headhref="dir_000026_000008.html" href="dir_000026_000008.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="8", labeldistance=1.5 headhref="dir_000026_000006.html" href="dir_000026_000006.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_e5cf44fdc1b6527c30dc7b4280694299 [headlabel="2", labeldistance=1.5 headhref="dir_000026_000051.html" href="dir_000026_000051.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_ee29bb059184d34f4db26d0d08b5e1e8->dir_efacf874f7ce7966ee804438cdb23868 [headlabel="1", labeldistance=1.5 headhref="dir_000026_000029.html" href="dir_000026_000029.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_d8c5c9b9b540b8a57b8f3b91444bbeff->dir_490be430551f506cbe8bfcd432a9b5b7 [headlabel="1", labeldistance=1.5 headhref="dir_000034_000008.html" href="dir_000034_000008.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_d8c5c9b9b540b8a57b8f3b91444bbeff->dir_e50535494d38d4b864b60fd32a4af6be [headlabel="1", labeldistance=1.5 headhref="dir_000034_000006.html" href="dir_000034_000006.html" color="steelblue1" fontcolor="steelblue1"];
 }

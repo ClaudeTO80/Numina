@@ -10,9 +10,11 @@ var searchData=
   ['max_5freal_5ferror_7',['max_real_error',['../test__core_8cpp.html#a8a3d210b2bdf3339f5a6e9c55478b3f7',1,'test_core.cpp']]],
   ['max_5fresidual_8',['max_residual',['../classnumina_1_1approxima_1_1OrthogonalPolynomialApproximation.html#a431881c02e6a14e846e38b0fb3192d1a',1,'numina::approxima::OrthogonalPolynomialApproximation::max_residual()'],['../classnumina_1_1approxima_1_1LeastSquaresPolynomial.html#a597c6713ac25a484738bfce6b4f63b21',1,'numina::approxima::LeastSquaresPolynomial::max_residual()']]],
   ['max_5fsize_9',['max_size',['../classnumina_1_1matrix_1_1AlignedAllocator.html#a530eea4f53c8a185a7783c16af77c57f',1,'numina::matrix::AlignedAllocator']]],
-  ['minimum_5fdegree_5forder_10',['minimum_degree_order',['../ordering_8hpp.html#ac76b632beb4047725df0bc72860ad6a0',1,'numina::matrix']]],
-  ['minor_5fdim_11',['minor_dim',['../classnumina_1_1matrix_1_1Topology.html#a4945361389d0d6e80e8bf67acb66324e',1,'numina::matrix::Topology']]],
-  ['minor_5fidx_12',['minor_idx',['../classnumina_1_1matrix_1_1Topology.html#ab7a2e2b8d9c9e3cbf99d5b12d54fa88a',1,'numina::matrix::Topology::minor_idx()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a4762607dcdf70dabfdfde065a983b9bd',1,'numina::matrix::CompressedMatrix::minor_idx()']]],
-  ['multilinearinterpolator_13',['MultilinearInterpolator',['../classnumina_1_1approxima_1_1MultilinearInterpolator.html#a5e55f7f2bd78fe7568f6dd681e914472',1,'numina::approxima::MultilinearInterpolator']]],
-  ['multiply_14',['multiply',['../structnumina_1_1linalg_1_1Determinant.html#ab0e97082635462bac79b6dad80edcf28',1,'numina::linalg::Determinant']]]
+  ['mean_10',['mean',['../descriptive_8hpp.html#af41d4b0bd1e1a9efecbdafbf99efc8ad',1,'numina::statistics']]],
+  ['median_11',['median',['../descriptive_8hpp.html#a368ba87afc94f2da78a4b1e82c4d289e',1,'numina::statistics']]],
+  ['minimum_5fdegree_5forder_12',['minimum_degree_order',['../ordering_8hpp.html#ac76b632beb4047725df0bc72860ad6a0',1,'numina::matrix']]],
+  ['minor_5fdim_13',['minor_dim',['../classnumina_1_1matrix_1_1Topology.html#a4945361389d0d6e80e8bf67acb66324e',1,'numina::matrix::Topology']]],
+  ['minor_5fidx_14',['minor_idx',['../classnumina_1_1matrix_1_1Topology.html#ab7a2e2b8d9c9e3cbf99d5b12d54fa88a',1,'numina::matrix::Topology::minor_idx()'],['../classnumina_1_1matrix_1_1CompressedMatrix.html#a4762607dcdf70dabfdfde065a983b9bd',1,'numina::matrix::CompressedMatrix::minor_idx()']]],
+  ['multilinearinterpolator_15',['MultilinearInterpolator',['../classnumina_1_1approxima_1_1MultilinearInterpolator.html#a5e55f7f2bd78fe7568f6dd681e914472',1,'numina::approxima::MultilinearInterpolator']]],
+  ['multiply_16',['multiply',['../structnumina_1_1linalg_1_1Determinant.html#ab0e97082635462bac79b6dad80edcf28',1,'numina::linalg::Determinant']]]
 ];

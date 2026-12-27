@@ -35,7 +35,7 @@ var searchData=
   ['block_32',['block',['../dense__arith_8hpp.html#a41c65020397b01a0a69296dab7a8e753',1,'numina::matrix::block(const DenseMatrix&lt; T &gt; &amp;a, std::size_t i0, std::size_t j0, std::size_t m, std::size_t n)'],['../dense__arith_8hpp.html#a905a40f6b05fecf880e2b70d3c88f25b',1,'numina::matrix::block(DenseMatrix&lt; T &gt; &amp;a, std::size_t i0, std::size_t j0, std::size_t m, std::size_t n)']]],
   ['block_5fsize_33',['block_size',['../classnumina_1_1spectrum_1_1StreamFilter.html#ade452ed67838d1d210ebdace8fdcee12',1,'numina::spectrum::StreamFilter']]],
   ['bluestein_34',['Bluestein',['../types_8hpp.html#aeaf254fa2fda6942ff116c6a0d754656a74caa1ec95724ddd71aff07603ef9e84',1,'numina::spectrum']]],
-  ['bluestein_20chirp_20z_35',['5. Bluestein (chirp-z)',['../algorithms.html#autotoc_md54',1,'']]],
+  ['bluestein_20chirp_20z_35',['5. Bluestein (chirp-z)',['../algorithms.html#autotoc_md59',1,'']]],
   ['bogacki_5fshampine_5f3_5f2_36',['bogacki_shampine_3_2',['../tableau_8hpp.html#ae4d44a41a527443c44b07309cf05a284',1,'numina::ode']]],
   ['boundary_37',['boundary',['../classnumina_1_1approxima_1_1CubicSpline.html#acc9ed7b6811f7a4d2d26b7825a0f7453',1,'numina::approxima::CubicSpline']]],
   ['build_20and_20test_38',['Build and test',['../index.html#autotoc_md14',1,'']]],
