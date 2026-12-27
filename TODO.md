@@ -78,6 +78,33 @@ Nessuna voce è implementata. Il percorso previsto è il method of lines: lo spa
 - [ ] Test di convergenza spaziale su un problema con soluzione esatta (per esempio il calore con soluzione gaussiana), con ordine misurato
 - [ ] Benchmark del sistema risultante: dimensione, nonzeri e costo della fattorizzazione, contro il solutore denso
 
+## 0e. Funzioni speciali (`modules/special/include/numina/special/`)
+
+Header-only, namespace `numina::special`, target `Numina::special`, option `NUMINA_BUILD_SPECIAL`. Each function returns `std::expected<double, SpecialError>` where the domain is limited.
+
+- [x] Gamma family: `digamma` (reflection, recurrence, asymptotic), `gamma_p` and `gamma_q` (regularized incomplete, power series and Lentz continued fraction), `beta`, `log_beta`
+- [x] Integrals: `dawson` (positive series, asymptotic for |x| >= 25), `fresnel_s` and `fresnel_c` (|x| <= 3), `expint_e1`, `expint_en`, `expint_ei`, `si`, `ci` (|x| <= 20), `shi`, `chi`
+- [x] `riemann_zeta` for real s > 1 (Euler-Maclaurin), `polylog` for real |z| < 1
+- [x] `hyp1f1` (Kummer) and `hyp2f1` (Gauss, |z| < 1), by series
+- [x] Orthogonal polynomials: `legendre`, `chebyshev_t`, `chebyshev_u`, `hermite_h`, `laguerre`, `jacobi`, by recurrence
+- [x] Complete elliptic integrals `ellint_k` and `ellint_e` (AGM, 0 <= m < 1, E also at m = 1)
+- [x] `airy_ai` and `airy_bi` (|x| <= 5), `bessel_j` and `bessel_i` (integer order; |x| <= 20 for J), `spherical_bessel_j`
+- [x] Test `modules/special/tests/test_special.cpp`: 226/226 checks against mpmath 1.3.0 at 30 digits, closed forms, identities and domain errors. Verified with g++ 13 (-Werror, ASan/UBSan), clang 18 + libc++ 18 (-Werror), standalone CMake and the root build with only this module on
+- [x] Accuracy measured against mpmath at the domain edges: Ai, Bi at |x| = 5 below 4e-14; J_n at |x| = 20 below 3e-12; Si at 20 about 1e-13, Ci at 20 about 4e-12; Fresnel at |x| = 3 about 2e-15; zeta in [1.001, 30] below 3e-16
+- [ ] Bessel Y_n, K_n, Hankel H^(1) and H^(2), and non-integer order (Temme's method or series of general order)
+- [ ] Kelvin functions ber, bei, ker, kei
+- [ ] Airy functions for |x| > 5 (Bessel representation or asymptotic expansion)
+- [ ] Fresnel integrals for |x| > 3 (auxiliary functions f and g); Si, Ci, Shi, Chi for large |x| (asymptotic expansions)
+- [ ] `riemann_zeta` for s <= 1 (functional equation); `polylog` for |z| >= 1 and for complex arguments
+- [ ] Whittaker functions M and W, and Kummer U
+- [ ] Mathieu functions
+- [ ] Jacobi elliptic functions sn, cn, dn; incomplete elliptic integrals F, E, Pi; Weierstrass ell-P
+- [ ] Legendre functions Q_n and associated P_l^m; spherical Bessel y_n and h_n
+- [ ] Not wrapped on purpose: erf, erfc, tgamma and lgamma are already in <cmath>
+- [ ] Doxygen module page (`docs/doxygen/modules/`), not written yet
+- [ ] Verification with the project toolchain (clang 20 + libc++ 20): not run here, only libc++ 18. Clang sanitizers are not installed in this environment
+- [ ] Windows and MSVC: `long double` is `double` there, so the accuracy figures above are not valid and the tests need looser tolerances
+
 ## 1. Dense storage
 
 - [x] `AlignedAllocator<T, 64>` based on `operator new(..., align_val_t)` (§3.1)
