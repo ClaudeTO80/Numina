@@ -123,7 +123,7 @@ $(document).ready(function(){initNavTree('expression_8hpp_source.html',''); init
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;exprtk.hpp&quot;</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;<a class="code" href="error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;<a class="code" href="storage_2include_2numina_2error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &quot;<a class="code" href="explicit__rk_8hpp.html">numina/ode/explicit_rk.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">namespace </span>numina::ode {</div>
@@ -281,10 +281,10 @@ $(document).ready(function(){initNavTree('expression_8hpp_source.html',''); init
 <div class="ttc" id="aclassnumina_1_1ode_1_1ExpressionSystem_html_a9c8466227ea3d742d36a475404a8353e"><div class="ttname"><a href="classnumina_1_1ode_1_1ExpressionSystem.html#a9c8466227ea3d742d36a475404a8353e">numina::ode::ExpressionSystem::parameter</a></div><div class="ttdeci">std::expected&lt; double, Error &gt; parameter(const std::string &amp;name) const</div><div class="ttdoc">Current value of a parameter, or an error if it does not exist.</div><div class="ttdef"><b>Definition</b> <a href="expression_8hpp_source.html#l00172">expression.hpp:172</a></div></div>
 <div class="ttc" id="aclassnumina_1_1ode_1_1ExpressionSystem_html_aa5c843dd729327e72cb205cc1484eee3"><div class="ttname"><a href="classnumina_1_1ode_1_1ExpressionSystem.html#aa5c843dd729327e72cb205cc1484eee3">numina::ode::ExpressionSystem::set_parameter</a></div><div class="ttdeci">std::expected&lt; void, Error &gt; set_parameter(const std::string &amp;name, double value)</div><div class="ttdoc">Changes the value of a parameter used by the equations.</div><div class="ttdef"><b>Definition</b> <a href="expression_8hpp_source.html#l00162">expression.hpp:162</a></div></div>
 <div class="ttc" id="aclassnumina_1_1ode_1_1ExpressionSystem_html_ad9f5ca6cfabce0daca8d622bdeed4978"><div class="ttname"><a href="classnumina_1_1ode_1_1ExpressionSystem.html#ad9f5ca6cfabce0daca8d622bdeed4978">numina::ode::ExpressionSystem::compile</a></div><div class="ttdeci">static std::expected&lt; ExpressionSystem, Error &gt; compile(std::span&lt; const std::string &gt; equations, std::span&lt; const std::string &gt; state_names, const std::map&lt; std::string, double &gt; &amp;parameters)</div><div class="ttdoc">Compiles one equation per component.</div><div class="ttdef"><b>Definition</b> <a href="expression_8hpp_source.html#l00102">expression.hpp:102</a></div></div>
-<div class="ttc" id="aerror_8hpp_html"><div class="ttname"><a href="error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="aexplicit__rk_8hpp_html"><div class="ttname"><a href="explicit__rk_8hpp.html">explicit_rk.hpp</a></div><div class="ttdoc">Explicit Runge-Kutta integrators for y' = f(t, y) on dense state vectors.</div></div>
 <div class="ttc" id="aexpression_8hpp_html_a49a62e04cef0dc2c8c0b5565ef57ad46"><div class="ttname"><a href="expression_8hpp.html#a49a62e04cef0dc2c8c0b5565ef57ad46">numina::ode::integrate_expression</a></div><div class="ttdeci">std::expected&lt; Solution, Error &gt; integrate_expression(std::span&lt; const std::string &gt; equations, std::span&lt; const std::string &gt; state_names, double t0, double tf, std::span&lt; const double &gt; y0, const std::map&lt; std::string, double &gt; &amp;parameters={}, const Options &amp;opt={})</div><div class="ttdoc">Compiles the equations and integrates them with the adaptive driver.</div><div class="ttdef"><b>Definition</b> <a href="expression_8hpp_source.html#l00190">expression.hpp:190</a></div></div>
 <div class="ttc" id="aquadpack_8hpp_html_a9699e48bae1796e1efc83c25ad098ff9"><div class="ttname"><a href="quadpack_8hpp.html#a9699e48bae1796e1efc83c25ad098ff9">numina::quadrature::quadpack::integrate</a></div><div class="ttdeci">std::expected&lt; Result, Error &gt; integrate(F &amp;&amp;f, double a, double b, Options opt={})</div><div class="ttdoc">Integrates f over [a, b] with QUADPACK (21-point Kronrod, dqags).</div><div class="ttdef"><b>Definition</b> <a href="quadpack_8hpp_source.html#l00143">quadpack.hpp:143</a></div></div>
+<div class="ttc" id="astorage_2include_2numina_2error_8hpp_html"><div class="ttname"><a href="storage_2include_2numina_2error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- Numina footer: repository and licence links. Generated by Doxygen from HTML_FOOTER. -->
@@ -296,7 +296,7 @@ $(document).ready(function(){initNavTree('expression_8hpp_source.html',''); init
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

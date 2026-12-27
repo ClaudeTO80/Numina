@@ -123,7 +123,7 @@ $(document).ready(function(){initNavTree('radau_8hpp_source.html',''); initResiz
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#include &quot;<a class="code" href="error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#include &quot;<a class="code" href="storage_2include_2numina_2error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#include &quot;<a class="code" href="dense__lu_8hpp.html">numina/ode/dense_lu.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#include &quot;<a class="code" href="explicit__rk_8hpp.html">numina/ode/explicit_rk.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#include &quot;<a class="code" href="implicit_8hpp.html">numina/ode/implicit.hpp</a>&quot;</span></div>
@@ -385,10 +385,10 @@ $(document).ready(function(){initNavTree('radau_8hpp_source.html',''); initResiz
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span> </div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="preprocessor">#endif  </span><span class="comment">// NUMINA_ODE_RADAU_HPP</span></div>
 <div class="ttc" id="adense__lu_8hpp_html"><div class="ttname"><a href="dense__lu_8hpp.html">dense_lu.hpp</a></div><div class="ttdoc">In-place LU factorization with partial pivoting for small dense systems.</div></div>
-<div class="ttc" id="aerror_8hpp_html"><div class="ttname"><a href="error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="aexplicit__rk_8hpp_html"><div class="ttname"><a href="explicit__rk_8hpp.html">explicit_rk.hpp</a></div><div class="ttdoc">Explicit Runge-Kutta integrators for y' = f(t, y) on dense state vectors.</div></div>
 <div class="ttc" id="aimplicit_8hpp_html"><div class="ttname"><a href="implicit_8hpp.html">implicit.hpp</a></div><div class="ttdoc">Adaptive diagonally implicit Runge-Kutta (SDIRK) integrator for stiff y' = f(t, y).</div></div>
 <div class="ttc" id="aradau_8hpp_html_a7793e5e71062d17ef5a7879d31dba958"><div class="ttname"><a href="radau_8hpp.html#a7793e5e71062d17ef5a7879d31dba958">numina::ode::integrate_radau5</a></div><div class="ttdeci">std::expected&lt; Solution, Error &gt; integrate_radau5(F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, const Options &amp;opt={})</div><div class="ttdoc">Adaptive Radau IIA integration of y' = f(t, y) from t0 to tf.</div><div class="ttdef"><b>Definition</b> <a href="radau_8hpp_source.html#l00219">radau.hpp:219</a></div></div>
+<div class="ttc" id="astorage_2include_2numina_2error_8hpp_html"><div class="ttname"><a href="storage_2include_2numina_2error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1Options_html"><div class="ttname"><a href="structnumina_1_1ode_1_1Options.html">numina::ode::Options</a></div><div class="ttdoc">Tolerances and limits for adaptive integration.</div><div class="ttdef"><b>Definition</b> <a href="explicit__rk_8hpp_source.html#l00044">explicit_rk.hpp:44</a></div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1RadauIIA5_html"><div class="ttname"><a href="structnumina_1_1ode_1_1RadauIIA5.html">numina::ode::RadauIIA5</a></div><div class="ttdoc">Coefficients of the 3-stage Radau IIA method (order 5, stage order 3).</div><div class="ttdef"><b>Definition</b> <a href="radau_8hpp_source.html#l00056">radau.hpp:56</a></div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1RadauIIA5_html_a372286af15abf0f988150797cbf4af51"><div class="ttname"><a href="structnumina_1_1ode_1_1RadauIIA5.html#a372286af15abf0f988150797cbf4af51">numina::ode::RadauIIA5::c</a></div><div class="ttdeci">static const std::array&lt; double, 3 &gt; c</div><div class="ttdoc">Nodes c_i.</div><div class="ttdef"><b>Definition</b> <a href="radau_8hpp_source.html#l00060">radau.hpp:60</a></div></div>
@@ -405,7 +405,7 @@ $(document).ready(function(){initNavTree('radau_8hpp_source.html',''); initResiz
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

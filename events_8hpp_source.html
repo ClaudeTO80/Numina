@@ -122,7 +122,7 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &quot;<a class="code" href="error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &quot;<a class="code" href="storage_2include_2numina_2error_8hpp.html">numina/error.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;<a class="code" href="explicit__rk_8hpp.html">numina/ode/explicit_rk.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">namespace </span>numina::ode {</div>
@@ -314,10 +314,10 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>}  <span class="comment">// namespace numina::ode</span></div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="preprocessor">#endif  </span><span class="comment">// NUMINA_ODE_EVENTS_HPP</span></div>
-<div class="ttc" id="aerror_8hpp_html"><div class="ttname"><a href="error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="aevents_8hpp_html_a5d9df3325fcaf985dd743c4fccdd3602"><div class="ttname"><a href="events_8hpp.html#a5d9df3325fcaf985dd743c4fccdd3602">numina::ode::make_dense_output</a></div><div class="ttdeci">std::expected&lt; DenseOutput, Error &gt; make_dense_output(Solution sol, F &amp;&amp;f)</div><div class="ttdoc">Builds dense output for sol by evaluating f at each accepted point.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00058">events.hpp:58</a></div></div>
 <div class="ttc" id="aevents_8hpp_html_a70e4e00651bd92e8c60da23f08e3e710"><div class="ttname"><a href="events_8hpp.html#a70e4e00651bd92e8c60da23f08e3e710">numina::ode::find_events</a></div><div class="ttdeci">std::expected&lt; EventResult, Error &gt; find_events(Solution sol, F &amp;&amp;f, G &amp;&amp;g)</div><div class="ttdoc">Finds the sign changes of g(t, y) along a finished integration.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00179">events.hpp:179</a></div></div>
 <div class="ttc" id="aexplicit__rk_8hpp_html"><div class="ttname"><a href="explicit__rk_8hpp.html">explicit_rk.hpp</a></div><div class="ttdoc">Explicit Runge-Kutta integrators for y' = f(t, y) on dense state vectors.</div></div>
+<div class="ttc" id="astorage_2include_2numina_2error_8hpp_html"><div class="ttname"><a href="storage_2include_2numina_2error_8hpp.html">error.hpp</a></div><div class="ttdoc">Error codes shared by the Numina storage layer.</div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1DenseOutput_html"><div class="ttname"><a href="structnumina_1_1ode_1_1DenseOutput.html">numina::ode::DenseOutput</a></div><div class="ttdoc">A Solution together with the derivatives at its accepted points.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00042">events.hpp:42</a></div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1DenseOutput_html_a2fb0fe7f28d2293c8b6f0b8397e579f5"><div class="ttname"><a href="structnumina_1_1ode_1_1DenseOutput.html#a2fb0fe7f28d2293c8b6f0b8397e579f5">numina::ode::DenseOutput::sol</a></div><div class="ttdeci">Solution sol</div><div class="ttdoc">The integration this output refers to.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00044">events.hpp:44</a></div></div>
 <div class="ttc" id="astructnumina_1_1ode_1_1DenseOutput_html_ade00478d556fe0cc8a3e6bdfc891feb4"><div class="ttname"><a href="structnumina_1_1ode_1_1DenseOutput.html#ade00478d556fe0cc8a3e6bdfc891feb4">numina::ode::DenseOutput::dydt</a></div><div class="ttdeci">std::vector&lt; double &gt; dydt</div><div class="ttdoc">Derivatives at the accepted points, flattened like sol.y.</div><div class="ttdef"><b>Definition</b> <a href="events_8hpp_source.html#l00046">events.hpp:46</a></div></div>
@@ -346,7 +346,7 @@ $(document).ready(function(){initNavTree('events_8hpp_source.html',''); initResi
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

@@ -61,7 +61,7 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/tests/test_dense_arith.
   Node22 [id="Node000022",label="new",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node20 -> Node9 [id="edge34_Node000020_Node000009",color="steelblue1",style="solid",tooltip=" "];
   Node16 -> Node23 [id="edge35_Node000016_Node000023",color="steelblue1",style="solid",tooltip=" "];
-  Node23 [id="Node000023",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node23 [id="Node000023",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node23 -> Node12 [id="edge36_Node000023_Node000012",color="steelblue1",style="solid",tooltip=" "];
   Node23 -> Node24 [id="edge37_Node000023_Node000024",color="steelblue1",style="solid",tooltip=" "];
   Node24 [id="Node000024",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

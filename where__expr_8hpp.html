@@ -120,7 +120,7 @@ $(document).ready(function(){initNavTree('where__expr_8hpp.html',''); initResiza
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;exprtk.hpp&gt;</code><br />
 <code>#include &quot;<a class="el" href="dense__matrix_8hpp_source.html">numina/dense_matrix.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="sparse__matrix_8hpp_source.html">numina/sparse_matrix.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="where_8hpp_source.html">numina/where.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -146,22 +146,22 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a2699f6af712caeb568c6d34f9c99e762" id="r_a2699f6af712caeb568c6d34f9c99e762"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires std::is_arithmetic_v&lt;T&gt;</td></tr>
-<tr class="memitem:a2699f6af712caeb568c6d34f9c99e762"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::size_t &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a2699f6af712caeb568c6d34f9c99e762">numina::matrix::find</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; T &gt; &amp;a, std::string_view expr)</td></tr>
+<tr class="memitem:a2699f6af712caeb568c6d34f9c99e762"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::size_t &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a2699f6af712caeb568c6d34f9c99e762">numina::matrix::find</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; T &gt; &amp;a, std::string_view expr)</td></tr>
 <tr class="memdesc:a2699f6af712caeb568c6d34f9c99e762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear indices, column-major and sorted, of the elements where the expression is nonzero.  <br /></td></tr>
 <tr class="separator:a2699f6af712caeb568c6d34f9c99e762"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adea59f35f98081ff39ed4b3a1a7dc35a" id="r_adea59f35f98081ff39ed4b3a1a7dc35a"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires std::is_arithmetic_v&lt;T&gt;</td></tr>
-<tr class="memitem:adea59f35f98081ff39ed4b3a1a7dc35a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; int &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#adea59f35f98081ff39ed4b3a1a7dc35a">numina::matrix::where</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; T &gt; &amp;a, std::string_view expr)</td></tr>
+<tr class="memitem:adea59f35f98081ff39ed4b3a1a7dc35a"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; int &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#adea59f35f98081ff39ed4b3a1a7dc35a">numina::matrix::where</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">DenseMatrix</a>&lt; T &gt; &amp;a, std::string_view expr)</td></tr>
 <tr class="memdesc:adea59f35f98081ff39ed4b3a1a7dc35a"><td class="mdescLeft">&#160;</td><td class="mdescRight">0/1 mask of a dense matrix from a text expression in x.  <br /></td></tr>
 <tr class="separator:adea59f35f98081ff39ed4b3a1a7dc35a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ad9567e67b98d49b3385e457a99e675" id="r_a4ad9567e67b98d49b3385e457a99e675"><td class="memTemplParams" colspan="2">template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> M&gt; <br />
 requires std::is_arithmetic_v&lt;T&gt;</td></tr>
-<tr class="memitem:a4ad9567e67b98d49b3385e457a99e675"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::size_t &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a4ad9567e67b98d49b3385e457a99e675">numina::matrix::find</a> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; T, I, M &gt; &amp;a, std::string_view expr)</td></tr>
+<tr class="memitem:a4ad9567e67b98d49b3385e457a99e675"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::vector&lt; std::size_t &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a4ad9567e67b98d49b3385e457a99e675">numina::matrix::find</a> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; T, I, M &gt; &amp;a, std::string_view expr)</td></tr>
 <tr class="memdesc:a4ad9567e67b98d49b3385e457a99e675"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear indices, column-major and sorted, of the stored or implicit elements where the expression is nonzero.  <br /></td></tr>
 <tr class="separator:a4ad9567e67b98d49b3385e457a99e675"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2551f221e45da65a2f13bafb2c4dfd0e" id="r_a2551f221e45da65a2f13bafb2c4dfd0e"><td class="memTemplParams" colspan="2">template&lt;typename T , typename I , <a class="el" href="sparse__matrix_8hpp.html#a471d206a5c0aab535ff2784dce9438fd">Major</a> M&gt; <br />
 requires std::is_arithmetic_v&lt;T&gt;</td></tr>
-<tr class="memitem:a2551f221e45da65a2f13bafb2c4dfd0e"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; int, I, M &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a2551f221e45da65a2f13bafb2c4dfd0e">numina::matrix::where</a> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; T, I, M &gt; &amp;a, std::string_view expr)</td></tr>
+<tr class="memitem:a2551f221e45da65a2f13bafb2c4dfd0e"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; int, I, M &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="where__expr_8hpp.html#a2551f221e45da65a2f13bafb2c4dfd0e">numina::matrix::where</a> (const <a class="el" href="classnumina_1_1matrix_1_1CompressedMatrix.html">CompressedMatrix</a>&lt; T, I, M &gt; &amp;a, std::string_view expr)</td></tr>
 <tr class="memdesc:a2551f221e45da65a2f13bafb2c4dfd0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">0/1 mask of a sparse matrix from a text expression in x.  <br /></td></tr>
 <tr class="separator:a2551f221e45da65a2f13bafb2c4dfd0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -340,7 +340,7 @@ requires std::is_arithmetic_v&lt;T&gt;</div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

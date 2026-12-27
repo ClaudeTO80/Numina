@@ -114,7 +114,7 @@ $(document).ready(function(){initNavTree('ginkgo_8hpp.html',''); initResizable()
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;ginkgo/ginkgo.hpp&gt;</code><br />
 <code>#include &quot;<a class="el" href="dense__matrix_8hpp_source.html">numina/dense_matrix.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="sparse__matrix_8hpp_source.html">numina/sparse_matrix.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for ginkgo.hpp:</div>
@@ -132,15 +132,15 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ae2a987a24540174c31502d1589deccd3" id="r_ae2a987a24540174c31502d1589deccd3"><td class="memTemplParams" colspan="2">template&lt;typename T , typename I &gt; </td></tr>
-<tr class="memitem:ae2a987a24540174c31502d1589deccd3"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; const gko::matrix::Csr&lt; T, I &gt; &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#ae2a987a24540174c31502d1589deccd3">numina::linalg::bind_csr</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, const <a class="el" href="sparse__matrix_8hpp.html#ae0c30522ccbf2c919d1e342760503d08">matrix::SparseMatrixCSR</a>&lt; T, I &gt; &amp;A)</td></tr>
+<tr class="memitem:ae2a987a24540174c31502d1589deccd3"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; const gko::matrix::Csr&lt; T, I &gt; &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#ae2a987a24540174c31502d1589deccd3">numina::linalg::bind_csr</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, const <a class="el" href="sparse__matrix_8hpp.html#ae0c30522ccbf2c919d1e342760503d08">matrix::SparseMatrixCSR</a>&lt; T, I &gt; &amp;A)</td></tr>
 <tr class="memdesc:ae2a987a24540174c31502d1589deccd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a CSR matrix to Ginkgo without copying its data.  <br /></td></tr>
 <tr class="separator:ae2a987a24540174c31502d1589deccd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4731cd84d311cbbac6b83f5a1a88d711" id="r_a4731cd84d311cbbac6b83f5a1a88d711"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a4731cd84d311cbbac6b83f5a1a88d711"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; gko::matrix::Dense&lt; T &gt; &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#a4731cd84d311cbbac6b83f5a1a88d711">numina::linalg::bind_vector</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, std::span&lt; T &gt; x)</td></tr>
+<tr class="memitem:a4731cd84d311cbbac6b83f5a1a88d711"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; gko::matrix::Dense&lt; T &gt; &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#a4731cd84d311cbbac6b83f5a1a88d711">numina::linalg::bind_vector</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, std::span&lt; T &gt; x)</td></tr>
 <tr class="memdesc:a4731cd84d311cbbac6b83f5a1a88d711"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a mutable vector span to a Ginkgo dense column without copying.  <br /></td></tr>
 <tr class="separator:a4731cd84d311cbbac6b83f5a1a88d711"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca8279a9f7796ae2313ce4fed50ff309" id="r_aca8279a9f7796ae2313ce4fed50ff309"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:aca8279a9f7796ae2313ce4fed50ff309"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; const gko::matrix::Dense&lt; T &gt; &gt;, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#aca8279a9f7796ae2313ce4fed50ff309">numina::linalg::bind_const_vector</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, std::span&lt; const T &gt; x)</td></tr>
+<tr class="memitem:aca8279a9f7796ae2313ce4fed50ff309"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; std::unique_ptr&lt; const gko::matrix::Dense&lt; T &gt; &gt;, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="ginkgo_8hpp.html#aca8279a9f7796ae2313ce4fed50ff309">numina::linalg::bind_const_vector</a> (std::shared_ptr&lt; const gko::Executor &gt; exec, std::span&lt; const T &gt; x)</td></tr>
 <tr class="memdesc:aca8279a9f7796ae2313ce4fed50ff309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a read-only vector span to a Ginkgo dense column without copying.  <br /></td></tr>
 <tr class="separator:aca8279a9f7796ae2313ce4fed50ff309"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5c88137f4b48835651f95710640ceb00" id="r_a5c88137f4b48835651f95710640ceb00"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
@@ -294,7 +294,7 @@ template&lt;typename T , typename I &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="ginkgo_8hpp_source.html#l00036">36</a> of file <a class="el" href="ginkgo_8hpp_source.html">ginkgo.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ginkgo_8hpp_source.html#l00036">numina::linalg::bind_csr()</a>, and <a class="el" href="sparse__matrix_8hpp_source.html#l00457">numina::matrix::CompressedMatrix&lt; T, I, M &gt;::view()</a>.</p>
+<p class="reference">References <a class="el" href="ginkgo_8hpp_source.html#l00036">numina::linalg::bind_csr()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ginkgo_8hpp_source.html#l00036">numina::linalg::bind_csr()</a>.</p>
 
@@ -357,7 +357,7 @@ template&lt;typename T &gt; </div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

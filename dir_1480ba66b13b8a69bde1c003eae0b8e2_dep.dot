@@ -10,5 +10,5 @@ digraph "/home/runner/work/Numina/Numina/modules/spectral/benchmarks"
   dir_dba091c35bd34a69db9cf37dca752b8e [label="include", fillcolor="#a2b4d6", color="red", style="filled", URL="dir_dba091c35bd34a69db9cf37dca752b8e.html",tooltip=""];
   dir_1480ba66b13b8a69bde1c003eae0b8e2 [label="benchmarks", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_1480ba66b13b8a69bde1c003eae0b8e2.html",tooltip=""];
   }
-  dir_1480ba66b13b8a69bde1c003eae0b8e2->dir_dba091c35bd34a69db9cf37dca752b8e [headlabel="1", labeldistance=1.5 headhref="dir_000004_000022.html" href="dir_000004_000022.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_1480ba66b13b8a69bde1c003eae0b8e2->dir_dba091c35bd34a69db9cf37dca752b8e [headlabel="1", labeldistance=1.5 headhref="dir_000004_000023.html" href="dir_000004_000023.html" color="steelblue1" fontcolor="steelblue1"];
 }

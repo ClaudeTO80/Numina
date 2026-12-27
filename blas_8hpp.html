@@ -118,7 +118,7 @@ $(document).ready(function(){initNavTree('blas_8hpp.html',''); initResizable(); 
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;<a class="el" href="dense__matrix_8hpp_source.html">numina/dense_matrix.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for blas.hpp:</div>
 <div class="dyncontent">
@@ -143,15 +143,15 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acb54b911041f52f4af05a0f2789b26ec" id="r_acb54b911041f52f4af05a0f2789b26ec"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:acb54b911041f52f4af05a0f2789b26ec"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#acb54b911041f52f4af05a0f2789b26ec">numina::linalg::gemm</a> (<a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> opA, <a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> opB, T alpha, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;A, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;B, T beta, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;C)</td></tr>
+<tr class="memitem:acb54b911041f52f4af05a0f2789b26ec"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#acb54b911041f52f4af05a0f2789b26ec">numina::linalg::gemm</a> (<a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> opA, <a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> opB, T alpha, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;A, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;B, T beta, <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;C)</td></tr>
 <tr class="memdesc:acb54b911041f52f4af05a0f2789b26ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">General matrix-matrix product: C := alpha * op(A) * op(B) + beta * C.  <br /></td></tr>
 <tr class="separator:acb54b911041f52f4af05a0f2789b26ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83fee1edd886419954d7a7e71f839108" id="r_a83fee1edd886419954d7a7e71f839108"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a83fee1edd886419954d7a7e71f839108"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#a83fee1edd886419954d7a7e71f839108">numina::linalg::gemv</a> (<a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> op, T alpha, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;A, std::span&lt; const T &gt; x, T beta, std::span&lt; T &gt; y)</td></tr>
+<tr class="memitem:a83fee1edd886419954d7a7e71f839108"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#a83fee1edd886419954d7a7e71f839108">numina::linalg::gemv</a> (<a class="el" href="blas_8hpp.html#a74c6cec17014412768132d94175f4d5e">Op</a> op, T alpha, const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; T &gt; &amp;A, std::span&lt; const T &gt; x, T beta, std::span&lt; T &gt; y)</td></tr>
 <tr class="memdesc:a83fee1edd886419954d7a7e71f839108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matrix-vector product: y := alpha * op(A) * x + beta * y.  <br /></td></tr>
 <tr class="separator:a83fee1edd886419954d7a7e71f839108"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad41568af64908c2ff33d69f19c261eb8" id="r_ad41568af64908c2ff33d69f19c261eb8"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:ad41568af64908c2ff33d69f19c261eb8"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#ad41568af64908c2ff33d69f19c261eb8">numina::linalg::axpy</a> (T alpha, std::span&lt; const T &gt; x, std::span&lt; T &gt; y)</td></tr>
+<tr class="memitem:ad41568af64908c2ff33d69f19c261eb8"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="blas_8hpp.html#ad41568af64908c2ff33d69f19c261eb8">numina::linalg::axpy</a> (T alpha, std::span&lt; const T &gt; x, std::span&lt; T &gt; y)</td></tr>
 <tr class="memdesc:ad41568af64908c2ff33d69f19c261eb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector update: y := alpha * x + y.  <br /></td></tr>
 <tr class="separator:ad41568af64908c2ff33d69f19c261eb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -436,7 +436,7 @@ template&lt;typename T &gt; </div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

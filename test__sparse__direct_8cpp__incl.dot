@@ -39,7 +39,7 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/tests/test_sparse_direct
   Node13 -> Node14 [id="edge20_Node000013_Node000014",color="steelblue1",style="solid",tooltip=" "];
   Node14 [id="Node000014",label="cholmod.h",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node13 -> Node15 [id="edge21_Node000013_Node000015",color="steelblue1",style="solid",tooltip=" "];
-  Node15 [id="Node000015",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node15 [id="Node000015",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node15 -> Node9 [id="edge22_Node000015_Node000009",color="steelblue1",style="solid",tooltip=" "];
   Node15 -> Node16 [id="edge23_Node000015_Node000016",color="steelblue1",style="solid",tooltip=" "];
   Node16 [id="Node000016",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

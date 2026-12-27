@@ -118,7 +118,7 @@ $(document).ready(function(){initNavTree('events_8hpp.html',''); initResizable()
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="explicit__rk_8hpp_source.html">numina/ode/explicit_rk.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for events.hpp:</div>
@@ -148,14 +148,14 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5d9df3325fcaf985dd743c4fccdd3602" id="r_a5d9df3325fcaf985dd743c4fccdd3602"><td class="memTemplParams" colspan="2">template&lt;class F &gt; </td></tr>
-<tr class="memitem:a5d9df3325fcaf985dd743c4fccdd3602"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a5d9df3325fcaf985dd743c4fccdd3602">numina::ode::make_dense_output</a> (<a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a> sol, F &amp;&amp;f)</td></tr>
+<tr class="memitem:a5d9df3325fcaf985dd743c4fccdd3602"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a5d9df3325fcaf985dd743c4fccdd3602">numina::ode::make_dense_output</a> (<a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a> sol, F &amp;&amp;f)</td></tr>
 <tr class="memdesc:a5d9df3325fcaf985dd743c4fccdd3602"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds dense output for sol by evaluating f at each accepted point.  <br /></td></tr>
 <tr class="separator:a5d9df3325fcaf985dd743c4fccdd3602"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9103c02322474c695421f5770c18ffb1" id="r_a9103c02322474c695421f5770c18ffb1"><td class="memItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">numina::ode::interpolate</a> (const <a class="el" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a> &amp;d, double t, std::span&lt; double &gt; out)</td></tr>
+<tr class="memitem:a9103c02322474c695421f5770c18ffb1" id="r_a9103c02322474c695421f5770c18ffb1"><td class="memItemLeft" align="right" valign="top">std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a9103c02322474c695421f5770c18ffb1">numina::ode::interpolate</a> (const <a class="el" href="structnumina_1_1ode_1_1DenseOutput.html">DenseOutput</a> &amp;d, double t, std::span&lt; double &gt; out)</td></tr>
 <tr class="memdesc:a9103c02322474c695421f5770c18ffb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the solution at time t, between the first and last accepted points.  <br /></td></tr>
 <tr class="separator:a9103c02322474c695421f5770c18ffb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70e4e00651bd92e8c60da23f08e3e710" id="r_a70e4e00651bd92e8c60da23f08e3e710"><td class="memTemplParams" colspan="2">template&lt;class F , class G &gt; </td></tr>
-<tr class="memitem:a70e4e00651bd92e8c60da23f08e3e710"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1EventResult.html">EventResult</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a70e4e00651bd92e8c60da23f08e3e710">numina::ode::find_events</a> (<a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a> sol, F &amp;&amp;f, G &amp;&amp;g)</td></tr>
+<tr class="memitem:a70e4e00651bd92e8c60da23f08e3e710"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1EventResult.html">EventResult</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="events_8hpp.html#a70e4e00651bd92e8c60da23f08e3e710">numina::ode::find_events</a> (<a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a> sol, F &amp;&amp;f, G &amp;&amp;g)</td></tr>
 <tr class="memdesc:a70e4e00651bd92e8c60da23f08e3e710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the sign changes of g(t, y) along a finished integration.  <br /></td></tr>
 <tr class="separator:a70e4e00651bd92e8c60da23f08e3e710"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -329,7 +329,7 @@ template&lt;class F &gt; </div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

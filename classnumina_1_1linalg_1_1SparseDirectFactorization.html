@@ -132,10 +132,10 @@ virtual <a class="el" href="structnumina_1_1linalg_1_1SparseDirectReport.html">S
 virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_refactor</b> () const noexcept=0</td></tr>
 <tr class="memdesc:a7f33e50130d51d9dc9b9bfc5a23d96f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if <a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906" title="Refactors with new values on the same pattern.">refactor()</a> is supported by the backend in use. <br /></td></tr>
 <tr class="separator:a7f33e50130d51d9dc9b9bfc5a23d96f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a809776489cbb42c3ea3a53e0c8654e20" id="r_a809776489cbb42c3ea3a53e0c8654e20"><td class="memItemLeft" align="right" valign="top">virtual std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#a809776489cbb42c3ea3a53e0c8654e20">solve</a> (std::span&lt; const double &gt; b, std::span&lt; double &gt; x) const =0</td></tr>
+<tr class="memitem:a809776489cbb42c3ea3a53e0c8654e20" id="r_a809776489cbb42c3ea3a53e0c8654e20"><td class="memItemLeft" align="right" valign="top">virtual std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#a809776489cbb42c3ea3a53e0c8654e20">solve</a> (std::span&lt; const double &gt; b, std::span&lt; double &gt; x) const =0</td></tr>
 <tr class="memdesc:a809776489cbb42c3ea3a53e0c8654e20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A x = b.  <br /></td></tr>
 <tr class="separator:a809776489cbb42c3ea3a53e0c8654e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab97f199c99bddf3b9bf08eef7ac53906" id="r_ab97f199c99bddf3b9bf08eef7ac53906"><td class="memItemLeft" align="right" valign="top">virtual std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">refactor</a> (const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;A)=0</td></tr>
+<tr class="memitem:ab97f199c99bddf3b9bf08eef7ac53906" id="r_ab97f199c99bddf3b9bf08eef7ac53906"><td class="memItemLeft" align="right" valign="top">virtual std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906">refactor</a> (const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;A)=0</td></tr>
 <tr class="memdesc:ab97f199c99bddf3b9bf08eef7ac53906"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refactors with new values on the same pattern.  <br /></td></tr>
 <tr class="separator:ab97f199c99bddf3b9bf08eef7ac53906"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -155,7 +155,7 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_refa
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::SparseDirectFactorization::refactor </td>
+          <td class="memname">virtual std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::SparseDirectFactorization::refactor </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;&#160;</td>
           <td class="paramname"><em>A</em></td><td>)</td>
@@ -186,7 +186,7 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_refa
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual std::expected&lt; void, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::SparseDirectFactorization::solve </td>
+          <td class="memname">virtual std::expected&lt; void, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt; numina::linalg::SparseDirectFactorization::solve </td>
           <td>(</td>
           <td class="paramtype">std::span&lt; const double &gt;&#160;</td>
           <td class="paramname"><em>b</em>, </td>
@@ -236,7 +236,7 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>supports_refa
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

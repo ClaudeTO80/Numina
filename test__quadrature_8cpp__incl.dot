@@ -38,7 +38,7 @@ digraph "/home/runner/work/Numina/Numina/modules/quadrature/tests/test_quadratur
   Node15 [id="Node000015",label="utility",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node10 -> Node8 [id="edge18_Node000010_Node000008",color="steelblue1",style="solid",tooltip=" "];
   Node10 -> Node16 [id="edge19_Node000010_Node000016",color="steelblue1",style="solid",tooltip=" "];
-  Node16 [id="Node000016",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node16 [id="Node000016",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node16 -> Node12 [id="edge20_Node000016_Node000012",color="steelblue1",style="solid",tooltip=" "];
   Node16 -> Node17 [id="edge21_Node000016_Node000017",color="steelblue1",style="solid",tooltip=" "];
   Node17 [id="Node000017",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

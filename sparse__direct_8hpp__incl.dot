@@ -30,7 +30,7 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/include/numina/backend/s
   Node9 -> Node10 [id="edge15_Node000009_Node000010",color="steelblue1",style="solid",tooltip=" "];
   Node10 [id="Node000010",label="cholmod.h",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node9 -> Node11 [id="edge16_Node000009_Node000011",color="steelblue1",style="solid",tooltip=" "];
-  Node11 [id="Node000011",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node11 [id="Node000011",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node11 -> Node4 [id="edge17_Node000011_Node000004",color="steelblue1",style="solid",tooltip=" "];
   Node11 -> Node12 [id="edge18_Node000011_Node000012",color="steelblue1",style="solid",tooltip=" "];
   Node12 [id="Node000012",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

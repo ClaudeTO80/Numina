@@ -40,7 +40,7 @@ digraph "/home/runner/work/Numina/Numina/modules/ode/tests/test_ode_expression.c
   Node11 -> Node16 [id="edge19_Node000011_Node000016",color="steelblue1",style="solid",tooltip=" "];
   Node16 [id="Node000016",label="exprtk.hpp",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node11 -> Node17 [id="edge20_Node000011_Node000017",color="steelblue1",style="solid",tooltip=" "];
-  Node17 [id="Node000017",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node17 [id="Node000017",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node17 -> Node18 [id="edge21_Node000017_Node000018",color="steelblue1",style="solid",tooltip=" "];
   Node18 [id="Node000018",label="cstdint",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node17 -> Node19 [id="edge22_Node000017_Node000019",color="steelblue1",style="solid",tooltip=" "];

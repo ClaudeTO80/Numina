@@ -118,7 +118,7 @@ $(document).ready(function(){initNavTree('explicit__rk_8hpp.html',''); initResiz
 <code>#include &lt;span&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tableau_8hpp_source.html">numina/ode/tableau.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for explicit_rk.hpp:</div>
@@ -148,15 +148,15 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acd116be7511c130d6518d77afb989fd3" id="r_acd116be7511c130d6518d77afb989fd3"><td class="memTemplParams" colspan="2">template&lt;std::size_t S, class F &gt; </td></tr>
-<tr class="memitem:acd116be7511c130d6518d77afb989fd3"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#acd116be7511c130d6518d77afb989fd3">numina::ode::integrate</a> (const <a class="el" href="structnumina_1_1ode_1_1Tableau.html">Tableau</a>&lt; S &gt; &amp;tab, F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, const <a class="el" href="structnumina_1_1ode_1_1Options.html">Options</a> &amp;opt={})</td></tr>
+<tr class="memitem:acd116be7511c130d6518d77afb989fd3"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#acd116be7511c130d6518d77afb989fd3">numina::ode::integrate</a> (const <a class="el" href="structnumina_1_1ode_1_1Tableau.html">Tableau</a>&lt; S &gt; &amp;tab, F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, const <a class="el" href="structnumina_1_1ode_1_1Options.html">Options</a> &amp;opt={})</td></tr>
 <tr class="memdesc:acd116be7511c130d6518d77afb989fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaptive integration of y' = f(t, y) from t0 to tf with a given tableau.  <br /></td></tr>
 <tr class="separator:acd116be7511c130d6518d77afb989fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93863f7c79968bd2d445d561d08aedeb" id="r_a93863f7c79968bd2d445d561d08aedeb"><td class="memTemplParams" colspan="2">template&lt;class F &gt; </td></tr>
-<tr class="memitem:a93863f7c79968bd2d445d561d08aedeb"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#a93863f7c79968bd2d445d561d08aedeb">numina::ode::integrate</a> (F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, const <a class="el" href="structnumina_1_1ode_1_1Options.html">Options</a> &amp;opt={})</td></tr>
+<tr class="memitem:a93863f7c79968bd2d445d561d08aedeb"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#a93863f7c79968bd2d445d561d08aedeb">numina::ode::integrate</a> (F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, const <a class="el" href="structnumina_1_1ode_1_1Options.html">Options</a> &amp;opt={})</td></tr>
 <tr class="memdesc:a93863f7c79968bd2d445d561d08aedeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaptive integration with the Dormand-Prince 5(4) pair.  <br /></td></tr>
 <tr class="separator:a93863f7c79968bd2d445d561d08aedeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac8808269146112e8f7932e72adb7ae81" id="r_ac8808269146112e8f7932e72adb7ae81"><td class="memTemplParams" colspan="2">template&lt;std::size_t S, class F &gt; </td></tr>
-<tr class="memitem:ac8808269146112e8f7932e72adb7ae81"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#ac8808269146112e8f7932e72adb7ae81">numina::ode::integrate_fixed</a> (const <a class="el" href="structnumina_1_1ode_1_1Tableau.html">Tableau</a>&lt; S &gt; &amp;tab, F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, std::size_t n_steps)</td></tr>
+<tr class="memitem:ac8808269146112e8f7932e72adb7ae81"><td class="memTemplItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1ode_1_1Solution.html">Solution</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="explicit__rk_8hpp.html#ac8808269146112e8f7932e72adb7ae81">numina::ode::integrate_fixed</a> (const <a class="el" href="structnumina_1_1ode_1_1Tableau.html">Tableau</a>&lt; S &gt; &amp;tab, F &amp;&amp;f, double t0, double tf, std::span&lt; const double &gt; y0, std::size_t n_steps)</td></tr>
 <tr class="memdesc:ac8808269146112e8f7932e72adb7ae81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed-step integration with n_steps equal steps from t0 to tf.  <br /></td></tr>
 <tr class="separator:ac8808269146112e8f7932e72adb7ae81"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -385,7 +385,7 @@ template&lt;std::size_t S, class F &gt; </div>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

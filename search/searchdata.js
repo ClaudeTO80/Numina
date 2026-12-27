@@ -2,8 +2,8 @@ var indexSectionsWithContent =
 {
   0: "123456789@abcdefghijklmnopqrstuvwxyz~",
   1: "abcdefgiklmnopqrstuvw",
-  2: "abcdefghilmnopqrstuvw",
-  3: "abcdefghiklmnopqrstuvw~",
+  2: "abcdefghilmnopqrstuvwz",
+  3: "abcdefghijklmnopqrstuvw~",
   4: "abcdefghijklmnoprstuvwxy",
   5: "abcdinoprstuv",
   6: "abdefgikmnopsv",

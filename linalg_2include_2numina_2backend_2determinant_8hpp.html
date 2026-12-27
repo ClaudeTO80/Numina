@@ -118,7 +118,7 @@ $(document).ready(function(){initNavTree('linalg_2include_2numina_2backend_2dete
 <code>#include &quot;<a class="el" href="umfpack_8hpp_source.html">numina/backend/umfpack.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="storage_2include_2numina_2determinant_8hpp_source.html">numina/determinant.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="dense__matrix_8hpp_source.html">numina/dense_matrix.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="storage_2include_2numina_2error_8hpp_source.html">numina/error.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for determinant.hpp:</div>
 <div class="dyncontent">
@@ -134,13 +134,13 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a4944631a6885c206c4e8ee88b376d457" id="r_a4944631a6885c206c4e8ee88b376d457"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#a4944631a6885c206c4e8ee88b376d457">numina::linalg::det</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; double &gt; &amp;A)</td></tr>
+<tr class="memitem:a4944631a6885c206c4e8ee88b376d457" id="r_a4944631a6885c206c4e8ee88b376d457"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#a4944631a6885c206c4e8ee88b376d457">numina::linalg::det</a> (const <a class="el" href="classnumina_1_1matrix_1_1DenseMatrix.html">matrix::DenseMatrix</a>&lt; double &gt; &amp;A)</td></tr>
 <tr class="memdesc:a4944631a6885c206c4e8ee88b376d457"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of a square dense matrix, by LU with partial pivoting.  <br /></td></tr>
 <tr class="separator:a4944631a6885c206c4e8ee88b376d457"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a40efff6fb7628c25b07e07cc0834d279" id="r_a40efff6fb7628c25b07e07cc0834d279"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#a40efff6fb7628c25b07e07cc0834d279">numina::linalg::det</a> (const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;A)</td></tr>
+<tr class="memitem:a40efff6fb7628c25b07e07cc0834d279" id="r_a40efff6fb7628c25b07e07cc0834d279"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#a40efff6fb7628c25b07e07cc0834d279">numina::linalg::det</a> (const <a class="el" href="sparse__direct_8hpp.html#a382aedc771bf46b64de898c2093ce447">DirectMatrix</a> &amp;A)</td></tr>
 <tr class="memdesc:a40efff6fb7628c25b07e07cc0834d279"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of a square sparse matrix, by UMFPACK.  <br /></td></tr>
 <tr class="separator:a40efff6fb7628c25b07e07cc0834d279"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa8daa7152a9fbf4df3a8e32d8dcfc3e4" id="r_aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#aa8daa7152a9fbf4df3a8e32d8dcfc3e4">numina::linalg::det_spd</a> (const <a class="el" href="suitesparse_8hpp.html#af7712300d4c4cad06a2972d8def2b483">CholmodMatrix</a> &amp;A)</td></tr>
+<tr class="memitem:aa8daa7152a9fbf4df3a8e32d8dcfc3e4" id="r_aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="memItemLeft" align="right" valign="top">std::expected&lt; <a class="el" href="structnumina_1_1linalg_1_1Determinant.html">Determinant</a>, <a class="el" href="storage_2include_2numina_2error_8hpp.html#a98a7cd1752b695ebf0c718468a03b904">Error</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="linalg_2include_2numina_2backend_2determinant_8hpp.html#aa8daa7152a9fbf4df3a8e32d8dcfc3e4">numina::linalg::det_spd</a> (const <a class="el" href="suitesparse_8hpp.html#af7712300d4c4cad06a2972d8def2b483">CholmodMatrix</a> &amp;A)</td></tr>
 <tr class="memdesc:aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structnumina_1_1linalg_1_1Determinant.html" title="Determinant as mantissa * 10^exp10. Zero has mantissa 0 and exp10 0.">Determinant</a> of a symmetric positive definite sparse matrix, by CHOLMOD.  <br /></td></tr>
 <tr class="separator:aa8daa7152a9fbf4df3a8e32d8dcfc3e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -268,7 +268,7 @@ Functions</h2></td></tr>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/LICENSE">License (MIT)</a>
       <a href="https://github.com/ClaudeTO80/Numina/blob/main/README.md">README</a>
     </nav>
-    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:47:08</small>
+    <small>Generated by Doxygen 1.9.8 on Sun Dec 27 2026 07:55:53</small>
   </div>
 </footer>
 <script src="numina-toc.js"></script>

@@ -6,5 +6,6 @@ var searchData=
   ['batch_2ehpp_3',['batch.hpp',['../batch_8hpp.html',1,'']]],
   ['bench_5fgemm_2ecpp_4',['bench_gemm.cpp',['../bench__gemm_8cpp.html',1,'']]],
   ['bench_5fplan_2ecpp_5',['bench_plan.cpp',['../bench__plan_8cpp.html',1,'']]],
-  ['blas_2ehpp_6',['blas.hpp',['../blas_8hpp.html',1,'']]]
+  ['bessel_2ehpp_6',['bessel.hpp',['../bessel_8hpp.html',1,'']]],
+  ['blas_2ehpp_7',['blas.hpp',['../blas_8hpp.html',1,'']]]
 ];

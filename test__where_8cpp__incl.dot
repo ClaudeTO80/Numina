@@ -41,7 +41,7 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/tests/test_where.cpp"
   Node17 [id="Node000017",label="new",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node15 -> Node13 [id="edge19_Node000015_Node000013",color="steelblue1",style="solid",tooltip=" "];
   Node5 -> Node18 [id="edge20_Node000005_Node000018",color="steelblue1",style="solid",tooltip=" "];
-  Node18 [id="Node000018",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node18 [id="Node000018",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node18 -> Node9 [id="edge21_Node000018_Node000009",color="steelblue1",style="solid",tooltip=" "];
   Node18 -> Node19 [id="edge22_Node000018_Node000019",color="steelblue1",style="solid",tooltip=" "];
   Node19 [id="Node000019",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

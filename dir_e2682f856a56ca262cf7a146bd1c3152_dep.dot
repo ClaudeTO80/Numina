@@ -10,5 +10,5 @@ digraph "/home/runner/work/Numina/Numina/modules/quadrature/tests"
   dir_3690cd2f8f10d7a53b68534d2d250461 [label="include", fillcolor="#a2b4d6", color="red", style="filled", URL="dir_3690cd2f8f10d7a53b68534d2d250461.html",tooltip=""];
   dir_e2682f856a56ca262cf7a146bd1c3152 [label="tests", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_e2682f856a56ca262cf7a146bd1c3152.html",tooltip=""];
   }
-  dir_e2682f856a56ca262cf7a146bd1c3152->dir_3690cd2f8f10d7a53b68534d2d250461 [headlabel="2", labeldistance=1.5 headhref="dir_000063_000021.html" href="dir_000063_000021.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_e2682f856a56ca262cf7a146bd1c3152->dir_3690cd2f8f10d7a53b68534d2d250461 [headlabel="2", labeldistance=1.5 headhref="dir_000067_000021.html" href="dir_000067_000021.html" color="steelblue1" fontcolor="steelblue1"];
 }

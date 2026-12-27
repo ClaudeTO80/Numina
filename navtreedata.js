@@ -72,17 +72,17 @@ var NAVTREE =
       [ "Repository layout", "spectrum_module.html#autotoc_md34", null ],
       [ "External references", "spectrum_module.html#autotoc_md35", null ],
       [ "Algorithms and Their Cost", "algorithms.html", [
-        [ "1. The definition", "algorithms.html#autotoc_md55", null ],
-        [ "2. Algorithm selection", "algorithms.html#autotoc_md56", null ],
-        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md57", null ],
-        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md58", null ],
-        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md59", null ],
-        [ "6. Real input", "algorithms.html#autotoc_md60", null ],
-        [ "7. Normalization and round trip", "algorithms.html#autotoc_md61", null ],
-        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md62", null ],
-        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md63", null ],
-        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md64", null ],
-        [ "11. Costs and reuse", "algorithms.html#autotoc_md65", null ]
+        [ "1. The definition", "algorithms.html#autotoc_md64", null ],
+        [ "2. Algorithm selection", "algorithms.html#autotoc_md65", null ],
+        [ "3. Cooley-Tukey (Radix2, Radix4, MixedRadix)", "algorithms.html#autotoc_md66", null ],
+        [ "4. Rader's algorithm (prime length)", "algorithms.html#autotoc_md67", null ],
+        [ "5. Bluestein (chirp-z)", "algorithms.html#autotoc_md68", null ],
+        [ "6. Real input", "algorithms.html#autotoc_md69", null ],
+        [ "7. Normalization and round trip", "algorithms.html#autotoc_md70", null ],
+        [ "8. Filtering in the frequency domain", "algorithms.html#autotoc_md71", null ],
+        [ "9. The seam (edge modes)", "algorithms.html#autotoc_md72", null ],
+        [ "10. Images (FilterPlan2D)", "algorithms.html#autotoc_md73", null ],
+        [ "11. Costs and reuse", "algorithms.html#autotoc_md74", null ]
       ] ]
     ] ],
     [ "ODE integrators: Numerical Solvers", "ode_module.html", [
@@ -109,6 +109,17 @@ var NAVTREE =
       [ "Linear regression (<tt>regression.hpp</tt>)", "statistics_module.html#autotoc_md52", null ],
       [ "Normal distribution (<tt>distribution.hpp</tt>)", "statistics_module.html#autotoc_md53", null ],
       [ "Errors", "statistics_module.html#autotoc_md54", null ]
+    ] ],
+    [ "Special functions", "special_module.html", [
+      [ "Gamma family", "special_module.html#autotoc_md55", null ],
+      [ "Integrals", "special_module.html#autotoc_md56", null ],
+      [ "Zeta and polylogarithm", "special_module.html#autotoc_md57", null ],
+      [ "Hypergeometric series", "special_module.html#autotoc_md58", null ],
+      [ "Orthogonal polynomials", "special_module.html#autotoc_md59", null ],
+      [ "Elliptic integrals", "special_module.html#autotoc_md60", null ],
+      [ "Airy and Bessel functions", "special_module.html#autotoc_md61", null ],
+      [ "Accuracy", "special_module.html#autotoc_md62", null ],
+      [ "Not implemented yet", "special_module.html#autotoc_md63", null ]
     ] ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
@@ -139,12 +150,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "adaptive_8hpp.html",
-"classnumina_1_1linalg_1_1SparseDirectFactorization.html#ab97f199c99bddf3b9bf08eef7ac53906",
-"compare_8hpp.html",
-"functions_func_o.html",
-"numinterp_8hpp_source.html",
-"structnumina_1_1linalg_1_1PivotedLeastSquares.html",
-"test__core_8cpp.html#a3d324ef081b6cdffe306b0a62beb4fa8"
+"classnumina_1_1linalg_1_1QRFactorization.html#a692971c7bf6f29d4fcf1213cc1bbcad2",
+"classnumina_1_1spectrum_1_1Workspace.html#a636b8b8a9ec898cb00ad03d89e199730",
+"functions_g.html",
+"numinterp_8hpp.html",
+"structnumina_1_1approxima_1_1MinimaxControl.html#a3b2f9550245fd8dc6c83ffa6613166db",
+"tableau_8hpp.html#af34a27cb78059c104039e94bc06d0489",
+"trig__integrals_8hpp.html#a27148aae4b9779c19d717243e5f6076f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

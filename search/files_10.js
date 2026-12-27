@@ -7,10 +7,11 @@ var searchData=
   ['sparse_5fcompare_2ehpp_4',['sparse_compare.hpp',['../sparse__compare_8hpp.html',1,'']]],
   ['sparse_5fdirect_2ehpp_5',['sparse_direct.hpp',['../sparse__direct_8hpp.html',1,'']]],
   ['sparse_5fmatrix_2ehpp_6',['sparse_matrix.hpp',['../sparse__matrix_8hpp.html',1,'']]],
-  ['spectra_2ehpp_7',['spectra.hpp',['../spectra_8hpp.html',1,'']]],
-  ['spline_2ehpp_8',['spline.hpp',['../approxima_2interpolation_2spline_8hpp.html',1,'(Global Namespace)'],['../numinterp_2interpolation_2spline_8hpp.html',1,'(Global Namespace)']]],
-  ['statistics_2ehpp_9',['statistics.hpp',['../statistics_8hpp.html',1,'']]],
-  ['stream_5ffilter_2ecpp_10',['stream_filter.cpp',['../stream__filter_8cpp.html',1,'']]],
-  ['stream_5ffilter_2ehpp_11',['stream_filter.hpp',['../stream__filter_8hpp.html',1,'']]],
-  ['suitesparse_2ehpp_12',['suitesparse.hpp',['../suitesparse_8hpp.html',1,'']]]
+  ['special_2ehpp_7',['special.hpp',['../special_8hpp.html',1,'']]],
+  ['spectra_2ehpp_8',['spectra.hpp',['../spectra_8hpp.html',1,'']]],
+  ['spline_2ehpp_9',['spline.hpp',['../approxima_2interpolation_2spline_8hpp.html',1,'(Global Namespace)'],['../numinterp_2interpolation_2spline_8hpp.html',1,'(Global Namespace)']]],
+  ['statistics_2ehpp_10',['statistics.hpp',['../statistics_8hpp.html',1,'']]],
+  ['stream_5ffilter_2ecpp_11',['stream_filter.cpp',['../stream__filter_8cpp.html',1,'']]],
+  ['stream_5ffilter_2ehpp_12',['stream_filter.hpp',['../stream__filter_8hpp.html',1,'']]],
+  ['suitesparse_2ehpp_13',['suitesparse.hpp',['../suitesparse_8hpp.html',1,'']]]
 ];

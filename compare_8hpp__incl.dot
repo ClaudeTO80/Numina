@@ -41,7 +41,7 @@ digraph "/home/runner/work/Numina/Numina/modules/storage/include/numina/compare.
   Node16 [id="Node000016",label="new",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node14 -> Node5 [id="edge20_Node000014_Node000005",color="steelblue1",style="solid",tooltip=" "];
   Node6 -> Node17 [id="edge21_Node000006_Node000017",color="steelblue1",style="solid",tooltip=" "];
-  Node17 [id="Node000017",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node17 [id="Node000017",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node17 -> Node9 [id="edge22_Node000017_Node000009",color="steelblue1",style="solid",tooltip=" "];
   Node17 -> Node18 [id="edge23_Node000017_Node000018",color="steelblue1",style="solid",tooltip=" "];
   Node18 [id="Node000018",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];

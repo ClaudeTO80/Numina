@@ -75,7 +75,7 @@ digraph "/home/runner/work/Numina/Numina/modules/linalg/tests/test_spectra.cpp"
   Node27 [id="Node000027",label="new",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node25 -> Node18 [id="edge43_Node000025_Node000018",color="steelblue1",style="solid",tooltip=" "];
   Node21 -> Node28 [id="edge44_Node000021_Node000028",color="steelblue1",style="solid",tooltip=" "];
-  Node28 [id="Node000028",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
+  Node28 [id="Node000028",label="numina/error.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$storage_2include_2numina_2error_8hpp.html",tooltip="Error codes shared by the Numina storage layer."];
   Node28 -> Node6 [id="edge45_Node000028_Node000006",color="steelblue1",style="solid",tooltip=" "];
   Node28 -> Node29 [id="edge46_Node000028_Node000029",color="steelblue1",style="solid",tooltip=" "];
   Node29 [id="Node000029",label="string_view",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
