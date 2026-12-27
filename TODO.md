@@ -101,7 +101,7 @@ Header-only, namespace `numina::special`, target `Numina::special`, option `NUMI
 - [ ] Jacobi elliptic functions sn, cn, dn; incomplete elliptic integrals F, E, Pi; Weierstrass ell-P
 - [ ] Legendre functions Q_n and associated P_l^m; spherical Bessel y_n and h_n
 - [ ] Not wrapped on purpose: erf, erfc, tgamma and lgamma are already in <cmath>
-- [ ] Doxygen module page (`docs/doxygen/modules/`), not written yet
+- [x] Doxygen: module page `docs/doxygen/modules/special.md` (`special_module`), linked from the mainpage and from the Doxyfile input; no Doxygen warnings come from this module (Doxygen 1.9.8). Measured accuracy is in the page, section "Accuracy"
 - [ ] Verification with the project toolchain (clang 20 + libc++ 20): not run here, only libc++ 18. Clang sanitizers are not installed in this environment
 - [ ] Windows and MSVC: `long double` is `double` there, so the accuracy figures above are not valid and the tests need looser tolerances
 

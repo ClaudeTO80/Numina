@@ -33,6 +33,7 @@ the repository:
 | Storage and linear algebra bindings | `numina::matrix`, `numina::linalg` | <a href="https://claudeto80.github.io/Numina/index.html" target="_blank" rel="noopener noreferrer">Main page</a> |
 | Interpolation and approximation | `numina::approxima` | <a href="https://claudeto80.github.io/Numina/approxima_module.html" target="_blank" rel="noopener noreferrer">Approxima module</a> |
 | FFT and filters | `numina::spectrum` | <a href="https://claudeto80.github.io/Numina/spectrum_module.html" target="_blank" rel="noopener noreferrer">Spectrum module</a> |
+| Special functions | `numina::special` | <a href="https://claudeto80.github.io/Numina/special_module.html" target="_blank" rel="noopener noreferrer">Special functions module</a> |
 
 The main page and the module pages give the formulas used by each method. The
 source comments carry the same information at the level of each function, with

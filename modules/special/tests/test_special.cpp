@@ -365,6 +365,10 @@ void test_domains() {
 
 } // namespace
 
+/**
+ * @brief Runs every test layer and reports the number of passed checks.
+ * @return 0 when all checks pass, 1 otherwise.
+ */
 int main() {
     test_reference_gamma_family();
     test_reference_integrals();
