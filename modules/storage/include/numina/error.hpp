@@ -92,6 +92,16 @@ enum class Error : std::uint8_t {
     max_steps_reached,
     /// A text expression (ODE equation or find/where predicate) does not parse, or uses an unknown symbol.
     expression_error,
+    /// A statistic needs at least one value, but the sample is empty.
+    empty_sample,
+    /// A statistic needs more values than the sample holds (for example two
+    /// for a sample variance, or three for a regression standard error).
+    insufficient_samples,
+    /// A sample has zero variance, so a ratio that divides by it (correlation,
+    /// regression slope) is undefined.
+    degenerate_sample,
+    /// A statistical input contains a NaN or infinite value.
+    non_finite_input,
 };
 
 /**
@@ -131,6 +141,10 @@ enum class Error : std::uint8_t {
         case Error::step_underflow:           return "ODE step size below rounding floor";
         case Error::max_steps_reached:        return "ODE step limit reached";
         case Error::expression_error:         return "expression does not compile";
+        case Error::empty_sample:             return "sample is empty";
+        case Error::insufficient_samples:     return "sample has too few values";
+        case Error::degenerate_sample:        return "sample has zero variance";
+        case Error::non_finite_input:         return "statistical input is not finite";
     }
     return "unknown error";
 }

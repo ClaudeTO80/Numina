@@ -18,6 +18,20 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Namespace uniformati sotto `numina::`: `numina::matrix`, `numina::linalg`, `numina::approxima`, `numina::spectrum`. Verificato con clang 20 + libc++ 20: 19/19 test di default, 510/510 dense ops, 36/36 allocazioni dense, 33/33 sparse direct
 - [ ] Storia git dei moduli: i file sono stati copiati, la storia dei repository sorgente non è importata
 
+## 0d. Statistica (`modules/statistics/include/numina/statistics/`)
+
+- [x] Statistiche descrittive (media, varianza campionaria e di popolazione, deviazione standard, mediana, quantili con interpolazione lineare, asimmetria e curtosi con correzione opzionale, `describe`), con somma compensata di Neumaier e varianza a due passate. Riferimenti NumPy 2.5 / SciPy 1.18 nel test
+- [x] Covarianza e correlazione di Pearson (`covariance`, `pearson_correlation`), con `degenerate_sample` per varianza nulla
+- [x] Regressione lineare semplice (`linear_fit`): coefficienti, R², errori standard di pendenza e intercetta, deviazione standard residua. Confronto con `scipy.stats.linregress`
+- [x] Distribuzione normale: densità, funzione di ripartizione (`std::erfc`) e quantile per bisezione, senza coefficienti tabulati
+- [x] Codici di errore `empty_sample`, `insufficient_samples`, `degenerate_sample`, `non_finite_input` aggiunti all'enum condiviso `numina::Error` (`modules/storage/include/numina/error.hpp`)
+- [x] Verificato con g++ 13 + ASan/UBSan (240/240) e build CMake del modulo con target `numina` di prova (ctest verde). Un valore di riferimento alterato fa fallire il test
+- [ ] Verificare con clang 20 + libc++ 20 (toolchain del progetto, non disponibile nell'ambiente di lavoro)
+- [ ] Build completa dalla radice con `NUMINA_BUILD_STATISTICS=ON` (richiede `std::mdspan`) e verifica che il consumer `find_package(Numina)` veda `Numina::statistics`
+- [~] Documentazione Doxygen del modulo: pagina `docs/doxygen/modules/statistics.md`, inserimento in `Doxyfile` e nel mainpage. Non compilata: Doxygen non installato nell'ambiente
+- [ ] Intervalli di confidenza e p-value per la regressione (richiedono la distribuzione t, cioè la funzione beta incompleta, non ancora implementata)
+- [ ] Quantile normale per p vicino a 1 con precisione piena: oggi limitato dalla rappresentazione di p
+
 ## 0b. Quadratura 1D (`modules/quadrature/include/numina/quadrature/`, `modules/storage/include/numina/backend/quadpack.hpp`)
 
 - [x] Gauss-Legendre a N fisso (nodi per Newton, cache statica) e coppia Gauss-Kronrod 7-15 con driver adattivo nativo, errori via `std::expected` (`numina::quadrature::native`)

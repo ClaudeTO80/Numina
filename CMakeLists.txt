@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(Numina
     VERSION 0.1.0
-    DESCRIPTION "Numerical modules: storage, LinAlg, ODE, quadrature, interpolation, spectral"
+    DESCRIPTION "Numerical modules: storage, LinAlg, ODE, quadrature, interpolation, spectral, statistics"
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -23,6 +23,7 @@ option(NUMINA_BUILD_ODE         "Build the ODE module (modules/ode)" ON)
 option(NUMINA_BUILD_QUADRATURE  "Build the quadrature module (modules/quadrature)" ON)
 option(NUMINA_BUILD_INTERPOLATION "Build the interpolation and approximation module (modules/interpolation)" ON)
 option(NUMINA_BUILD_SPECTRAL    "Build the spectral module, FFT and filters (modules/spectral)" ON)
+option(NUMINA_BUILD_STATISTICS  "Build the statistics module: descriptive statistics, correlation, regression, normal distribution (modules/statistics)" ON)
 
 # Storage first: it defines the numina target the others depend on.
 if(NUMINA_BUILD_STORAGE)
@@ -47,6 +48,10 @@ endif()
 
 if(NUMINA_BUILD_SPECTRAL)
     add_subdirectory(modules/spectral)
+endif()
+
+if(NUMINA_BUILD_STATISTICS)
+    add_subdirectory(modules/statistics)
 endif()
 
 # Install and export so that downstream projects can use find_package(Numina).
