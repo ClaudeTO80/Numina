@@ -35,6 +35,7 @@ Namespaces
 | `numina::ode` | Explicit, SDIRK (dense and sparse) and Radau IIA integrators, dense output and events, text right-hand sides (ExprTk) | `modules/ode/include/numina/ode/*.hpp` |
 | `numina::quadrature` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals, optional QUADPACK | `modules/quadrature/include/numina/quadrature/*.hpp` |
 | `numina::statistics` | Descriptive statistics, covariance and Pearson correlation, linear regression, normal distribution | `modules/statistics/include/numina/statistics/*.hpp` |
+| `numina::special` | Gamma family, Dawson and Fresnel, exponential and trigonometric integrals, zeta and polylogarithm, hypergeometric series, orthogonal polynomials, elliptic integrals, Airy and integer-order Bessel functions | `modules/special/include/numina/special/*.hpp` |
 
 Modules
 -------
@@ -46,6 +47,7 @@ Modules
 - \ref ode_module "ODE integrators" (`numina::ode`).
 - \ref quadrature_module "1D quadrature" (`numina::quadrature`).
 - \ref statistics_module "Statistics" (`numina::statistics`).
+- \ref special_module "Special functions" (`numina::special`).
 
 Application
 ===========

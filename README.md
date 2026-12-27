@@ -33,6 +33,7 @@ the repository:
 | Storage and linear algebra bindings | `numina::matrix`, `numina::linalg` | <a href="https://claudeto80.github.io/Numina/index.html" target="_blank" rel="noopener noreferrer">Main page</a> |
 | Interpolation and approximation | `numina::approxima` | <a href="https://claudeto80.github.io/Numina/approxima_module.html" target="_blank" rel="noopener noreferrer">Approxima module</a> |
 | FFT and filters | `numina::spectrum` | <a href="https://claudeto80.github.io/Numina/spectrum_module.html" target="_blank" rel="noopener noreferrer">Spectrum module</a> |
+| Special functions | `numina::special` | <a href="https://claudeto80.github.io/Numina/special_module.html" target="_blank" rel="noopener noreferrer">Special functions module</a> |
 
 The main page and the module pages give the formulas used by each method. The
 source comments carry the same information at the level of each function, with
@@ -89,6 +90,7 @@ Warnings are written to `docs/doxygen/doxygen-warnings.log`.
 | `modules/ode/` | ODE module: explicit and implicit Runge-Kutta, Radau IIA, dense output and events (namespace `numina::ode`, headers in `modules/ode/include/numina/ode/`, interface target `Numina::ode`, CMake option `NUMINA_BUILD_ODE`). See [Numerical modules](#numerical-modules) |
 | `modules/quadrature/` | 1D quadrature: Gauss-Legendre, adaptive Gauss-Kronrod, tanh-sinh, infinite intervals (namespace `numina::quadrature`, headers in `modules/quadrature/include/numina/quadrature/`, interface target `Numina::quadrature`, CMake option `NUMINA_BUILD_QUADRATURE`). See [Numerical modules](#numerical-modules) |
 | `modules/statistics/` | Statistics module: descriptive statistics (mean, variance, quantiles, skewness, kurtosis), covariance and Pearson correlation, least squares line with standard errors, normal distribution (namespace `numina::statistics`, headers in `modules/statistics/include/numina/statistics/`, interface target `Numina::statistics`, CMake option `NUMINA_BUILD_STATISTICS`). See [Statistics](#statistics) |
+| `modules/special/` | Special functions: gamma family, Dawson and Fresnel, exponential, sine and cosine integrals, zeta and polylogarithm, hypergeometric series, classical orthogonal polynomials, complete elliptic integrals, Airy, Bessel J_n and I_n for integer order, spherical j_n (namespace `numina::special`, headers in `modules/special/include/numina/special/`, interface target `Numina::special`, CMake option `NUMINA_BUILD_SPECIAL`). Header-only, no dependencies. See [Special functions](#special-functions) |
 | `modules/spectral/` | Spectral module: complex and real FFT in 1D and N-D, filters and streaming filter (from Spectrum++ 1.0.0, namespace `numina::spectrum`, headers `fft/`, libraries `FFTShared` and `FFTStatic`, CMake option `NUMINA_BUILD_SPECTRAL`). See [Numerical modules](#numerical-modules) |
 | `modules/quadrature/include/numina/quadrature.hpp` | 1D quadrature, umbrella header. `quadrature/dispatch.hpp`: the public `integrate`, `integrate_to_infinity`, `integrate_from_infinity`, `integrate_whole_line`, which use QUADPACK when `NUMINA_QUADPACK=ON` and the native driver otherwise. `quadrature/adaptive.hpp`: native driver in `numina::quadrature::native`, plus `Options`, `Result` and `Backend`. `quadrature/gauss_legendre.hpp`, `quadrature/gauss_kronrod.hpp`, `quadrature/tanh_sinh.hpp` (endpoint singularities, always native). `std::expected<Result, Error>` throughout. Header-only by default |
 | `modules/storage/include/numina/backend/quadpack.hpp` | QUADPACK backend (optional, `NUMINA_QUADPACK=ON`): C++ wrapper with the same contract as the native driver |
@@ -121,6 +123,7 @@ Spectrum++, whose history is not carried over into this repository.
 | ODE | `numina::ode::`, `numina/ode/` | `Numina::ode` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_ODE`, `NUMINA_ODE_BUILD_TESTS`, `NUMINA_EXPRTK`, `NUMINA_BUILD_ODE_SPARSE_TESTS` |
 | Quadrature | `numina::quadrature::`, `numina/quadrature/` | `Numina::quadrature` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_QUADRATURE`, `NUMINA_QUADRATURE_BUILD_TESTS`, `NUMINA_QUADPACK` |
 | Statistics | `numina::statistics::`, `numina/statistics/` | `Numina::statistics` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_STATISTICS`, `NUMINA_STATISTICS_BUILD_TESTS` |
+| Special functions | `numina::special::`, `numina/special/` | `Numina::special` (interface) | C++23 with `std::expected` | `NUMINA_BUILD_SPECIAL`, `NUMINA_SPECIAL_BUILD_TESTS` |
 
 Namespaces: everything is under `numina`. The storage module is `numina::matrix`
 (`DenseMatrix`, `CompressedMatrix`, `Arena`, `numina::matrix::ordering`), the linear
@@ -247,6 +250,20 @@ repeated for 0.1.0.
   BLIS ranges from −1% to +2%. VM noise is ±5%, so the result is not conclusive.
 
 Performance is not yet measured reliably. See <a href="TODO.md" target="_blank" rel="noopener noreferrer">TODO.md</a>.
+
+### Special functions
+
+Public API: `numina::special::`, one function per classical special function, each returning `std::expected<double, SpecialError>` (or a plain value for polynomials of fixed degree). Header-only; the only dependency is the C++ standard library. The tests in `modules/special/tests/test_special.cpp` compare against reference values from mpmath 1.3.0 at 30 digits, check closed forms and identities, and check every domain error.
+
+- Gamma family: `digamma`, `gamma_p`, `gamma_q` (regularized incomplete gamma), `beta`, `log_beta`.
+- Integrals: `dawson`, `fresnel_s`, `fresnel_c`, `expint_e1`, `expint_en`, `expint_ei`, `si`, `ci`, `shi`, `chi`.
+- Zeta and polylogarithm: `riemann_zeta` (real s > 1), `polylog` (real |z| < 1).
+- Hypergeometric series: `hyp1f1` (Kummer), `hyp2f1` (Gauss, |z| < 1).
+- Orthogonal polynomials: `legendre`, `chebyshev_t`, `chebyshev_u`, `hermite_h`, `laguerre`, `jacobi`.
+- Elliptic integrals: `ellint_k`, `ellint_e` (complete, parameter m = k^2, AGM).
+- Airy and Bessel: `airy_ai`, `airy_bi` (|x| <= 5), `bessel_j`, `bessel_i` (integer order, |x| <= 20 for J), `spherical_bessel_j`.
+
+Each header states its domain and the measured accuracy. Not provided yet: Bessel functions of the second kind and K_n, Hankel, non-integer order, Kelvin, Whittaker, Mathieu, Weierstrass, Jacobi elliptic functions, the incomplete elliptic integrals, and the associated Legendre functions. The list is tracked in `TODO.md`, section 0e.
 
 ### 1D quadrature
 
@@ -417,6 +434,8 @@ minimal check and builds with `-DNUMINA_BUILD_PROTOTYPES=ON`.
 | `NUMINA_BUILD_DENSE_OPS_TESTS` | `OFF` | LinAlg module: tests for the BLIS wrappers (`gemm`, `gemv`, `axpy`) and LAPACKE (LU, Cholesky, eigenvalues, QR), plus the allocation test of the dense wrappers. Requires `NUMINA_BLIS_DIR` and `NUMINA_LAPACK_DIR` |
 | `NUMINA_BUILD_ODE` | `ON` | ODE module (`modules/ode`): exposes `Numina::ode` and builds its tests |
 | `NUMINA_BUILD_QUADRATURE` | `ON` | Quadrature module (`modules/quadrature`): exposes `Numina::quadrature` and builds its tests |
+| `NUMINA_BUILD_SPECIAL` | `ON` | Special functions module (`modules/special`): exposes `Numina::special` and builds its tests |
+| `NUMINA_SPECIAL_BUILD_TESTS` | `ON` | Tests of the special functions module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_ODE_BUILD_TESTS` | `ON` | Tests of the ODE module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_QUADRATURE_BUILD_TESTS` | `ON` | Tests of the quadrature module, independent of `NUMINA_BUILD_TESTS` |
 | `NUMINA_BUILD_STATISTICS` | `ON` | Statistics module (`modules/statistics`): exposes `Numina::statistics` and builds its tests |
