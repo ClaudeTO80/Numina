@@ -35,6 +35,15 @@ target_include_directories(numina_linalg INTERFACE
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_link_libraries(numina_linalg INTERFACE numina)
 
+# Dependency-free small dense linear algebra (numina/linalg/small_dense.hpp): no external library needed.
+option(NUMINA_LINALG_BUILD_SMALL_DENSE_TESTS "Build the dependency-free small dense tests" ON)
+if(NUMINA_LINALG_BUILD_SMALL_DENSE_TESTS)
+    add_executable(numina_small_dense_tests tests/test_small_dense.cpp)
+    target_link_libraries(numina_small_dense_tests PRIVATE numina_linalg)
+    target_compile_options(numina_small_dense_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_small_dense COMMAND numina_small_dense_tests)
+endif()
+
 if(NUMINA_BUILD_BACKEND_TESTS)
     if(NOT NUMINA_SUITESPARSE_DIR)
         message(FATAL_ERROR "NUMINA_BUILD_BACKEND_TESTS needs NUMINA_SUITESPARSE_DIR")
