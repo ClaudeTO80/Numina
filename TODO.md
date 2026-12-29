@@ -24,9 +24,10 @@ References `§` point to the design document `design_storage_array_high_performa
 - [x] Covarianza e correlazione di Pearson (`covariance`, `pearson_correlation`), con `degenerate_sample` per varianza nulla
 - [x] Regressione lineare semplice (`linear_fit`): coefficienti, R², errori standard di pendenza e intercetta, deviazione standard residua. Confronto con `scipy.stats.linregress`
 - [x] Distribuzione normale: densità, funzione di ripartizione (`std::erfc`) e quantile per bisezione, senza coefficienti tabulati
+- [x] Ranghi medi e correlazione di Spearman (`average_ranks`, `spearman_correlation`, `statistics/rank.hpp`), con pareggi. Riferimenti SciPy 1.18 con pareggi in uno e in entrambi i campioni; 33/33 in `test_rank`, `test_statistics` ancora 240/240 (PR #6)
 - [x] Codici di errore `empty_sample`, `insufficient_samples`, `degenerate_sample`, `non_finite_input` aggiunti all'enum condiviso `numina::Error` (`modules/storage/include/numina/error.hpp`)
 - [x] Verificato con g++ 13 + ASan/UBSan (240/240) e build CMake del modulo con target `numina` di prova (ctest verde). Un valore di riferimento alterato fa fallire il test
-- [ ] Verificare con clang 20 + libc++ 20 (toolchain del progetto, non disponibile nell'ambiente di lavoro)
+- [ ] Verificare con clang 20 + libc++ 20 (toolchain del progetto, non disponibile nell'ambiente di lavoro). Con clang 18 su libstdc++ 13 né `test_statistics` né `test_rank` compilano: manca `std::expected`
 - [ ] Build completa dalla radice con `NUMINA_BUILD_STATISTICS=ON` (richiede `std::mdspan`) e verifica che il consumer `find_package(Numina)` veda `Numina::statistics`
 - [~] Documentazione Doxygen del modulo: pagina `docs/doxygen/modules/statistics.md`, inserimento in `Doxyfile` e nel mainpage. Non compilata: Doxygen non installato nell'ambiente
 - [ ] Intervalli di confidenza e p-value per la regressione (richiedono la distribuzione t, cioè la funzione beta incompleta, non ancora implementata)
@@ -167,6 +168,9 @@ Header-only, namespace `numina::special`, target `Numina::special`, option `NUMI
 - [ ] Arena used in CSR↔CSC conversion (the result is still allocated in a `std::vector`)
 
 ## 4. Backends (`modules/linalg/`)
+
+- [x] Algebra densa senza dipendenze (`modules/linalg/include/numina/linalg/small_dense.hpp`): `cholesky`, `spd_inverse`, `jacobi_eigen` (Jacobi ciclico), `whiten_scores`. Test identitari in `test_small_dense` 16/16 con g++ 13 e clang 18 (PR #6). Usata da Opti++ per `Sdi`. Limite: Jacobi costa O(d³) per sweep, misurato 0.30 s a n = 200 e non misurato oltre
+- [ ] `small_dense`: test non ancora nel build CMake del progetto con la toolchain di riferimento (clang 20 + libc++ 20). Verificare il costo di `jacobi_eigen` per d ≥ 500, o sostituirlo con tridiagonalizzazione + QR implicita per matrici grandi
 
 ### Ginkgo
 - [x] `bind_csr()` zero-copy, verified by pointer; `copy_detected` if the library copies
