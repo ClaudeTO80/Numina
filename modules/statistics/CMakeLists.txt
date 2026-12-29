@@ -25,6 +25,11 @@ if(NUMINA_STATISTICS_BUILD_TESTS)
     target_link_libraries(numina_statistics_tests PRIVATE numina_statistics)
     target_compile_options(numina_statistics_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
     add_test(NAME numina_statistics COMMAND numina_statistics_tests)
+
+    add_executable(numina_statistics_rank_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_rank.cpp)
+    target_link_libraries(numina_statistics_rank_tests PRIVATE numina_statistics)
+    target_compile_options(numina_statistics_rank_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_test(NAME numina_statistics_rank COMMAND numina_statistics_rank_tests)
 endif()
 
 install(TARGETS numina_statistics EXPORT NuminaTargets INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
