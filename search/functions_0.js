@@ -13,7 +13,8 @@ var searchData=
   ['approx_5fequal_10',['approx_equal',['../dense__arith_8hpp.html#ae1b0413cfc0d0aa66ba6b7cc8edfcf11',1,'numina::matrix']]],
   ['approximate_5fminimum_5fdegree_11',['approximate_minimum_degree',['../ordering_8hpp.html#a7abbe5b5ea7db5c20bd8ad0c38d73229',1,'numina::matrix::ordering']]],
   ['approximate_5fminimum_5fdegree_5forder_12',['approximate_minimum_degree_order',['../ordering_8hpp.html#a24abb6373086f47d64001aca167e8dba',1,'numina::matrix']]],
-  ['arena_13',['arena',['../classnumina_1_1matrix_1_1Arena.html#a9e4f45dc5ff50b81451753b201eaa860',1,'numina::matrix::Arena::Arena(Arena &amp;&amp;other) noexcept'],['../classnumina_1_1matrix_1_1Arena.html#a9634324846eecd1df4a40fd0d8740886',1,'numina::matrix::Arena::Arena(const Arena &amp;)=delete']]],
-  ['axes_14',['axes',['../classnumina_1_1approxima_1_1GridND.html#a19f53878b8729c1ad765765f656862bb',1,'numina::approxima::GridND']]],
-  ['axpy_15',['axpy',['../blas_8hpp.html#ad41568af64908c2ff33d69f19c261eb8',1,'numina::linalg']]]
+  ['arena_13',['arena',['../classnumina_1_1matrix_1_1Arena.html#a9634324846eecd1df4a40fd0d8740886',1,'numina::matrix::Arena::Arena(const Arena &amp;)=delete'],['../classnumina_1_1matrix_1_1Arena.html#a9e4f45dc5ff50b81451753b201eaa860',1,'numina::matrix::Arena::Arena(Arena &amp;&amp;other) noexcept']]],
+  ['average_5franks_14',['average_ranks',['../rank_8hpp.html#a1c88b8bb4c769e9b0d9f8b1821a21a87',1,'numina::statistics']]],
+  ['axes_15',['axes',['../classnumina_1_1approxima_1_1GridND.html#a19f53878b8729c1ad765765f656862bb',1,'numina::approxima::GridND']]],
+  ['axpy_16',['axpy',['../blas_8hpp.html#ad41568af64908c2ff33d69f19c261eb8',1,'numina::linalg']]]
 ];

@@ -10,5 +10,5 @@ digraph "/home/runner/work/Numina/Numina/modules/interpolation/tests"
   dir_85cf3f7aec6e631af2e47def53275d0f [label="include", fillcolor="#a2b4d6", color="red", style="filled", URL="dir_85cf3f7aec6e631af2e47def53275d0f.html",tooltip=""];
   dir_618dad707920420cc786045217945ea1 [label="tests", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_618dad707920420cc786045217945ea1.html",tooltip=""];
   }
-  dir_618dad707920420cc786045217945ea1->dir_85cf3f7aec6e631af2e47def53275d0f [headlabel="9", labeldistance=1.5 headhref="dir_000064_000018.html" href="dir_000064_000018.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_618dad707920420cc786045217945ea1->dir_85cf3f7aec6e631af2e47def53275d0f [headlabel="9", labeldistance=1.5 headhref="dir_000065_000018.html" href="dir_000065_000018.html" color="steelblue1" fontcolor="steelblue1"];
 }

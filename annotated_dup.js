@@ -33,6 +33,11 @@ var annotated_dup =
         [ "ParseError", "structnumina_1_1io_1_1ParseError.html", "structnumina_1_1io_1_1ParseError" ]
       ] ],
       [ "linalg", null, [
+        [ "small", null, [
+          [ "EigenDecomposition", "structnumina_1_1linalg_1_1small_1_1EigenDecomposition.html", "structnumina_1_1linalg_1_1small_1_1EigenDecomposition" ],
+          [ "Matrix", "classnumina_1_1linalg_1_1small_1_1Matrix.html", "classnumina_1_1linalg_1_1small_1_1Matrix" ],
+          [ "WhitenResult", "structnumina_1_1linalg_1_1small_1_1WhitenResult.html", "structnumina_1_1linalg_1_1small_1_1WhitenResult" ]
+        ] ],
         [ "CholeskyFactorization", "classnumina_1_1linalg_1_1CholeskyFactorization.html", "classnumina_1_1linalg_1_1CholeskyFactorization" ],
         [ "CholmodCholesky", "classnumina_1_1linalg_1_1CholmodCholesky.html", "classnumina_1_1linalg_1_1CholmodCholesky" ],
         [ "ComplexSchur", "structnumina_1_1linalg_1_1ComplexSchur.html", "structnumina_1_1linalg_1_1ComplexSchur" ],

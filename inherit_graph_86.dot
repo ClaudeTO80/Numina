@@ -5,5 +5,5 @@ digraph "Graphical Class Hierarchy"
   edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
   node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
   rankdir="LR";
-  Node0 [id="Node000000",label="numina_qp_ctx",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$structnumina__qp__ctx.html",tooltip="Integrand callback together with the caller's data pointer, kept in a thread-local context."];
+  Node0 [id="Node000000",label="numina::spectrum::Workspace\< T \>",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$classnumina_1_1spectrum_1_1Workspace.html",tooltip="Reusable scratch memory for plan execution."];
 }

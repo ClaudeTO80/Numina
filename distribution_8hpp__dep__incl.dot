@@ -8,5 +8,7 @@ digraph "/home/runner/work/Numina/Numina/modules/statistics/include/numina/stati
   Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
   Node2 [id="Node000002",label="/home/runner/work/Numina\l/Numina/modules/statistics\l/include/numina/statistics.hpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$statistics_8hpp.html",tooltip="Umbrella header for the Numina statistics module."];
   Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/statistics\l/tests/test_statistics.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__statistics_8cpp.html",tooltip="Unit tests for the statistics module. No external dependencies."];
+  Node3 [id="Node000003",label="/home/runner/work/Numina\l/Numina/modules/statistics\l/tests/test_rank.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__rank_8cpp.html",tooltip="Tests of average ranks and Spearman correlation. Reference values from SciPy 1.18 (scipy...."];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="/home/runner/work/Numina\l/Numina/modules/statistics\l/tests/test_statistics.cpp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$test__statistics_8cpp.html",tooltip="Unit tests for the statistics module. No external dependencies."];
 }

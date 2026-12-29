@@ -15,6 +15,6 @@ digraph "/home/runner/work/Numina/Numina/modules/ode/include"
   }
   dir_ee3fa9c2eb3e7bd9923fc2a377761243 [label="storage", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_ee3fa9c2eb3e7bd9923fc2a377761243.html",tooltip=""];
   dir_55bf5f0d429011638a8c053907e7bad7 [label="linalg", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_55bf5f0d429011638a8c053907e7bad7.html",tooltip=""];
-  dir_15d245bb83bf1cd2102803a8c02e08a3->dir_ee3fa9c2eb3e7bd9923fc2a377761243 [headlabel="7", labeldistance=1.5 headhref="dir_000040_000063.html" href="dir_000040_000063.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_15d245bb83bf1cd2102803a8c02e08a3->dir_55bf5f0d429011638a8c053907e7bad7 [headlabel="1", labeldistance=1.5 headhref="dir_000040_000032.html" href="dir_000040_000032.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_15d245bb83bf1cd2102803a8c02e08a3->dir_ee3fa9c2eb3e7bd9923fc2a377761243 [headlabel="7", labeldistance=1.5 headhref="dir_000041_000064.html" href="dir_000041_000064.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_15d245bb83bf1cd2102803a8c02e08a3->dir_55bf5f0d429011638a8c053907e7bad7 [headlabel="1", labeldistance=1.5 headhref="dir_000041_000032.html" href="dir_000041_000032.html" color="steelblue1" fontcolor="steelblue1"];
 }

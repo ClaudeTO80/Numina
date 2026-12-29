@@ -1,5 +1,12 @@
 var NAVTREEINDEX2 =
 {
+"classnumina_1_1spectrum_1_1Workspace.html":[13,0,0,6,12],
+"classnumina_1_1spectrum_1_1Workspace.html#a0196d151e36d61934b612641607b028b":[13,0,0,6,12,9],
+"classnumina_1_1spectrum_1_1Workspace.html#a02c250be5402e3043ac23873a7f7c222":[13,0,0,6,12,1],
+"classnumina_1_1spectrum_1_1Workspace.html#a06b839dd8b0a408135ea1b40e37e030c":[13,0,0,6,12,6],
+"classnumina_1_1spectrum_1_1Workspace.html#a30aa5273231336460dff3c141bc9fb4a":[13,0,0,6,12,2],
+"classnumina_1_1spectrum_1_1Workspace.html#a3eeec48df3353b71214cf53b8de403a5":[13,0,0,6,12,7],
+"classnumina_1_1spectrum_1_1Workspace.html#a5f7b3ba087290b0655de6ad0793bf70d":[13,0,0,6,12,8],
 "classnumina_1_1spectrum_1_1Workspace.html#a636b8b8a9ec898cb00ad03d89e199730":[13,0,0,6,12,10],
 "classnumina_1_1spectrum_1_1Workspace.html#aaf648a0375db9ee19ae19b8fb4c93b2d":[13,0,0,6,12,5],
 "classnumina_1_1spectrum_1_1Workspace.html#ac181ed06f2fbee68298b4cab1649dd44":[13,0,0,6,12,0],
@@ -94,6 +101,7 @@ var NAVTREEINDEX2 =
 "dir_3056d846814ed4c5a31f7e7375d7b591.html":[14,0,0,0,0,0,0,0,0,1,1,1],
 "dir_329336be22fecf1a9ca80f73cdd25955.html":[14,0,0,0,0,0,0,0,4,0,0,0],
 "dir_3690cd2f8f10d7a53b68534d2d250461.html":[14,0,0,0,0,0,0,0,3,0],
+"dir_3a4f6aae49485b7f1b8e8ca3c7338ad8.html":[14,0,0,0,0,0,0,0,1,0,0,1],
 "dir_429008773370d61194118f249998491e.html":[14,0,0,0,0,0,0,0,4],
 "dir_43e0a1f539e00dcfa1a6bc4d4fee4fc2.html":[14,0,0],
 "dir_490be430551f506cbe8bfcd432a9b5b7.html":[14,0,0,0,0,0,0,0,0,1,0,2],
@@ -219,8 +227,8 @@ var NAVTREEINDEX2 =
 "frequency_8hpp.html#a7bc66fe83da3b695e5c042c7008dc817":[14,0,0,0,0,0,0,0,5,2,0,5,1],
 "frequency_8hpp.html#a894735ab6414266e0d27661a67939707":[14,0,0,0,0,0,0,0,5,2,0,5,3],
 "frequency_8hpp_source.html":[14,0,0,0,0,0,0,0,5,2,0,5],
-"functions.html":[13,3,0,0],
 "functions.html":[13,3,0],
+"functions.html":[13,3,0,0],
 "functions_b.html":[13,3,0,1],
 "functions_c.html":[13,3,0,2],
 "functions_d.html":[13,3,0,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX2 =
 "functions_func_m.html":[13,3,1,11],
 "functions_func_n.html":[13,3,1,12],
 "functions_func_o.html":[13,3,1,13],
-"functions_func_p.html":[13,3,1,14],
-"functions_func_q.html":[13,3,1,15],
-"functions_func_r.html":[13,3,1,16],
-"functions_func_s.html":[13,3,1,17],
-"functions_func_t.html":[13,3,1,18],
-"functions_func_u.html":[13,3,1,19],
-"functions_func_v.html":[13,3,1,20],
-"functions_func_w.html":[13,3,1,21],
-"functions_func_~.html":[13,3,1,22]
+"functions_func_p.html":[13,3,1,14]
 };

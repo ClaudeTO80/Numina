@@ -13,5 +13,5 @@ digraph "/home/runner/work/Numina/Numina/modules/special/include/numina"
   dir_329336be22fecf1a9ca80f73cdd25955 [label="special", fillcolor="#a2b4d6", color="grey25", style="filled", URL="dir_329336be22fecf1a9ca80f73cdd25955.html",tooltip=""];
   }
   }
-  dir_888ba522e8812664046968f3c3196ab0->dir_329336be22fecf1a9ca80f73cdd25955 [headlabel="11", labeldistance=1.5 headhref="dir_000042_000056.html" href="dir_000042_000056.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_888ba522e8812664046968f3c3196ab0->dir_329336be22fecf1a9ca80f73cdd25955 [headlabel="11", labeldistance=1.5 headhref="dir_000043_000057.html" href="dir_000043_000057.html" color="steelblue1" fontcolor="steelblue1"];
 }

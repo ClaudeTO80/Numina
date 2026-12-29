@@ -1,5 +1,13 @@
 var NAVTREEINDEX3 =
 {
+"functions_func_q.html":[13,3,1,15],
+"functions_func_r.html":[13,3,1,16],
+"functions_func_s.html":[13,3,1,17],
+"functions_func_t.html":[13,3,1,18],
+"functions_func_u.html":[13,3,1,19],
+"functions_func_v.html":[13,3,1,20],
+"functions_func_w.html":[13,3,1,21],
+"functions_func_~.html":[13,3,1,22],
 "functions_g.html":[13,3,0,6],
 "functions_h.html":[13,3,0,7],
 "functions_i.html":[13,3,0,8],
@@ -241,13 +249,5 @@ var NAVTREEINDEX3 =
 "numinterp_2interpolation_2newton_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,2,4],
 "numinterp_2interpolation_2newton_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,2,4],
 "numinterp_2interpolation_2pchip_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,2,5],
-"numinterp_2interpolation_2pchip_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,2,5],
-"numinterp_2interpolation_2spline_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,2,6],
-"numinterp_2interpolation_2spline_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,2,6],
-"numinterp_2kernels_2barycentric_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,3,0],
-"numinterp_2kernels_2barycentric_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,3,0],
-"numinterp_2multidimensional_2multilinear_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,4,0],
-"numinterp_2multidimensional_2multilinear_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,4,0],
-"numinterp_2search_2interval_8hpp.html":[14,0,0,0,0,0,0,0,0,1,1,5,0],
-"numinterp_2search_2interval_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,5,0]
+"numinterp_2interpolation_2pchip_8hpp_source.html":[14,0,0,0,0,0,0,0,0,1,1,2,5]
 };

@@ -16,6 +16,7 @@ var hierarchy =
     [ "numina::ode::DenseOutput", "structnumina_1_1ode_1_1DenseOutput.html", null ],
     [ "numina::io::matrix_market::DenseReadOptions", "structnumina_1_1io_1_1matrix__market_1_1DenseReadOptions.html", null ],
     [ "numina::linalg::Determinant", "structnumina_1_1linalg_1_1Determinant.html", null ],
+    [ "numina::linalg::small::EigenDecomposition", "structnumina_1_1linalg_1_1small_1_1EigenDecomposition.html", null ],
     [ "numina::approxima::Error", "structnumina_1_1approxima_1_1Error.html", null ],
     [ "numina::approxima::EvaluationOptions", "structnumina_1_1approxima_1_1EvaluationOptions.html", null ],
     [ "numina::ode::Event", "structnumina_1_1ode_1_1Event.html", null ],
@@ -40,6 +41,7 @@ var hierarchy =
     [ "numina::statistics::LinearFit", "structnumina_1_1statistics_1_1LinearFit.html", null ],
     [ "numina::approxima::LinearInterpolator< X, Y >", "classnumina_1_1approxima_1_1LinearInterpolator.html", null ],
     [ "numina::linalg::LUFactorization< T >", "classnumina_1_1linalg_1_1LUFactorization.html", null ],
+    [ "numina::linalg::small::Matrix", "classnumina_1_1linalg_1_1small_1_1Matrix.html", null ],
     [ "numina::approxima::MinimaxControl", "structnumina_1_1approxima_1_1MinimaxControl.html", null ],
     [ "numina::approxima::MinimaxPolynomial< X, Y >", "classnumina_1_1approxima_1_1MinimaxPolynomial.html", null ],
     [ "numina::approxima::MultilinearInterpolator< X, N, Y >", "classnumina_1_1approxima_1_1MultilinearInterpolator.html", null ],
@@ -94,6 +96,7 @@ var hierarchy =
     [ "numina::matrix::Triplet< T >", "structnumina_1_1matrix_1_1Triplet.html", null ],
     [ "numina::linalg::UmfpackLU", "classnumina_1_1linalg_1_1UmfpackLU.html", null ],
     [ "Vec2", "structVec2.html", null ],
+    [ "numina::linalg::small::WhitenResult", "structnumina_1_1linalg_1_1small_1_1WhitenResult.html", null ],
     [ "numina::spectrum::Workspace< T >", "classnumina_1_1spectrum_1_1Workspace.html", null ],
     [ "numina::io::harwell_boeing::WriteOptions", "structnumina_1_1io_1_1harwell__boeing_1_1WriteOptions.html", null ]
 ];
